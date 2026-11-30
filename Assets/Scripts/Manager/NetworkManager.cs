@@ -55,6 +55,10 @@ public class NetworkManager : MonoBehaviour
     public static string questsEndPoint = "/V1/user/{0}/quests";
     // {1} is the id of the quest
     public static string claimQuestEndPoint = "/V1/user/{0}/quests/{1}/claim";
+    /// <summary>The gold the forge asks, by rarity of the item.</summary>
+    public static string forgeCostsEndPoint = "/V1/forge/costs";
+    // {1} is the id of the item
+    public static string forgeItemEndPoint = "/V1/user/{0}/items/{1}/forge";
     public static string giftsEndPoint = "/V1/user/{0}/gifts";
     // {1} is the id of the gift
     public static string claimGiftEndPoint = "/V1/user/{0}/gifts/{1}/claim";
