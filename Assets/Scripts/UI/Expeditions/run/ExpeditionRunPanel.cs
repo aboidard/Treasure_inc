@@ -85,7 +85,9 @@ public class ExpeditionRunPanel : MonoBehaviour
             image.sprite = expedition.character.graphics;
             image.preserveAspect = true;
         }
-        Background = Instantiate(BackgroundDatabase.instance.PickBackground(Biome.MINE), this.transform);
+        // the biome of an event is chosen in Maestro; that of a location of the story follows its level
+        Biome biome = BackgroundDatabase.BiomeOf(expedition != null ? expedition.location : null);
+        Background = Instantiate(BackgroundDatabase.instance.PickBackground(biome), this.transform);
         Background.transform.SetSiblingIndex(0);
         crewMember.transform.SetSiblingIndex(0);
         lootNumberText.text = "0";

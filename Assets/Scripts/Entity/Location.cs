@@ -8,6 +8,11 @@ public class Location : ScriptableObject
     public Sprite graphics;
     public Item[] lootTable;
     public int level = 1;
+    /// <summary>
+    /// The biome of an event, chosen in Maestro whatever its level; null for a location of the story, whose biome
+    /// follows its level (see BackgroundDatabase.BiomeOf).
+    /// </summary>
+    [System.NonSerialized] public Biome? biome;
 
     public Location(int id, string name)
     {

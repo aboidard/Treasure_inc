@@ -18134,6 +18134,21 @@ MonoBehaviour:
   - {fileID: 8384239026671510054, guid: cb7fbfd9bf41cb94482d90d50f3c1987, type: 3}
   - {fileID: 8384239026671510054, guid: 566ac83067a5981489f8a1d1e1af8dcd, type: 3}
   - {fileID: 8384239026671510054, guid: 1ec3d5dbca83ad744a9a2d955bdf336f, type: 3}
+  - {fileID: 8384239026671510054, guid: 6b0bc0ba53cf4ad0b58e3eba49826f20, type: 3}
+  - {fileID: 8384239026671510054, guid: 5808d858d7444a6dbcca8be14b4aca34, type: 3}
+  - {fileID: 8384239026671510054, guid: 9c0f7c481ec04463a5ee2c790a46e9ee, type: 3}
+  - {fileID: 8384239026671510054, guid: ae4f3dd6ddc24a74baa4e2c91efe3d23, type: 3}
+  - {fileID: 8384239026671510054, guid: 8dc8bd891b8d49ef863ca43f9b3bec54, type: 3}
+  garden:
+  - {fileID: 8384239026671510054, guid: 45e4cec07ca84117bdbbc93be254acdf, type: 3}
+  - {fileID: 8384239026671510054, guid: 6e14924a11f04683a828ba44abe3aa7e, type: 3}
+  - {fileID: 8384239026671510054, guid: 8e4ff688dfa2490c86fa496fe6ecd3e3, type: 3}
+  - {fileID: 8384239026671510054, guid: 723f3b247bf14b799fb0d32b097f565c, type: 3}
+  lac:
+  - {fileID: 8384239026671510054, guid: 14288cd0a85747c5bf6f3070efc7e6cb, type: 3}
+  - {fileID: 8384239026671510054, guid: 3c687bdeee544d288291cee1fed6d436, type: 3}
+  - {fileID: 8384239026671510054, guid: e451d08e2d114c2ab1efc154b94fe3ab, type: 3}
+  - {fileID: 8384239026671510054, guid: 20a92ef0b7e244fb81d601fd6c05ee57, type: 3}
 --- !u!224 &1555597997 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2084600284670524234, guid: 25b3deaf568f55a4da2427fb7fa2e620, type: 3}
