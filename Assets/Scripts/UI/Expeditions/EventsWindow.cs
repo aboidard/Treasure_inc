@@ -42,7 +42,7 @@ public class EventsWindow : MonoBehaviour
 
     /// <summary>
     /// The location an expedition to the event shows on its way: its name, its picture (that of the first location of
-    /// the story while it is not known), its level.
+    /// the story while it is not known), its level, its biome.
     /// </summary>
     public static Location LocationOf(GameEventAPI ev)
     {
@@ -50,6 +50,7 @@ public class EventsWindow : MonoBehaviour
         location.id = 0;
         location.name = ev.name;
         location.level = ev.level;
+        location.biome = BackgroundDatabase.ParseBiome(ev.biome);
         location.graphics = ev.image != null && pictures.TryGetValue(ev.image, out Sprite picture) ? picture : FallbackPicture();
         return location;
     }

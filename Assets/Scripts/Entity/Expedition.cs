@@ -126,6 +126,8 @@ public class GameEventAPI
     public string image { get; set; }
     /// <summary>The difficulty, from 1 (easy) to 3 (hard).</summary>
     public int level { get; set; }
+    /// <summary>Where the expedition happens, whatever the level: "mine", "garden" or "lac"; null from an older server.</summary>
+    public string biome { get; set; }
     public int floors { get; set; }
     public GameEventRewardsAPI rewards { get; set; }
     public int maxPerDay { get; set; }

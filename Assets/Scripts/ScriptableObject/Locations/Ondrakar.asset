@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bb953d2ee2ad60c4fb41d7292a68a8f4, type: 3}
-  m_Name: Bobafett
+  m_Name: Ondrakar
   m_EditorClassIdentifier: 
   id: 3
-  name: Bobafett
+  name: Ondrakar
   graphics: {fileID: 5533177933002894500, guid: e8b58a92a0abada428e5cb1b2783e1ae, type: 3}
   lootTable:
   - {fileID: 0}
