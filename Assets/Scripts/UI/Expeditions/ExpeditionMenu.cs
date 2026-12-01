@@ -35,6 +35,8 @@ public class ExpeditionMenu : MonoBehaviour
         }
         instance.onStory = onStory;
         instance.onEvents = onEvents;
+        // the screen under way is left as soon as the menu opens
+        UIManager.instance.CloseAllPanel();
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
         instance.Place(button);

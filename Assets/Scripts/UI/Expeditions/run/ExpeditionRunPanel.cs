@@ -36,8 +36,6 @@ public class ExpeditionRunPanel : MonoBehaviour
 
     // how far from the center of the character an obstacle stands when it stops it, in the units of the panel
     private const float obstacleGap = 105f;
-    private const float obstacleHeight = 100f;
-    private const float guardianHeight = 130f;
     // the center of the character is about this far from the center of the chest when it reaches it
     private const float chestGap = 66f;
     private const float fightSoundVolume = 0.5f;
@@ -136,6 +134,8 @@ public class ExpeditionRunPanel : MonoBehaviour
     private void ReachChest()
     {
         Stop();
+        // the server tells what the chest of the floor holds: the best rarity of its items, or nothing
+        if (target is Chest chest && expedition.CurrentFloor != null) chest.SetContent(expedition.CurrentFloor.chest);
         target.Reach();
         SoundManager.Play(Sfx.EventReach, 1f, 0.6f);
         expedition.floorsCompleted++;
@@ -239,9 +239,12 @@ public class ExpeditionRunPanel : MonoBehaviour
 
         float startX = CrewX();
         float endX = PanelPosition(targetViewport.transform).x - chestGap;
-        float y = CrewPosition().y - 20f;
+        float characterHeight = crewImage != null ? crewImage.rect.height : 128f;
+        float groundY = CrewPosition().y - characterHeight * 0.5f;
         foreach (EncounterAPI encounter in floor.encounters.OrderBy(e => e.position))
         {
+            string kind = encounter.IsBarricade || encounter.monster == null ? MonsterArt.BARRICADE : encounter.monster.kind;
+            float height = characterHeight * MonsterArt.Scale(kind);
             if (encounter.IsGuardian || encounter.position >= 100)
             {
                 // one guardian a floor: it hides the chest it keeps
@@ -250,11 +253,13 @@ public class ExpeditionRunPanel : MonoBehaviour
                 chestGroup = target.gameObject.GetComponent<CanvasGroup>();
                 if (chestGroup == null) chestGroup = target.gameObject.AddComponent<CanvasGroup>();
                 chestGroup.alpha = 0f;
-                guardianView = EncounterView.Create(targetViewport.transform, new Vector2(0f, -10f), guardianHeight, encounter, title);
+                guardianView = EncounterView.Create(targetViewport.transform, new Vector2(0f, -10f),
+                    Mathf.Min(height * 1.1f, characterHeight * 1.18f), encounter, title);
                 continue;
             }
             float stopX = Mathf.Lerp(startX, endX, Mathf.Clamp(encounter.position, 5, 95) / 100f);
-            EncounterView view = EncounterView.Create(transform, new Vector2(stopX + obstacleGap, y), obstacleHeight, encounter, title);
+            float y = groundY + height * 0.5f;
+            EncounterView view = EncounterView.Create(transform, new Vector2(stopX + obstacleGap, y), height, encounter, title);
             // above the background, below the character and the title
             view.transform.SetSiblingIndex(1);
             obstacles.Add(new Obstacle { encounter = encounter, stopX = stopX, view = view });

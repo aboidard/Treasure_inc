@@ -53,6 +53,20 @@ public class Expedition
         return panelRun.GetComponent<ExpeditionRunPanel>().endMiniGame;
     }
 
+    /// <summary>
+    /// The best rarity of the items the character brings back, null when it brings back nothing; unknown (false)
+    /// for an expedition the server told nothing of the chests (recovered after a restart, or an older server).
+    /// </summary>
+    public bool BestLoot(out string best)
+    {
+        best = null;
+        if (run == null || run.floors == null) return false;
+        List<string> chests = new List<string>();
+        foreach (ExpeditionFloorAPI floor in run.floors) chests.Add(floor.chest);
+        best = ChestContent.Best(chests);
+        return true;
+    }
+
     /// <summary>The loot found so far: it grows with the floors, up to the items of the chest on the last floor.</summary>
     public int LootFound()
     {
@@ -173,6 +187,11 @@ public class ExpeditionFloorAPI
     public int healed { get; set; }
     /// <summary>The life of the character when it leaves the floor; 0 when it died there.</summary>
     public int hpEnd { get; set; }
+    /// <summary>
+    /// The best rarity of the items of the floor's chest ("common"... "legendary"), null when it is empty: all the
+    /// client knows of them before the chest of the expedition is opened.
+    /// </summary>
+    public string chest { get; set; }
 }
 
 /// <summary>A barricade, a monster or the guardian of the chest of a floor.</summary>

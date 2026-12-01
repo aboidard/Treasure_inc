@@ -147,6 +147,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lootButton: {fileID: 2445164921917453934}
+  content: {fileID: 5618357241653978711}
+  contentSprites:
+  - {fileID: 5054668814913239506, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: 5260962602005452508, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -2644215271577182493, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -7446001873850212911, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -6595921353565928550, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
 --- !u!1 &5204822409546849562
 GameObject:
   m_ObjectHideFlags: 0

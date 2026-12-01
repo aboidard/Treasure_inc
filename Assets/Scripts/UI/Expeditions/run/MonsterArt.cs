@@ -1,194 +1,55 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// The look of what stands in the way of an expedition: a small white shape drawn pixel by pixel for each kind
-/// of monster of the server (see Monster.KINDS in the engine) and for the barricade, and the color it is tinted
-/// with. Giving a monster its real art: return its sprite from Sprite instead, and white from Color.
-/// </summary>
+/// <summary>Loads the pixel-art sprites used for monsters and barricades during an expedition.</summary>
 public static class MonsterArt
 {
     public const string BARRICADE = "barricade";
 
-    private static readonly Dictionary<string, string[]> shapes = new Dictionary<string, string[]>
-    {
-        { "rat", new[] {
-            "............",
-            "............",
-            ".##......##.",
-            ".##......##.",
-            "..########..",
-            ".##.####.##.",
-            ".##########.",
-            "..########..",
-            "...##..##...",
-            "....####....",
-            ".....##.....",
-            "............" } },
-        { "bat", new[] {
-            "............",
-            "#..........#",
-            "##...##...##",
-            "###.####.###",
-            "############",
-            "####.##.####",
-            ".##########.",
-            "..##.##.##..",
-            "...#.##.#...",
-            ".....##.....",
-            "............",
-            "............" } },
-        { "goblin", new[] {
-            "............",
-            "#...####...#",
-            "##.######.##",
-            ".##########.",
-            "..#.####.#..",
-            "..########..",
-            "...#....#...",
-            "...######...",
-            "..########..",
-            ".##.####.##.",
-            "....#..#....",
-            "...##..##..." } },
-        { "spider", new[] {
-            "............",
-            "#..#....#..#",
-            ".#..#..#..#.",
-            "..#.####.#..",
-            "...######...",
-            "####.##.####",
-            "...######...",
-            "..#.####.#..",
-            ".#..#..#..#.",
-            "#..#....#..#",
-            "............",
-            "............" } },
-        { "slime", new[] {
-            "............",
-            "............",
-            "............",
-            "....####....",
-            "..########..",
-            ".##########.",
-            ".##.####.##.",
-            "############",
-            "############",
-            "############",
-            ".##########.",
-            "............" } },
-        { "skeleton", new[] {
-            "...######...",
-            "..########..",
-            "..#..##..#..",
-            "..#..##..#..",
-            "..########..",
-            "...#.##.#...",
-            "...######...",
-            ".....##.....",
-            "..########..",
-            ".#...##...#.",
-            ".....##.....",
-            "....#..#...." } },
-        { "mummy", new[] {
-            "...######...",
-            "..########..",
-            "..##....##..",
-            "..########..",
-            "..#.####.#..",
-            "...######...",
-            ".##########.",
-            "#..######..#",
-            "...######...",
-            "...##..##...",
-            "...##..##...",
-            "..###..###.." } },
-        { "ghost", new[] {
-            "............",
-            "...######...",
-            "..########..",
-            ".##########.",
-            ".##..##..##.",
-            ".##..##..##.",
-            ".##########.",
-            ".####..####.",
-            ".##########.",
-            ".##########.",
-            ".#.##..##.#.",
-            "............" } },
-        { "troll", new[] {
-            "..########..",
-            ".##########.",
-            ".#..####..#.",
-            ".##########.",
-            ".###....###.",
-            "..########..",
-            "############",
-            "############",
-            "##.######.##",
-            "##.######.##",
-            "...##..##...",
-            "..###..###.." } },
-        { "golem", new[] {
-            "...######...",
-            "...#.##.#...",
-            "...######...",
-            ".##########.",
-            "############",
-            "###.####.###",
-            "###.####.###",
-            "###.####.###",
-            "....####....",
-            "...##..##...",
-            "..###..###..",
-            "..###..###.." } },
-        { BARRICADE, new[] {
-            "............",
-            "#..#....#..#",
-            "############",
-            "############",
-            "#.##....##.#",
-            "#..##..##..#",
-            "#...####...#",
-            "#..##..##..#",
-            "#.##....##.#",
-            "############",
-            "############",
-            "#..#....#..#" } },
-    };
-
-    private static readonly Dictionary<string, Color> colors = new Dictionary<string, Color>
-    {
-        { "rat", new Color(0.62f, 0.55f, 0.5f) },
-        { "bat", new Color(0.55f, 0.4f, 0.75f) },
-        { "goblin", new Color(0.45f, 0.8f, 0.35f) },
-        { "spider", new Color(0.75f, 0.25f, 0.3f) },
-        { "slime", new Color(0.35f, 0.85f, 0.75f) },
-        { "skeleton", new Color(0.92f, 0.9f, 0.82f) },
-        { "mummy", new Color(0.85f, 0.75f, 0.5f) },
-        { "ghost", new Color(0.75f, 0.85f, 1f) },
-        { "troll", new Color(0.4f, 0.6f, 0.45f) },
-        { "golem", new Color(0.6f, 0.62f, 0.68f) },
-        { BARRICADE, new Color(0.65f, 0.45f, 0.25f) },
-    };
-
     private const string unknown = "slime";
+    private const string resourcePath = "Sprites/Monsters/";
+    private static readonly Dictionary<string, float> scales = new Dictionary<string, float>
+    {
+        { "rat", 0.6f },
+        { "bat", 0.7f },
+        { "goblin", 1f },
+        { "spider", 0.75f },
+        { "slime", 0.7f },
+        { "skeleton", 0.9f },
+        { "mummy", 0.95f },
+        { "ghost", 0.9f },
+        { "troll", 1.1f },
+        { "golem", 1.1f },
+        { BARRICADE, 0.7f },
+    };
     private static readonly Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
 
-    /// <summary>The white shape of a kind of monster, or of the barricade; a monster the client does not know is a blob.</summary>
-    public static Sprite Sprite(string kind)
+    public static float Scale(string kind)
     {
-        if (kind == null || !shapes.ContainsKey(kind)) kind = unknown;
-        if (!sprites.TryGetValue(kind, out Sprite sprite) || sprite == null)
-        {
-            sprite = UIBuilder.PixelSprite(shapes[kind]);
-            sprites[kind] = sprite;
-        }
-        return sprite;
+        return kind != null && scales.TryGetValue(kind, out float scale) ? scale : scales[unknown];
     }
 
-    public static Color Color(string kind)
+    public static Sprite Sprite(string kind)
     {
-        return kind != null && colors.TryGetValue(kind, out Color color) ? color : new Color(0.7f, 0.7f, 0.7f);
+        if (string.IsNullOrEmpty(kind)) kind = unknown;
+        if (sprites.TryGetValue(kind, out Sprite sprite)) return sprite;
+
+        sprite = Resources.Load<Sprite>(resourcePath + kind);
+        if (sprite == null)
+        {
+            if (kind != unknown)
+            {
+                Debug.LogWarning("Unknown monster kind or missing sprite: " + kind);
+                sprite = Sprite(unknown);
+                sprites[kind] = sprite;
+                return sprite;
+            }
+
+            Debug.LogError("Missing monster sprite: " + resourcePath + unknown);
+            return null;
+        }
+
+        sprites[kind] = sprite;
+        return sprite;
     }
 }

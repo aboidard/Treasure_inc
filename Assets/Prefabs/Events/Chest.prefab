@@ -114,6 +114,12 @@ MonoBehaviour:
   animator: {fileID: 7059207772420126594}
   loot: []
   size: 0
+  contentSprites:
+  - {fileID: 5054668814913239506, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: 5260962602005452508, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -2644215271577182493, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -7446001873850212911, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -6595921353565928550, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
 --- !u!1 &7921165919799106329
 GameObject:
   m_ObjectHideFlags: 0
