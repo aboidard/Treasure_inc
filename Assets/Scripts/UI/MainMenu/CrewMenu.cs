@@ -30,6 +30,8 @@ public class CrewMenu : MonoBehaviour
             instance = root.gameObject.AddComponent<CrewMenu>();
             instance.Build();
         }
+        // the screen under way is left as soon as the menu opens
+        UIManager.instance.CloseAllPanel();
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
         instance.Place(button);

@@ -39,7 +39,7 @@ public class EncounterView : MonoBehaviour
 
         string kind = encounter.IsBarricade || encounter.monster == null ? MonsterArt.BARRICADE : encounter.monster.kind;
         shape = UIBuilder.Child("Shape", rect, Vector2.zero, Vector2.one);
-        Image image = UIBuilder.Image(shape, MonsterArt.Sprite(kind), MonsterArt.Color(kind), false);
+        Image image = UIBuilder.Image(shape, MonsterArt.Sprite(kind), Color.white, false);
         image.preserveAspect = true;
         // the monsters look at the character, who comes from the left: nothing to flip, the shapes are symmetric
 
