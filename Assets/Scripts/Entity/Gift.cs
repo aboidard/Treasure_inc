@@ -90,7 +90,8 @@ public static class Gift
         return left > 0 ? "Expire dans " + Quest.Duration((float)left) : "Expiré";
     }
 
-    private static string RarityName(string rarity, bool plural)
+    /// <summary>The name of a rarity of the server ("common"... "legendary"), in French; null when unknown.</summary>
+    public static string RarityName(string rarity, bool plural)
     {
         string s = plural ? "s" : "";
         switch (rarity)

@@ -125,4 +125,24 @@ demande la récompense d'une quête terminée (`POST /V1/user/{id}/quests/{quêt
 Le bouton et l'écran sont construits par code (`UIBuilder`), sans rien changer aux scènes : `QuestPanel.Create` est
 appelé par `TeamPanel`, dont il reprend le cadre.
 
+## Forge
+
+La forge rend équipable un objet ordinaire de l'inventaire, contre beaucoup d'or. Les règles (prix, caractéristiques)
+sont dans le moteur : voir « Forge » dans la section « Équipements et personnages » de son README. Le client n'a aucun
+prix en dur : il les lit (`GET /V1/forge/costs`) et demande la forge d'un objet (`POST /V1/user/{id}/items/{objet}/forge`).
+
+- **Accès** : troisième bouton du menu de l'équipe (`CrewMenu`), sous « Équipe » et « Recrutement ».
+- **Écran** (`ForgePanel`) : l'or du joueur, puis les objets ordinaires de l'inventaire (les plus rares en tête), chacun
+  avec son image dans la couleur de sa rareté, son nom, sa rareté et son coût, en rouge quand l'or manque.
+- **Forger** : un clic demande confirmation (l'objet sur le feu de la forge, son coût). Pendant que le serveur répond,
+  la forge frappe l'objet (il sursaute, le feu s'embrase, le marteau sonne de plus en plus aigu), puis l'équipement sort
+  du feu dans la couleur de sa rareté, avec le son de révélation du recrutement. Il est ensuite montré dans l'écran des
+  objets trouvés (`LootPanel`), avec par-dessus sa fiche et ses caractéristiques (`ItemInfoPanel`).
+- **Inventaire et or** : l'objet forgé remplace l'ancien dans l'inventaire (même id), et le solde affiché devient celui
+  que le serveur répond (`ForgeManager`). Sans assez d'or, la forge le dit avant même de demander au serveur ; un 402
+  du serveur affiche le même message.
+
+L'écran et le bouton sont construits par code (`UIBuilder`), sans rien changer aux scènes ni aux prefabs :
+`ForgePanel.Create` est appelé par `TeamPanel`, dont il reprend le cadre.
+
 © 2021 Arnaud Boidard

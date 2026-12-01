@@ -17,8 +17,10 @@ using UnityEngine.UI;
 /// Built by code: the row of sorts and filters above the list (CharacterFilterBar), the star of the portrait,
 /// which makes the selected character a favorite, and the "Stats" button of the description, which opens the
 /// stats and the skills of the selected character in their own screen (CharacterDetails).
-/// The "équipe" button of the main menu opens a menu (CrewMenu) leading here or to the recruitment (RecruitPanel).
-/// The panels built by code with the frame of this one are created here: RecruitPanel and QuestPanel.
+/// The "équipe" button of the main menu opens a menu (CrewMenu) leading here, to the recruitment (RecruitPanel) or to
+/// the forge (ForgePanel).
+/// The panels built by code with the frame of this one are created here: RecruitPanel, ForgePanel, QuestPanel and
+/// GiftPanel.
 /// </summary>
 public class TeamPanel : Panel
 {
@@ -164,6 +166,7 @@ public class TeamPanel : Panel
 
         HookMenuButton();
         RecruitPanel.Create(panel);
+        ForgePanel.Create(panel);
         QuestPanel.Create(panel);
         GiftPanel.Create(panel);
 
