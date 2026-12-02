@@ -5,10 +5,11 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The forge: the ordinary items of the inventory (those that cannot be equipped), each with what the forge asks to
-/// make it an equipment. A click on "Forger" asks for a confirmation; the forge then strikes the item, and the
-/// equipment it became is shown with its stats (LootPanel, ItemInfoPanel). The server chooses its slot and its stats,
-/// from the rarity of the item, and the prices (ForgeManager).
+/// The forge: the ordinary items of the inventory (those that cannot be equipped) whose icon shows an equipment (a
+/// ring, a helmet, a sword... see Equipment.CanForge: potions, books or herbs are not listed), each with what the forge
+/// asks to make it an equipment. A click on "Forger" asks for a confirmation; the forge then strikes the item, and the
+/// equipment it became is shown with its stats (LootPanel, ItemInfoPanel). Its slot is the one its icon shows; the
+/// server draws its stats from the rarity of the item, and sets the prices (ForgeManager).
 /// The scene has no such panel: it is built by code with the frame of the crew panel (see Create), and opened from
 /// the menu of the crew (CrewMenu).
 /// </summary>
@@ -117,7 +118,7 @@ public class ForgePanel : Panel
             model, "", 44, TextAnchor.MiddleCenter);
 
         UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.025f), new Vector2(0.95f, 0.075f)),
-            model, "Un objet forgé devient un équipement : son emplacement et ses caractéristiques dépendent du hasard et de sa rareté.",
+            model, "Seuls les objets en forme d'équipement se forgent. Leurs caractéristiques dépendent du hasard et de leur rareté.",
             30, TextAnchor.MiddleCenter);
 
         BuildOverlay(root);
@@ -156,7 +157,7 @@ public class ForgePanel : Panel
         }
     }
 
-    /// <summary>The ordinary items of the inventory, the rarest first, with their price.</summary>
+    /// <summary>The ordinary items of the inventory that look like an equipment, the rarest first, with their price.</summary>
     private void Render()
     {
         for (int i = content.childCount - 1; i >= 0; i--)
@@ -168,13 +169,13 @@ public class ForgePanel : Panel
         subtitle.text = "Votre or : " + UIBuilder.Number(Inventory.Instance.CurrentMoney) + " pièces";
 
         List<Item> forgeable = Inventory.Instance.Items
-            .Where(item => item != null && !item.IsEquipable)
+            .Where(Equipment.CanForge)
             .OrderByDescending(item => (int)item.rarity)
             .ThenBy(item => item.name)
             .ToList();
         bool priced = ForgeManager.Instance.costs != null;
         empty.text = !priced ? "Chargement des prix..."
-            : forgeable.Count == 0 ? "Aucun objet ordinaire à forger dans votre inventaire." : "";
+            : forgeable.Count == 0 ? "Aucun objet à forger dans votre inventaire : seuls les anneaux, amulettes, gemmes, armes et pièces d'armure se forgent." : "";
         if (!priced) return;
 
         foreach (Item item in forgeable)
@@ -278,7 +279,7 @@ public class ForgePanel : Panel
         overlayGlow.color = fireColor;
         overlayText.text = "Forger cet objet pour <b>" + UIBuilder.Number(cost) + " pièces</b> ?\n"
             + "Il deviendra un équipement " + RarityLabel(item).ToLowerInvariant()
-            + " : emplacement et caractéristiques tirés au hasard.";
+            + " de la forme de son icône, aux caractéristiques tirées au hasard.";
         confirmButtons.SetActive(true);
         overlay.gameObject.SetActive(true);
         overlay.SetAsLastSibling();
