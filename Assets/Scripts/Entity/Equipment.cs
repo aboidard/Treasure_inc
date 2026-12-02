@@ -91,6 +91,28 @@ public static class Equipment
         return end > 0 ? description.Substring(end + 3) : "";
     }
 
+    // the icons of the sprite sheet that show an equipment, as the engine knows them (Equipment.forgeable): rings,
+    // amulets, crowns and circlets (33-37), talisman gems, then the weapons, helmets, armors, gloves and boots (86-140,
+    // with the axes, maces, spears and the bow), the staves and shields (143-152) and the dice (154). The forge refuses
+    // the others (potions, books, herbs, ores...); the skins drawn by the client (ItemArt) are all equipment.
+    private static readonly int[][] forgeableIcons =
+    {
+        new[] { 0, 37 }, new[] { 39, 45 }, new[] { 86, 140 }, new[] { 143, 152 }, new[] { 154, 154 },
+    };
+
+    /// <summary>Whether the icon of this sprite id shows an equipment: only such an item can be forged.</summary>
+    public static bool IsEquipmentIcon(int graphicsId)
+    {
+        if (graphicsId >= ItemArt.FirstId) return true;
+        return forgeableIcons.Any(range => graphicsId >= range[0] && graphicsId <= range[1]);
+    }
+
+    /// <summary>Whether the forge can make an equipment of the item: an ordinary item whose icon shows one.</summary>
+    public static bool CanForge(Item item)
+    {
+        return item != null && !item.IsEquipable && IsEquipmentIcon(item.graphicsId);
+    }
+
     public static string SlotName(int slot)
     {
         return slotNames.TryGetValue(slot, out string name) ? name : "Emplacement " + slot;
