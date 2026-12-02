@@ -183,6 +183,13 @@ public static class SoundSynth
                 Tone(b, Wave.Triangle, 0.07f, 0.1f, 1320f, 1320f, 0.3f);
                 return b;
 
+            // these chests have their own audio file (Resources/Sounds): the computed chest stands in for a missing one
+            case Sfx.ChestEmpty:
+            case Sfx.ChestCommon:
+            case Sfx.ChestUncommon:
+            case Sfx.ChestRare:
+            case Sfx.ChestEpic:
+            case Sfx.ChestLegendary:
             case Sfx.ChestOpen:
                 b = Buffer(1.1f);
                 // the lid creaks, then the light comes out

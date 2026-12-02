@@ -137,7 +137,8 @@ public class ExpeditionRunPanel : MonoBehaviour
         // the server tells what the chest of the floor holds: the best rarity of its items, or nothing
         if (target is Chest chest && expedition.CurrentFloor != null) chest.SetContent(expedition.CurrentFloor.chest);
         target.Reach();
-        SoundManager.Play(Sfx.EventReach, 1f, 0.6f);
+        // a chest plays its own sound when it opens, by what it holds
+        if (!(target is Chest)) SoundManager.Play(Sfx.EventReach, 1f, 0.6f);
         expedition.floorsCompleted++;
         endMiniGame = true;
         ExpeditionFloorAPI floor = expedition.CurrentFloor;

@@ -33,6 +33,7 @@ public class Chest : Event
         // a chest whose content is not known (an older server) shows the content of the prefab
         if (contentKnown) ChestContent.Show(lootImage, contentSprites, content);
         else lootImage.enabled = true;
+        SoundManager.Play(contentKnown ? ChestContent.Sound(content) : Sfx.ChestOpen);
         return true;
     }
 
@@ -73,6 +74,15 @@ public static class ChestContent
             if (Rank(rarity) > Rank(best)) best = rarity;
         }
         return best;
+    }
+
+    private static readonly Sfx[] sounds = { Sfx.ChestCommon, Sfx.ChestUncommon, Sfx.ChestRare, Sfx.ChestEpic, Sfx.ChestLegendary };
+
+    /// <summary>The sound of a chest opening: plain when it is empty, more magical and longer as its best rarity rises.</summary>
+    public static Sfx Sound(string bestRarity)
+    {
+        int rank = Rank(bestRarity);
+        return rank < 0 ? Sfx.ChestEmpty : sounds[Math.Min(rank, sounds.Length - 1)];
     }
 
     /// <summary>Shows the content of a chest on its image, hidden when the chest is empty.</summary>
