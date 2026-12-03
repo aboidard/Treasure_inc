@@ -32,9 +32,21 @@ public class GameCharacter
     public Sprite graphics;
     /// <summary>Null unless the character is on an expedition whose chest is not opened yet.</summary>
     public string expeditionId;
+    /// <summary>When its expedition comes back by itself (UTC); null when it is available or the server did not tell.</summary>
+    public System.DateTime? expeditionReadyAt;
     public Dictionary<int, Item> equipment = new Dictionary<int, Item>();
 
     public bool IsAvailable => string.IsNullOrEmpty(expeditionId);
+
+    /// <summary>"En expédition", with the time left before it comes back when it is known.</summary>
+    public string AwayText
+    {
+        get
+        {
+            float left = ServerTime.SecondsUntil(expeditionReadyAt);
+            return "En expédition" + (left > 0f ? " (retour dans " + Quest.Duration(left) + ")" : "");
+        }
+    }
 
     public bool IsMaxLevel => xpNext <= 0;
 
@@ -119,6 +131,8 @@ public class CharacterAPI
     public int xpNext { get; set; }
     public int copies { get; set; }
     public string expeditionId { get; set; }
+    /// <summary>When its expedition comes back by itself (ISO-8601, UTC); null from an older server.</summary>
+    public string expeditionReadyAt { get; set; }
     public Dictionary<string, ItemAPI> equipment { get; set; }
 }
 

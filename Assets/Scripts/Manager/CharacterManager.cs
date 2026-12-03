@@ -108,10 +108,12 @@ public class CharacterManager : MonoBehaviour
     }
 
     /// <summary>The character leads this expedition until its chest is opened.</summary>
-    public void MarkBusy(int num, string expeditionId)
+    public void MarkBusy(int num, string expeditionId, System.DateTime? readyAt = null)
     {
         GameCharacter character = Get(num);
-        if (character != null) character.expeditionId = expeditionId;
+        if (character == null) return;
+        character.expeditionId = expeditionId;
+        character.expeditionReadyAt = readyAt;
     }
 
     /// <summary>The chest of the expedition is opened: its character is available again.</summary>
@@ -119,7 +121,9 @@ public class CharacterManager : MonoBehaviour
     {
         foreach (GameCharacter character in characters)
         {
-            if (character.expeditionId == expeditionId) character.expeditionId = null;
+            if (character.expeditionId != expeditionId) continue;
+            character.expeditionId = null;
+            character.expeditionReadyAt = null;
         }
     }
 
@@ -219,6 +223,7 @@ public class CharacterManager : MonoBehaviour
                 combat = api.combat,
                 graphics = CharacterArt.Portrait(api.num),
                 expeditionId = api.expeditionId,
+                expeditionReadyAt = ServerTime.Parse(api.expeditionReadyAt),
             };
             foreach (var worn in api.equipment ?? new Dictionary<string, ItemAPI>())
             {

@@ -401,7 +401,7 @@ public class TeamPanel : Panel
         text += "\n" + character.LevelText;
         if (!character.IsAvailable)
         {
-            text += "\n<color=red>En expédition</color>";
+            text += "\n<color=red>" + character.AwayText + "</color>";
         }
         return text;
     }

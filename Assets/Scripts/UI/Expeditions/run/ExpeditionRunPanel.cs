@@ -5,7 +5,10 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-/// A floor of an expedition: the character walks to the chest, faster when the panel is touched. What stands in
+/// A floor of an expedition: the character walks to the chest, faster when the panel is touched. The walk lasts
+/// the time the server said (Expedition.walkSeconds), whatever the screen: each touch hurries the character, up to
+/// Expedition.maxBoost times faster, and it slows down again when the touches stop. The server refuses to open the
+/// chest before the fastest player could have finished. What stands in
 /// its way was decided by the server when the expedition was sent (Expedition.run): this panel only shows it.
 ///   - a barricade stops the character for a while, the time it takes to destroy it;
 ///   - a monster is fought: the fight is played as the server computed it, event after event;
@@ -30,9 +33,18 @@ public class ExpeditionRunPanel : MonoBehaviour
     public Event[] targetAvailableList;
     public Text title;
     public Text lootNumberText;
-    public float walkSpeed = 7000f;
-    public float initialMagnitude = 140f;
     public int size = ExpeditionGridPanel.SIZE_S;
+
+    // what a touch adds to the speed of the character, and how fast it slows down again, per second
+    private const float boostPerTouch = 0.5f;
+    private const float boostDecay = 1f;
+    // where the character starts and where it reaches the chest, in the coordinates of the panel
+    private float startX;
+    private float endX;
+    // how far the character went, from the start of the floor (0) to its chest (1)
+    private float progress;
+    // how many times faster than without touching the character walks now, from 1 to Expedition.maxBoost
+    private float boost = 1f;
 
     // how far from the center of the character an obstacle stands when it stops it, in the units of the panel
     private const float obstacleGap = 105f;
@@ -50,7 +62,8 @@ public class ExpeditionRunPanel : MonoBehaviour
     private class Obstacle
     {
         public EncounterAPI encounter;
-        public float stopX;
+        // the progress of the character when it stops there
+        public float at;
         public EncounterView view;
     }
 
@@ -66,7 +79,6 @@ public class ExpeditionRunPanel : MonoBehaviour
     private Color healthyColor;
     private static readonly Color woundedColor = new Color(1f, 0.75f, 0.1f);
     private static readonly Color dyingColor = new Color(0.95f, 0.2f, 0.15f);
-    private RigidbodyConstraints2D walkingConstraints;
     // true while the character is stopped by a barricade or a fight
     private bool stopped;
 
@@ -92,42 +104,58 @@ public class ExpeditionRunPanel : MonoBehaviour
 
         target = EventManager.instance.GenerateRandomEvent(targetAvailableList, targetViewport);
         target.transform.position = targetViewport.transform.position;
-        initialMagnitude = 140f;
-        walkingConstraints = rb.constraints;
+        // the character is moved by the time, not by the physics: the walk lasts as long on every screen
+        if (rb != null) rb.simulated = false;
+        startX = CrewX();
+        endX = PanelPosition(targetViewport.transform).x - chestGap;
         InitHealth();
         InitEncounters();
-        rb.AddForce(new Vector2(walkSpeed, 0f));
         updateUI();
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
-        if (!endMiniGame)
+        if (endMiniGame) return;
+        UpdateCrewPosition();
+        if (stopped) return;
+
+        float walk = expedition != null ? Mathf.Max(0.1f, expedition.walkSeconds) : ExpeditionTimingAPI.DEFAULT_WALK_MS / 1000f;
+        boost = Mathf.Max(1f, boost - boostDecay * Time.deltaTime);
+        progress = Mathf.Min(1f, progress + Time.deltaTime * boost / walk);
+        if (obstacles.Count > 0 && progress >= obstacles[0].at)
         {
-            UpdateCrewPosition();
+            Obstacle obstacle = obstacles[0];
+            obstacles.RemoveAt(0);
+            progress = obstacle.at;
+            PlaceCrew();
+            StartCoroutine(Meet(obstacle.encounter, obstacle.view, false));
+            return;
         }
-        if (!endMiniGame && !stopped)
+        PlaceCrew();
+        if (progress < 1f) return;
+        if (guardian != null)
         {
-            if (obstacles.Count > 0 && CrewX() >= obstacles[0].stopX)
-            {
-                Obstacle obstacle = obstacles[0];
-                obstacles.RemoveAt(0);
-                StartCoroutine(Meet(obstacle.encounter, obstacle.view, false));
-            }
-            else if (targetViewport.GetComponent<EventTrigger>().isInRange)
-            {
-                if (guardian != null)
-                {
-                    EncounterAPI met = guardian;
-                    guardian = null;
-                    StartCoroutine(Meet(met, guardianView, true));
-                }
-                else
-                {
-                    ReachChest();
-                }
-            }
+            EncounterAPI met = guardian;
+            guardian = null;
+            StartCoroutine(Meet(met, guardianView, true));
         }
+        else
+        {
+            ReachChest();
+        }
+    }
+
+    /// <summary>Puts the character where its progress says, between the start of the floor and the chest.</summary>
+    private void PlaceCrew()
+    {
+        RectTransform panel = (RectTransform)transform;
+        float x = Mathf.Lerp(startX, endX, progress);
+        // the reverse of PanelPosition: from the center of the panel to its pivot, then to the world
+        float local = x - panel.rect.size.x * (panel.pivot.x - 0.5f);
+        Vector3 position = crewViewport.transform.position;
+        position.x = panel.TransformPoint(new Vector3(local, 0f, 0f)).x;
+        crewViewport.transform.position = position;
+        UpdateCrewPosition();
     }
 
     /// <summary>The end of the floor: the chest opens, then the next floor starts.</summary>
@@ -163,12 +191,6 @@ public class ExpeditionRunPanel : MonoBehaviour
     public void UpdateCrewPosition()
     {
         crewMember.transform.position = crewViewport.transform.position;
-        //if the crew velocity is > walkSpeed, then the velocity is gradualy reduced to walkSpeed
-
-        if (!stopped && rb.velocity.magnitude > initialMagnitude)
-        {
-            rb.AddForce(new Vector2(-walkSpeed / 60, 0f));
-        }
     }
 
     public void updateUI()
@@ -182,8 +204,8 @@ public class ExpeditionRunPanel : MonoBehaviour
         // touching does not hurry a barricade or a fight
         if (endMiniGame || stopped) return;
         SoundManager.Play(Sfx.Step, 1f, 0.7f);
-        rb.AddForce(new Vector2(walkSpeed, 0f));
-        UpdateCrewPosition();
+        float max = expedition != null ? Mathf.Max(1f, expedition.maxBoost) : ExpeditionTimingAPI.DEFAULT_MAX_BOOST;
+        boost = Mathf.Min(max, boost + boostPerTouch);
     }
 
     public void SetExpedition(Expedition expedition)
@@ -238,8 +260,6 @@ public class ExpeditionRunPanel : MonoBehaviour
         ExpeditionFloorAPI floor = expedition != null ? expedition.CurrentFloor : null;
         if (floor == null || floor.encounters == null) return;
 
-        float startX = CrewX();
-        float endX = PanelPosition(targetViewport.transform).x - chestGap;
         float characterHeight = crewImage != null ? crewImage.rect.height : 128f;
         float groundY = CrewPosition().y - characterHeight * 0.5f;
         foreach (EncounterAPI encounter in floor.encounters.OrderBy(e => e.position))
@@ -258,12 +278,14 @@ public class ExpeditionRunPanel : MonoBehaviour
                     Mathf.Min(height * 1.1f, characterHeight * 1.18f), encounter, title);
                 continue;
             }
-            float stopX = Mathf.Lerp(startX, endX, Mathf.Clamp(encounter.position, 5, 95) / 100f);
+            // the server counts the same positions to know how long the expedition takes (ExpeditionTiming)
+            float at = Mathf.Clamp(encounter.position, 5, 95) / 100f;
+            float stopX = Mathf.Lerp(startX, endX, at);
             float y = groundY + height * 0.5f;
             EncounterView view = EncounterView.Create(transform, new Vector2(stopX + obstacleGap, y), height, encounter, title);
             // above the background, below the character and the title
             view.transform.SetSiblingIndex(1);
-            obstacles.Add(new Obstacle { encounter = encounter, stopX = stopX, view = view });
+            obstacles.Add(new Obstacle { encounter = encounter, at = at, view = view });
         }
     }
 
@@ -432,15 +454,11 @@ public class ExpeditionRunPanel : MonoBehaviour
     private void Stop()
     {
         stopped = true;
-        rb.velocity = Vector2.zero;
-        rb.constraints = RigidbodyConstraints2D.FreezeAll;
     }
 
     private void Walk()
     {
-        rb.constraints = walkingConstraints;
         stopped = false;
-        rb.AddForce(new Vector2(walkSpeed, 0f));
     }
 
     /// <summary>The character strikes: its image jumps forward.</summary>

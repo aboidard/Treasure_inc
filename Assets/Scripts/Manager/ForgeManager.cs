@@ -6,7 +6,8 @@ using Newtonsoft.Json;
 
 /// <summary>
 /// The forge: an ordinary item of the inventory becomes an equipment, for gold. The server decides everything: the
-/// price of each rarity (LoadCosts, the client has none of them) and what the item becomes (Forge).
+/// price of each rarity and the items it accepts, those whose sprite looks like an equipment (LoadCosts, the client
+/// has none of them), and what the item becomes (Forge).
 /// </summary>
 public class ForgeManager : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class ForgeManager : MonoBehaviour
 
     /// <summary>The gold asked by rarity of the server ("common"... "legendary"); null until it was received.</summary>
     public Dictionary<string, int> costs;
+    /// <summary>The sprites (graphicsId) of the items the forge accepts; null until they were received.</summary>
+    public HashSet<int> sprites;
     public bool isBusy = false;
 
     public static ForgeManager Instance
@@ -36,13 +39,21 @@ public class ForgeManager : MonoBehaviour
         return costs.TryGetValue(RarityKey(item.rarity), out int cost) ? cost : -1;
     }
 
+    /// <summary>Whether the forge accepts the item: an ordinary item whose sprite looks like an equipment.</summary>
+    public bool CanForge(Item item)
+    {
+        return item != null && !item.IsEquipable && sprites != null && sprites.Contains(item.graphicsId);
+    }
+
     /// <summary>The rarity as the server writes it.</summary>
     public static string RarityKey(Rarity rarity)
     {
         return rarity.ToString().ToLowerInvariant();
     }
 
-    /// <summary>Reads the prices from the server, then calls onDone with true when they were received.</summary>
+    /// <summary>
+    /// Reads the prices and the accepted sprites from the server, then calls onDone with true when they were received.
+    /// </summary>
     public void LoadCosts(Action<bool> onDone = null)
     {
         StartCoroutine(ReadCosts(onDone));
@@ -52,7 +63,7 @@ public class ForgeManager : MonoBehaviour
     {
         long status = 0;
         string response = null;
-        yield return NetworkManager.Instance.GetJson(NetworkManager.forgeCostsEndPoint, (code, text) =>
+        yield return NetworkManager.Instance.GetJson(NetworkManager.forgeEndPoint, (code, text) =>
         {
             status = code;
             response = text;
@@ -60,11 +71,16 @@ public class ForgeManager : MonoBehaviour
         bool ok = status == 200;
         if (ok)
         {
-            costs = JsonConvert.DeserializeObject<Dictionary<string, int>>(response);
+            ForgeInfo info = JsonConvert.DeserializeObject<ForgeInfo>(response);
+            if (info?.costs != null && info.sprites != null)
+            {
+                sprites = new HashSet<int>(info.sprites);
+                costs = info.costs;
+            }
         }
         else
         {
-            Debug.LogWarning("Forge costs request failed (" + status + ") : " + response);
+            Debug.LogWarning("Forge request failed (" + status + ") : " + response);
         }
         onDone?.Invoke(ok && costs != null);
     }
@@ -121,9 +137,18 @@ public class ForgeManager : MonoBehaviour
                     + "Partez en expédition et vendez votre butin pour remplir vos coffres !";
             case 404: return "Cet objet n'est plus dans votre inventaire.";
             case 409: return "Cet objet est déjà un équipement.";
+            case 422: return "La forge ne sait pas faire un équipement de cet objet.";
             default: return "La forge ne répond pas, veuillez réessayer ultérieurement !\n" + response;
         }
     }
+}
+
+/// <summary>What the forge asks, by rarity, and the sprites of the items it accepts.</summary>
+[Serializable]
+public class ForgeInfo
+{
+    public Dictionary<string, int> costs { get; set; }
+    public List<int> sprites { get; set; }
 }
 
 /// <summary>The answer of the forge: the item it became, the gold left and the price paid.</summary>

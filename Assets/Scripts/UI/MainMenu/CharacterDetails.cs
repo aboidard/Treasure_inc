@@ -113,7 +113,7 @@ public class CharacterDetails : MonoBehaviour
         if (character.copies > 1) rank += "   x" + character.copies;
         lines.Add(rank);
         lines.Add(character.LevelText);
-        if (!character.IsAvailable) lines.Add("<color=red>En expédition</color>");
+        if (!character.IsAvailable) lines.Add("<color=red>" + character.AwayText + "</color>");
 
         if (character.combat != null)
         {
