@@ -189,10 +189,17 @@ public class PortalAPI
 {
     public string id { get; set; }
     public string name { get; set; }
-    /// <summary>Price of one draw, in gems (see currency).</summary>
+    /// <summary>
+    /// A sprite of Resources/Portals, or the URL of a picture, shown instead of the animated rings; null: the rings.
+    /// </summary>
+    public string image { get; set; }
+    /// <summary>Price of one draw, in currency.</summary>
     public int cost { get; set; }
-    /// <summary>What the draws are paid with: "gems".</summary>
+    /// <summary>What the draws are paid with: "gems", or "money" for the gold of the game.</summary>
     public string currency { get; set; }
+
+    /// <summary>The draws are paid in gold rather than in gems.</summary>
+    public bool PaidInGold => currency == "money";
     /// <summary>How many draws the "several draws at once" request makes.</summary>
     public int multi { get; set; }
     /// <summary>The chance of each rank, from the strongest to the weakest.</summary>
@@ -220,8 +227,12 @@ public class RecruitRequest
 public class RecruitResponse
 {
     public List<DrawAPI> draws { get; set; }
-    /// <summary>The gems of the user after the draws.</summary>
-    public int gems { get; set; }
+    /// <summary>What the draws were paid with: "gems" or "money".</summary>
+    public string currency { get; set; }
+    /// <summary>The gems of the user after the draws, when they were paid in gems.</summary>
+    public int? gems { get; set; }
+    /// <summary>The gold of the user after the draws, when they were paid in gold.</summary>
+    public int? money { get; set; }
     public List<CharacterAPI> characters { get; set; }
 }
 

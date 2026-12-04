@@ -1,14 +1,17 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.UI;
 
 /// <summary>
 /// The recruitment: the user summons characters through a portal, by one draw or several at once, without
 /// knowing who will come. The server makes the draws (see CharacterManager.Recruit) and SummonAnimation shows them.
-/// The panel shows the portal, the chances of each rank and which of its characters the user already has; these
-/// can be sorted and filtered like the other lists of characters (CharacterFilterBar).
+/// The panel shows the portal (its picture, or animated rings when it has none), its price in gems or in gold, the
+/// chances of each rank and which of its characters the user already has; these can be sorted and filtered like the
+/// other lists of characters (CharacterFilterBar). Arrows go from a portal to another when there are several.
 /// The scene has no such panel: it is built by code with the frame of the crew panel (see Create).
 /// </summary>
 public class RecruitPanel : Panel
@@ -33,8 +36,24 @@ public class RecruitPanel : Panel
     private RectTransform ringA;
     private RectTransform ringB;
     private RectTransform glow;
+    private RectTransform rings;
+    private Image picture;
+    private Image singleIcon;
+    private Image multiIcon;
+    private Button previousButton;
+    private Button nextButton;
     private PortalAPI portal;
+    /// <summary>The id of the portal shown: it stays shown when the portals are read again.</summary>
+    private string shownPortal;
+    /// <summary>The picture asked for the portal shown; null: the rings.</summary>
+    private string shownPicture;
+    /// <summary>The portals were read from the server at least once since the panel exists.</summary>
+    private bool portalsLoaded;
     private CharacterListOptions options;
+
+    /// <summary>The pictures of the portals, by their image (sprite name or URL); null when not found.</summary>
+    private static readonly Dictionary<string, Sprite> pictures = new Dictionary<string, Sprite>();
+    private static Sprite goldIcon;
 
     /// <summary>Creates the panel next to the crew panel, with its place, its size and its frame.</summary>
     public static RecruitPanel Create(GameObject crewPanel)
@@ -82,17 +101,30 @@ public class RecruitPanel : Panel
         UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
             model, "Recrutement", 73, TextAnchor.MiddleCenter);
 
-        // the portal: two rings turning around a light
+        // the portal: its picture, or two rings turning around a light when it has none
         RectTransform visual = UIBuilder.Child("Portal", root, new Vector2(0.25f, 0.765f), Vector2.zero, new Vector2(400f, 400f));
+        rings = UIBuilder.Child("Rings", visual, Vector2.zero, Vector2.one);
         Color portalColor = new Color(0.55f, 0.4f, 1f);
-        glow = UIBuilder.Child("Glow", visual, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400f, 400f));
+        glow = UIBuilder.Child("Glow", rings, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400f, 400f));
         UIBuilder.Image(glow, FxSprites.Soft, new Color(portalColor.r, portalColor.g, portalColor.b, 0.75f), false);
-        ringA = UIBuilder.Child("RingA", visual, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(380f, 380f));
+        ringA = UIBuilder.Child("RingA", rings, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(380f, 380f));
         UIBuilder.Image(ringA, FxSprites.RingA, Color.white, false);
-        ringB = UIBuilder.Child("RingB", visual, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(280f, 280f));
+        ringB = UIBuilder.Child("RingB", rings, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(280f, 280f));
         UIBuilder.Image(ringB, FxSprites.RingB, new Color(0.8f, 0.9f, 1f), false);
-        UIBuilder.Image(UIBuilder.Child("Core", visual, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(170f, 170f)),
+        UIBuilder.Image(UIBuilder.Child("Core", rings, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(170f, 170f)),
             FxSprites.Soft, Color.white, false);
+        picture = UIBuilder.Image(UIBuilder.Child("Picture", visual, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(400f, 400f)),
+            null, Color.white, false);
+        picture.preserveAspect = true;
+        picture.enabled = false;
+
+        // from a portal to another, on both sides of the portal
+        previousButton = UIBuilder.Button(UIBuilder.Child("Previous", root, new Vector2(0.02f, 0.74f), new Vector2(0.1f, 0.79f)),
+            "<", 48, () => Switch(-1));
+        nextButton = UIBuilder.Button(UIBuilder.Child("Next", root, new Vector2(0.4f, 0.74f), new Vector2(0.48f, 0.79f)),
+            ">", 48, () => Switch(1));
+        previousButton.gameObject.SetActive(false);
+        nextButton.gameObject.SetActive(false);
 
         portalName = UIBuilder.Text(UIBuilder.Child("PortalName", root, new Vector2(0.48f, 0.86f), new Vector2(0.95f, 0.915f)),
             model, "", 52, TextAnchor.MiddleLeft);
@@ -116,8 +148,8 @@ public class RecruitPanel : Panel
             "", 40, () => Draw(portal != null ? portal.multi : 0));
         singleLabel = singleButton.GetComponentInChildren<Text>();
         multiLabel = multiButton.GetComponentInChildren<Text>();
-        singleCost = CostRow(singleButton, singleLabel);
-        multiCost = CostRow(multiButton, multiLabel);
+        singleCost = CostRow(singleButton, singleLabel, out singleIcon);
+        multiCost = CostRow(multiButton, multiLabel, out multiIcon);
 
         collectionTitle = UIBuilder.Text(UIBuilder.Child("CollectionTitle", root, new Vector2(0.06f, 0.465f), new Vector2(0.94f, 0.5f)),
             model, "", 40, TextAnchor.MiddleLeft);
@@ -140,10 +172,10 @@ public class RecruitPanel : Panel
     }
 
     /// <summary>
-    /// The label of a summon button keeps the top half; the bottom half shows the price, followed by a gem: the
-    /// summons are paid in gems.
+    /// The label of a summon button keeps the top half; the bottom half shows the price, followed by the icon of
+    /// the currency of the portal (a gem until the portal is known).
     /// </summary>
-    private static Text CostRow(Button button, Text label)
+    private static Text CostRow(Button button, Text label, out Image icon)
     {
         RectTransform labelRect = label.rectTransform;
         labelRect.anchorMin = new Vector2(0.06f, 0.54f);
@@ -170,11 +202,30 @@ public class RecruitPanel : Panel
         cost.horizontalOverflow = HorizontalWrapMode.Overflow;
         cost.verticalOverflow = VerticalWrapMode.Overflow;
         cost.color = label.color;
-        Image gem = Gems.AddIcon(row, Vector2.zero, Vector2.one);
-        LayoutElement gemSize = gem.gameObject.AddComponent<LayoutElement>();
-        gemSize.preferredWidth = 46f;
-        gemSize.preferredHeight = 46f;
+        icon = Gems.AddIcon(row, Vector2.zero, Vector2.one);
+        LayoutElement iconSize = icon.gameObject.AddComponent<LayoutElement>();
+        iconSize.preferredWidth = 46f;
+        iconSize.preferredHeight = 46f;
         return cost;
+    }
+
+    /// <summary>The coin of the HUD, next to the gold of the user; null when the scene has none.</summary>
+    private static Sprite GoldIcon()
+    {
+        if (goldIcon != null) return goldIcon;
+        GameObject hud = GameObject.Find("MoneyImage");
+        Image image = hud != null ? hud.GetComponent<Image>() : null;
+        goldIcon = image != null ? image.sprite : null;
+        return goldIcon;
+    }
+
+    /// <summary>The icon after a price: a gem, or the coin of the HUD; without a coin, the price says "or".</summary>
+    private static void ShowCurrency(Image icon, Text cost, bool gold)
+    {
+        Sprite sprite = gold ? GoldIcon() : Gems.Icon;
+        icon.sprite = sprite;
+        icon.gameObject.SetActive(sprite != null);
+        if (gold && sprite == null) cost.text += " or";
     }
 
     void Update()
@@ -184,6 +235,8 @@ public class RecruitPanel : Panel
         ringA.localRotation = Quaternion.Euler(0f, 0f, time * 40f);
         ringB.localRotation = Quaternion.Euler(0f, 0f, -time * 65f);
         glow.localScale = Vector3.one * (1f + 0.06f * Mathf.Sin(time * 3f));
+        // the picture of a portal breathes a little, like the light of the rings
+        picture.rectTransform.localScale = Vector3.one * (1f + 0.025f * Mathf.Sin(time * 2f));
     }
 
     /// <summary>Opens the panel, unless it is already open.</summary>
@@ -197,24 +250,38 @@ public class RecruitPanel : Panel
         UIManager.instance.setCameraPosition(CameraMovement.POSITION_CREW);
         Render();
         CharacterManager manager = CharacterManager.Instance;
-        if (manager.portals.Count == 0)
+        // read again at each opening: the portals are changed from the administration (price, characters, rates)
+        manager.LoadPortals(ok =>
         {
-            manager.LoadPortals(ok =>
-            {
-                if (!IsOpen()) return;
-                if (ok) Render();
-                else portalName.text = "Portail injoignable";
-            });
-        }
+            if (ok) portalsLoaded = true;
+            if (!IsOpen()) return;
+            if (ok) Render();
+            else if (manager.portals.Count == 0) portalName.text = "Portail injoignable";
+        });
         if (!manager.loaded)
         {
             manager.Refresh(ok => { if (ok && IsOpen()) Render(); });
         }
     }
 
+    /// <summary>Shows the previous (-1) or the next (1) portal, the last one coming before the first.</summary>
+    private void Switch(int step)
+    {
+        List<PortalAPI> portals = CharacterManager.Instance.portals;
+        if (portals.Count < 2) return;
+        int index = Mathf.Max(0, portals.FindIndex(p => p.id == shownPortal));
+        shownPortal = portals[(index + step + portals.Count) % portals.Count].id;
+        Render();
+    }
+
     private void Render()
     {
-        portal = CharacterManager.Instance.portals.FirstOrDefault();
+        List<PortalAPI> portals = CharacterManager.Instance.portals;
+        portal = portals.FirstOrDefault(p => p.id == shownPortal) ?? portals.FirstOrDefault();
+        shownPortal = portal?.id;
+        previousButton.gameObject.SetActive(portals.Count > 1);
+        nextButton.gameObject.SetActive(portals.Count > 1);
+        ShowPicture(portal?.image);
         singleButton.interactable = portal != null;
         multiButton.interactable = portal != null;
         for (int i = collection.childCount - 1; i >= 0; i--)
@@ -223,7 +290,7 @@ public class RecruitPanel : Panel
         }
         if (portal == null)
         {
-            portalName.text = "Chargement...";
+            portalName.text = portalsLoaded ? "Aucun portail ouvert" : "Chargement...";
             portalContent.text = "";
             rateRanks.text = "";
             rates.text = "";
@@ -237,15 +304,18 @@ public class RecruitPanel : Panel
 
         List<CharacterAPI> content = portal.characters ?? new List<CharacterAPI>();
         portalName.text = portal.name;
-        portalContent.text = content.Count + " personnages";
+        portalContent.text = content.Count + " personnages"
+            + (portals.Count > 1 ? "  ·  portail " + (portals.IndexOf(portal) + 1) + " / " + portals.Count : "");
         List<RankRateAPI> portalRates = portal.rates ?? new List<RankRateAPI>();
         rateRanks.text = string.Join("\n", portalRates.Select(rate => CharacterRank.Colored(rate.rank)));
         rates.text = string.Join("\n", portalRates.Select(rate =>
-            rate.percent.ToString("0.##", CultureInfo.InvariantCulture).Replace(".", ",") + " %"));
+            rate.percent.ToString("0.###", CultureInfo.InvariantCulture).Replace(".", ",") + " %"));
         singleLabel.text = "Invoquer x1";
         multiLabel.text = "Invoquer x" + portal.multi;
         singleCost.text = UIBuilder.Number(portal.cost);
         multiCost.text = UIBuilder.Number(portal.cost * portal.multi);
+        ShowCurrency(singleIcon, singleCost, portal.PaidInGold);
+        ShowCurrency(multiIcon, multiCost, portal.PaidInGold);
 
         int owned = content.Count(c => CharacterManager.Instance.Get(c.num) != null);
         collectionTitle.text = "Collection : " + owned + " / " + content.Count;
@@ -267,6 +337,64 @@ public class RecruitPanel : Panel
                 new Vector2((column + 1) / (float)columns, 1f - row / (float)rows));
             FillCell(cell, sorted[i], CharacterManager.Instance.Get(sorted[i].num));
         }
+    }
+
+    /// <summary>
+    /// Shows the picture of the portal instead of the rings, once found: a sprite of Resources/Portals, or a picture
+    /// downloaded from its URL. The rings stay while it loads, and when it cannot be found.
+    /// </summary>
+    private void ShowPicture(string image)
+    {
+        if (string.IsNullOrEmpty(image))
+        {
+            shownPicture = null;
+            ApplyPicture(null);
+            return;
+        }
+        if (image == shownPicture) return;
+        shownPicture = image;
+        if (pictures.TryGetValue(image, out Sprite known))
+        {
+            ApplyPicture(known);
+            return;
+        }
+        ApplyPicture(null);
+        StartCoroutine(LoadPicture(image));
+    }
+
+    private void ApplyPicture(Sprite sprite)
+    {
+        picture.sprite = sprite;
+        picture.enabled = sprite != null;
+        rings.gameObject.SetActive(sprite == null);
+    }
+
+    private IEnumerator LoadPicture(string image)
+    {
+        Sprite found = null;
+        if (image.StartsWith("http://") || image.StartsWith("https://"))
+        {
+            using (UnityWebRequest request = UnityWebRequestTexture.GetTexture(image))
+            {
+                yield return request.SendWebRequest();
+                if (request.result == UnityWebRequest.Result.Success)
+                {
+                    Texture2D texture = DownloadHandlerTexture.GetContent(request);
+                    found = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f));
+                }
+                else
+                {
+                    Debug.LogWarning("portal picture not loaded: " + image + " (" + request.error + ")");
+                }
+            }
+        }
+        else
+        {
+            found = Resources.Load<Sprite>("Portals/" + image);
+        }
+        // not asked again: the rings stay
+        pictures[image] = found;
+        if (shownPicture == image) ApplyPicture(found);
     }
 
     /// <summary>A character of the portal for the sorts and the filters: as the user has it, or as the portal gives it.</summary>
@@ -328,10 +456,19 @@ public class RecruitPanel : Panel
     private void Draw(int count)
     {
         if (portal == null || count < 1 || CharacterManager.Instance.isBusy || SummonAnimation.IsPlaying) return;
-        if (Inventory.Instance.CurrentGems < portal.cost * count)
+        int price = portal.cost * count;
+        if (portal.PaidInGold && Inventory.Instance.CurrentMoney < price)
+        {
+            MessagePanel.instance.DisplayMessage("Pas assez d'or",
+                "Il faut " + UIBuilder.Number(price) + " pièces pour cette invocation, vous n'en avez que "
+                + UIBuilder.Number(Inventory.Instance.CurrentMoney) + ".\n"
+                + "Partez en expédition et vendez vos objets pour en gagner !");
+            return;
+        }
+        if (!portal.PaidInGold && Inventory.Instance.CurrentGems < price)
         {
             MessagePanel.instance.DisplayMessage("Pas assez de gemmes",
-                "Il faut " + Gems.Amount(portal.cost * count) + " pour cette invocation.\n"
+                "Il faut " + Gems.Amount(price) + " pour cette invocation.\n"
                 + "Terminez vos quêtes quotidiennes pour remporter le super-bonus de gemmes, et ouvrez vos cadeaux !");
             return;
         }
