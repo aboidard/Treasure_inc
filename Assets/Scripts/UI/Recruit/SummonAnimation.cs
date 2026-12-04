@@ -23,6 +23,7 @@ public class SummonAnimation : MonoBehaviour
     private static readonly Vector2 portraitSize = new Vector2(432f, 576f);
     private static readonly Color newColor = new Color(1f, 0.92f, 0.3f);
     private static readonly Color duplicateColor = new Color(0.8f, 0.8f, 0.85f);
+    private static readonly Color tierColor = new Color(0.45f, 1f, 0.55f);
 
     private class Particle
     {
@@ -45,7 +46,7 @@ public class SummonAnimation : MonoBehaviour
     private readonly List<Particle> particles = new List<Particle>();
     private RectTransform particleLayer;
     private Image portrait;
-    private Text rankText, nameText, statusText, hintText, counterText;
+    private Text rankText, nameText, statusText, tierText, hintText, counterText;
     private GameObject skipButton;
     private RectTransform summary;
 
@@ -123,8 +124,15 @@ public class SummonAnimation : MonoBehaviour
         nameText.color = Color.white;
         statusText = UIBuilder.Text(UIBuilder.Child("Status", stage, middle, center + new Vector2(0f, -440f), new Vector2(900f, 70f)),
             model, "", 48, TextAnchor.MiddleCenter);
+        // what a duplicate that broke a tier gave: under the status
+        tierText = UIBuilder.Text(UIBuilder.Child("Tier", stage, middle, center + new Vector2(0f, -570f), new Vector2(980f, 180f)),
+            model, "", 42, TextAnchor.UpperCenter);
+        tierText.color = tierColor;
+        Outline tierOutline = tierText.gameObject.AddComponent<Outline>();
+        tierOutline.effectColor = new Color(0f, 0f, 0f, 0.8f);
+        tierOutline.effectDistance = new Vector2(3f, -3f);
 
-        summary = UIBuilder.Child("Summary", transform, middle, Vector2.zero, new Vector2(1040f, 900f));
+        summary =UIBuilder.Child("Summary", transform, middle, Vector2.zero, new Vector2(1040f, 900f));
 
         flash = UIBuilder.Image(UIBuilder.Child("Flash", transform, Vector2.zero, Vector2.one), null, new Color(1f, 1f, 1f, 0f), false);
 
@@ -283,6 +291,8 @@ public class SummonAnimation : MonoBehaviour
         statusText.text = draw.isNew ? "NOUVEAU !" : "Doublon  x" + draw.copies;
         statusText.color = draw.isNew ? newColor : duplicateColor;
         statusText.rectTransform.localScale = Vector3.one;
+        tierText.text = "";
+        tierText.rectTransform.localScale = Vector3.one;
         SetAlpha(nameText, 0f);
         SetAlpha(statusText, 0f);
         tapped = false;
@@ -352,6 +362,10 @@ public class SummonAnimation : MonoBehaviour
         }
         SetAlpha(nameText, 1f);
         SetAlpha(statusText, 1f);
+        if (draw.BrokeATier && !skip)
+        {
+            yield return TierBreak(draw);
+        }
         hintText.text = "Toucher pour continuer";
 
         // the touches made during the entrance do not count
@@ -363,6 +377,10 @@ public class SummonAnimation : MonoBehaviour
             {
                 statusText.rectTransform.localScale = Vector3.one * (1f + 0.07f * Mathf.Sin(clock * 7f));
             }
+            if (draw.BrokeATier)
+            {
+                tierText.rectTransform.localScale = Vector3.one * (1f + 0.05f * Mathf.Sin(clock * 6f));
+            }
             // the highest ranks keep shining
             sparkle += Mathf.Max(0, tier - 3) * 10f * Time.unscaledDeltaTime;
             while (sparkle >= 1f)
@@ -372,6 +390,41 @@ public class SummonAnimation : MonoBehaviour
             }
             yield return null;
         }
+    }
+
+    /// <summary>
+    /// The duplicate made the character break a tier: the status turns into a gain, then what it gave (a bonus on
+    /// the stats, a skill) is stamped under it, with a flash and a burst of sparks. It lasts a second at most.
+    /// </summary>
+    private IEnumerator TierBreak(DrawAPI draw)
+    {
+        // the copies climb to the tier: the portal gathers its sparks
+        for (float t = 0f; t < 0.35f; t += Time.unscaledDeltaTime)
+        {
+            Gather(80f * Time.unscaledDeltaTime);
+            statusText.rectTransform.localScale = Vector3.one * (1f + 0.25f * Mathf.Sin(t / 0.35f * Mathf.PI));
+            yield return null;
+        }
+        statusText.rectTransform.localScale = Vector3.one;
+        statusText.text = "PALIER FRANCHI !  (x" + draw.copies + ")";
+        statusText.color = tierColor;
+
+        tierText.text = string.Join("\n", draw.tiersReached.Select(tier => tier.Describe()));
+        SetAlpha(tierText, 1f);
+        flashAlpha = Mathf.Max(flashAlpha, 0.55f);
+        shake = Mathf.Max(shake, 14f);
+        Burst(36, 1.5f);
+        SoundManager.Play(Sfx.SummonStep, 1.6f);
+        SoundManager.Play(Sfx.RevealRare);
+        for (float t = 0f; t < 0.3f; t += Time.unscaledDeltaTime)
+        {
+            float progress = t / 0.3f;
+            tierText.rectTransform.localScale = Vector3.one * Mathf.Lerp(2.2f, 1f, progress * progress);
+            yield return null;
+        }
+        tierText.rectTransform.localScale = Vector3.one;
+        SoundManager.Play(Sfx.RankStamp);
+        Burst(12, 0.9f);
     }
 
     /// <summary>Every character of the draws, together; the step ends on a touch.</summary>
@@ -413,6 +466,17 @@ public class SummonAnimation : MonoBehaviour
             Text status = UIBuilder.Text(UIBuilder.Child("Status", cell, new Vector2(0.5f, 0.02f), new Vector2(0.96f, 0.24f)),
                 UIBuilder.ModelText, draw.isNew ? "NEW" : "x" + draw.copies, 34, TextAnchor.MiddleRight);
             status.color = draw.isNew ? newColor : duplicateColor;
+            if (draw.BrokeATier)
+            {
+                // a duplicate that broke a tier: its gain is marked over the portrait
+                Text gain = UIBuilder.Text(UIBuilder.Child("Tier", cell, new Vector2(0.02f, 0.84f), new Vector2(0.98f, 0.99f)),
+                    UIBuilder.ModelText, "PALIER !", 30, TextAnchor.MiddleCenter);
+                gain.color = tierColor;
+                Outline outline = gain.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(0f, 0f, 0f, 0.9f);
+                outline.effectDistance = new Vector2(2f, -2f);
+                status.color = tierColor;
+            }
 
             // they pop in one after the other
             SoundManager.Play(Sfx.Pop, 1f + 0.06f * i);
@@ -461,6 +525,7 @@ public class SummonAnimation : MonoBehaviour
         rankText.gameObject.SetActive(shown);
         nameText.gameObject.SetActive(shown);
         statusText.gameObject.SetActive(shown);
+        tierText.gameObject.SetActive(shown);
     }
 
     private void ClearSummary()
