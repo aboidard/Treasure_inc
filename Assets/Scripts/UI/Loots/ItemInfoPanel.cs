@@ -10,13 +10,9 @@ public class ItemInfoPanel : MonoBehaviour
     public Image image;
     public static ItemInfoPanel instance;
 
-    /// <summary>
-    /// The properties scroll in the rectangle the scene gives them: built by code around the text, the first time an
-    /// item is shown, so that the price, the slot, the stats and the skills never cover the description.
-    /// </summary>
-    private ScrollRect propertiesScroll;
-    private const float SCROLLBAR_WIDTH = 10f;
-    private const float SCROLLBAR_SPACING = 6f;
+    /// <summary>What scrolls under the name: the properties beside the picture, then the description.</summary>
+    private ScrollRect scroll;
+    private RectTransform content;
 
     void Awake()
     {
@@ -35,6 +31,7 @@ public class ItemInfoPanel : MonoBehaviour
 
     public void ShowItemInfo(Item item)
     {
+        BuildScroll();
         name.text = item.GetColoredName();
         // the stats of an equipment are shown with the price, above the description
         properties.text = "Prix : " + item.price;
@@ -42,92 +39,112 @@ public class ItemInfoPanel : MonoBehaviour
         {
             properties.text += "\n<b>" + Equipment.SlotName(item.Slot) + "</b>\n" + Equipment.Describe(item.stats);
         }
-        properties.supportRichText = true;
-        BuildPropertiesScroll();
         description.text = item.description;
+        description.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(item.description));
         image.sprite = item.graphics;
 
         OpenPanel();
-        ScrollPropertiesToTop();
+        // each item is read from its top
+        scroll.StopMovement();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        scroll.verticalNormalizedPosition = 1f;
     }
 
     /// <summary>
-    /// Puts the properties text in a vertical ScrollRect taking the place of its rectangle: the text keeps its size
-    /// and grows downwards with its lines, the viewport cuts what goes beyond, and a thin scrollbar shows there is more.
+    /// Puts the properties, the picture and the description of the scene into a list that scrolls, from under the
+    /// name to the bottom of the description panel: the texts keep their size, however many lines an item has.
+    /// The card is moved above the close button, which covered it, so that it can be dragged; touching it without
+    /// dragging still closes the panel.
     /// </summary>
-    private void BuildPropertiesScroll()
+    private void BuildScroll()
     {
-        if (propertiesScroll != null || properties == null) return;
+        if (scroll != null) return;
+        RectTransform card = (RectTransform)properties.transform.parent;
+        RectTransform descriptionPanel = (RectTransform)description.transform.parent;
+        Rect top = RectIn(name.rectTransform);
+        Rect bottom = RectIn(descriptionPanel);
 
-        RectTransform text = properties.rectTransform;
-        RectTransform area = new GameObject("PropertiesScroll", typeof(RectTransform)).GetComponent<RectTransform>();
-        area.SetParent(text.parent, false);
-        area.SetSiblingIndex(text.GetSiblingIndex());
-        area.anchorMin = text.anchorMin;
-        area.anchorMax = text.anchorMax;
-        area.pivot = text.pivot;
-        area.anchoredPosition = text.anchoredPosition;
-        area.sizeDelta = text.sizeDelta;
-        area.localScale = text.localScale;
-        // invisible, but it catches the drags made between the lines
-        UIBuilder.Image(area, null, new Color(1f, 1f, 1f, 0f), true);
-
-        RectTransform viewport = UIBuilder.Child("Viewport", area, Vector2.zero, Vector2.one);
-        viewport.pivot = new Vector2(0f, 1f);
+        RectTransform viewport = NewChild("Scroll", card);
+        viewport.anchorMin = viewport.anchorMax = viewport.pivot = new Vector2(0.5f, 0.5f);
+        viewport.sizeDelta = new Vector2(bottom.width, top.yMin - bottom.yMin);
+        viewport.anchoredPosition = new Vector2(bottom.center.x, (top.yMin + bottom.yMin) / 2f);
+        // invisible, but it catches the drags anywhere in the list
+        viewport.gameObject.AddComponent<Image>().color = new Color(1f, 1f, 1f, 0f);
         viewport.gameObject.AddComponent<RectMask2D>();
 
-        // the text becomes the content: as wide as the viewport, as tall as its lines
-        text.SetParent(viewport, false);
-        text.anchorMin = new Vector2(0f, 1f);
-        text.anchorMax = new Vector2(1f, 1f);
-        text.pivot = new Vector2(0.5f, 1f);
-        text.anchoredPosition = Vector2.zero;
-        text.sizeDelta = Vector2.zero;
-        text.localScale = Vector3.one;
+        content = NewChild("Content", viewport);
+        content.anchorMin = new Vector2(0f, 1f);
+        content.anchorMax = new Vector2(1f, 1f);
+        content.pivot = new Vector2(0.5f, 1f);
+        content.sizeDelta = Vector2.zero;
+        VerticalLayoutGroup list = content.gameObject.AddComponent<VerticalLayoutGroup>();
+        list.spacing = 20f;
+        list.padding = new RectOffset(0, 0, 0, 20);
+        Controls(list);
+        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        // the properties on the left, the picture on the right, as before
+        RectTransform header = NewChild("Header", content);
+        HorizontalLayoutGroup row = header.gameObject.AddComponent<HorizontalLayoutGroup>();
+        row.spacing = 20f;
+        Controls(row);
+        Vector2 pictureSize = image.rectTransform.rect.size;
         properties.resizeTextForBestFit = false;
+        properties.supportRichText = true;
         properties.horizontalOverflow = HorizontalWrapMode.Wrap;
-        properties.verticalOverflow = VerticalWrapMode.Overflow;
-        properties.raycastTarget = false;
-        ContentSizeFitter fitter = text.gameObject.GetComponent<ContentSizeFitter>();
-        if (fitter == null) fitter = text.gameObject.AddComponent<ContentSizeFitter>();
-        fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        properties.transform.SetParent(header, false);
+        properties.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+        image.transform.SetParent(header, false);
+        image.preserveAspect = true;
+        LayoutElement picture = image.gameObject.AddComponent<LayoutElement>();
+        picture.minWidth = picture.preferredWidth = pictureSize.x;
+        picture.minHeight = picture.preferredHeight = pictureSize.y;
 
-        RectTransform bar = UIBuilder.Child("Scrollbar", area, new Vector2(1f, 0f), new Vector2(1f, 1f));
-        bar.pivot = new Vector2(1f, 1f);
-        bar.sizeDelta = new Vector2(SCROLLBAR_WIDTH, 0f);
-        Color ink = properties.color;
-        UIBuilder.Image(bar, null, new Color(ink.r, ink.g, ink.b, 0.12f), true);
-        RectTransform slidingArea = UIBuilder.Child("Sliding Area", bar, Vector2.zero, Vector2.one);
-        RectTransform handle = UIBuilder.Child("Handle", slidingArea, Vector2.zero, Vector2.one);
-        Image handleImage = UIBuilder.Image(handle, null, new Color(ink.r, ink.g, ink.b, 0.6f), true);
-        Scrollbar scrollbar = bar.gameObject.AddComponent<Scrollbar>();
-        scrollbar.handleRect = handle;
-        scrollbar.targetGraphic = handleImage;
-        scrollbar.direction = Scrollbar.Direction.BottomToTop;
+        // the description, in its frame, as tall as its text
+        descriptionPanel.SetParent(content, false);
+        VerticalLayoutGroup frame = descriptionPanel.gameObject.AddComponent<VerticalLayoutGroup>();
+        frame.padding = new RectOffset(20, 20, 15, 15);
+        Controls(frame);
+        description.resizeTextForBestFit = false;
+        description.horizontalOverflow = HorizontalWrapMode.Wrap;
+        description.alignment = TextAnchor.UpperLeft;
 
-        propertiesScroll = area.gameObject.AddComponent<ScrollRect>();
-        propertiesScroll.content = text;
-        propertiesScroll.viewport = viewport;
-        propertiesScroll.horizontal = false;
-        propertiesScroll.vertical = true;
-        propertiesScroll.movementType = ScrollRect.MovementType.Clamped;
-        propertiesScroll.inertia = true;
-        propertiesScroll.scrollSensitivity = 30f;
-        propertiesScroll.verticalScrollbar = scrollbar;
-        // the scrollbar only shows when the lines do not all fit, and the text then makes room for it
-        propertiesScroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
-        propertiesScroll.verticalScrollbarSpacing = SCROLLBAR_SPACING;
+        scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        scroll.content = content;
+        scroll.viewport = viewport;
+        scroll.horizontal = false;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 40f;
+
+        card.SetAsLastSibling();
+        Button close = card.gameObject.AddComponent<Button>();
+        close.transition = Selectable.Transition.None;
+        close.onClick.AddListener(ClosePanel);
     }
 
-    /// <summary>Each item is shown from its first line.</summary>
-    private void ScrollPropertiesToTop()
+    /// <summary>The rectangle of a child of the card, in the coordinates of the card.</summary>
+    private static Rect RectIn(RectTransform child)
     {
-        if (propertiesScroll == null) return;
-        propertiesScroll.StopMovement();
-        LayoutRebuilder.ForceRebuildLayoutImmediate(propertiesScroll.content);
-        propertiesScroll.content.anchoredPosition = Vector2.zero;
-        propertiesScroll.verticalNormalizedPosition = 1f;
+        Rect rect = child.rect;
+        rect.position += (Vector2)child.localPosition;
+        return rect;
+    }
+
+    private static RectTransform NewChild(string childName, Transform parent)
+    {
+        RectTransform child = new GameObject(childName, typeof(RectTransform)).GetComponent<RectTransform>();
+        child.SetParent(parent, false);
+        return child;
+    }
+
+    /// <summary>A layout that sizes its children to what they need, without stretching them.</summary>
+    private static void Controls(HorizontalOrVerticalLayoutGroup layout)
+    {
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = layout is VerticalLayoutGroup;
+        layout.childForceExpandHeight = false;
+        layout.childAlignment = TextAnchor.UpperLeft;
     }
 
     public void OpenPanel()

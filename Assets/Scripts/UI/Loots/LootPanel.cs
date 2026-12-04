@@ -64,6 +64,14 @@ public class LootPanel : MonoBehaviour
             });
         Loader.instance.SetLoading(false);
 
+        if (status == 409)
+        {
+            // the server decides when the character is back: the clock of the phone may run ahead of it
+            ClosePanel();
+            CharacterManager.Instance.Refresh(ok => { if (ok) ExpeditionManager.instance.RecoverLostExpeditions(); });
+            MessagePanel.instance.DisplayMessage("Pas encore de retour", "L'expédition n'est pas encore revenue : son coffre pourra être ouvert dans quelques instants.");
+            yield break;
+        }
         if (status != 201)
         {
             // the server knows whether the character of the expedition is back; if it is not, the chest can be

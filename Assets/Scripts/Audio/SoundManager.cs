@@ -18,6 +18,9 @@ public enum Sfx
     Hit, CriticalHit, Hurt, SkillUse, MonsterDown, BarricadeBreak, Defeat,
     // recruitment
     PortalOpen, SummonStep, SummonBurst, RankStamp, RevealCommon, RevealRare, RevealEpic, RevealLegend,
+    // a chest opening, by the best rarity of what it holds (see ChestContent.Sound): the audio files of
+    // Resources/Sounds play them, ChestOpen is computed when a file is missing
+    ChestEmpty, ChestCommon, ChestUncommon, ChestRare, ChestEpic, ChestLegendary,
 }
 
 /// <summary>

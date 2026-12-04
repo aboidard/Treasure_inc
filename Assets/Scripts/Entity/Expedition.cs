@@ -27,6 +27,14 @@ public class Expedition
     public int maxHp;
     /// <summary>True once the character died: the expedition comes back at once, with what it found before.</summary>
     public bool failed = false;
+    /// <summary>
+    /// How the character walks, as the server said: the walk to the chest of a floor lasts walkSeconds, down to
+    /// walkSeconds / maxBoost when the player touches the screen. The server refuses to open the chest earlier.
+    /// </summary>
+    public float walkSeconds = ExpeditionTimingAPI.DEFAULT_WALK_MS / 1000f;
+    public float maxBoost = ExpeditionTimingAPI.DEFAULT_MAX_BOOST;
+    /// <summary>When the expedition comes back by itself (UTC); null when the server did not tell.</summary>
+    public System.DateTime? readyAt;
 
     /// <summary>What the server planned for the current floor; null when it planned nothing.</summary>
     public ExpeditionFloorAPI CurrentFloor
@@ -111,6 +119,48 @@ public class SendExpeditionResponse
     public ExpeditionRunAPI run { get; set; }
     /// <summary>How many floors the expedition goes down; 0 from a server older than the events.</summary>
     public int floors { get; set; }
+    /// <summary>When the expedition comes back by itself (ISO-8601, UTC); null from an older server.</summary>
+    public string readyAt { get; set; }
+    /// <summary>The earliest its chest can be opened, by a player touching the screen all the way.</summary>
+    public string fastestAt { get; set; }
+    /// <summary>How the character walks; null from an older server.</summary>
+    public ExpeditionTimingAPI timing { get; set; }
+}
+
+/// <summary>How the character of an expedition walks to the chest of each floor, as the server decides it.</summary>
+[System.Serializable]
+public class ExpeditionTimingAPI
+{
+    public const int DEFAULT_WALK_MS = 7500;
+    public const float DEFAULT_MAX_BOOST = 3f;
+
+    /// <summary>The walk from the start of a floor to its chest, without touching the screen.</summary>
+    public int walkMs { get; set; }
+    /// <summary>How many times faster the character walks at most when the screen is touched.</summary>
+    public float maxBoost { get; set; }
+}
+
+/// <summary>The times the server sends: ISO-8601, in UTC.</summary>
+public static class ServerTime
+{
+    /// <summary>The time in UTC; null when there is none or it cannot be read.</summary>
+    public static System.DateTime? Parse(string value)
+    {
+        if (string.IsNullOrEmpty(value)) return null;
+        if (!System.DateTime.TryParse(value, System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal,
+                out System.DateTime time))
+        {
+            return null;
+        }
+        return time;
+    }
+
+    /// <summary>The seconds left before this time; 0 once it is past or unknown.</summary>
+    public static float SecondsUntil(System.DateTime? time)
+    {
+        return time == null ? 0f : Mathf.Max(0f, (float)(time.Value - System.DateTime.UtcNow).TotalSeconds);
+    }
 }
 
 [System.Serializable]

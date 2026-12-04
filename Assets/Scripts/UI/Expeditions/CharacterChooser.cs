@@ -140,7 +140,7 @@ public class CharacterChooser : MonoBehaviour
             });
 
             string label = character.name + "\n" + CharacterRank.Colored(character.rank) + "   Nv " + character.level
-                + (character.IsAvailable ? "" : "\n<color=red>En expédition</color>");
+                + (character.IsAvailable ? "" : "\n<color=red>" + character.AwayText + "</color>");
             UIBuilder.Text(UIBuilder.Child("Name", entry, new Vector2(0.5f, 0f), new Vector2(0f, -65f * scale), new Vector2(280f, 120f) * scale),
                 model, label, 34, TextAnchor.UpperCenter);
         }
