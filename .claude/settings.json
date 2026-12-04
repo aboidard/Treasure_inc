@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./Library/**)",
+      "Read(./Build/**)",
+      "Read(./obj/**)",
+      "Read(./Logs/**)",
+      "Read(./UserSettings/**)",
+      "Read(./Temp/**)",
+      "Read(./*.csproj)",
+      "Read(./Assets/Plugins/**)",
+      "Read(./Assets/Tgz/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.ppk)",
+      "Read(**/*.pem)",
+      "Read(**/yarn.lock)"
+    ]
+  }
+}

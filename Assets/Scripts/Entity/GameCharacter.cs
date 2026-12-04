@@ -246,6 +246,34 @@ public class DrawAPI
     public Dictionary<string, object> stats { get; set; }
     public bool isNew { get; set; }
     public int copies { get; set; }
+    /// <summary>The copies beyond the first one; 0 for a new character.</summary>
+    public int duplicates { get; set; }
+    /// <summary>What this duplicate gave: the tiers it made the character reach; empty most of the time, null from an older server.</summary>
+    public List<TierAPI> tiersReached { get; set; }
+    /// <summary>The bonus of all the duplicates of the character on its stats, in percent.</summary>
+    public double statsPercent { get; set; }
+
+    public bool BrokeATier => tiersReached != null && tiersReached.Count > 0;
+}
+
+/// <summary>
+/// A tier of the duplicates of a character: once the user has that many duplicates, the character gets either a bonus
+/// on all its stats (statsPercent, in percent; the tiers reached add up) or one more skill (skill).
+/// </summary>
+[System.Serializable]
+public class TierAPI
+{
+    public int duplicates { get; set; }
+    public double? statsPercent { get; set; }
+    public string skill { get; set; }
+
+    /// <summary>What the tier gives, as shown to the player: "+2 % sur toutes les stats", "Nouvelle compétence : Épines".</summary>
+    public string Describe()
+    {
+        if (!string.IsNullOrEmpty(skill)) return "Nouvelle compétence : " + Equipment.SkillName(skill);
+        double percent = statsPercent ?? 0;
+        return "+" + percent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',') + " % sur toutes les stats";
+    }
 }
 
 [System.Serializable]
