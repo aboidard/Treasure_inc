@@ -92,6 +92,13 @@ public class ForgeManager : MonoBehaviour
     public void Forge(Item item, Action<Item> onDone)
     {
         if (isBusy) return;
+        if (!Equipment.CanForge(item))
+        {
+            // the server would refuse it as well (422): a potion, a book... or an equipment already
+            MessagePanel.instance.DisplayMessage("Erreur !", ForgeError(item != null && item.IsEquipable ? 409 : 422, item, null));
+            onDone?.Invoke(null);
+            return;
+        }
         StartCoroutine(Forging(item, onDone));
     }
 
@@ -137,7 +144,7 @@ public class ForgeManager : MonoBehaviour
                     + "Partez en expédition et vendez votre butin pour remplir vos coffres !";
             case 404: return "Cet objet n'est plus dans votre inventaire.";
             case 409: return "Cet objet est déjà un équipement.";
-            case 422: return "La forge ne sait pas faire un équipement de cet objet.";
+            case 422: return "La forge ne sait rien faire de cet objet : seuls les anneaux, amulettes, gemmes, armes et pièces d'armure se forgent.";
             default: return "La forge ne répond pas, veuillez réessayer ultérieurement !\n" + response;
         }
     }

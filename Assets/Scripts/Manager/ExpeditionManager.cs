@@ -29,6 +29,11 @@ public class ExpeditionManager : MonoBehaviour
     /// <summary>The expeditions recovered after a restart that are not back yet: they come back at their time.</summary>
     private readonly List<Expedition> waiting = new List<Expedition>();
 
+    void Start()
+    {
+        if (expeditionList == null) expeditionList = new List<Expedition>();
+    }
+
     private void FixedUpdate()
     {
         UpdateExpeditions();
@@ -48,39 +53,87 @@ public class ExpeditionManager : MonoBehaviour
 
     private void UpdateExpeditions()
     {
+        if (expeditionList == null) return;
         List<Expedition> expeditionToRemove = null;
         //traitement des expeditions
         foreach (var expedition in expeditionList)
         {
-            //expedition.Update();
-            if (expedition.floorOver)
+            bool remove;
+            try
             {
-                expedition.currentFloor++;
-                //calcul si l'expedition est finie : dernier étage atteint, ou personnage mort en chemin
-                if (expedition.failed || expedition.currentFloor > expedition.nbTtotalFloor)
+                remove = UpdateExpedition(expedition);
+            }
+            catch (Exception e)
+            {
+                // an expedition that cannot go on comes back at once with what it found, instead of throwing at each
+                // step of the physics and stopping the other expeditions
+                Debug.LogError("Expedition " + expedition + " cannot go on, it comes back : " + e);
+                remove = true;
+                ReturnSafely(expedition);
+            }
+            if (remove)
+            {
+                if (expeditionToRemove == null)
                 {
-                    expedition.over = true;
-                    ExpeditionReturn(expedition);
-                    if (expeditionToRemove == null)
-                    {
-                        expeditionToRemove = new List<Expedition>();
-                    }
-                    expeditionToRemove.Add(expedition);
-                    Destroy(expedition.panelRun);
+                    expeditionToRemove = new List<Expedition>();
                 }
-                // si l'expedition n'est pas terminée on continu dans un autre étage
-                else
-                {
-                    Destroy(expedition.panelRun);
-                    expedition.panelRun = Instantiate(expeditionPanelPrefab, expedition.positionInGrid.transform);
-                    expedition.panelRun.GetComponent<ExpeditionRunPanel>().expedition = expedition;
-                    expedition.floorOver = false;
-                    expedition.panelRun.GetComponent<ExpeditionRunPanel>().updateUI();
-                }
+                expeditionToRemove.Add(expedition);
             }
         }
 
         CleanExpeditions(expeditionToRemove);
+    }
+
+    /// <summary>Moves an expedition to its next floor once the current one is over; true when it is over.</summary>
+    private bool UpdateExpedition(Expedition expedition)
+    {
+        if (expedition == null) return true;
+        if (!expedition.floorOver) return false;
+
+        expedition.currentFloor++;
+        //calcul si l'expedition est finie : dernier étage atteint, ou personnage mort en chemin
+        if (expedition.failed || expedition.currentFloor > expedition.nbTtotalFloor)
+        {
+            expedition.over = true;
+            ExpeditionReturn(expedition);
+            if (expedition.panelRun != null) Destroy(expedition.panelRun);
+            return true;
+        }
+
+        // si l'expedition n'est pas terminée on continu dans un autre étage
+        if (expedition.panelRun != null) Destroy(expedition.panelRun);
+        // the place of the expedition in the grid may have been destroyed meanwhile: it takes a free one
+        if (expedition.positionInGrid == null)
+        {
+            expedition.positionInGrid = ExpeditionGridPanel.instance != null ? ExpeditionGridPanel.instance.GetFreeSpot(ExpeditionGridPanel.SIZE_S) : null;
+            if (expedition.positionInGrid == null) throw new InvalidOperationException("no free place in the grid of the expeditions");
+        }
+        expedition.panelRun = Instantiate(expeditionPanelPrefab, expedition.positionInGrid.transform);
+        ExpeditionRunPanel runPanel = expedition.panelRun.GetComponent<ExpeditionRunPanel>();
+        if (runPanel == null) throw new MissingComponentException("the expedition panel prefab has no ExpeditionRunPanel");
+        runPanel.expedition = expedition;
+        expedition.floorOver = false;
+        runPanel.updateUI();
+        return false;
+    }
+
+    /// <summary>Brings back an expedition that failed on the way, without letting a second error escape.</summary>
+    private void ReturnSafely(Expedition expedition)
+    {
+        if (expedition == null) return;
+        try
+        {
+            if (!expedition.over)
+            {
+                expedition.over = true;
+                ExpeditionReturn(expedition);
+            }
+            if (expedition.panelRun != null) Destroy(expedition.panelRun);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Expedition " + expedition + " could not come back : " + e);
+        }
     }
 
     private void CleanExpeditions(List<Expedition> listToRemove)
@@ -266,6 +319,10 @@ public class ExpeditionManager : MonoBehaviour
         // it is back: its chest waits to be opened, there is no time left to show
         GameCharacter leader = ex.character != null ? CharacterManager.Instance.Get(ex.character.num) : null;
         if (leader != null && leader.expeditionId == ex.expeditionId) leader.expeditionReadyAt = null;
+        if (LootButtonPrefab == null || LootPanelGrid == null)
+        {
+            throw new InvalidOperationException("the loot panel of the scene is missing, the chest of " + ex + " cannot be shown");
+        }
         // the defeat was already heard when the character fell
         if (!ex.failed) SoundManager.Play(Sfx.ExpeditionReturn);
         GameObject lootButton = Instantiate(LootButtonPrefab, LootPanelGrid.transform);
