@@ -17,8 +17,22 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     private void Awake()
     {
-        digCostText.transform.position = this.transform.position + new Vector3(0, 40, 0);
         digCostText.GetComponent<Text>().text = "- " + digCost;
+        digCostText.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        // never leave a cost label showing when the button goes away or the panel closes
+        if (digCostText != null) digCostText.SetActive(false);
+    }
+
+    private void ShowDigCost()
+    {
+        // positioned when shown, not in Awake: the grid has not been laid out yet at that time,
+        // so every label would sit at the same spot and pile up
+        digCostText.transform.position = this.transform.position + new Vector3(0, 40, 0);
+        digCostText.SetActive(true);
     }
 
     public void ClickLocation()
@@ -120,9 +134,9 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
     public void OnPointerEnter(PointerEventData eventData)
     {
         border.SetActive(true);
-        if (!isClicked)
+        if (!isClicked && !SendExpeditionPanel.instance.isDiging)
         {
-            digCostText.SetActive(true);
+            ShowDigCost();
         }
     }
 
@@ -132,10 +146,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         {
             border.SetActive(false);
         }
-        if (!isClicked)
-        {
-            digCostText.SetActive(false);
-        }
+        digCostText.SetActive(false);
     }
 
     private void DisplayResultDigging(EventLocationType rarity)
