@@ -82,6 +82,9 @@ public class ExpeditionRunPanel : MonoBehaviour
     // true while the character is stopped by a barricade or a fight
     private bool stopped;
 
+    /// <summary>A character meets an obstacle (barricade, monster or guardian), before it is destroyed or fought.</summary>
+    public static event System.Action<ExpeditionRunPanel, EncounterAPI> EncounterMet;
+
     private void Start()
     {
         if (touchImage != null) touchImage.gameObject.SetActive(false);
@@ -293,6 +296,11 @@ public class ExpeditionRunPanel : MonoBehaviour
     private IEnumerator Meet(EncounterAPI encounter, EncounterView view, bool keepsChest)
     {
         Stop();
+        // the tutorial may pause the game here to explain the obstacle
+        EncounterMet?.Invoke(this, encounter);
+        // at least a frame, then as long as Marius explains the obstacle
+        do yield return null;
+        while (TutorialManager.HoldsEncounter);
         bool alive = true;
         if (encounter.IsBarricade || encounter.fight == null)
         {

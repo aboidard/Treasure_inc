@@ -18,6 +18,12 @@ public class ExpeditionMenu : MonoBehaviour
     private Action onStory;
     private Action onEvents;
 
+    /// <summary>Whether the menu is on the screen.</summary>
+    public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
+
+    /// <summary>The button of the story; null while the menu was never opened.</summary>
+    public static RectTransform StoryButton => instance != null ? instance.box.Find("Story") as RectTransform : null;
+
     /// <summary>Opens the menu above the button, or closes it when it is open.</summary>
     public static void Toggle(RectTransform button, Action onStory, Action onEvents)
     {

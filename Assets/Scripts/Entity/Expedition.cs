@@ -35,6 +35,8 @@ public class Expedition
     public float maxBoost = ExpeditionTimingAPI.DEFAULT_MAX_BOOST;
     /// <summary>When the expedition comes back by itself (UTC); null when the server did not tell.</summary>
     public System.DateTime? readyAt;
+    /// <summary>True for the expedition of the tutorial (see TutorialManager): Marius explains its obstacles.</summary>
+    public bool tutorial;
 
     /// <summary>What the server planned for the current floor; null when it planned nothing.</summary>
     public ExpeditionFloorAPI CurrentFloor
@@ -125,6 +127,8 @@ public class SendExpeditionResponse
     public string fastestAt { get; set; }
     /// <summary>How the character walks; null from an older server.</summary>
     public ExpeditionTimingAPI timing { get; set; }
+    /// <summary>Where the expedition of the tutorial goes, chosen by the server; null otherwise.</summary>
+    public string location { get; set; }
 }
 
 /// <summary>How the character of an expedition walks to the chest of each floor, as the server decides it.</summary>

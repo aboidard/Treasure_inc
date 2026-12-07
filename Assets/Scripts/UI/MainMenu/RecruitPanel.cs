@@ -251,6 +251,20 @@ public class RecruitPanel : Panel
         Render();
         CharacterManager manager = CharacterManager.Instance;
         // read again at each opening: the portals are changed from the administration (price, characters, rates)
+        LoadPortals();
+        if (!manager.loaded)
+        {
+            manager.Refresh(ok => { if (ok && IsOpen()) Render(); });
+        }
+    }
+
+    /// <summary>A portal is shown: it can be drawn from.</summary>
+    public bool HasPortal => portal != null;
+
+    /// <summary>Reads the portals from the server, and shows them.</summary>
+    public void LoadPortals()
+    {
+        CharacterManager manager = CharacterManager.Instance;
         manager.LoadPortals(ok =>
         {
             if (ok) portalsLoaded = true;
@@ -258,10 +272,6 @@ public class RecruitPanel : Panel
             if (ok) Render();
             else if (manager.portals.Count == 0) portalName.text = "Portail injoignable";
         });
-        if (!manager.loaded)
-        {
-            manager.Refresh(ok => { if (ok && IsOpen()) Render(); });
-        }
     }
 
     /// <summary>Shows the previous (-1) or the next (1) portal, the last one coming before the first.</summary>
@@ -316,6 +326,12 @@ public class RecruitPanel : Panel
         multiCost.text = UIBuilder.Number(portal.cost * portal.multi);
         ShowCurrency(singleIcon, singleCost, portal.PaidInGold);
         ShowCurrency(multiIcon, multiCost, portal.PaidInGold);
+        if (TutorialManager.SummonPending)
+        {
+            // the summon of the tutorial is paid in gold, with what the sale brought
+            singleCost.text = UIBuilder.Number(TutorialManager.RecruitCost);
+            ShowCurrency(singleIcon, singleCost, true);
+        }
 
         int owned = content.Count(c => CharacterManager.Instance.Get(c.num) != null);
         collectionTitle.text = "Collection : " + owned + " / " + content.Count;
@@ -453,9 +469,43 @@ public class RecruitPanel : Panel
         }
     }
 
+    /// <summary>The button of one draw.</summary>
+    public RectTransform SingleButton => singleButton != null ? singleButton.GetComponent<RectTransform>() : null;
+
+    /// <summary>The summon of the tutorial: one draw in the portal shown, paid in gold, as the server says.</summary>
+    private void DrawTutorial()
+    {
+        if (Inventory.Instance.CurrentMoney < TutorialManager.RecruitCost)
+        {
+            MessagePanel.instance.DisplayMessage("Pas assez d'or",
+                "Il faut " + UIBuilder.Number(TutorialManager.RecruitCost) + " pièces pour cette invocation : vendez d'abord vos babioles !");
+            return;
+        }
+        CharacterManager.Instance.RecruitTutorial(portal, response =>
+        {
+            if (response == null || response.draws == null || response.draws.Count == 0)
+            {
+                // already made: the portal shows its own price again
+                if (!TutorialManager.SummonPending && IsOpen()) Render();
+                return;
+            }
+            TutorialManager.OnSummoned();
+            SummonAnimation.Play(panel.transform, response.draws, () =>
+            {
+                if (IsOpen()) Render();
+                TeamPanel.instance.RenderIfOpen();
+            });
+        });
+    }
+
     private void Draw(int count)
     {
         if (portal == null || count < 1 || CharacterManager.Instance.isBusy || SummonAnimation.IsPlaying) return;
+        if (TutorialManager.SummonPending)
+        {
+            if (count == 1) DrawTutorial();
+            return;
+        }
         int price = portal.cost * count;
         if (portal.PaidInGold && Inventory.Instance.CurrentMoney < price)
         {

@@ -103,6 +103,40 @@ public class SendExpeditionPanel : Panel
         return null;
     }
 
+    /// <summary>The send button of the panel (bound to OnClickSend in the scene); null if the scene has none.</summary>
+    public RectTransform SendButton
+    {
+        get
+        {
+            if (sendButton == null)
+            {
+                foreach (Button button in panel.GetComponentsInChildren<Button>(true))
+                {
+                    Button.ButtonClickedEvent click = button.onClick;
+                    for (int i = 0; i < click.GetPersistentEventCount(); i++)
+                    {
+                        if (click.GetPersistentTarget(i) == this && click.GetPersistentMethodName(i) == "OnClickSend")
+                        {
+                            sendButton = button.GetComponent<RectTransform>();
+                        }
+                    }
+                }
+            }
+            return sendButton;
+        }
+    }
+    private RectTransform sendButton;
+
+    /// <summary>Shows the first location of level 1, where the server sends the expedition of the tutorial.</summary>
+    public void ShowTutorialLocation()
+    {
+        Location first = LocationsDatabase.instance.allLocations.Where(l => l.level <= 1).OrderBy(l => l.id).FirstOrDefault();
+        if (first == null || first == location) return;
+        location = first;
+        CreateGridLocation();
+        UpdateUI();
+    }
+
     public void OnClickNextLocation()
     {
         if (isDiging) return;
@@ -166,6 +200,21 @@ public class SendExpeditionPanel : Panel
                 if (ok) OnClickSend();
                 else MessagePanel.instance.DisplayMessage("Erreur !", "Les personnages n'ont pas pu être chargés, veuillez réessayer ultérieurement !");
             });
+            return;
+        }
+
+        if (TutorialManager.SendsExpedition)
+        {
+            // the expedition of the tutorial: Kentucky Johanes leaves, where and as the server says
+            CharacterChooser.Show(panel.transform, locationText, panel.GetComponent<Image>().sprite, character =>
+            {
+                if (isDiging || ExpeditionManager.instance.isSending) return;
+                ExpeditionManager.instance.SendTutorialExpedition(character, location, () =>
+                {
+                    DestroyGridLocation();
+                    Close();
+                });
+            }, character => character.num == TutorialManager.KENTUCKY);
             return;
         }
 

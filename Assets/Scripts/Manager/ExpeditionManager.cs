@@ -277,8 +277,61 @@ public class ExpeditionManager : MonoBehaviour
         onSuccess?.Invoke();
     }
 
+    /// <summary>
+    /// Asks the API to send the expedition of the tutorial (see TutorialManager), for free: the server chooses its
+    /// location (one of level 1), its floors and what happens on the way. onSuccess is called once it left, even if an
+    /// earlier request had already sent it.
+    /// </summary>
+    public void SendTutorialExpedition(GameCharacter character, Location fallback, Action onSuccess = null)
+    {
+        if (expeditionList.Count >= 5) throw new TooMuchExpeditionsException();
+
+        StartCoroutine(PostTutorialExpedition(character, fallback, onSuccess));
+    }
+
+    private IEnumerator PostTutorialExpedition(GameCharacter character, Location fallback, Action onSuccess)
+    {
+        isSending = true;
+        Loader.instance.SetLoading(true);
+        long status = 0;
+        string response = null;
+        yield return NetworkManager.Instance.PostJson(NetworkManager.tutorialExpeditionEndPoint, new { }, (code, text) =>
+        {
+            status = code;
+            response = text;
+        });
+        Loader.instance.SetLoading(false);
+        isSending = false;
+
+        if (status == 409)
+        {
+            // already sent: its chest is found again
+            MessagePanel.instance.DisplayMessage("Déjà partie", "L'expédition de " + character.name + " est déjà en route.");
+            CharacterManager.Instance.Refresh(ok =>
+            {
+                if (!ok) return;
+                RecoverLostExpeditions();
+                TutorialManager.OnExpeditionAlreadySent();
+                onSuccess?.Invoke();
+            });
+            yield break;
+        }
+        if (status != 200)
+        {
+            MessagePanel.instance.DisplayMessage("Erreur !", "Impossible d'envoyer l'expédition, veuillez réessayer ultérieurement !\n" + response);
+            yield break;
+        }
+
+        SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
+        Location location = LocationsDatabase.instance.allLocations.FirstOrDefault(l =>
+            string.Equals(l.name, sent.location, StringComparison.OrdinalIgnoreCase)) ?? fallback;
+        Expedition expedition = Launch(sent, location, sent.floors, "Expédition de " + character.name, character);
+        expedition.tutorial = true;
+        onSuccess?.Invoke();
+    }
+
     /// <summary>The expedition the API accepted starts its way here.</summary>
-    private void Launch(SendExpeditionResponse sent, Location location, int floor, string name, GameCharacter character)
+    private Expedition Launch(SendExpeditionResponse sent, Location location, int floor, string name, GameCharacter character)
     {
         Inventory.Instance.CurrentMoney = sent.money;
         Expedition expedition = new Expedition();
@@ -311,6 +364,7 @@ public class ExpeditionManager : MonoBehaviour
         SoundManager.Play(Sfx.ExpeditionSend);
 
         Debug.Log("Expedition send " + expedition);
+        return expedition;
     }
 
     public void ExpeditionReturn(Expedition ex)

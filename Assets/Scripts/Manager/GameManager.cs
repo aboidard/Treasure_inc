@@ -21,6 +21,8 @@ public class GameManager : MonoBehaviour
     {
         Inventory.Instance.UpdateMoneyUI();
         Inventory.Instance.UpdateGemsUI();
+        // a new player is welcomed by Marius
+        TutorialManager.Begin();
     }
 
     public void FixedUpdate()

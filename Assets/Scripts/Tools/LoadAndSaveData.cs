@@ -16,14 +16,14 @@ public class LoadAndSaveData : MonoBehaviour
 
     public void LoadUserKeys()
     {
-        NetworkManager.Instance.publicKey = PlayerPrefs.GetString("publicKey");
-        NetworkManager.Instance.privateKey = PlayerPrefs.GetString("privateKey");
+        NetworkManager.Instance.publicKey = PlayerPrefs.GetString(PlayerProfile.Key("publicKey"));
+        NetworkManager.Instance.privateKey = PlayerPrefs.GetString(PlayerProfile.Key("privateKey"));
     }
 
     public void SaveUserKeys()
     {
-        PlayerPrefs.SetString("publicKey", NetworkManager.Instance.publicKey);
-        PlayerPrefs.SetString("privateKey", NetworkManager.Instance.privateKey);
+        PlayerPrefs.SetString(PlayerProfile.Key("publicKey"), NetworkManager.Instance.publicKey);
+        PlayerPrefs.SetString(PlayerProfile.Key("privateKey"), NetworkManager.Instance.privateKey);
         PlayerPrefs.Save();
     }
 }
