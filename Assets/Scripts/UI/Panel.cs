@@ -20,6 +20,9 @@ public abstract class Panel : MonoBehaviour
     {
         panel.SetActive(false);
     }
+    /// <summary>Whether the panel is on the screen (the tutorial follows the screens this way).</summary>
+    public bool IsShown => panel.activeInHierarchy;
+
     protected bool IsOpen()
     {
         return panel.activeInHierarchy;

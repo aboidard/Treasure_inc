@@ -26,6 +26,27 @@ public class InventoryPanel : Panel
 
     public bool IsEquipMode => equipCharacter != null;
 
+    /// <summary>The line of an item in the list; null when it is not listed.</summary>
+    public RectTransform PanelOf(Item item)
+    {
+        ObjectPanel line = listObjectPanel?.Find(p => p != null && p.item == item);
+        return line != null ? line.GetComponent<RectTransform>() : null;
+    }
+
+    /// <summary>The box that selects an item for the sale; null when it is not listed.</summary>
+    public RectTransform ToggleOf(Item item)
+    {
+        ObjectPanel line = listObjectPanel?.Find(p => p != null && p.item == item);
+        return line != null ? line.deleteToggle.GetComponent<RectTransform>() : null;
+    }
+
+    /// <summary>Whether an item is selected for the sale.</summary>
+    public bool IsChecked(Item item)
+    {
+        ObjectPanel line = listObjectPanel?.Find(p => p != null && p.item == item);
+        return line != null && line.deleteToggle.isOn;
+    }
+
     void Awake()
     {
         if (instance != null)

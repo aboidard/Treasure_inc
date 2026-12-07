@@ -188,10 +188,36 @@ public class CharacterManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// The summon of the tutorial (see TutorialManager): one draw in the portal, paid in gold at the price of the
+    /// tutorial; otherwise like Recruit.
+    /// </summary>
+    public void RecruitTutorial(PortalAPI portal, Action<RecruitResponse> onDone)
+    {
+        TutorialRecruitRequest body = new TutorialRecruitRequest { portal = portal.id };
+        RecruitResponse drawn = null;
+        StartCoroutine(Request(NetworkManager.Instance.PostJson(NetworkManager.tutorialRecruitEndPoint, body, Received),
+            ok =>
+            {
+                // already made (the game was left meanwhile): the tutorial goes on
+                if (!ok && lastStatus == 409) TutorialManager.OnSummoned();
+                onDone?.Invoke(ok ? drawn : null);
+            }, RecruitError,
+            response =>
+            {
+                drawn = JsonConvert.DeserializeObject<RecruitResponse>(response);
+                Apply(drawn.characters);
+                if (drawn.gems.HasValue) Inventory.Instance.CurrentGems = drawn.gems.Value;
+                if (drawn.money.HasValue) Inventory.Instance.CurrentMoney = drawn.money.Value;
+                QuestManager.Instance.Refresh();
+            }));
+    }
+
     private static string RecruitError(long status, string response)
     {
         switch (status)
         {
+            case 409: return "L'invocation offerte par Marius a déjà été faite.";
             case 402:
                 return response != null && response.Contains("\"money\"")
                     ? "Vous n'avez pas assez d'or pour cette invocation."

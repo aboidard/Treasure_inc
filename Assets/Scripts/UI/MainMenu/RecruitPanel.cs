@@ -316,6 +316,12 @@ public class RecruitPanel : Panel
         multiCost.text = UIBuilder.Number(portal.cost * portal.multi);
         ShowCurrency(singleIcon, singleCost, portal.PaidInGold);
         ShowCurrency(multiIcon, multiCost, portal.PaidInGold);
+        if (TutorialManager.SummonPending)
+        {
+            // the summon of the tutorial is paid in gold, with what the sale brought
+            singleCost.text = UIBuilder.Number(TutorialManager.RecruitCost);
+            ShowCurrency(singleIcon, singleCost, true);
+        }
 
         int owned = content.Count(c => CharacterManager.Instance.Get(c.num) != null);
         collectionTitle.text = "Collection : " + owned + " / " + content.Count;
@@ -453,9 +459,38 @@ public class RecruitPanel : Panel
         }
     }
 
+    /// <summary>The button of one draw.</summary>
+    public RectTransform SingleButton => singleButton != null ? singleButton.GetComponent<RectTransform>() : null;
+
+    /// <summary>The summon of the tutorial: one draw in the portal shown, paid in gold, as the server says.</summary>
+    private void DrawTutorial()
+    {
+        if (Inventory.Instance.CurrentMoney < TutorialManager.RecruitCost)
+        {
+            MessagePanel.instance.DisplayMessage("Pas assez d'or",
+                "Il faut " + UIBuilder.Number(TutorialManager.RecruitCost) + " pièces pour cette invocation : vendez d'abord vos babioles !");
+            return;
+        }
+        CharacterManager.Instance.RecruitTutorial(portal, response =>
+        {
+            if (response == null || response.draws == null || response.draws.Count == 0) return;
+            TutorialManager.OnSummoned();
+            SummonAnimation.Play(panel.transform, response.draws, () =>
+            {
+                if (IsOpen()) Render();
+                TeamPanel.instance.RenderIfOpen();
+            });
+        });
+    }
+
     private void Draw(int count)
     {
         if (portal == null || count < 1 || CharacterManager.Instance.isBusy || SummonAnimation.IsPlaying) return;
+        if (TutorialManager.SummonPending)
+        {
+            if (count == 1) DrawTutorial();
+            return;
+        }
         int price = portal.cost * count;
         if (portal.PaidInGold && Inventory.Instance.CurrentMoney < price)
         {

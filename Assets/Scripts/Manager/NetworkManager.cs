@@ -62,6 +62,10 @@ public class NetworkManager : MonoBehaviour
     public static string giftsEndPoint = "/V1/user/{0}/gifts";
     // {1} is the id of the gift
     public static string claimGiftEndPoint = "/V1/user/{0}/gifts/{1}/claim";
+    public static string tutorialEndPoint = "/V1/user/{0}/tutorial";
+    public static string tutorialStepEndPoint = "/V1/user/{0}/tutorial/step";
+    public static string tutorialExpeditionEndPoint = "/V1/user/{0}/tutorial/expedition";
+    public static string tutorialRecruitEndPoint = "/V1/user/{0}/tutorial/recruit";
 
     public static NetworkManager Instance
     {

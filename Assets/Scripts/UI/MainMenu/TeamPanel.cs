@@ -221,6 +221,23 @@ public class TeamPanel : Panel
         }
     }
 
+    /// <summary>The number of the character shown.</summary>
+    public int Selected => selected;
+
+    /// <summary>The portrait of a character in the list; null when it is not there.</summary>
+    public RectTransform PortraitOf(int num)
+    {
+        CrewView view = crew.Find(c => c.num == num && c.member != null);
+        return view != null ? view.member.GetComponent<RectTransform>() : null;
+    }
+
+    /// <summary>The slot of this number (see Equipment) of the character shown.</summary>
+    public RectTransform SlotOf(int slot)
+    {
+        SlotView view = slots.Find(s => s.slot == slot);
+        return view != null ? view.image.transform.parent as RectTransform : null;
+    }
+
     /// <summary>Opens the panel, unless it is already open.</summary>
     public void OpenTeam()
     {

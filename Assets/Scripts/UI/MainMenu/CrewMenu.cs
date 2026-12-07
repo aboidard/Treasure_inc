@@ -15,6 +15,13 @@ public class CrewMenu : MonoBehaviour
 
     private RectTransform box;
 
+    /// <summary>Whether the menu is on the screen.</summary>
+    public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
+
+    /// <summary>The buttons of the menu; null while the menu was never opened.</summary>
+    public static RectTransform TeamButton => instance != null ? instance.box.Find("Team") as RectTransform : null;
+    public static RectTransform RecruitButton => instance != null ? instance.box.Find("Recruit") as RectTransform : null;
+
     /// <summary>Opens the menu above the button, or closes it when it is open.</summary>
     public static void Toggle(RectTransform button)
     {

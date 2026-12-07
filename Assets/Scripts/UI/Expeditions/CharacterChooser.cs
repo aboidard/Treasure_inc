@@ -31,6 +31,17 @@ public class CharacterChooser : MonoBehaviour
     private Text model;
     private Action<GameCharacter> onChosen;
     private CharacterListOptions options;
+    /// <summary>The only characters shown, when set (the tutorial: Kentucky Johanes alone).</summary>
+    private Func<GameCharacter, bool> only;
+
+    /// <summary>Whether the window is on the screen.</summary>
+    public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
+
+    /// <summary>The portrait of a character in the window; null when it is not shown.</summary>
+    public static RectTransform EntryOf(int num)
+    {
+        return IsOpen ? instance.list.Find("Character" + num) as RectTransform : null;
+    }
 
     /// <summary>
     /// Opens the window; onChosen is called with the character clicked, and not at all when the window is closed.
@@ -38,7 +49,9 @@ public class CharacterChooser : MonoBehaviour
     /// <param name="owner">an element of the canvas the window opens in</param>
     /// <param name="model">a text whose font and color are used</param>
     /// <param name="background">sprite of the window, e.g. the one of a panel</param>
-    public static void Show(Transform owner, Text model, Sprite background, Action<GameCharacter> onChosen)
+    /// <param name="only">when set, the only characters shown</param>
+    public static void Show(Transform owner, Text model, Sprite background, Action<GameCharacter> onChosen,
+        Func<GameCharacter, bool> only = null)
     {
         if (instance == null)
         {
@@ -48,6 +61,7 @@ public class CharacterChooser : MonoBehaviour
             instance.Build(model, background);
         }
         instance.onChosen = onChosen;
+        instance.only = only;
         instance.Fill();
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
@@ -91,7 +105,9 @@ public class CharacterChooser : MonoBehaviour
             Destroy(list.GetChild(i).gameObject);
         }
 
-        List<GameCharacter> characters = options.Apply(CharacterManager.Instance.characters);
+        // the characters the tutorial asks for are shown whatever the filters of the player
+        List<GameCharacter> characters = only != null ? CharacterManager.Instance.characters.FindAll(c => only(c))
+            : options.Apply(CharacterManager.Instance.characters);
         if (characters.Count == 0)
         {
             window.sizeDelta = windowSize;
