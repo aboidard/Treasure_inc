@@ -251,6 +251,20 @@ public class RecruitPanel : Panel
         Render();
         CharacterManager manager = CharacterManager.Instance;
         // read again at each opening: the portals are changed from the administration (price, characters, rates)
+        LoadPortals();
+        if (!manager.loaded)
+        {
+            manager.Refresh(ok => { if (ok && IsOpen()) Render(); });
+        }
+    }
+
+    /// <summary>A portal is shown: it can be drawn from.</summary>
+    public bool HasPortal => portal != null;
+
+    /// <summary>Reads the portals from the server, and shows them.</summary>
+    public void LoadPortals()
+    {
+        CharacterManager manager = CharacterManager.Instance;
         manager.LoadPortals(ok =>
         {
             if (ok) portalsLoaded = true;
@@ -258,10 +272,6 @@ public class RecruitPanel : Panel
             if (ok) Render();
             else if (manager.portals.Count == 0) portalName.text = "Portail injoignable";
         });
-        if (!manager.loaded)
-        {
-            manager.Refresh(ok => { if (ok && IsOpen()) Render(); });
-        }
     }
 
     /// <summary>Shows the previous (-1) or the next (1) portal, the last one coming before the first.</summary>
@@ -473,7 +483,12 @@ public class RecruitPanel : Panel
         }
         CharacterManager.Instance.RecruitTutorial(portal, response =>
         {
-            if (response == null || response.draws == null || response.draws.Count == 0) return;
+            if (response == null || response.draws == null || response.draws.Count == 0)
+            {
+                // already made: the portal shows its own price again
+                if (!TutorialManager.SummonPending && IsOpen()) Render();
+                return;
+            }
             TutorialManager.OnSummoned();
             SummonAnimation.Play(panel.transform, response.draws, () =>
             {

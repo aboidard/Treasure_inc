@@ -51,7 +51,12 @@ public class TutorialManager : MonoBehaviour
     /// <summary>The price in gold of the summon of the tutorial, as the server says.</summary>
     public static int RecruitCost => instance != null ? instance.recruitCost : 0;
 
+    /// <summary>True while the obstacle just met waits for Marius to explain it.</summary>
+    public static bool HoldsEncounter => instance != null && instance.holdsEncounter;
+
     private TutorialOverlay overlay;
+    private bool holdsEncounter;
+    private bool expeditionAlreadyGone;
     private bool sendsExpedition;
     private bool summonPending;
     private bool summoned;
@@ -82,36 +87,60 @@ public class TutorialManager : MonoBehaviour
     /// <summary>The summon of the tutorial was made: Marius goes on once it is shown.</summary>
     public static void OnSummoned()
     {
-        if (instance != null) instance.summoned = true;
+        if (instance == null) return;
+        instance.summoned = true;
+        // from now on the portal shows its own price
+        instance.summonPending = false;
+    }
+
+    /// <summary>The server had already sent the expedition (its answer was lost): the tutorial goes on to its chest.</summary>
+    public static void OnExpeditionAlreadySent()
+    {
+        if (instance != null) instance.expeditionAlreadyGone = true;
     }
 
     private void OnEncounter(ExpeditionRunPanel panel, EncounterAPI encounter)
     {
         if (panel.expedition == null || !panel.expedition.tutorial) return;
         met.Add(encounter.IsBarricade ? "barricade" : "monster");
-        // the obstacle waits for Marius
-        Time.timeScale = 0f;
+        // the obstacle waits for Marius, who explains the two of them
+        holdsEncounter = met.Count <= 2;
     }
 
     // ---- the scenario
 
     private IEnumerator Run()
     {
+        // the look of the overlay comes from the scene
+        while (InventoryPanel.instance == null) yield return null;
+        overlay = TutorialOverlay.Create();
+
+        // nothing can be touched until the step is known: Kentucky must not leave before the tutorial asks
         TutorialAPI state = null;
-        yield return NetworkManager.Instance.GetJson(NetworkManager.tutorialEndPoint, (status, text) =>
+        while (state == null)
         {
-            if (status == 200) state = JsonConvert.DeserializeObject<TutorialAPI>(text);
-            else Debug.LogWarning("Tutorial not read (" + status + ") : " + text);
-        });
-        if (state == null || state.done)
+            overlay.Wait();
+            yield return NetworkManager.Instance.GetJson(NetworkManager.tutorialEndPoint, (status, text) =>
+            {
+                if (status == 200) state = JsonConvert.DeserializeObject<TutorialAPI>(text);
+                else Debug.LogWarning("Tutorial not read (" + status + ") : " + text);
+            });
+            if (state == null) yield return Say("Impossible de joindre le bureau. Touchez l'écran, on réessaie.");
+        }
+        if (state.done)
         {
-            Destroy(gameObject);
+            Close();
             yield break;
         }
         recruitCost = state.recruitCost;
-        // the scene and the characters first: the crew panel reads them when it starts
-        while (InventoryPanel.instance == null || !CharacterManager.Instance.loaded) yield return null;
-        overlay = TutorialOverlay.Create();
+        while (!CharacterManager.Instance.loaded)
+        {
+            overlay.Wait();
+            bool answered = false;
+            CharacterManager.Instance.Refresh(ok => answered = true);
+            while (!answered) yield return null;
+            if (!CharacterManager.Instance.loaded) yield return Say("Vos aventuriers ne répondent pas. Touchez l'écran, on réessaie.");
+        }
         int step = state.step;
 
         if (step <= WELCOME)
@@ -122,7 +151,7 @@ public class TutorialManager : MonoBehaviour
         if (step <= EXPEDITION) yield return SendExpedition();
         if (step <= CHEST)
         {
-            yield return FollowExpedition(step == CHEST);
+            yield return FollowExpedition(step == CHEST || expeditionAlreadyGone);
             yield return SetStep(EQUIP);
         }
         if (step <= EQUIP)
@@ -138,7 +167,11 @@ public class TutorialManager : MonoBehaviour
         if (step <= SUMMON) yield return Summon();
         yield return Farewell();
         yield return SetStep(DONE);
+        Close();
+    }
 
+    private void Close()
+    {
         overlay.Hide();
         Destroy(overlay.gameObject);
         Destroy(gameObject);
@@ -180,7 +213,7 @@ public class TutorialManager : MonoBehaviour
             if (send.IsShown) return Guide("Touchez « Envoyer ».", send.SendButton);
             if (ExpeditionMenu.IsOpen) return Guide("« Histoire », je vous dis.", ExpeditionMenu.StoryButton);
             return Guide("Le bouton « Expédition », s'il vous plaît.", ExpeditionButton());
-        }, () => TutorialExpedition() != null);
+        }, () => TutorialExpedition() != null || expeditionAlreadyGone);
         sendsExpedition = false;
     }
 
@@ -198,10 +231,12 @@ public class TutorialManager : MonoBehaviour
             yield return Say(
                 "Une barricade ! Kentucky va la démolir. Il est très doué pour casser des choses, demandez au musée du Caire.",
                 "Ça ne fait que lui prendre du temps. Les monstres, en revanche…");
+            holdsEncounter = false;
             yield return Do(() => Guide("En avant pour le deuxième étage !", RunPanel(expedition)), () => met.Count >= 2);
             yield return Say(
                 "Un monstre ! Les combats sont automatiques : vos aventuriers se battent avec leurs caractéristiques et leur équipement.",
                 "Vous, vous regardez et vous priez. C'est tout un art.");
+            holdsEncounter = false;
             yield return Do(() => Guide("Allez Kentucky ! Le coffre est juste là !", RunPanel(expedition)), () => ChestButton() != null);
         }
         else if (ChestButton() == null && CharacterManager.Instance.Get(KENTUCKY) != null
@@ -226,16 +261,17 @@ public class TutorialManager : MonoBehaviour
 
     private IEnumerator Equip()
     {
-        if (Machete() == null) yield break;
+        // chosen once: with another weapon in the inventory, the one taken off must not be asked for next
+        Item machete = Machete();
+        if (machete == null) yield break;
         yield return Say("Commençons par équiper Kentucky de sa machette. Un aventurier désarmé, c'est un touriste.");
         TeamPanel team = TeamPanel.instance;
         InventoryPanel inventory = InventoryPanel.instance;
         yield return Do(() =>
         {
-            Item machete = Machete();
             if (inventory.IsShown && inventory.IsEquipMode)
                 return Guide("Touchez la machette pour voir ce qu'elle change, puis touchez-la encore pour l'équiper.",
-                    machete != null ? inventory.PanelOf(machete) : null);
+                    inventory.PanelOf(machete));
             if (team.IsShown)
             {
                 if (team.Selected != KENTUCKY) return Guide("Choisissez Kentucky Johanes.", team.PortraitOf(KENTUCKY));
@@ -243,7 +279,7 @@ public class TutorialManager : MonoBehaviour
             }
             if (CrewMenu.IsOpen) return Guide("« Équipe ».", CrewMenu.TeamButton);
             return Guide("Touchez le bouton de l'équipe.", CrewButton());
-        }, () => Machete() == null);
+        }, () => CharacterManager.Instance.Get(KENTUCKY)?.Equipped(Equipment.SLOT_WEAPON)?.id == machete.id);
         while (!team.IsShown) yield return null;
         yield return Say("Superbe ! Avec ça, il coupe le beurre avec une conviction rare. Ses caractéristiques montent, et il frappe plus fort.");
     }
@@ -282,14 +318,24 @@ public class TutorialManager : MonoBehaviour
         yield return Say(
             "Le Portail ! Je l'ai trouvé dans une cave à Carcassonne. On y jette de l'or, il en sort des aventuriers.",
             "D'où ils viennent ? Personne ne sait. Et franchement, personne ne demande.");
+        float nextLoad = 0f;
         yield return Do(() =>
         {
+            if (recruit.IsShown && !recruit.HasPortal)
+            {
+                // the portals could not be read: the button stays disabled until they are
+                if (Time.unscaledTime >= nextLoad && !CharacterManager.Instance.isBusy)
+                {
+                    nextLoad = Time.unscaledTime + 3f;
+                    recruit.LoadPortals();
+                }
+                return Guide("Le Portail se réveille. Un instant…", null);
+            }
             if (recruit.IsShown) return Guide("Touchez « Invoquer x1 ». C'est payé avec la vente, pile ce qu'il faut. Le hasard fait bien les choses.",
                 recruit.SingleButton);
             if (CrewMenu.IsOpen) return Guide("« Recrutement ».", CrewMenu.RecruitButton);
             return Guide("Le bouton de l'équipe, puis « Recrutement ».", CrewButton());
         }, () => summoned && !SummonAnimation.IsPlaying);
-        summonPending = false;
         yield return Say("Bienvenue à bord ! Ne touchez à rien de doré pendant votre première semaine.");
     }
 

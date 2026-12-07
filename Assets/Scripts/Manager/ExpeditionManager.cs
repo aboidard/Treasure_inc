@@ -279,7 +279,8 @@ public class ExpeditionManager : MonoBehaviour
 
     /// <summary>
     /// Asks the API to send the expedition of the tutorial (see TutorialManager), for free: the server chooses its
-    /// location (one of level 1), its floors and what happens on the way. onSuccess is called once it left.
+    /// location (one of level 1), its floors and what happens on the way. onSuccess is called once it left, even if an
+    /// earlier request had already sent it.
     /// </summary>
     public void SendTutorialExpedition(GameCharacter character, Location fallback, Action onSuccess = null)
     {
@@ -306,7 +307,13 @@ public class ExpeditionManager : MonoBehaviour
         {
             // already sent: its chest is found again
             MessagePanel.instance.DisplayMessage("Déjà partie", "L'expédition de " + character.name + " est déjà en route.");
-            CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
+            CharacterManager.Instance.Refresh(ok =>
+            {
+                if (!ok) return;
+                RecoverLostExpeditions();
+                TutorialManager.OnExpeditionAlreadySent();
+                onSuccess?.Invoke();
+            });
             yield break;
         }
         if (status != 200)

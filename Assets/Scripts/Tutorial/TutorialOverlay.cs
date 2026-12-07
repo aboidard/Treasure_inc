@@ -9,6 +9,7 @@ using UnityEngine.UI;
 ///   - Point: Marius tells what to do. The screen is darkened but for a hole around the element to touch, which an
 ///     arrow shows: only this element can be touched, the game runs. Without an element (a screen still opening),
 ///     nothing can be touched.
+///   - Wait: nothing is shown but nothing can be touched, while the server is asked.
 /// The overlay steps aside while a message of the game (MessagePanel) or a summon (SummonAnimation) is shown, so
 /// that they can be closed. Everything is built by code; the look comes from the scene (UIBuilder).
 /// </summary>
@@ -26,7 +27,7 @@ public class TutorialOverlay : MonoBehaviour
     private const float margin = 30f;
     private static readonly Color arrowColor = new Color(1f, 0.8f, 0.15f);
 
-    private enum Mode { Hidden, Talk, Point }
+    private enum Mode { Hidden, Talk, Point, Wait }
 
     private Mode mode = Mode.Hidden;
     private RectTransform root;
@@ -188,6 +189,14 @@ public class TutorialOverlay : MonoBehaviour
         if (text != line) Say(text);
     }
 
+    /// <summary>Nothing can be touched, and nothing shows it.</summary>
+    public void Wait()
+    {
+        mode = Mode.Wait;
+        target = null;
+        onNext = null;
+    }
+
     public void Hide()
     {
         mode = Mode.Hidden;
@@ -239,6 +248,8 @@ public class TutorialOverlay : MonoBehaviour
         continueHint.SetActive(mode == Mode.Talk && shownCharacters >= line.Length
             && Mathf.Repeat(Time.unscaledTime, 1f) < 0.65f);
         tapCatcher.SetActive(mode == Mode.Talk);
+        dialog.gameObject.SetActive(mode != Mode.Wait);
+        foreach (RectTransform shade in shades) shade.GetComponent<Image>().color = new Color(0f, 0f, 0f, mode == Mode.Wait ? 0f : dim);
 
         Rect area = root.rect;
         RectTransform element = mode == Mode.Point ? target?.Invoke() : null;

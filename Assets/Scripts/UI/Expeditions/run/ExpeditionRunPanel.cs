@@ -298,8 +298,9 @@ public class ExpeditionRunPanel : MonoBehaviour
         Stop();
         // the tutorial may pause the game here to explain the obstacle
         EncounterMet?.Invoke(this, encounter);
-        // a frame, so that the pause starts before the obstacle does
-        yield return null;
+        // at least a frame, then as long as Marius explains the obstacle
+        do yield return null;
+        while (TutorialManager.HoldsEncounter);
         bool alive = true;
         if (encounter.IsBarricade || encounter.fight == null)
         {
