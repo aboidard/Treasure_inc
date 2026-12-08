@@ -63,7 +63,7 @@ public class XpGainView : MonoBehaviour
         portrait.preserveAspect = true;
         portrait.enabled = graphics != null;
 
-        string name = before != null ? L.FromSource(before.name) : L.F("character.unnamed", gain.character);
+        string name = before != null ? before.DisplayName : L.F("character.unnamed", gain.character);
         string level = levelUp
             ? L.F("character.level", gain.levelBefore) + " > <color=" + goodColor + ">" + gain.level + L.Bang + "</color>"
             : L.F("character.level", gain.level);

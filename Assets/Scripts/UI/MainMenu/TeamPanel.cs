@@ -282,7 +282,7 @@ public class TeamPanel : Panel
         }
         if (!character.IsAvailable)
         {
-            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("team.busy", L.FromSource(character.name)));
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("team.busy", character.DisplayName));
             return;
         }
         InventoryPanel.instance.ShowForEquip(character, slot);
@@ -410,7 +410,7 @@ public class TeamPanel : Panel
         {
             return L.T("common.loading");
         }
-        string text = L.FromSource(character.name) + "\n" + L.F("character.rank", CharacterRank.Colored(character.rank));
+        string text = character.DisplayName + "\n" + L.F("character.rank", CharacterRank.Colored(character.rank));
         if (character.copies > 1)
         {
             text += "   x" + character.copies;

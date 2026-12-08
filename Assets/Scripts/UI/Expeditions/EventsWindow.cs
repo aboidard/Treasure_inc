@@ -48,7 +48,7 @@ public class EventsWindow : MonoBehaviour
     {
         Location location = ScriptableObject.CreateInstance<Location>();
         location.id = 0;
-        location.name = ev.name;
+        location.name = ev.DisplayName;
         location.level = ev.level;
         location.biome = BackgroundDatabase.ParseBiome(ev.biome);
         location.graphics = ev.image != null && pictures.TryGetValue(ev.image, out Sprite picture) ? picture : FallbackPicture();
@@ -147,14 +147,14 @@ public class EventsWindow : MonoBehaviour
         StartCoroutine(LoadPicture(ev.image, picture));
 
         UIBuilder.FitOneLine(UIBuilder.Text(UIBuilder.Child("Name", entry, new Vector2(0.3f, 0.74f), new Vector2(0.72f, 0.92f)),
-            model, ev.name, 46, TextAnchor.MiddleLeft));
+            model, ev.DisplayName, 46, TextAnchor.MiddleLeft));
         DifficultyStars.Create(entry, new Vector2(0.3f, 0.58f), new Vector2(0.48f, 0.72f), ev.level);
         UIBuilder.Text(UIBuilder.Child("Difficulty", entry, new Vector2(0.49f, 0.58f), new Vector2(0.72f, 0.72f)),
             model, DifficultyStars.Label(ev.level) + " · " + L.N("count.floor", ev.floors), 30, TextAnchor.MiddleLeft);
-        if (!string.IsNullOrEmpty(ev.description))
+        if (!string.IsNullOrEmpty(ev.DisplayDescription))
         {
             UIBuilder.Text(UIBuilder.Child("Description", entry, new Vector2(0.3f, 0.3f), new Vector2(0.97f, 0.56f)),
-                model, ev.description, 28, TextAnchor.UpperLeft);
+                model, ev.DisplayDescription, 28, TextAnchor.UpperLeft);
         }
         UIBuilder.Text(UIBuilder.Child("Rewards", entry, new Vector2(0.3f, 0.08f), new Vector2(0.72f, 0.28f)),
             model, Rewards(ev.rewards), 32, TextAnchor.MiddleLeft);

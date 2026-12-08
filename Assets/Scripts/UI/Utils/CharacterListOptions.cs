@@ -22,7 +22,7 @@ public struct CharacterEntry
         return new CharacterEntry
         {
             num = character.num,
-            name = L.FromSource(character.name),
+            name = character.DisplayName,
             rank = character.rank,
             level = character.level,
             power = character.Power,

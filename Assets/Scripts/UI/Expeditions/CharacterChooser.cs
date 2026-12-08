@@ -155,7 +155,7 @@ public class CharacterChooser : MonoBehaviour
                 Fill();
             });
 
-            string label = L.FromSource(character.name) + "\n" + CharacterRank.Colored(character.rank) + "   " + L.F("character.lv", character.level)
+            string label = character.DisplayName + "\n" + CharacterRank.Colored(character.rank) + "   " + L.F("character.lv", character.level)
                 + (character.IsAvailable ? "" : "\n<color=red>" + character.AwayText + "</color>");
             UIBuilder.Text(UIBuilder.Child("Name", entry, new Vector2(0.5f, 0f), new Vector2(0f, -65f * scale), new Vector2(280f, 120f) * scale),
                 model, label, 34, TextAnchor.UpperCenter);

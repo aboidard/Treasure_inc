@@ -10,6 +10,10 @@ public class GameCharacter
     /// <summary>Number of the character in the catalog of the server, from 1.</summary>
     public int num;
     public string name;
+    /// <summary>The English name written in the administration; null when none.</summary>
+    public string nameEn;
+    /// <summary>The name in the language of the game.</summary>
+    public string DisplayName => L.Admin(name, nameEn);
     /// <summary>"D" to "SSS", see CharacterRank.</summary>
     public string rank;
     /// <summary>How many times the user obtained the character: more than 1 after a duplicate was drawn.</summary>
@@ -122,6 +126,8 @@ public class CharacterAPI
 {
     public int num { get; set; }
     public string name { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string nameEn { get; set; }
     public string rank { get; set; }
     public Dictionary<string, object> stats { get; set; }
     public List<string> skills { get; set; }
@@ -189,6 +195,8 @@ public class PortalAPI
 {
     public string id { get; set; }
     public string name { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string nameEn { get; set; }
     /// <summary>
     /// A sprite of Resources/Portals, or the URL of a picture, shown instead of the animated rings; null: the rings.
     /// </summary>
@@ -242,6 +250,8 @@ public class DrawAPI
 {
     public int num { get; set; }
     public string name { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string nameEn { get; set; }
     public string rank { get; set; }
     public Dictionary<string, object> stats { get; set; }
     public bool isNew { get; set; }

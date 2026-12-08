@@ -178,7 +178,7 @@ public class ExpeditionManager : MonoBehaviour
 
             Expedition lost = new Expedition();
             lost.expeditionId = character.expeditionId;
-            lost.expeditionName = L.F("expedition.of", L.FromSource(character.name));
+            lost.expeditionName = L.F("expedition.of", character.DisplayName);
             lost.character = character;
             lost.over = true;
             lost.readyAt = character.expeditionReadyAt;
@@ -209,7 +209,7 @@ public class ExpeditionManager : MonoBehaviour
         }
         if (status == 409)
         {
-            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", L.FromSource(character.name)));
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.DisplayName));
             CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
             yield break;
         }
@@ -252,17 +252,17 @@ public class ExpeditionManager : MonoBehaviour
 
         if (status == 429)
         {
-            MessagePanel.instance.DisplayMessage(L.T("events.error.done.title"), L.F("events.error.done", ev.name));
+            MessagePanel.instance.DisplayMessage(L.T("events.error.done.title"), L.F("events.error.done", ev.DisplayName));
             yield break;
         }
         if (status == 404)
         {
-            MessagePanel.instance.DisplayMessage(L.T("events.error.closed.title"), L.F("events.error.closed", ev.name));
+            MessagePanel.instance.DisplayMessage(L.T("events.error.closed.title"), L.F("events.error.closed", ev.DisplayName));
             yield break;
         }
         if (status == 409)
         {
-            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", L.FromSource(character.name)));
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.DisplayName));
             CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
             yield break;
         }
@@ -273,7 +273,7 @@ public class ExpeditionManager : MonoBehaviour
         }
 
         SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
-        Launch(sent, EventsWindow.LocationOf(ev), sent.floors > 0 ? sent.floors : ev.floors, ev.name, character);
+        Launch(sent, EventsWindow.LocationOf(ev), sent.floors > 0 ? sent.floors : ev.floors, ev.DisplayName, character);
         onSuccess?.Invoke();
     }
 
@@ -306,7 +306,7 @@ public class ExpeditionManager : MonoBehaviour
         if (status == 409)
         {
             // already sent: its chest is found again
-            MessagePanel.instance.DisplayMessage(L.T("expedition.error.sent.title"), L.F("expedition.error.sent", L.FromSource(character.name)));
+            MessagePanel.instance.DisplayMessage(L.T("expedition.error.sent.title"), L.F("expedition.error.sent", character.DisplayName));
             CharacterManager.Instance.Refresh(ok =>
             {
                 if (!ok) return;
@@ -325,7 +325,7 @@ public class ExpeditionManager : MonoBehaviour
         SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
         Location location = LocationsDatabase.instance.allLocations.FirstOrDefault(l =>
             string.Equals(l.name, sent.location, StringComparison.OrdinalIgnoreCase)) ?? fallback;
-        Expedition expedition = Launch(sent, location, sent.floors, L.F("expedition.of", L.FromSource(character.name)), character);
+        Expedition expedition = Launch(sent, location, sent.floors, L.F("expedition.of", character.DisplayName), character);
         expedition.tutorial = true;
         onSuccess?.Invoke();
     }

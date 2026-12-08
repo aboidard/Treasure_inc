@@ -313,7 +313,7 @@ public class RecruitPanel : Panel
         }
 
         List<CharacterAPI> content = portal.characters ?? new List<CharacterAPI>();
-        portalName.text = portal.name;
+        portalName.text = L.Admin(portal.name, portal.nameEn);
         portalContent.text = L.N("count.character", content.Count)
             + (portals.Count > 1 ? "  ·  " + L.F("recruit.portal_index", portals.IndexOf(portal) + 1, portals.Count) : "");
         List<RankRateAPI> portalRates = portal.rates ?? new List<RankRateAPI>();
@@ -421,7 +421,7 @@ public class RecruitPanel : Panel
         return new CharacterEntry
         {
             num = character.num,
-            name = L.FromSource(character.name),
+            name = L.Admin(character.name, character.nameEn),
             rank = character.rank,
             level = 0,
             power = Equipment.Power(character.stats),

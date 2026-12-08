@@ -19,6 +19,8 @@ public class GiftAPI
     public int id { get; set; }
     /// <summary>What the gift is for, written by whoever sent it.</summary>
     public string title { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string titleEn { get; set; }
     public GiftRewardAPI reward { get; set; }
     public string createdAt { get; set; }
     /// <summary>When the gift can no longer be taken (ISO-8601); null when it never expires.</summary>

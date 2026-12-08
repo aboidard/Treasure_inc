@@ -103,7 +103,7 @@ public class LootPanel : MonoBehaviour
         {
             // the character died on the way: it only brings back what it found before
             GameCharacter fallen = chest.xp != null ? CharacterManager.Instance.Get(chest.xp.character) : null;
-            lootTitle.text = L.F(this.items.Count == 0 ? "loot.fallen_empty" : "loot.fallen", fallen != null ? L.FromSource(fallen.name) : L.T("loot.your_character"),
+            lootTitle.text = L.F(this.items.Count == 0 ? "loot.fallen_empty" : "loot.fallen", fallen != null ? fallen.DisplayName : L.T("loot.your_character"),
                 chest.floorsCompleted + 1, chest.floors);
         }
         // the chest of an event also gives gems or money

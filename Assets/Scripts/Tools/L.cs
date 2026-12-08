@@ -69,6 +69,13 @@ public static class L
     }
 
     /// <summary>
+    /// A text written in the administration: its English version when the game is in English and there is one,
+    /// otherwise the translation of the French one by strings.csv, otherwise the French one.
+    /// </summary>
+    public static string Admin(string french, string english) =>
+        Language == "en" && !string.IsNullOrWhiteSpace(english) ? english.Trim() : FromSource(french);
+
+    /// <summary>
     /// The name of an item made by the engine: a noun and an adjective agreeing with it ("babiole terne"), both keys
     /// of strings.csv ("noun.*", "adj.*", the feminine in "adj.*.f"), put in the order of the language (key
     /// "item.name"). Any other name (tutorial, forge) is looked up whole; unknown, it is shown as it is.
