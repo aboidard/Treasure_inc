@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: LocalizationSettings
   m_EditorClassIdentifier: 
   m_StartupSelectors:
-  - rid: 720634409752985600
-  - rid: 720634409752985601
+  - rid: 720634409752985608
+  - rid: 720634409752985609
+  - rid: 720634409752985610
   m_AvailableLocales:
     rid: 720634408399798275
   m_AssetDatabase:
@@ -192,10 +193,13 @@ MonoBehaviour:
         - default
         - d
         - 
-    - rid: 720634409752985600
+    - rid: 720634409752985608
+      type: {class: EditorLocaleSelector, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 720634409752985609
       type: {class: SystemLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data: 
-    - rid: 720634409752985601
+    - rid: 720634409752985610
       type: {class: SpecificLocaleSelector, ns: UnityEngine.Localization.Settings, asm: Unity.Localization}
       data:
         m_LocaleId:

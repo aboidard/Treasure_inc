@@ -1503,6 +1503,10 @@ MonoBehaviour:
     m_Key: scene.legendary
     m_Metadata:
       m_Items: []
+  - m_Id: 24795047645184
+    m_Key: scene.user_id
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

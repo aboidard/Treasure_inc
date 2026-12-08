@@ -1579,6 +1579,10 @@ MonoBehaviour:
     m_Localized: "L\xE9gendaire"
     m_Metadata:
       m_Items: []
+  - m_Id: 24795047645184
+    m_Localized: 'Id utilisateur :'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
