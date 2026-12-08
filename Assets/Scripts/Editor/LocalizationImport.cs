@@ -34,10 +34,16 @@ public static class LocalizationImport
         Locale english = locales.Single(l => l.Identifier.Code == DEFAULT_LANGUAGE);
 
         // the device language, English when the game does not speak it
+        // (left as they are when already so: rewriting them changes the settings file at each import)
         List<IStartupLocaleSelector> selectors = settings.GetStartupLocaleSelectors();
-        selectors.Clear();
-        selectors.Add(new SystemLocaleSelector());
-        selectors.Add(new SpecificLocaleSelector { LocaleId = english.Identifier });
+        bool ready = selectors.Count == 2 && selectors[0] is SystemLocaleSelector
+            && selectors[1] is SpecificLocaleSelector specific && specific.LocaleId == english.Identifier;
+        if (!ready)
+        {
+            selectors.Clear();
+            selectors.Add(new SystemLocaleSelector());
+            selectors.Add(new SpecificLocaleSelector { LocaleId = english.Identifier });
+        }
         LocalizationSettings.ProjectLocale = english;
 
         // a text missing in a language is shown in English
