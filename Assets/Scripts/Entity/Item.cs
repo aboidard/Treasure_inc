@@ -30,7 +30,7 @@ public class Item : ScriptableObject
     }
 
     // name and description stay as the server sends them (the game compares them): only what is shown is translated
-    public string DisplayName => L.FromSource(name);
+    public string DisplayName => L.ItemName(name);
     public string DisplayDescription => L.FromSource(description);
 
     public string GetColoredName()

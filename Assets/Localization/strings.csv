@@ -78,17 +78,6 @@ scene.sell_all,Sell all,Tout vendre
 scene.auto_select,Auto select,Selection automatique
 scene.send,Send!,Envoyer !
 scene.team,team,equipe
-item.tutorial.coins.name,Very ancient coins,Pièces de monnaie très anciennes
-item.tutorial.coins.desc,From 2003 at least. A coin collector cried when he saw them; nobody knows if it was joy.,Au moins 2003. Un numismate a pleuré en les voyant ; personne ne sait si c'était de joie.
-item.tutorial.map.name,Parking lot treasure map,Carte au trésor du parking
-item.tutorial.map.desc,"The red cross marks the exact spot of a treasure. Or of a hatchback, opinions differ.","La croix rouge indique l'emplacement exact d'un trésor. Ou d'une Twingo, les avis divergent."
-item.tutorial.machete.name,Kentucky's blunt machete,Machette émoussée de Kentucky
-item.tutorial.machete.desc,"It mostly cuts butter, but with rare conviction. Kentucky had been looking for it since 1987.","Elle coupe surtout le beurre, mais avec une conviction rare. Kentucky la cherchait depuis 1987."
-item.desc.uncommon.0,An object out of the ordinary.,C'est un objet qui sort de l'ordinaire.
-item.desc.rare.0,A rare and precious object.,Un objet rare et précieux.
-item.desc.legendary.4,It belongs in a museum!,Sa place est dans un musée !
-item.desc.common.6,1.21 gigawatts!,"2,21 gigawatts !"
-item.desc.common.39,This is absolutely useless.,Ceci est absolument inutile.
 common.loading,Loading...,Chargement...
 error.title,Error!,Erreur !
 count.coin.one,{0} coin,{0} pièce
@@ -372,3 +361,294 @@ scene.common,Common,Commun
 scene.rare,Rare,Rare
 scene.legendary,Legendary,Légendaire
 scene.user_id,Player ID:,Id utilisateur :
+item.name,{1} {0},{0} {1}
+noun.babiole,trinket,babiole
+noun.breloque,charm,breloque
+noun.bibelot,knick-knack,bibelot
+noun.broutille,trifle,broutille
+noun.bijou,jewel,bijou
+noun.porte_bonheur,lucky charm,porte-bonheur
+noun.bricole,gizmo,bricole
+noun.bronze,bronze,bronze
+noun.curiosite,curio,curiosité
+noun.etrangete,oddity,étrangeté
+noun.ornement,ornament,ornement
+noun.bizarrerie,peculiarity,bizarrerie
+noun.decoration,decoration,décoration
+noun.chef_d_oeuvre,masterpiece,chef-d'oeuvre
+noun.epee,sword,épée
+noun.lame,blade,lame
+noun.glaive,glaive,glaive
+noun.bouclier,shield,bouclier
+noun.ecu,escutcheon,écu
+noun.targe,targe,targe
+noun.armure,armor,armure
+noun.cuirasse,cuirass,cuirasse
+noun.plastron,breastplate,plastron
+noun.casque,helmet,casque
+noun.heaume,helm,heaume
+noun.paire_de_bottes,pair of boots,paire de bottes
+noun.paire_de_gants,pair of gloves,paire de gants
+noun.gantelet,gauntlet,gantelet
+noun.anneau,ring,anneau
+noun.bague,band,bague
+noun.amulette,amulet,amulette
+noun.pendentif,pendant,pendentif
+noun.collier,necklace,collier
+noun.talisman,talisman,talisman
+noun.gri_gri,gris-gris,gri-gri
+noun.couronne,crown,couronne
+noun.diademe,circlet,diadème
+noun.hache,axe,hache
+noun.hache_de_guerre,battle axe,hache de guerre
+noun.faux,scythe,faux
+noun.lance,spear,lance
+noun.pique,pike,pique
+noun.masse,mace,masse
+noun.fleau,flail,fléau
+noun.marteau_de_guerre,war hammer,marteau de guerre
+noun.arc,bow,arc
+noun.baton,staff,bâton
+noun.sceptre,scepter,sceptre
+adj.insignifiant,insignificant,insignifiant
+adj.insignifiant.f,insignificant,insignifiante
+adj.ininteressant,uninteresting,inintéressant
+adj.ininteressant.f,uninteresting,inintéressante
+adj.terne,dull,terne
+adj.fade,bland,fade
+adj.livide,pallid,livide
+adj.quelconque,nondescript,quelconque
+adj.use,worn,usé
+adj.use.f,worn,usée
+adj.grisatre,greyish,grisâtre
+adj.delave,faded,délavé
+adj.delave.f,faded,délavée
+adj.banal,banal,banal
+adj.banal.f,banal,banale
+adj.ordinaire,ordinary,ordinaire
+adj.courant,common,courant
+adj.courant.f,common,courante
+adj.habituel,usual,habituel
+adj.habituel.f,usual,habituelle
+adj.original,original,original
+adj.original.f,original,originale
+adj.etonnant,astonishing,étonnant
+adj.etonnant.f,astonishing,étonnante
+adj.etrange,strange,étrange
+adj.atypique,atypical,atypique
+adj.inhabituel,unusual,inhabituel
+adj.inhabituel.f,unusual,inhabituelle
+adj.singulier,singular,singulier
+adj.singulier.f,singular,singulière
+adj.anormal,abnormal,anormal
+adj.anormal.f,abnormal,anormale
+adj.inusuel,uncommon,inusuel
+adj.inusuel.f,uncommon,inusuelle
+adj.insolite,quirky,insolite
+adj.interessant,interesting,intéressant
+adj.interessant.f,interesting,intéressante
+adj.brillant,shiny,brillant
+adj.brillant.f,shiny,brillante
+adj.admirable,admirable,admirable
+adj.precieux,precious,précieux
+adj.precieux.f,precious,précieuse
+adj.remarquable,remarkable,remarquable
+adj.surprenant,surprising,surprenant
+adj.surprenant.f,surprising,surprenante
+adj.rare,rare,rare
+adj.rarissime,extremely rare,rarissime
+adj.incroyable,incredible,incroyable
+adj.etincelant,sparkling,étincelant
+adj.etincelant.f,sparkling,étincelante
+adj.exceptionnel,exceptional,exceptionnel
+adj.exceptionnel.f,exceptional,exceptionnelle
+adj.spectaculaire,spectacular,spectaculaire
+adj.d_exception,outstanding,d'exception
+adj.sans_pareil,peerless,sans pareil
+adj.sans_pareil.f,peerless,sans pareille
+adj.parfait,perfect,parfait
+adj.parfait.f,perfect,parfaite
+adj.sensationnel,sensational,sensationnel
+adj.sensationnel.f,sensational,sensationnelle
+adj.prodigieux,prodigious,prodigieux
+adj.prodigieux.f,prodigious,prodigieuse
+adj.legendaire,legendary,légendaire
+adj.fabuleux,fabulous,fabuleux
+adj.fabuleux.f,fabulous,fabuleuse
+adj.mithique,mythical,mithique
+adj.fantastique,fantastic,fantastique
+adj.transcendant,transcendent,transcendant
+adj.transcendant.f,transcendent,transcendante
+item.desc.common.0,Nice but not great. It was supposedly invented long before Christ.,"Objet bien mais pas top, il aurait été inventé il y a longtemps avant JC."
+item.desc.common.1,"What on earth is this material? Why, it is... it is...",Mais qu'est ce que c'est que cette matière ? mais c'est... c'est...
+item.desc.common.2,"Handcrafted, made with a rotating manual motion with the help of the armpit area.","De fabrication artisanale, il a été réalisé grace à un mouvement manuel rotatif en s'aidant de la région axillaire."
+item.desc.common.3,But let's start at the beginning: what is a suspension bridge?,"Mais commençons par le début, qu'est-ce qu'un pont suspendu ?"
+item.desc.common.4,"An object made by a craftsman, and used by a craftsman.","C'est un objet qui a été fabriqué par un artisan, et qui a été utilisé par un artisan."
+item.desc.common.5,"Good heavens, of course!",Bon sang mais c'est bien sûr !
+item.desc.common.6,1.21 gigawatts!,"2,21 gigawatts !"
+item.desc.common.7,There is a label: 'Made in Mordak',Il y a une etiquette : 'Made in Mordak'
+item.desc.common.8,There is an inscription: 'rub me',Il y a une inscription : 'frottez moi'
+item.desc.common.9,There is an inscription: 'eat me',Il y a une inscription : 'mangez moi'
+item.desc.common.10,There is an inscription: 'Hand wash only',Il y a une inscription : 'Lavage à la main uniquement'
+item.desc.common.11,There is an inscription: 'do not microwave',Il y a une inscription : 'ne pas mettre au micro-ondes'
+item.desc.common.12,There is an inscription: 'not oven safe',Il y a une inscription : 'ne pas mettre au four'
+item.desc.common.13,There is an inscription: 'not dishwasher safe',Il y a une inscription : 'ne pas mettre au lave-vaisselle'
+item.desc.common.14,There is an inscription: 'wash at 40 degrees maximum',Il y a une inscription : 'lavage 40 degrés maximum'
+item.desc.common.15,"I found this in an attic, I don't know what it is...","J'ai trouvé ça dans un grenier, je ne sais pas ce que c'est..."
+item.desc.common.16,"I paid 1000 euros for this, it's a scam!","J'ai dépensé 1000 euros pour ça, c'est une arnaque !"
+item.desc.common.17,Money was no object!,J'ai dépensé sans compter !
+item.desc.common.18,This description tells you nothing about the lore. This isn't Dark Souls!,"On en aprend pas plus sur le lore avec cette description, on est pas dans dans Dark Souls !"
+item.desc.common.19,"Looks expensive, but is actually very cheap.","Semble onereux, mais en réalité très bon marché."
+item.desc.common.20,There is an inscription: 'do not freeze',Il y a une inscription : 'ne pas mettre au congélateur'
+item.desc.common.21,There is an inscription: 'do not refrigerate',Il y a une inscription : 'ne pas mettre au réfrigérateur'
+item.desc.common.22,My grandmother gave me this. She found it in an attic.,"Ma grand-mère m'a donné ça, elle l'a trouvé dans un grenier."
+item.desc.common.23,My grandfather used one to make pancakes.,Mon grand-père en utilisait pour faire des crêpes.
+item.desc.common.24,Used by the greatest chefs.,Utilisé par les plus grands chefs.
+item.desc.common.25,Useful in some situations.,Utile dans certaines situations.
+item.desc.common.26,"Perfectly unbreakable, look! *crush* *crush* *crush*",Parfaitement incassable regardez ! *crush* *crush* *crush*
+item.desc.common.27,Tough as nails.,D'une solidité à toute épreuve.
+item.desc.common.28,"Unbelievable, but true!","Incroyable, mais vrai !"
+item.desc.common.29,Incredibly light.,Incroyablement léger.
+item.desc.common.30,Incredibly heavy.,Incroyablement lourd.
+item.desc.common.31,There is a label with a link to an online shop.,Il y une étiquette sur laquelle on trouve un lien vers un site de vente en ligne.
+item.desc.common.32,Did you plan to put any gameplay in this game?,Avez-vous projeté de mettre du gameplay dans ce jeu ?
+item.desc.common.33,I'm gonna make you an offer you can't refuse.,Je vais vous faire une offre que vous ne pourrez refuser.
+item.desc.common.34,"You're in luck, it's the last one of its kind.","Vous avez de la chance, c'est la dernière pièce de ce type."
+item.desc.common.35,A collector's item.,Un objet de collection.
+item.desc.common.36,"She is too quick, Burrhus, to triumph: I embrace my rival, but only to smother him.","Elle se hâte trop, Burrhus, de triompher : J'embrasse mon rival, mais c'est pour l'étouffer."
+item.desc.common.37,We must cultivate our garden.,Il faut cultiver son jardin.
+item.desc.common.38,What on earth is that?,Mais qu'est-ce que c'est que ça ?
+item.desc.common.39,This is absolutely useless.,Ceci est absolument inutile.
+item.desc.common.40,I don't know why I bought this.,Je ne sais pas pourquoi j'ai acheté ça.
+item.desc.common.41,Can someone explain to me what this is for?,Est-ce que quelqu'un peut m'expliquer à quoi ça sert ?
+item.desc.common.42,I bet it's good for nothing.,Je parie que ça ne sert à rien.
+item.desc.common.43,It's just for style.,C'est juste pour le style.
+item.desc.common.44,It might come in handy one day. Maybe.,"Ça pourrait être utile un jour, peut-être."
+item.desc.common.45,There is an inscription: 'do not feed after midnight',Il y a une inscription : 'ne pas donner à manger après minuit'
+item.desc.common.46,There is an inscription: 'keep out of reach of children and bailiffs',Il y a une inscription : 'garder hors de portée des enfants et des huissiers'
+item.desc.common.47,It smells of old drawers and nostalgia.,Ça sent le fond de tiroir et la nostalgie.
+item.desc.common.48,"My cat knocked it off the table three times, so it is sturdy.","Mon chat l'a renversé de la table trois fois, donc il est solide."
+item.desc.common.49,"There is a sticky note: 'throw away, but not just yet'.","Il y a un post-it : 'à jeter, mais pas tout de suite'."
+item.desc.common.50,"2-year warranty, but the shop closed 10 years ago.","Garanti 2 ans, mais le magasin a fermé il y a 10 ans."
+item.desc.common.51,The manual is missing. And so is the rest.,"Il manque la notice. Et le reste, aussi."
+item.desc.uncommon.0,An object out of the ordinary.,C'est un objet qui sort de l'ordinaire.
+item.desc.uncommon.1,Its singularity draws the eye.,Il attire l'attention par sa singularité.
+item.desc.uncommon.2,You don't see this kind of thing often.,On ne voit pas souvent ce genre d'objet.
+item.desc.uncommon.3,There is something special about it.,Il a quelque chose de spécial.
+item.desc.uncommon.4,"Not common, but not extraordinary either.","Pas commun, mais pas extraordinaire non plus."
+item.desc.uncommon.5,"My brother-in-law swears he has seen one just like it, but he says that about everything.","Mon beau-frère jure qu'il en a vu un pareil, mais il dit ça de tout."
+item.desc.uncommon.6,It makes a little hamster noise when you shake it.,Il fait un petit bruit de hamster quand on le secoue.
+item.desc.uncommon.7,Neither good nor bad: just suspicious.,"Ni bon, ni mauvais : juste suspect."
+item.desc.rare.0,A rare and precious object.,Un objet rare et précieux.
+item.desc.rare.1,It stands out for its exceptional quality.,Il se distingue par sa qualité exceptionnelle.
+item.desc.rare.2,Few of these exist in the world.,Peu d'exemplaires existent dans le monde.
+item.desc.rare.3,Collectors are after it.,Il est recherché par les collectionneurs.
+item.desc.rare.4,Its rarity makes it valuable.,Sa rareté en fait un objet de valeur.
+item.desc.rare.5,An expert stared at it for a long time before saying 'hmm'.,Un expert l'a regardé longuement avant de dire « hmm ».
+item.desc.rare.6,It shines so much that magpies queue outside my window.,Il brille tellement que les pies font la queue devant ma fenêtre.
+item.desc.rare.7,Certified genuine by a very confident gentleman.,Certifié authentique par un monsieur très sûr de lui.
+item.desc.epic.0,An epic object worthy of legends.,Un objet épique digne des légendes.
+item.desc.epic.1,It has remarkable properties.,Il possède des caractéristiques hors du commun.
+item.desc.epic.2,Its power is known to all.,Sa puissance est reconnue par tous.
+item.desc.epic.3,It is at the heart of many stories.,Il est au centre de nombreuses histoires.
+item.desc.epic.4,One of my finest pieces...,C'est une de mes plus belle pièce...
+item.desc.epic.5,"Unbelievable, but true!","Incroyable, mais vrai !"
+item.desc.epic.6,I sent one of my best men to fetch this!,J'ai dépeché un de mes meilleurs hommes pour aller chercher ça !
+item.desc.epic.7,A true masterpiece.,Un véritable chef-d'œuvre.
+item.desc.epic.8,Even dragons ask to see it in the display case.,Les dragons eux-mêmes demandent à le voir en vitrine.
+item.desc.epic.9,It has survived three house moves and a mother-in-law.,Il a survécu à trois déménagements et une belle-mère.
+item.desc.epic.10,Polish it and a little epic elevator tune starts playing.,"Si vous l'astiquez, une petite musique d'ascenseur épique se déclenche."
+item.desc.legendary.0,"A legendary object, one of a kind.","Un objet légendaire, unique en son genre."
+item.desc.legendary.1,It is shrouded in mystery and fascination.,Il est entouré de mystère et de fascination.
+item.desc.legendary.2,Its fame knows no borders.,Sa renommée dépasse les frontières.
+item.desc.legendary.3,The greatest adventurers covet it.,Il est convoité par les plus grands aventuriers.
+item.desc.legendary.4,It belongs in a museum!,Sa place est dans un musée !
+item.desc.legendary.5,A certain professor Johanes searched for it all his life.,Un certain professeur Johanes l'a cherché toute sa vie.
+item.desc.legendary.6,Nowhere in the world will you find such an object.,Nulle part dans le monde on ne trouve de tel objet.
+item.desc.legendary.7,A priceless treasure.,Un trésor inestimable.
+item.desc.legendary.8,Bards have given up finding a rhyme for its name.,Les bardes ont renoncé à rimer avec son nom.
+item.desc.legendary.9,It was signed by God. I think. The handwriting is illegible.,"Il a été signé par Dieu, enfin je crois, l'écriture est illisible."
+item.desc.legendary.10,They say it makes you win every board game. They say.,On raconte qu'il fait automatiquement gagner aux jeux de société. On raconte.
+item.tutorial.coins.name,Very ancient coins,Pièces de monnaie très anciennes
+item.tutorial.coins.desc,From 2003 at least. A coin collector cried when he saw them; nobody knows if it was joy.,Au moins 2003. Un numismate a pleuré en les voyant ; personne ne sait si c'était de joie.
+item.tutorial.map.name,Parking lot treasure map,Carte au trésor du parking
+item.tutorial.map.desc,"The red cross marks the exact spot of a treasure. Or of a hatchback, opinions differ.","La croix rouge indique l'emplacement exact d'un trésor. Ou d'une Twingo, les avis divergent."
+item.tutorial.machete.name,Kentucky's blunt machete,Machette émoussée de Kentucky
+item.tutorial.machete.desc,"It mostly cuts butter, but with rare conviction. Kentucky had been looking for it since 1987.","Elle coupe surtout le beurre, mais avec une conviction rare. Kentucky la cherchait depuis 1987."
+item.tutorial.worm.name,"Gérard, sacred earthworm","Gérard, ver de terre sacré"
+item.tutorial.worm.desc,"Worshipped by a lost civilization. He, on the other hand, is still here, and he is hungry.","Vénéré par une civilisation disparue. Lui, en revanche, est toujours là, et il a faim."
+item.tutorial.scroll.name,Cursed scroll,Parchemin maudit
+item.tutorial.scroll.desc,Ancestral curse or terms and conditions of sale: experts are still undecided.,Malédiction ancestrale ou conditions générales de vente : les experts hésitent encore.
+monster.rat,Mine rat,Rat des mines
+monster.bat,Bat,Chauve-souris
+monster.goblin,Pilfering goblin,Gobelin chapardeur
+monster.spider,Giant spider,Araignée géante
+monster.slime,Sticky slime,Slime visqueux
+monster.skeleton,Skeleton,Squelette
+monster.mummy,Mummy,Momie
+monster.ghost,Wraith,Spectre
+monster.troll,Cave troll,Troll des cavernes
+monster.golem,Stone golem,Golem de pierre
+monster.guardian,"{0}, guardian of the chest","{0}, gardien du coffre"
+character.1.name,Kentucky Johanes,Kentucky Johanes
+character.2.name,Brok the quartermaster,Brok le quartier-maître
+character.3.name,Vax the corporal,Vax le caporal
+character.4.name,Gnik the goblin,Gnik le gobelin
+character.5.name,Maëlle the squire,Maëlle l'écuyère
+character.6.name,Durgan the dwarf porter,Durgan le nain porteur
+character.7.name,Samir the desert explorer,Samir l'explorateur des sables
+character.8.name,Grokk the orc,Grokk l'orque
+character.9.name,Velvet-Paws the feline,Pattes-de-Velours la féline
+character.10.name,Brann Copperbeard,Brann Cuivrebarbe
+character.11.name,Dame Aurore the knight,Dame Aurore la chevalière
+character.12.name,Cog the clockwork knight,Rouage le chevalier mécanique
+character.13.name,Tariq the turquoise guardian,Tariq le gardien turquoise
+character.14.name,Brunhilde the Northerner,Brunhilde la Nordique
+character.15.name,Sylvaëlle the crimson elf,Sylvaëlle l'elfe écarlate
+character.16.name,Elwyn the silver elf,Elwyn l'elfe d'argent
+character.17.name,Rakham the old paladin,Rakham le vieux paladin
+character.18.name,Aurélio the golden warrior,Aurélio le guerrier d'or
+character.19.name,Baron Midnight the purple knight,Baron Minuit le chevalier pourpre
+character.20.name,Malphas the Horned,Malphas le Cornu
+expedition.name,{1} {0},{0} {1}
+expedition.noun.expedition.f,expedition,Expédition
+expedition.noun.adventure.f,adventure,Aventure
+expedition.noun.raid,raid,Baroud
+expedition.noun.wandering.f,wandering,Errance
+expedition.noun.episode,episode,Épisode
+expedition.noun.ordeal.f,ordeal,Épreuve
+expedition.noun.escapade.f,escapade,Péripétie
+expedition.noun.folly.f,folly,Imprudence
+expedition.noun.conquest.f,conquest,Conquête
+expedition.noun.encounter.f,encounter,Rencontre
+expedition.noun.mishap.f,mishap,Mésaventure
+expedition.noun.venture.f,venture,Équipée
+expedition.noun.destiny,destiny,Destin
+expedition.noun.undertaking.f,undertaking,Entreprise
+expedition.noun.odyssey.f,odyssey,Odyssée
+expedition.noun.event,event,Événement
+expedition.adj.painful,painful,douloureux
+expedition.adj.painful.f,painful,douloureuse
+expedition.adj.incredible,incredible,incroyable
+expedition.adj.fruitful,fruitful,fructueux
+expedition.adj.fruitful.f,fruitful,fructueuse
+expedition.adj.enriching,enriching,enrichissant
+expedition.adj.enriching.f,enriching,enrichissante
+expedition.adj.rewarding,rewarding,rémunérateur
+expedition.adj.rewarding.f,rewarding,rémunératrice
+expedition.adj.lucrative,lucrative,lucratif
+expedition.adj.lucrative.f,lucrative,lucrative
+expedition.adj.profitable,profitable,rentable
+expedition.adj.salutary,salutary,salutaire
+expedition.adj.fertile,fertile,fertile
+expedition.adj.productive,productive,productif
+expedition.adj.productive.f,productive,productive
+expedition.adj.interesting,interesting,intéressant
+expedition.adj.interesting.f,interesting,intéressante
+expedition.adj.juicy,juicy,juteux
+expedition.adj.juicy.f,juicy,juteuse
+expedition.adj.abundant,abundant,fécond
+expedition.adj.abundant.f,abundant,féconde
+expedition.adj.inexhaustible,inexhaustible,intarissable
+expedition.adj.generous,generous,généreux
+expedition.adj.generous.f,generous,généreuse

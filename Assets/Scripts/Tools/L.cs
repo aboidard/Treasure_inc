@@ -68,21 +68,86 @@ public static class L
         return keysBySource.TryGetValue(french.Trim(), out string key) ? T(key, french) : french;
     }
 
+    /// <summary>
+    /// The name of an item made by the engine: a noun and an adjective agreeing with it ("babiole terne"), both keys
+    /// of strings.csv ("noun.*", "adj.*", the feminine in "adj.*.f"), put in the order of the language (key
+    /// "item.name"). Any other name (tutorial, forge) is looked up whole; unknown, it is shown as it is.
+    /// </summary>
+    public static string ItemName(string french)
+    {
+        if (string.IsNullOrEmpty(french) || Language == SOURCE_LOCALE) return french;
+        if (keysBySource == null) keysBySource = ReadSources();
+        string name = french.Trim();
+        if (keysBySource.ContainsKey(name)) return FromSource(name);
+        // the longest noun first: "hache de guerre" before "hache"
+        foreach (KeyValuePair<string, string> noun in nounsBySource)
+        {
+            if (!name.StartsWith(noun.Key + " ")) continue;
+            if (adjectivesBySource.TryGetValue(name.Substring(noun.Key.Length + 1), out string adjective))
+                return F("item.name", T(noun.Value), T(adjective));
+        }
+        return french;
+    }
+
+    /// <summary>The name of a monster sent by the engine: "Squelette", or "Squelette, gardien du coffre".</summary>
+    public static string MonsterName(string french)
+    {
+        if (string.IsNullOrEmpty(french) || Language == SOURCE_LOCALE) return french;
+        string guardian = T("monster.guardian");
+        string suffix = Table(SOURCE_LOCALE).GetEntry("monster.guardian")?.Value.Replace("{0}", "") ?? "\u0000";
+        return french.EndsWith(suffix)
+            ? string.Format(guardian, FromSource(french.Substring(0, french.Length - suffix.Length)))
+            : FromSource(french);
+    }
+
+    /// <summary>The keys of strings.csv that start with this prefix, e.g. "expedition.noun.".</summary>
+    public static List<string> Keys(string prefix)
+    {
+        var keys = new List<string>();
+        foreach (SharedTableData.SharedTableEntry entry in Table(SOURCE_LOCALE).SharedData.Entries)
+        {
+            if (entry.Key.StartsWith(prefix)) keys.Add(entry.Key);
+        }
+        return keys;
+    }
+
+    /// <summary>The text with its first letter in capital.</summary>
+    public static string Capitalized(string text) =>
+        string.IsNullOrEmpty(text) ? text : char.ToUpper(text[0], Culture) + text.Substring(1);
+
     private static StringTableEntry Entry(string key)
     {
         // waits for the tables when they are not loaded yet (they are local to the application)
         return LocalizationSettings.StringDatabase.GetTableEntry(TABLE, key).Entry;
     }
 
+    private static StringTable Table(string language)
+    {
+        Locale locale = LocalizationSettings.AvailableLocales.GetLocale(language);
+        return LocalizationSettings.StringDatabase.GetTable(TABLE, locale);
+    }
+
+    // the nouns and adjectives of the names of items, by their French text; the longest nouns first
+    private static List<KeyValuePair<string, string>> nounsBySource;
+    private static Dictionary<string, string> adjectivesBySource;
+
     private static Dictionary<string, string> ReadSources()
     {
         var keys = new Dictionary<string, string>();
-        Locale source = LocalizationSettings.AvailableLocales.GetLocale(SOURCE_LOCALE);
-        StringTable table = LocalizationSettings.StringDatabase.GetTable(TABLE, source);
+        var nouns = new List<KeyValuePair<string, string>>();
+        adjectivesBySource = new Dictionary<string, string>();
+        StringTable table = Table(SOURCE_LOCALE);
         foreach (StringTableEntry entry in table.Values)
         {
-            keys[entry.Value.Trim()] = table.SharedData.GetKey(entry.KeyId);
+            string key = table.SharedData.GetKey(entry.KeyId);
+            string text = entry.Value.Trim();
+            // the words of the generated names are not whole texts: "rare" is also a rarity
+            if (key.StartsWith("noun.")) nouns.Add(new KeyValuePair<string, string>(text, key));
+            else if (key.StartsWith("adj.")) adjectivesBySource[text] = key;
+            else if (!key.StartsWith("expedition.noun.") && !key.StartsWith("expedition.adj.")) keys[text] = key;
         }
+        nouns.Sort((a, b) => b.Key.Length.CompareTo(a.Key.Length));
+        nounsBySource = nouns;
         return keys;
     }
 }

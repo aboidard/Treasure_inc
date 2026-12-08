@@ -178,7 +178,7 @@ public class ExpeditionManager : MonoBehaviour
 
             Expedition lost = new Expedition();
             lost.expeditionId = character.expeditionId;
-            lost.expeditionName = L.F("expedition.of", character.name);
+            lost.expeditionName = L.F("expedition.of", L.FromSource(character.name));
             lost.character = character;
             lost.over = true;
             lost.readyAt = character.expeditionReadyAt;
@@ -209,7 +209,7 @@ public class ExpeditionManager : MonoBehaviour
         }
         if (status == 409)
         {
-            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.name));
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", L.FromSource(character.name)));
             CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
             yield break;
         }
@@ -262,7 +262,7 @@ public class ExpeditionManager : MonoBehaviour
         }
         if (status == 409)
         {
-            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.name));
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", L.FromSource(character.name)));
             CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
             yield break;
         }
@@ -306,7 +306,7 @@ public class ExpeditionManager : MonoBehaviour
         if (status == 409)
         {
             // already sent: its chest is found again
-            MessagePanel.instance.DisplayMessage(L.T("expedition.error.sent.title"), L.F("expedition.error.sent", character.name));
+            MessagePanel.instance.DisplayMessage(L.T("expedition.error.sent.title"), L.F("expedition.error.sent", L.FromSource(character.name)));
             CharacterManager.Instance.Refresh(ok =>
             {
                 if (!ok) return;
@@ -325,7 +325,7 @@ public class ExpeditionManager : MonoBehaviour
         SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
         Location location = LocationsDatabase.instance.allLocations.FirstOrDefault(l =>
             string.Equals(l.name, sent.location, StringComparison.OrdinalIgnoreCase)) ?? fallback;
-        Expedition expedition = Launch(sent, location, sent.floors, L.F("expedition.of", character.name), character);
+        Expedition expedition = Launch(sent, location, sent.floors, L.F("expedition.of", L.FromSource(character.name)), character);
         expedition.tutorial = true;
         onSuccess?.Invoke();
     }

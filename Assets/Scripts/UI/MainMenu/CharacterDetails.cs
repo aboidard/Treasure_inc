@@ -88,7 +88,7 @@ public class CharacterDetails : MonoBehaviour
 
     private void Fill(GameCharacter character)
     {
-        title.text = character.name;
+        title.text = L.FromSource(character.name);
         body.text = Describe(character);
 
         foreach (SkillBox box in skillBoxes)
