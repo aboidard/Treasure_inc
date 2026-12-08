@@ -371,3 +371,4 @@ scene.web_chest,Visit www.treasure-inc.fr/chest to see your inventory!,Rendez vo
 scene.common,Common,Commun
 scene.rare,Rare,Rare
 scene.legendary,Legendary,Légendaire
+scene.user_id,Player ID:,Id utilisateur :
