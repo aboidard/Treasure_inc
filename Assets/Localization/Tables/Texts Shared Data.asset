@@ -375,6 +375,1134 @@ MonoBehaviour:
     m_Key: item.desc.common.39
     m_Metadata:
       m_Items: []
+  - m_Id: 21646635290624
+    m_Key: common.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845056
+    m_Key: error.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845057
+    m_Key: count.coin.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845058
+    m_Key: count.coin.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845059
+    m_Key: count.item.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845060
+    m_Key: count.item.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845061
+    m_Key: count.item_rarity.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845062
+    m_Key: count.item_rarity.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845063
+    m_Key: count.gem.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845064
+    m_Key: count.gem.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845065
+    m_Key: count.floor.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845066
+    m_Key: count.floor.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845067
+    m_Key: count.character.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845068
+    m_Key: count.character.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845069
+    m_Key: format.datetime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845070
+    m_Key: format.daytime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845071
+    m_Key: duration.dh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845072
+    m_Key: duration.hm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845073
+    m_Key: duration.m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845074
+    m_Key: duration.s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845075
+    m_Key: character.unnamed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845076
+    m_Key: character.lv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845077
+    m_Key: character.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845078
+    m_Key: character.rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845079
+    m_Key: maintenance.end
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845080
+    m_Key: rarity.common.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845081
+    m_Key: rarity.common.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845082
+    m_Key: rarity.uncommon.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845083
+    m_Key: rarity.uncommon.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845084
+    m_Key: rarity.rare.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845085
+    m_Key: rarity.rare.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845086
+    m_Key: rarity.epic.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845087
+    m_Key: rarity.epic.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845088
+    m_Key: rarity.legendary.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845089
+    m_Key: rarity.legendary.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845090
+    m_Key: character.away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845091
+    m_Key: character.away_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845092
+    m_Key: character.level_max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845093
+    m_Key: character.level_xp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845094
+    m_Key: combat.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845095
+    m_Key: combat.interval
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845096
+    m_Key: combat.crit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845097
+    m_Key: combat.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845098
+    m_Key: tier.skill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845099
+    m_Key: tier.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845100
+    m_Key: gift.expires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845101
+    m_Key: gift.expired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845102
+    m_Key: quest.expeditions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845103
+    m_Key: quest.floors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845104
+    m_Key: quest.clears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845105
+    m_Key: quest.monsters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845106
+    m_Key: quest.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845107
+    m_Key: quest.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845108
+    m_Key: quest.recruits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845109
+    m_Key: quest.sales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845110
+    m_Key: quest.digs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845111
+    m_Key: quest.quests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845112
+    m_Key: quest.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845113
+    m_Key: maintenance.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845114
+    m_Key: equip.error.busy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845115
+    m_Key: error.item_gone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845116
+    m_Key: equip.error.slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845117
+    m_Key: equip.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845118
+    m_Key: recruit.error.tutorial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845119
+    m_Key: recruit.error.gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845120
+    m_Key: recruit.error.gems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845121
+    m_Key: recruit.error.portal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845122
+    m_Key: recruit.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845123
+    m_Key: expedition.of
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845124
+    m_Key: error.no_money.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845125
+    m_Key: expedition.error.money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845126
+    m_Key: expedition.error.away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845127
+    m_Key: expedition.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845128
+    m_Key: events.error.done.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845129
+    m_Key: events.error.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845130
+    m_Key: events.error.closed.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845131
+    m_Key: events.error.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845132
+    m_Key: events.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845133
+    m_Key: expedition.error.sent.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845134
+    m_Key: expedition.error.sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845135
+    m_Key: error.no_gold.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845136
+    m_Key: forge.poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845137
+    m_Key: forge.more_gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845138
+    m_Key: forge.poor_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845139
+    m_Key: forge.error.equipable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039360
+    m_Key: forge.error.not_forgeable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039361
+    m_Key: forge.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039362
+    m_Key: gift.error.gone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039363
+    m_Key: gift.error.claimed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039364
+    m_Key: gift.error.expired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039365
+    m_Key: gift.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039366
+    m_Key: quest.error.gone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039367
+    m_Key: quest.error.claimed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039368
+    m_Key: quest.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039369
+    m_Key: tuto.01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039370
+    m_Key: tuto.02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039371
+    m_Key: tuto.03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039372
+    m_Key: tuto.04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039373
+    m_Key: tuto.05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039374
+    m_Key: tuto.06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039375
+    m_Key: tuto.07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039376
+    m_Key: tuto.08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039377
+    m_Key: tuto.09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039378
+    m_Key: tuto.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039379
+    m_Key: tuto.11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039380
+    m_Key: tuto.12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039381
+    m_Key: tuto.13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039382
+    m_Key: tuto.14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039383
+    m_Key: tuto.15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039384
+    m_Key: tuto.16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039385
+    m_Key: tuto.17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039386
+    m_Key: tuto.18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039387
+    m_Key: tuto.19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039388
+    m_Key: tuto.20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039389
+    m_Key: tuto.21
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039390
+    m_Key: tuto.22
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039391
+    m_Key: tuto.23
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039392
+    m_Key: tuto.24
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039393
+    m_Key: tuto.25
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039394
+    m_Key: tuto.26
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039395
+    m_Key: tuto.27
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039396
+    m_Key: tuto.28
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039397
+    m_Key: tuto.29
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039398
+    m_Key: tuto.30
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039399
+    m_Key: tuto.31
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039400
+    m_Key: tuto.32
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039401
+    m_Key: tuto.33
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039402
+    m_Key: tuto.34
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039403
+    m_Key: tuto.35
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039404
+    m_Key: tuto.36
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039405
+    m_Key: tuto.37
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039406
+    m_Key: tuto.38
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039407
+    m_Key: tuto.39
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039408
+    m_Key: tuto.40
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039409
+    m_Key: tuto.41
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039410
+    m_Key: tuto.42
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039411
+    m_Key: tuto.43
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039412
+    m_Key: tuto.44
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039413
+    m_Key: tuto.45
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039414
+    m_Key: tuto.46
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039415
+    m_Key: tuto.47
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039416
+    m_Key: tuto.48
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039417
+    m_Key: tuto.49
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039418
+    m_Key: tuto.50
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039419
+    m_Key: tuto.51
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039420
+    m_Key: tuto.52
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039421
+    m_Key: tuto.53
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039422
+    m_Key: tuto.location
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039423
+    m_Key: chooser.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039424
+    m_Key: filter.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039425
+    m_Key: events.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039426
+    m_Key: events.error.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039427
+    m_Key: events.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039428
+    m_Key: events.tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039429
+    m_Key: events.go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039430
+    m_Key: events.rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039431
+    m_Key: events.done_today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039432
+    m_Key: events.left_today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039433
+    m_Key: events.no_limit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039434
+    m_Key: events.until
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039435
+    m_Key: expedition.error.too_many.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039436
+    m_Key: expedition.error.too_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039437
+    m_Key: expedition.story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039438
+    m_Key: dig.error.money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039439
+    m_Key: error.nobody.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039440
+    m_Key: error.nobody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039441
+    m_Key: dig.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039442
+    m_Key: run.barricade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039443
+    m_Key: run.healed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039444
+    m_Key: run.floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039445
+    m_Key: run.untouchable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039446
+    m_Key: run.dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039447
+    m_Key: autoselect.equipable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039448
+    m_Key: equip.instead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039449
+    m_Key: equip.empty_slot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039450
+    m_Key: equip.no_change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039451
+    m_Key: equip.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039452
+    m_Key: loot.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039453
+    m_Key: loot.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039454
+    m_Key: loot.error.not_back.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039455
+    m_Key: loot.error.not_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039456
+    m_Key: loot.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039457
+    m_Key: loot.your_character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039458
+    m_Key: loot.fallen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039459
+    m_Key: loot.fallen_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039460
+    m_Key: character.level_top
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039461
+    m_Key: common.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039462
+    m_Key: details.combat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039463
+    m_Key: details.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039464
+    m_Key: details.skills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039465
+    m_Key: details.no_skill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039466
+    m_Key: forge.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039467
+    m_Key: forge.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039468
+    m_Key: forge.gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039469
+    m_Key: forge.loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039470
+    m_Key: forge.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039471
+    m_Key: forge.cost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039472
+    m_Key: forge.unknown_price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039473
+    m_Key: forge.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039474
+    m_Key: common.cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039475
+    m_Key: forge.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039476
+    m_Key: forge.confirm_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039477
+    m_Key: forge.heating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039478
+    m_Key: forge.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039479
+    m_Key: gift.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039480
+    m_Key: gift.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039481
+    m_Key: gift.waiting.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039482
+    m_Key: gift.waiting.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039483
+    m_Key: gift.waiting.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039484
+    m_Key: gift.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039485
+    m_Key: gift.claimed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039486
+    m_Key: login.error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039487
+    m_Key: maintenance.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039488
+    m_Key: update.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039489
+    m_Key: update.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039490
+    m_Key: update.yours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039491
+    m_Key: update.min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039492
+    m_Key: infos.id
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039493
+    m_Key: infos.version
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039494
+    m_Key: infos.server
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039495
+    m_Key: infos.maintenance_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039496
+    m_Key: infos.maintenance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039497
+    m_Key: infos.update
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039498
+    m_Key: quest.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039499
+    m_Key: quest.daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039500
+    m_Key: quest.weekly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039501
+    m_Key: quest.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039502
+    m_Key: quest.bonus.claimed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039503
+    m_Key: quest.bonus.completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039504
+    m_Key: quest.bonus.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039505
+    m_Key: quest.bonus.one_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039506
+    m_Key: quest.bonus.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039507
+    m_Key: quest.bonus.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039508
+    m_Key: quest.bonus.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039509
+    m_Key: quest.next_in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039510
+    m_Key: quest.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039511
+    m_Key: quest.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039512
+    m_Key: quest.reward_claimed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039513
+    m_Key: quest.reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039514
+    m_Key: quest.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039515
+    m_Key: currency.gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039516
+    m_Key: recruit.unreachable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039517
+    m_Key: recruit.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039518
+    m_Key: recruit.summon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039519
+    m_Key: recruit.portal_index
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039520
+    m_Key: recruit.collection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039521
+    m_Key: recruit.tutorial_poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039522
+    m_Key: recruit.poor_gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039523
+    m_Key: recruit.poor_gold_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039524
+    m_Key: error.no_gems.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039525
+    m_Key: recruit.poor_gems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039526
+    m_Key: recruit.poor_gems_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039527
+    m_Key: expedition.free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039528
+    m_Key: error.characters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039529
+    m_Key: settings.sound_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039530
+    m_Key: settings.sound_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039531
+    m_Key: team.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039532
+    m_Key: team.busy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039533
+    m_Key: summon.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039534
+    m_Key: summon.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039535
+    m_Key: summon.duplicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039536
+    m_Key: summon.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039537
+    m_Key: summon.tier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039538
+    m_Key: summon.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039539
+    m_Key: summon.tier_badge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039540
+    m_Key: filter.available
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039541
+    m_Key: filter.sort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039542
+    m_Key: sort.number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039543
+    m_Key: sort.rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039544
+    m_Key: sort.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039545
+    m_Key: sort.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039546
+    m_Key: sort.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039547
+    m_Key: difficulty.easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039548
+    m_Key: difficulty.medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039549
+    m_Key: difficulty.hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039550
+    m_Key: scene.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039551
+    m_Key: scene.connecting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039552
+    m_Key: scene.go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039553
+    m_Key: scene.web_chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039554
+    m_Key: scene.common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039555
+    m_Key: scene.rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039556
+    m_Key: scene.legendary
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
