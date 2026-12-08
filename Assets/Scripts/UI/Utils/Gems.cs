@@ -26,6 +26,6 @@ public static class Gems
     /// <summary>"1 000 gemmes", "1 gemme".</summary>
     public static string Amount(int gems)
     {
-        return UIBuilder.Number(gems) + (gems > 1 ? " gemmes" : " gemme");
+        return L.N("count.gem", gems);
     }
 }

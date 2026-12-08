@@ -53,7 +53,7 @@ public class AutoSelectPanel : MonoBehaviour
         rect.anchoredPosition = last.anchoredPosition + (last.anchoredPosition - previous.anchoredPosition);
         toggle.isOn = false;
         Text label = toggle.GetComponentInChildren<Text>();
-        if (label != null) label.text = "équipables";
+        if (label != null) label.text = L.T("autoselect.equipable");
         return toggle;
     }
 

@@ -29,9 +29,13 @@ public class Item : ScriptableObject
         return result;
     }
 
+    // name and description stay as the server sends them (the game compares them): only what is shown is translated
+    public string DisplayName => L.FromSource(name);
+    public string DisplayDescription => L.FromSource(description);
+
     public string GetColoredName()
     {
-        return "<color=" + getRarityColorString(this.rarity) + ">" + this.name + "</color>";
+        return "<color=" + getRarityColorString(this.rarity) + ">" + DisplayName + "</color>";
     }
 
     /*public static List<Item> GenerateRandomItems(int nb)

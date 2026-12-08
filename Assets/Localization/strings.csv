@@ -1,0 +1,373 @@
+key,en,fr
+menu.team,Team,Équipe
+menu.recruit,Recruit,Recrutement
+menu.forge,Forge,Forge
+inventory.title,Inventory,Inventaire
+inventory.sell,Sell,Vendre
+inventory.choose,{0}: choose,{0} : choisir
+inventory.none,{0}: no item,{0} : aucun objet
+inventory.remove1,Remove,Retirer
+inventory.remove2,item,l'objet
+inventory.sold.title,Sold!,Vendu !
+inventory.sold.body,{0} items sold for {1},{0} objets ont été vendu pour {1}
+item.price,Price: {0},Prix : {0}
+slot.1,Head,Tête
+slot.2,Armor,Armure
+slot.3,Weapon,Arme
+slot.4,Shield,Bouclier
+slot.5,Boots,Bottes
+slot.6,Gloves,Gants
+slot.7,Ring,Anneau
+slot.8,Amulet,Amulette
+slot.9,Talisman,Talisman
+slot.unknown,Slot {0},Emplacement {0}
+stat.for,Strength,Force
+stat.con,Constitution,Constitution
+stat.agi,Agility,Agilité
+stat.luk,Luck,Chance
+skill.breakable.name,Fragile,Fragile
+skill.breakable.effect,this item can break,cet objet peut casser
+skill.luck_charm.name,Lucky charm,Porte-bonheur
+skill.luck_charm.effect,25% chance to bring back one more item at the end of the expedition,25% de chance de rapporter un objet de plus à la fin de l'expédition
+skill.finish_him.name,Finish him,Finish him
+skill.finish_him.effect,"when the enemy is below 10% HP, critical hit for 2x damage","si l'ennemi a moins de 10% de ses PV, attaque critique à 2x dégâts"
+skill.engagement.name,Engagement,Engagement
+skill.engagement.effect,"at the start of a fight, defense +50% for 5 s","au début du combat, défense +50% pendant 5 s"
+skill.second_wind.name,Second wind,Second souffle
+skill.second_wind.effect,"below 30% HP, recovers 25% HP (once per fight)","sous 30% de PV, récupère 25% des PV (1 fois par combat)"
+skill.berserk.name,Rage,Rage
+skill.berserk.effect,"below 50% HP, attacks 50% faster for 6 s (once per fight)","sous 50% de PV, attaque 50% plus vite pendant 6 s (1 fois par combat)"
+skill.riposte.name,Riposte,Riposte
+skill.riposte.effect,25% chance to strike back at once on every hit taken,25% de chance de rendre aussitôt chaque coup reçu
+skill.shield_bash.name,Shield bash,Coup de bouclier
+skill.shield_bash.effect,"stuns the enemy for 1.5 s, every 8 s","étourdit l'ennemi 1,5 s, toutes les 8 s"
+skill.double_strike.name,Double strike,Double frappe
+skill.double_strike.effect,one attack in four hits twice,une attaque sur quatre frappe deux fois
+skill.ambush.name,Ambush,Embuscade
+skill.ambush.effect,opens the fight with an attack at 150% damage,ouvre le combat par une attaque à 150% de dégâts
+skill.poison.name,Poisoned blade,Lame empoisonnée
+skill.poison.effect,"poisons the enemy for 5 s (30% of attack per second), every 10 s","empoisonne l'ennemi 5 s (30% de l'attaque par seconde), toutes les 10 s"
+skill.last_stand.name,Last stand,Dernier rempart
+skill.last_stand.effect,"survives the first fatal blow of the expedition, then untouchable for 2 s","survit au premier coup fatal de l'expédition, puis intouchable 2 s"
+skill.war_cry.name,War cry,Cri de guerre
+skill.war_cry.effect,"at the start of a fight, enemy attack -25% for 6 s","au début du combat, attaque de l'ennemi -25% pendant 6 s"
+skill.drain.name,Life drain,Drain de vie
+skill.drain.effect,"when wounded, an attack restores the damage dealt as HP, every 6 s","blessé, une attaque rend en PV les dégâts infligés, toutes les 6 s"
+skill.tough.name,Tough,Robuste
+skill.tough.effect,HP +20%,PV +20%
+skill.sharp.name,Sharp,Affûté
+skill.sharp.effect,attack +15%,attaque +15%
+skill.swift.name,Swift,Vif
+skill.swift.effect,attack speed +20%,vitesse d'attaque +20%
+skill.thick_skin.name,Thick skin,Cuir épais
+skill.thick_skin.effect,defense +25%,défense +25%
+skill.keen_eye.name,Keen eye,Œil de lynx
+skill.keen_eye.effect,critical chance +15%,chance de critique +15%
+skill.demolisher.name,Demolisher,Démolisseur
+skill.demolisher.effect,breaks barricades 2x faster,détruit les barricades 2x plus vite
+skill.regeneration.name,Regeneration,Régénération
+skill.regeneration.effect,recovers 10% HP at the end of each floor,récupère 10% des PV à la fin de chaque étage
+skill.thorns.name,Thorns,Épines
+skill.thorns.effect,returns 20% of the damage taken,renvoie 20% des dégâts reçus
+skill.looter.name,Looter,Pillard
+skill.looter.effect,every defeated monster has a 20% chance to drop one more item,chaque monstre vaincu a 20% de chance de rapporter un objet de plus
+skill.dodge.name,Dodge,Esquive
+skill.dodge.effect,15% chance to dodge an attack,15% de chance d'esquiver une attaque
+scene.press_start,tap to start,appuyer pour commencer
+scene.sell_all,Sell all,Tout vendre
+scene.auto_select,Auto select,Selection automatique
+scene.send,Send!,Envoyer !
+scene.team,team,equipe
+item.tutorial.coins.name,Very ancient coins,Pièces de monnaie très anciennes
+item.tutorial.coins.desc,From 2003 at least. A coin collector cried when he saw them; nobody knows if it was joy.,Au moins 2003. Un numismate a pleuré en les voyant ; personne ne sait si c'était de joie.
+item.tutorial.map.name,Parking lot treasure map,Carte au trésor du parking
+item.tutorial.map.desc,"The red cross marks the exact spot of a treasure. Or of a hatchback, opinions differ.","La croix rouge indique l'emplacement exact d'un trésor. Ou d'une Twingo, les avis divergent."
+item.tutorial.machete.name,Kentucky's blunt machete,Machette émoussée de Kentucky
+item.tutorial.machete.desc,"It mostly cuts butter, but with rare conviction. Kentucky had been looking for it since 1987.","Elle coupe surtout le beurre, mais avec une conviction rare. Kentucky la cherchait depuis 1987."
+item.desc.uncommon.0,An object out of the ordinary.,C'est un objet qui sort de l'ordinaire.
+item.desc.rare.0,A rare and precious object.,Un objet rare et précieux.
+item.desc.legendary.4,It belongs in a museum!,Sa place est dans un musée !
+item.desc.common.6,1.21 gigawatts!,"2,21 gigawatts !"
+item.desc.common.39,This is absolutely useless.,Ceci est absolument inutile.
+common.loading,Loading...,Chargement...
+error.title,Error!,Erreur !
+count.coin.one,{0} coin,{0} pièce
+count.coin.other,{0} coins,{0} pièces
+count.item.one,{0} item,{0} objet
+count.item.other,{0} items,{0} objets
+count.item_rarity.one,{0} {1} item,{0} objet {1}
+count.item_rarity.other,{0} {1} items,{0} objets {1}
+count.gem.one,{0} gem,{0} gemme
+count.gem.other,{0} gems,{0} gemmes
+count.floor.one,{0} floor,{0} étage
+count.floor.other,{0} floors,{0} étages
+count.character.one,{0} character,{0} personnage
+count.character.other,{0} characters,{0} personnages
+format.datetime,MM/dd/yyyy 'at' h:mm tt,dd/MM/yyyy 'à' HH:mm
+format.daytime,MM/dd h:mm tt,dd/MM HH:mm
+duration.dh,{0} d {1} h,{0} j {1} h
+duration.hm,{0} h {1} min,{0} h {1} min
+duration.m,{0} min,{0} min
+duration.s,{0} s,{0} s
+character.unnamed,Character {0},Personnage {0}
+character.lv,Lv {0},Nv {0}
+character.level,Level {0},Niveau {0}
+character.rank,Rank {0},Rang {0}
+maintenance.end,Expected end: {0},Fin prévue le {0}
+rarity.common.one,common,commun
+rarity.common.other,common,communs
+rarity.uncommon.one,uncommon,peu commun
+rarity.uncommon.other,uncommon,peu communs
+rarity.rare.one,rare,rare
+rarity.rare.other,rare,rares
+rarity.epic.one,epic,épique
+rarity.epic.other,epic,épiques
+rarity.legendary.one,legendary,légendaire
+rarity.legendary.other,legendary,légendaires
+character.away,On an expedition,En expédition
+character.away_back,On an expedition (back in {0}),En expédition (retour dans {0})
+character.level_max,Level {0} (max),Niveau {0} (max)
+character.level_xp,Level {0}   {1} / {2} XP,Niveau {0}   {1} / {2} XP
+combat.stats,HP {0}   Attack {1}   Defense {2},PV {0}   Attaque {1}   Défense {2}
+combat.interval,1 attack / {0} s,1 attaque / {0} s
+combat.crit,Critical {0}%,Critique {0}%
+combat.dodge,Dodge {0}%,Esquive {0}%
+tier.skill,New skill: {0},Nouvelle compétence : {0}
+tier.stats,+{0}% to all stats,+{0} % sur toutes les stats
+gift.expires,Expires in {0},Expire dans {0}
+gift.expired,Expired,Expiré
+quest.expeditions,Complete {0} expeditions,Réalisez {0} expéditions
+quest.floors,Clear {0} floors,Terminez {0} étages
+quest.clears,Take {0} expeditions to the last floor,Menez {0} expéditions jusqu'au dernier étage
+quest.monsters,Fight {0} monsters,Combattez {0} monstres
+quest.items,Pick up {0} items,Ramassez {0} objets
+quest.equipment,Find {0} pieces of equipment,Trouvez {0} équipements
+quest.recruits,Summon {0} characters,Invoquez {0} personnages
+quest.sales,Sell {0} items,Vendez {0} objets
+quest.digs,Dig {0} squares,Creusez {0} cases
+quest.quests,Complete {0} daily quests,Accomplissez {0} quêtes quotidiennes
+quest.unknown,Mystery quest ({0}): {1},Quête mystère ({0}) : {1}
+maintenance.default,The game is under maintenance.,Le jeu est en maintenance.
+equip.error.busy,This character is on an expedition: their equipment cannot be changed before they return.,Ce personnage est en expédition : son équipement ne peut pas être changé avant son retour.
+error.item_gone,This item is no longer in your inventory.,Cet objet n'est plus dans votre inventaire.
+equip.error.slot,This item does not fit this slot.,Cet objet ne va pas à cet emplacement.
+equip.error.failed,"Could not change the equipment, please try again later!","Impossible de changer l'équipement, veuillez réessayer ultérieurement !"
+recruit.error.tutorial,The summon offered by Marius has already been made.,L'invocation offerte par Marius a déjà été faite.
+recruit.error.gold,You do not have enough gold for this summon.,Vous n'avez pas assez d'or pour cette invocation.
+recruit.error.gems,You do not have enough gems for this summon.,Vous n'avez pas assez de gemmes pour cette invocation.
+recruit.error.portal,This portal no longer exists.,Ce portail n'existe plus.
+recruit.error.failed,"The portal does not answer, please try again later!","Le portail ne répond pas, veuillez réessayer ultérieurement !"
+expedition.of,{0}'s expedition,Expédition de {0}
+error.no_money.title,Not enough money!,Pas assez d'argent !
+expedition.error.money,You do not have enough money to send this expedition.,Vous n'avez pas assez d'argent pour envoyer cette expédition.
+expedition.error.away,{0} is already on an expedition: open their chest to see them again.,{0} est déjà en expédition : ouvrez son coffre pour le revoir.
+expedition.error.failed,"Could not send the expedition, please try again later!","Impossible d'envoyer l'expédition, veuillez réessayer ultérieurement !"
+events.error.done.title,Already done!,Déjà fait !
+events.error.done,"You already took part in ""{0}"" today: come back tomorrow!","Vous avez déjà participé à ""{0}"" aujourd'hui : revenez demain !"
+events.error.closed.title,Event over,Évènement terminé
+events.error.closed,"""{0}"" is no longer open.","""{0}"" n'est plus ouvert."
+events.error.failed,"Could not join the event, please try again later!","Impossible de partir à l'évènement, veuillez réessayer ultérieurement !"
+expedition.error.sent.title,Already gone,Déjà partie
+expedition.error.sent,{0}'s expedition is already on its way.,L'expédition de {0} est déjà en route.
+error.no_gold.title,Not enough gold,Pas assez d'or
+forge.poor,"The forge asks {0} for this item, you only have {1}.","La forge demande {0} pour cet objet, vous n'en avez que {1}."
+forge.more_gold,more gold,plus d'or
+forge.poor_hint,Go on expeditions and sell your loot to fill your coffers!,Partez en expédition et vendez votre butin pour remplir vos coffres !
+forge.error.equipable,This item is already equipment.,Cet objet est déjà un équipement.
+forge.error.not_forgeable,"The forge can do nothing with this item: only rings, amulets, gems, weapons and armor pieces can be forged.","La forge ne sait rien faire de cet objet : seuls les anneaux, amulettes, gemmes, armes et pièces d'armure se forgent."
+forge.error.failed,"The forge does not answer, please try again later!","La forge ne répond pas, veuillez réessayer ultérieurement !"
+gift.error.gone,This gift is no longer in your box.,Ce cadeau n'est plus dans votre boîte.
+gift.error.claimed,This gift has already been claimed.,Ce cadeau a déjà été récupéré.
+gift.error.expired,Too late: this gift has expired!,Trop tard : ce cadeau a expiré !
+gift.error.failed,"Could not claim the gift, please try again later!","Impossible de récupérer le cadeau, veuillez réessayer ultérieurement !"
+quest.error.gone,This quest is no longer available: new quests have replaced it.,Cette quête n'est plus disponible : de nouvelles quêtes l'ont remplacée.
+quest.error.claimed,"This quest is not completed, or its reward has already been claimed.","Cette quête n'est pas terminée, ou sa récompense a déjà été récupérée."
+quest.error.failed,"Could not claim the reward, please try again later!","Impossible de récupérer la récompense, veuillez réessayer ultérieurement !"
+tuto.01,"Can't reach the office. Tap the screen, we'll try again.","Impossible de joindre le bureau. Touchez l'écran, on réessaie."
+tuto.02,"Your adventurers aren't answering. Tap the screen, we'll try again.","Vos aventuriers ne répondent pas. Touchez l'écran, on réessaie."
+tuto.03,"Ah! There you are at last! Marius, founder of Treasure Inc. 87 years old, 60 of them spent in temples that did not want me.","Ah ! Vous voilà enfin ! Marius, fondateur de Treasure Inc. 87 ans, dont 60 passés dans des temples qui ne voulaient pas de moi."
+tuto.04,"Treasure Inc. recovers ancient objects. Museums call it ""looting"". We call it ""unsolicited heritage relocation"".","Treasure Inc. récupère des objets anciens. Les musées appellent ça du « pillage ». Nous, on dit « relocalisation patrimoniale non sollicitée »."
+tuto.05,Our former CEO opened a cursed chest last week. Well… mostly the chest opened him.,Notre ancien PDG a ouvert un coffre maudit la semaine dernière. Enfin… c'est surtout le coffre qui l'a ouvert.
+tuto.06,"So the board, that is me and a parrot, posted an ad: ""CEO wanted. No experience required. Survival not guaranteed.""","Le conseil d'administration, c'est-à-dire moi et un perroquet, a donc publié une annonce : « Cherche PDG. Expérience non requise. Survie non garantie. »"
+tuto.07,"You are the only one who answered. Congratulations, the company is yours!","Vous êtes le seul à avoir répondu. Félicitations, la société est à vous !"
+tuto.08,"The job: send adventurers to dangerous places, sell what they bring back, and recruit sturdier ones.","Le métier : envoyer des aventuriers dans des endroits dangereux, revendre ce qu'ils rapportent, et en recruter de plus solides."
+tuto.09,"Enough talk, let me show you. My knee doesn't like waiting.","Assez parlé, je vous montre. Mon genou n'aime pas attendre."
+tuto.10,"""Story"". Events can wait until you know how to read a map.","« Histoire ». Les évènements, ce sera pour quand vous saurez lire une carte."
+tuto.11,"Tap the ""Expedition"" button. The big one, there. No, not that one.","Touchez le bouton « Expédition ». Le gros, là. Non, pas l'autre."
+tuto.12,"For a first time, two floors will do. I wouldn't want to traumatize you on day one.","Pour une première, deux étages suffiront. Je ne voudrais pas vous traumatiser dès le premier jour."
+tuto.13,"And here is Kentucky Johanes, our finest. He is afraid of snakes, spiders, the dark and goats. But what motivation!","Et voici Kentucky Johanes, notre meilleur élément. Il a peur des serpents, des araignées, du noir et des chèvres. Mais quelle motivation !"
+tuto.14,"Tap ""Send"".",Touchez « Envoyer ».
+tuto.15,"""Story"", I said.","« Histoire », je vous dis."
+tuto.16,"The ""Expedition"" button, please.","Le bouton « Expédition », s'il vous plaît."
+tuto.17,Kentucky is heading into the depths. Tap his expedition to cheer him on: he walks faster when someone watches. Like my cat.,Kentucky descend dans les profondeurs. Touchez son expédition pour l'encourager : il marche plus vite quand on le regarde. Comme mon chat.
+tuto.18,"Cheer him on! Tap, tap!","Encouragez-le ! Tapotez, tapotez !"
+tuto.19,"A barricade! Kentucky will smash it. He's very good at breaking things, just ask the Cairo museum.","Une barricade ! Kentucky va la démolir. Il est très doué pour casser des choses, demandez au musée du Caire."
+tuto.20,"It only costs him time. Monsters, on the other hand…","Ça ne fait que lui prendre du temps. Les monstres, en revanche…"
+tuto.21,On to the second floor!,En avant pour le deuxième étage !
+tuto.22,A monster! Fights are automatic: your adventurers fight with their stats and their equipment.,Un monstre ! Les combats sont automatiques : vos aventuriers se battent avec leurs caractéristiques et leur équipement.
+tuto.23,You watch and you pray. It's an art.,"Vous, vous regardez et vous priez. C'est tout un art."
+tuto.24,Go Kentucky! The chest is right there!,Allez Kentucky ! Le coffre est juste là !
+tuto.25,"Ah, you're back! Kentucky carried on without you. He does that sometimes.","Ah, vous revoilà ! Kentucky a continué sans vous. Il fait ça, parfois."
+tuto.26,Kentucky is still on his way… Patience.,Kentucky est encore en route… Patience.
+tuto.27,"He's back! And in one piece, too. Open the chest, I can't wait!","Il est revenu ! Et en un seul morceau, en plus. Ouvrez le coffre, je trépigne !"
+tuto.28,"Look at these wonders! Well, ""wonders""… Kentucky also gained experience. He says he already had plenty.","Regardez-moi ces merveilles ! Enfin, « merveilles »… Kentucky a aussi gagné de l'expérience. Il dit qu'il en avait déjà beaucoup."
+tuto.29,We keep the machete: you can tell equipment by its little gear. The rest is decoration for gullible antique dealers.,"La machette, on la garde : un équipement, ça se reconnaît à son petit engrenage. Le reste, c'est de la décoration pour antiquaire crédule."
+tuto.30,Let's start by giving Kentucky his machete. An unarmed adventurer is a tourist.,"Commençons par équiper Kentucky de sa machette. Un aventurier désarmé, c'est un touriste."
+tuto.31,"Tap the machete to see what it changes, then tap it again to equip it.","Touchez la machette pour voir ce qu'elle change, puis touchez-la encore pour l'équiper."
+tuto.32,Choose Kentucky Johanes.,Choisissez Kentucky Johanes.
+tuto.33,"Tap the weapon slot, on the left.","Touchez l'emplacement de l'arme, à gauche."
+tuto.34,"""Team"".",« Équipe ».
+tuto.35,Tap the team button.,Touchez le bouton de l'équipe.
+tuto.36,"Superb! With this, he cuts butter with rare conviction. His stats go up, and he hits harder.","Superbe ! Avec ça, il coupe le beurre avec une conviction rare. Ses caractéristiques montent, et il frappe plus fort."
+tuto.37,"Now, the trinkets. A treasure is useless in a cupboard: it belongs in a bank account.","Maintenant, les babioles. Un trésor ne sert à rien dans un placard : il sert sur un compte en banque."
+tuto.38,"Tap ""Sell"".",Touchez « Vendre ».
+tuto.39,Tick the four trinkets. All of them. Even Gérard.,Cochez les quatre babioles. Toutes. Même Gérard.
+tuto.40,"Tap ""Yes"". Farewell, Gérard.","Touchez « Oui ». Adieu, Gérard."
+tuto.41,Open the inventory.,Ouvrez l'inventaire.
+tuto.42,And there's enough for a summon! The museum would have paid double. But the museum asks questions.,Et voilà de quoi payer une invocation ! Le musée en aurait offert le double. Mais le musée pose des questions.
+tuto.43,"""Recruit"".",« Recrutement ».
+tuto.44,"To recruit, it's the team button again.","Pour recruter, c'est encore le bouton de l'équipe."
+tuto.45,"The Portal! I found it in a cellar in Carcassonne. You throw gold in, adventurers come out.","Le Portail ! Je l'ai trouvé dans une cave à Carcassonne. On y jette de l'or, il en sort des aventuriers."
+tuto.46,"Where do they come from? Nobody knows. And frankly, nobody asks.","D'où ils viennent ? Personne ne sait. Et franchement, personne ne demande."
+tuto.47,The Portal is waking up. One moment…,Le Portail se réveille. Un instant…
+tuto.48,"Tap ""Summon x1"". The sale pays for it, exactly what it takes. What a coincidence.","Touchez « Invoquer x1 ». C'est payé avec la vente, pile ce qu'il faut. Le hasard fait bien les choses."
+tuto.49,"The team button, then ""Recruit"".","Le bouton de l'équipe, puis « Recrutement »."
+tuto.50,Welcome aboard! Don't touch anything golden during your first week.,Bienvenue à bord ! Ne touchez à rien de doré pendant votre première semaine.
+tuto.51,"There, you know everything. Well, everything I remember.","Voilà, vous savez tout. Enfin, tout ce dont je me souviens."
+tuto.52,"Explore, sell, recruit, equip. And open chests carefully: look where it got your predecessor.","Explorez, revendez, recrutez, équipez. Et ouvrez les coffres avec prudence : regardez où ça a mené votre prédécesseur."
+tuto.53,I'm off for a nap in the office sarcophagus. If there's a problem… don't wake me.,"Moi, je vais faire la sieste dans le sarcophage du bureau. En cas de problème… ne me réveillez pas."
+tuto.location,"Here is {0}. Free, not very dangerous, and our insurance no longer covers it. Perfect to start.","Voici {0}. Gratuit, peu dangereux, et l'assurance ne nous y rembourse plus. Parfait pour débuter."
+chooser.title,Who goes on the expedition?,Qui part en expédition ?
+filter.none,No character matches the filters.,Aucun personnage ne correspond aux filtres.
+events.title,Events,Évènements
+events.error.load,"Could not load the events, please try again later!","Impossible de charger les évènements, veuillez réessayer ultérieurement !"
+events.none,No event right now: come back soon!,Aucun évènement en ce moment : revenez bientôt !
+events.tomorrow,Tomorrow!,Demain !
+events.go,Go,Partir
+events.rewards,Rewards: {0},Gains : {0}
+events.done_today,Done today,Fait aujourd'hui
+events.left_today,{0}/{1} today,{0}/{1} aujourd'hui
+events.no_limit,No limit,Sans limite
+events.until,until {0},jusqu'au {0}
+expedition.error.too_many.title,Too many expeditions,Trop d'expéditions
+expedition.error.too_many,Wait for an expedition to come back before sending another one.,Attendez le retour d'une expédition avant d'en envoyer une autre.
+expedition.story,Story,Histoire
+dig.error.money,You do not have enough money to dig here.,Vous n'avez pas assez d'argent pour creuser ici.
+error.nobody.title,Nobody available,Personne de disponible
+error.nobody,All your characters are on expeditions. Open the chest of a returned expedition to get one back.,Tous vos personnages sont en expédition. Ouvrez le coffre d'une expédition revenue pour en retrouver un.
+dig.error.failed,"Could not dig, please try again later!","Impossible de creuser, veuillez réessayer ultérieurement !"
+run.barricade,Barricade,Barricade
+run.healed,+{0} HP,+{0} PV
+run.floor,floor {0}/{1},étage {0}/{1}
+run.untouchable,Untouchable,Intouchable
+run.dodge,Dodge,Esquive
+autoselect.equipable,equipment,équipables
+equip.instead,instead of: {0},à la place de : {0}
+equip.empty_slot,empty slot,emplacement vide
+equip.no_change,No change,Aucun changement
+equip.button,Equip,Équiper
+loot.back,"the expedition ""{0}"" is back!","l'expédition ""{0}"" est de retour !"
+loot.failed,"the expedition ""{0}"" was cut short...","l'expédition ""{0}"" a tourné court..."
+loot.error.not_back.title,Not back yet,Pas encore de retour
+loot.error.not_back,The expedition is not back yet: its chest can be opened in a few moments.,L'expédition n'est pas encore revenue : son coffre pourra être ouvert dans quelques instants.
+loot.error.failed,"Could not open the chest, please try again later!","Impossible d'ouvrir le coffre, veuillez réessayer ultérieurement !"
+loot.your_character,Your character,Votre personnage
+loot.fallen,{0} fell on floor {1}/{2}: here is what they could bring back.,{0} est tombé à l'étage {1}/{2} : voici ce qu'il a pu rapporter.
+loot.fallen_empty,{0} fell on floor {1}/{2} and comes back empty-handed...,{0} est tombé à l'étage {1}/{2} et revient les mains vides...
+character.level_top,Maximum level,Niveau maximum
+common.close,Close,Fermer
+details.combat,Combat,Combat
+details.stats,Stats,Caractéristiques
+details.skills,Skills,Compétences
+details.no_skill,None,Aucune
+forge.hint,Only items shaped like equipment can be forged. Their stats depend on chance and on their rarity.,Seuls les objets en forme d'équipement se forgent. Leurs caractéristiques dépendent du hasard et de leur rareté.
+forge.closed,"The forge is closed for now, try again later.","La forge est fermée pour le moment, réessayez plus tard."
+forge.gold,Your gold: {0},Votre or : {0}
+forge.loading,Loading the prices...,Chargement des prix...
+forge.empty,"No item to forge in your inventory: only rings, amulets, gems, weapons and armor pieces can be forged.","Aucun objet à forger dans votre inventaire : seuls les anneaux, amulettes, gemmes, armes et pièces d'armure se forgent."
+forge.cost,Cost: {0},Coût : {0}
+forge.unknown_price,Unknown price,Prix inconnu
+forge.button,Forge,Forger
+common.cancel,Cancel,Annuler
+forge.confirm,Forge this item for <b>{0}</b>?,Forger cet objet pour <b>{0}</b> ?
+forge.confirm_hint,"It becomes {0} equipment shaped like its icon, with random stats.","Il deviendra un équipement {0} de la forme de son icône, aux caractéristiques tirées au hasard."
+forge.heating,The forge is heating up...,La forge chauffe...
+forge.done,Forging done!,Forge réussie !
+gift.title,Gifts,Cadeaux
+gift.subtitle,"Rewards, events, surprises from the team: it all lands here!","Récompenses, événements, surprises de l'équipe : tout arrive ici !"
+gift.waiting.none,No gift waiting,Aucun cadeau en attente
+gift.waiting.one,A gift is waiting for you!,Un cadeau vous attend !
+gift.waiting.other,{0} gifts are waiting for you!,{0} cadeaux vous attendent !
+gift.empty,Your box is empty... for now!,Votre boîte est vide... pour l'instant !
+gift.claimed,Gift!,Cadeau !
+login.error,"Could not connect, please try again later!","Impossible de se connecter, veuillez réessayer ultérieurement !"
+maintenance.title,Maintenance,Maintenance
+update.title,Update required,Mise à jour requise
+update.body,A new version of Treasure Inc. is available: update the app to keep playing.,Une nouvelle version de Treasure Inc. est disponible : mettez l'application à jour pour continuer à jouer.
+update.yours,Your version: {0},Votre version : {0}
+update.min,Minimum version: {0},Version minimale : {0}
+infos.id,Player ID: {0},Identifiant : {0}
+infos.version,Version: {0},Version : {0}
+infos.server,Server: {0},Serveur : {0}
+infos.maintenance_now,in progress,en cours
+infos.maintenance,Maintenance: {0},Maintenance : {0}
+infos.update,Update required (minimum version {0}),Mise à jour requise (version minimale {0})
+quest.title,Quests,Quêtes
+quest.daily,Daily,Quotidiennes
+quest.weekly,Weekly,Hebdomadaires
+quest.hint,Open the chest of a completed quest before the new quests arrive!,Ouvrez le coffre d'une quête terminée avant l'arrivée des nouvelles quêtes !
+quest.bonus.claimed,Gems pocketed. Come back tomorrow for more!,Gemmes empochées. Revenez demain pour remettre ça !
+quest.bonus.completed,JACKPOT! The gem chest awaits!,JACKPOT ! Le coffre à gemmes vous attend !
+quest.bonus.start,"Get to work, treasure hunter!","Au boulot, chasseur de trésors !"
+quest.bonus.one_left,Just one more! I can smell gems...,Plus qu'une ! Ça sent la gemme...
+quest.bonus.left,{0} more quests and the gems are yours!,Encore {0} quêtes et les gemmes sont à vous !
+quest.bonus.done,Daily super bonus!,Super-bonus du jour !
+quest.bonus.title,Daily super bonus,Super-bonus du jour
+quest.next_in,New quests in {0},Nouvelles quêtes dans {0}
+quest.next,New quests...,Nouvelles quêtes...
+quest.none,No quest for now.,Aucune quête pour le moment.
+quest.reward_claimed,Reward claimed,Récompense récupérée
+quest.reward,Reward: {0},Récompense : {0}
+quest.done,Quest completed!,Quête accomplie !
+currency.gold,gold,or
+recruit.unreachable,Portal unreachable,Portail injoignable
+recruit.none,No open portal,Aucun portail ouvert
+recruit.summon,Summon x{0},Invoquer x{0}
+recruit.portal_index,portal {0} / {1},portail {0} / {1}
+recruit.collection,Collection: {0} / {1},Collection : {0} / {1}
+recruit.tutorial_poor,This summon costs {0}: sell your trinkets first!,Il faut {0} pour cette invocation : vendez d'abord vos babioles !
+recruit.poor_gold,"This summon costs {0}, you only have {1}.","Il faut {0} pour cette invocation, vous n'en avez que {1}."
+recruit.poor_gold_hint,Go on expeditions and sell your items to earn some!,Partez en expédition et vendez vos objets pour en gagner !
+error.no_gems.title,Not enough gems,Pas assez de gemmes
+recruit.poor_gems,This summon costs {0}.,Il faut {0} pour cette invocation.
+recruit.poor_gems_hint,"Finish your daily quests to win the gem super bonus, and open your gifts!","Terminez vos quêtes quotidiennes pour remporter le super-bonus de gemmes, et ouvrez vos cadeaux !"
+expedition.free,Free!,Gratuit !
+error.characters,"The characters could not be loaded, please try again later!","Les personnages n'ont pas pu être chargés, veuillez réessayer ultérieurement !"
+settings.sound_off,Sound: off,Sons : coupés
+settings.sound_on,Sound: on,Sons : activés
+team.stats,Stats,Stats
+team.busy,{0} is on an expedition: their equipment cannot be changed before they return.,{0} est en expédition : son équipement ne peut pas être changé avant son retour.
+summon.skip,Skip,Passer
+summon.new,NEW!,NOUVEAU !
+summon.duplicate,Duplicate  x{0},Doublon  x{0}
+summon.continue,Tap to continue,Toucher pour continuer
+summon.tier,TIER REACHED!  (x{0}),PALIER FRANCHI !  (x{0})
+summon.result,Result,Résultat
+summon.tier_badge,TIER!,PALIER !
+filter.available,Free,Dispo
+filter.sort,Sort: {0},Tri : {0}
+sort.number,Number,Numéro
+sort.rank,Rank,Rang
+sort.level,Level,Niveau
+sort.power,Power,Puissance
+sort.name,Name,Nom
+difficulty.easy,Easy,Facile
+difficulty.medium,Medium,Moyen
+difficulty.hard,Hard,Difficile
+scene.settings,Settings,Configuration
+scene.connecting,Connecting...,Connexion...
+scene.go,GO!,GO !
+scene.web_chest,Visit www.treasure-inc.fr/chest to see your inventory!,Rendez vous sur www.treasure-inc.fr/chest pour voir votre inventaire !
+scene.common,Common,Commun
+scene.rare,Rare,Rare
+scene.legendary,Legendary,Légendaire

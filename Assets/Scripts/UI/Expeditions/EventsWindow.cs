@@ -76,7 +76,7 @@ public class EventsWindow : MonoBehaviour
         window.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
 
         UIBuilder.Text(UIBuilder.Child("Title", window, new Vector2(0.06f, 0.9f), new Vector2(0.94f, 0.97f)),
-            UIBuilder.ModelText, "Évènements", 64, TextAnchor.MiddleCenter);
+            UIBuilder.ModelText, L.T("events.title"), 64, TextAnchor.MiddleCenter);
 
         // the list scrolls when there are more events than the window holds
         RectTransform viewport = UIBuilder.Child("Viewport", window, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.89f));
@@ -103,7 +103,7 @@ public class EventsWindow : MonoBehaviour
     private IEnumerator Load()
     {
         Clear();
-        status.text = "Chargement...";
+        status.text = L.T("common.loading");
         long code = 0;
         string response = null;
         yield return NetworkManager.Instance.GetJson(NetworkManager.eventsEndPoint, (c, text) =>
@@ -113,12 +113,12 @@ public class EventsWindow : MonoBehaviour
         });
         if (code != 200)
         {
-            status.text = "Impossible de charger les évènements, veuillez réessayer ultérieurement !";
+            status.text = L.T("events.error.load");
             yield break;
         }
         GameEventsAPI read = JsonConvert.DeserializeObject<GameEventsAPI>(response);
         List<GameEventAPI> events = read?.events ?? new List<GameEventAPI>();
-        status.text = events.Count == 0 ? "Aucun évènement en ce moment : revenez bientôt !" : "";
+        status.text = events.Count == 0 ? L.T("events.none") : "";
         foreach (GameEventAPI ev in events)
         {
             Add(ev);
@@ -150,7 +150,7 @@ public class EventsWindow : MonoBehaviour
             model, ev.name, 46, TextAnchor.MiddleLeft));
         DifficultyStars.Create(entry, new Vector2(0.3f, 0.58f), new Vector2(0.48f, 0.72f), ev.level);
         UIBuilder.Text(UIBuilder.Child("Difficulty", entry, new Vector2(0.49f, 0.58f), new Vector2(0.72f, 0.72f)),
-            model, DifficultyStars.Label(ev.level) + " · " + ev.floors + (ev.floors > 1 ? " étages" : " étage"), 30, TextAnchor.MiddleLeft);
+            model, DifficultyStars.Label(ev.level) + " · " + L.N("count.floor", ev.floors), 30, TextAnchor.MiddleLeft);
         if (!string.IsNullOrEmpty(ev.description))
         {
             UIBuilder.Text(UIBuilder.Child("Description", entry, new Vector2(0.3f, 0.3f), new Vector2(0.97f, 0.56f)),
@@ -161,7 +161,7 @@ public class EventsWindow : MonoBehaviour
 
         bool done = ev.remainingToday.HasValue && ev.remainingToday.Value <= 0;
         Button go = UIBuilder.Button(UIBuilder.Child("Go", entry, new Vector2(0.74f, 0.62f), new Vector2(0.97f, 0.9f)),
-            done ? "Demain !" : "Partir", 40, () => Go(ev));
+            done ? L.T("events.tomorrow") : L.T("events.go"), 40, () => Go(ev));
         go.interactable = !done;
         UIBuilder.Text(UIBuilder.Child("Left", entry, new Vector2(0.72f, 0.06f), new Vector2(0.98f, 0.28f)),
             model, Remaining(ev), 26, TextAnchor.MiddleCenter);
@@ -172,19 +172,19 @@ public class EventsWindow : MonoBehaviour
         if (rewards == null) return "";
         List<string> parts = new List<string>();
         if (rewards.gems > 0) parts.Add("<color=#" + ColorUtility.ToHtmlStringRGB(Gems.TextColor) + ">" + Gems.Amount(rewards.gems) + "</color>");
-        if (rewards.money > 0) parts.Add(UIBuilder.Number(rewards.money) + " pièces");
-        if (rewards.items > 0) parts.Add(rewards.items + (rewards.items > 1 ? " objets" : " objet"));
-        return parts.Count == 0 ? "" : "Gains : " + string.Join(", ", parts);
+        if (rewards.money > 0) parts.Add(L.Money(rewards.money));
+        if (rewards.items > 0) parts.Add(L.N("count.item", rewards.items));
+        return parts.Count == 0 ? "" : L.F("events.rewards", string.Join(", ", parts));
     }
 
     private static string Remaining(GameEventAPI ev)
     {
         string text = ev.remainingToday.HasValue
-            ? (ev.remainingToday.Value <= 0 ? "Fait aujourd'hui" : ev.remainingToday.Value + "/" + ev.maxPerDay + " aujourd'hui")
-            : "Sans limite";
+            ? (ev.remainingToday.Value <= 0 ? L.T("events.done_today") : L.F("events.left_today", ev.remainingToday.Value, ev.maxPerDay))
+            : L.T("events.no_limit");
         if (!string.IsNullOrEmpty(ev.end) && DateTime.TryParse(ev.end, null, System.Globalization.DateTimeStyles.RoundtripKind, out DateTime end))
         {
-            text += "\njusqu'au " + end.ToLocalTime().ToString("dd/MM HH:mm");
+            text += "\n" + L.F("events.until", end.ToLocalTime().ToString(L.T("format.daytime"), L.Culture));
         }
         return text;
     }
@@ -244,7 +244,7 @@ public class EventsWindow : MonoBehaviour
             }
             catch (TooMuchExpeditionsException)
             {
-                MessagePanel.instance.DisplayMessage("Trop d'expéditions", "Attendez le retour d'une expédition avant d'en envoyer une autre.");
+                MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"), L.T("expedition.error.too_many"));
             }
         });
     }

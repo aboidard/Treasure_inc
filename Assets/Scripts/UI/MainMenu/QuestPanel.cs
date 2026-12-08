@@ -108,10 +108,10 @@ public class QuestPanel : Panel
         Text model = UIBuilder.ModelText;
 
         UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, "Quêtes", 73, TextAnchor.MiddleCenter);
+            model, L.T("quest.title"), 73, TextAnchor.MiddleCenter);
 
         UIBuilder.Text(UIBuilder.Child("DailyTitle", root, new Vector2(0.05f, 0.87f), new Vector2(0.5f, 0.915f)),
-            model, "Quotidiennes", 46, TextAnchor.MiddleLeft);
+            model, L.T("quest.daily"), 46, TextAnchor.MiddleLeft);
         dailyTimer = UIBuilder.Text(UIBuilder.Child("DailyTimer", root, new Vector2(0.5f, 0.87f), new Vector2(0.95f, 0.915f)),
             model, "", 32, TextAnchor.MiddleRight);
         dailyList = UIBuilder.Child("Daily", root, new Vector2(0.04f, 0.625f), new Vector2(0.96f, 0.865f));
@@ -119,13 +119,13 @@ public class QuestPanel : Panel
         bonusRecap = UIBuilder.Child("DailyBonus", root, new Vector2(0.04f, 0.5f), new Vector2(0.96f, 0.618f));
 
         UIBuilder.Text(UIBuilder.Child("WeeklyTitle", root, new Vector2(0.05f, 0.445f), new Vector2(0.5f, 0.49f)),
-            model, "Hebdomadaires", 46, TextAnchor.MiddleLeft);
+            model, L.T("quest.weekly"), 46, TextAnchor.MiddleLeft);
         weeklyTimer = UIBuilder.Text(UIBuilder.Child("WeeklyTimer", root, new Vector2(0.5f, 0.445f), new Vector2(0.95f, 0.49f)),
             model, "", 32, TextAnchor.MiddleRight);
         weeklyList = UIBuilder.Child("Weekly", root, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.44f));
 
         UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.025f), new Vector2(0.95f, 0.07f)),
-            model, "Ouvrez le coffre d'une quête terminée avant l'arrivée des nouvelles quêtes !", 30, TextAnchor.MiddleCenter);
+            model, L.T("quest.hint"), 30, TextAnchor.MiddleCenter);
 
         manager = QuestManager.Instance;
         manager.Changed += OnQuestsChanged;
@@ -179,12 +179,12 @@ public class QuestPanel : Panel
     /// <summary>A sentence for each step of the counter, from nothing done to the bonus taken.</summary>
     private static string BonusMood(QuestAPI bonus)
     {
-        if (bonus.claimed) return "Gemmes empochées. Revenez demain pour remettre ça !";
-        if (bonus.completed) return "JACKPOT ! Le coffre à gemmes vous attend !";
+        if (bonus.claimed) return L.T("quest.bonus.claimed");
+        if (bonus.completed) return L.T("quest.bonus.completed");
         int left = bonus.goal - bonus.progress;
-        if (bonus.progress == 0) return "Au boulot, chasseur de trésors !";
-        if (left == 1) return "Plus qu'une ! Ça sent la gemme...";
-        return "Encore " + left + " quêtes et les gemmes sont à vous !";
+        if (bonus.progress == 0) return L.T("quest.bonus.start");
+        if (left == 1) return L.T("quest.bonus.one_left");
+        return L.F("quest.bonus.left", left);
     }
 
     /// <summary>
@@ -211,7 +211,7 @@ public class QuestPanel : Panel
 
         Text model = UIBuilder.ModelText;
         Text title = UIBuilder.Text(UIBuilder.Child("Title", bonusRecap, new Vector2(0.03f, 0.66f), new Vector2(0.62f, 0.97f)),
-            model, "Super-bonus du jour", 40, TextAnchor.MiddleLeft);
+            model, L.T("quest.bonus.title"), 40, TextAnchor.MiddleLeft);
         title.color = bonusTitleColor;
         AddShadow(title);
         Text mood = UIBuilder.Text(UIBuilder.Child("Mood", bonusRecap, new Vector2(0.03f, 0.42f), new Vector2(0.62f, 0.66f)),
@@ -335,7 +335,7 @@ public class QuestPanel : Panel
     private static string Timer(QuestBoardAPI board)
     {
         float left = QuestManager.Instance.SecondsLeft(board);
-        return left > 0f ? "Nouvelles quêtes dans " + Quest.Duration(left) : "Nouvelles quêtes...";
+        return left > 0f ? L.F("quest.next_in", Quest.Duration(left)) : L.T("quest.next");
     }
 
     private void Fill(RectTransform list, QuestBoardAPI board)
@@ -347,7 +347,7 @@ public class QuestPanel : Panel
         if (board == null || board.quests.Count == 0)
         {
             UIBuilder.Text(UIBuilder.Child("Empty", list, new Vector2(0.1f, 0.35f), new Vector2(0.9f, 0.65f)),
-                UIBuilder.ModelText, board == null ? "Chargement..." : "Aucune quête pour le moment.", 40, TextAnchor.MiddleCenter);
+                UIBuilder.ModelText, board == null ? L.T("common.loading") : L.T("quest.none"), 40, TextAnchor.MiddleCenter);
             return;
         }
         int rows = Mathf.Max(minRows, board.quests.Count);
@@ -386,7 +386,7 @@ public class QuestPanel : Panel
         shadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
         shadow.effectDistance = new Vector2(2f, -2f);
 
-        string state = quest.claimed ? "Récompense récupérée" : "Récompense : " + Quest.Reward(quest.reward);
+        string state = quest.claimed ? L.T("quest.reward_claimed") : L.F("quest.reward", Quest.Reward(quest.reward));
         Text reward = UIBuilder.Text(UIBuilder.Child("Reward", row, new Vector2(0.03f, 0.05f), new Vector2(0.75f, 0.27f)),
             model, state, 30, TextAnchor.MiddleLeft);
         reward.color = new Color(rewardColor.r, rewardColor.g, rewardColor.b, alpha);
@@ -426,9 +426,9 @@ public class QuestPanel : Panel
             SoundManager.Play(Sfx.Coins);
             int money = claimed.reward != null ? claimed.reward.money : 0;
             int gems = claimed.reward != null ? claimed.reward.gems : 0;
-            string gains = (money > 0 ? "  +" + UIBuilder.Number(money) + " pièces" : "")
+            string gains = (money > 0 ? "  +" + L.Money(money) : "")
                 + (gems > 0 ? "  +" + Gems.Amount(gems) : "");
-            string title = quest.id == Quest.BonusId ? "Super-bonus du jour !" : "Quête accomplie !";
+            string title = quest.id == Quest.BonusId ? L.T("quest.bonus.done") : L.T("quest.done");
             LootPanel.instance.ShowItems(title + gains, items);
         });
     }

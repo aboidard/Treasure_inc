@@ -63,9 +63,9 @@ public class ExpeditionMenu : MonoBehaviour
         frame.type = UIBuilder.ModelPanel.type;
 
         UIBuilder.Button(UIBuilder.Child("Story", box, new Vector2(0.08f, 0.54f), new Vector2(0.92f, 0.9f)),
-            "Histoire", 52, () => Choose(onStory));
+            L.T("expedition.story"), 52, () => Choose(onStory));
         UIBuilder.Button(UIBuilder.Child("Events", box, new Vector2(0.08f, 0.1f), new Vector2(0.92f, 0.46f)),
-            "Évènements", 52, () => Choose(onEvents));
+            L.T("events.title"), 52, () => Choose(onEvents));
     }
 
     /// <summary>Just above the button, without leaving the screen.</summary>

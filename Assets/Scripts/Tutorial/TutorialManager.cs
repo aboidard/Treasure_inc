@@ -125,7 +125,7 @@ public class TutorialManager : MonoBehaviour
                 if (status == 200) state = JsonConvert.DeserializeObject<TutorialAPI>(text);
                 else Debug.LogWarning("Tutorial not read (" + status + ") : " + text);
             });
-            if (state == null) yield return Say("Impossible de joindre le bureau. Touchez l'écran, on réessaie.");
+            if (state == null) yield return Say(L.T("tuto.01"));
         }
         if (state.done)
         {
@@ -139,7 +139,7 @@ public class TutorialManager : MonoBehaviour
             bool answered = false;
             CharacterManager.Instance.Refresh(ok => answered = true);
             while (!answered) yield return null;
-            if (!CharacterManager.Instance.loaded) yield return Say("Vos aventuriers ne répondent pas. Touchez l'écran, on réessaie.");
+            if (!CharacterManager.Instance.loaded) yield return Say(L.T("tuto.02"));
         }
         int step = state.step;
 
@@ -180,13 +180,13 @@ public class TutorialManager : MonoBehaviour
     private IEnumerator Welcome()
     {
         yield return Say(
-            "Ah ! Vous voilà enfin ! Marius, fondateur de Treasure Inc. 87 ans, dont 60 passés dans des temples qui ne voulaient pas de moi.",
-            "Treasure Inc. récupère des objets anciens. Les musées appellent ça du « pillage ». Nous, on dit « relocalisation patrimoniale non sollicitée ».",
-            "Notre ancien PDG a ouvert un coffre maudit la semaine dernière. Enfin… c'est surtout le coffre qui l'a ouvert.",
-            "Le conseil d'administration, c'est-à-dire moi et un perroquet, a donc publié une annonce : « Cherche PDG. Expérience non requise. Survie non garantie. »",
-            "Vous êtes le seul à avoir répondu. Félicitations, la société est à vous !",
-            "Le métier : envoyer des aventuriers dans des endroits dangereux, revendre ce qu'ils rapportent, et en recruter de plus solides.",
-            "Assez parlé, je vous montre. Mon genou n'aime pas attendre.");
+            L.T("tuto.03"),
+            L.T("tuto.04"),
+            L.T("tuto.05"),
+            L.T("tuto.06"),
+            L.T("tuto.07"),
+            L.T("tuto.08"),
+            L.T("tuto.09"));
     }
 
     private IEnumerator SendExpedition()
@@ -196,23 +196,23 @@ public class TutorialManager : MonoBehaviour
         yield return Do(() =>
         {
             if (ExpeditionMenu.IsOpen)
-                return Guide("« Histoire ». Les évènements, ce sera pour quand vous saurez lire une carte.", ExpeditionMenu.StoryButton);
-            return Guide("Touchez le bouton « Expédition ». Le gros, là. Non, pas l'autre.", ExpeditionButton());
+                return Guide(L.T("tuto.10"), ExpeditionMenu.StoryButton);
+            return Guide(L.T("tuto.11"), ExpeditionButton());
         }, () => send.IsShown);
 
         send.ShowTutorialLocation();
         yield return Say(
-            "Voici " + send.location.name + ". Gratuit, peu dangereux, et l'assurance ne nous y rembourse plus. Parfait pour débuter.",
-            "Pour une première, deux étages suffiront. Je ne voudrais pas vous traumatiser dès le premier jour.");
+            L.F("tuto.location", send.location.name),
+            L.T("tuto.12"));
 
         yield return Do(() =>
         {
             if (CharacterChooser.IsOpen)
-                return Guide("Et voici Kentucky Johanes, notre meilleur élément. Il a peur des serpents, des araignées, du noir et des chèvres. Mais quelle motivation !",
+                return Guide(L.T("tuto.13"),
                     CharacterChooser.EntryOf(KENTUCKY));
-            if (send.IsShown) return Guide("Touchez « Envoyer ».", send.SendButton);
-            if (ExpeditionMenu.IsOpen) return Guide("« Histoire », je vous dis.", ExpeditionMenu.StoryButton);
-            return Guide("Le bouton « Expédition », s'il vous plaît.", ExpeditionButton());
+            if (send.IsShown) return Guide(L.T("tuto.14"), send.SendButton);
+            if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.15"), ExpeditionMenu.StoryButton);
+            return Guide(L.T("tuto.16"), ExpeditionButton());
         }, () => TutorialExpedition() != null || expeditionAlreadyGone);
         sendsExpedition = false;
     }
@@ -226,18 +226,18 @@ public class TutorialManager : MonoBehaviour
         Expedition expedition = TutorialExpedition();
         if (expedition != null)
         {
-            yield return Say("Kentucky descend dans les profondeurs. Touchez son expédition pour l'encourager : il marche plus vite quand on le regarde. Comme mon chat.");
-            yield return Do(() => Guide("Encouragez-le ! Tapotez, tapotez !", RunPanel(expedition)), () => met.Count >= 1);
+            yield return Say(L.T("tuto.17"));
+            yield return Do(() => Guide(L.T("tuto.18"), RunPanel(expedition)), () => met.Count >= 1);
             yield return Say(
-                "Une barricade ! Kentucky va la démolir. Il est très doué pour casser des choses, demandez au musée du Caire.",
-                "Ça ne fait que lui prendre du temps. Les monstres, en revanche…");
+                L.T("tuto.19"),
+                L.T("tuto.20"));
             holdsEncounter = false;
-            yield return Do(() => Guide("En avant pour le deuxième étage !", RunPanel(expedition)), () => met.Count >= 2);
+            yield return Do(() => Guide(L.T("tuto.21"), RunPanel(expedition)), () => met.Count >= 2);
             yield return Say(
-                "Un monstre ! Les combats sont automatiques : vos aventuriers se battent avec leurs caractéristiques et leur équipement.",
-                "Vous, vous regardez et vous priez. C'est tout un art.");
+                L.T("tuto.22"),
+                L.T("tuto.23"));
             holdsEncounter = false;
-            yield return Do(() => Guide("Allez Kentucky ! Le coffre est juste là !", RunPanel(expedition)), () => ChestButton() != null);
+            yield return Do(() => Guide(L.T("tuto.24"), RunPanel(expedition)), () => ChestButton() != null);
         }
         else if (ChestButton() == null && CharacterManager.Instance.Get(KENTUCKY) != null
                  && CharacterManager.Instance.Get(KENTUCKY).IsAvailable)
@@ -247,15 +247,15 @@ public class TutorialManager : MonoBehaviour
         }
         else if (resumed)
         {
-            yield return Say("Ah, vous revoilà ! Kentucky a continué sans vous. Il fait ça, parfois.");
-            yield return Do(() => Guide("Kentucky est encore en route… Patience.", ChestButton()), () => ChestButton() != null);
+            yield return Say(L.T("tuto.25"));
+            yield return Do(() => Guide(L.T("tuto.26"), ChestButton()), () => ChestButton() != null);
         }
 
-        yield return Do(() => Guide("Il est revenu ! Et en un seul morceau, en plus. Ouvrez le coffre, je trépigne !", ChestButton()),
+        yield return Do(() => Guide(L.T("tuto.27"), ChestButton()),
             () => LootOpened());
         yield return Say(
-            "Regardez-moi ces merveilles ! Enfin, « merveilles »… Kentucky a aussi gagné de l'expérience. Il dit qu'il en avait déjà beaucoup.",
-            "La machette, on la garde : un équipement, ça se reconnaît à son petit engrenage. Le reste, c'est de la décoration pour antiquaire crédule.");
+            L.T("tuto.28"),
+            L.T("tuto.29"));
         LootPanel.instance.ClosePanel();
     }
 
@@ -264,45 +264,45 @@ public class TutorialManager : MonoBehaviour
         // chosen once: with another weapon in the inventory, the one taken off must not be asked for next
         Item machete = Machete();
         if (machete == null) yield break;
-        yield return Say("Commençons par équiper Kentucky de sa machette. Un aventurier désarmé, c'est un touriste.");
+        yield return Say(L.T("tuto.30"));
         TeamPanel team = TeamPanel.instance;
         InventoryPanel inventory = InventoryPanel.instance;
         yield return Do(() =>
         {
             if (inventory.IsShown && inventory.IsEquipMode)
-                return Guide("Touchez la machette pour voir ce qu'elle change, puis touchez-la encore pour l'équiper.",
+                return Guide(L.T("tuto.31"),
                     inventory.PanelOf(machete));
             if (team.IsShown)
             {
-                if (team.Selected != KENTUCKY) return Guide("Choisissez Kentucky Johanes.", team.PortraitOf(KENTUCKY));
-                return Guide("Touchez l'emplacement de l'arme, à gauche.", team.SlotOf(Equipment.SLOT_WEAPON));
+                if (team.Selected != KENTUCKY) return Guide(L.T("tuto.32"), team.PortraitOf(KENTUCKY));
+                return Guide(L.T("tuto.33"), team.SlotOf(Equipment.SLOT_WEAPON));
             }
-            if (CrewMenu.IsOpen) return Guide("« Équipe ».", CrewMenu.TeamButton);
-            return Guide("Touchez le bouton de l'équipe.", CrewButton());
+            if (CrewMenu.IsOpen) return Guide(L.T("tuto.34"), CrewMenu.TeamButton);
+            return Guide(L.T("tuto.35"), CrewButton());
         }, () => CharacterManager.Instance.Get(KENTUCKY)?.Equipped(Equipment.SLOT_WEAPON)?.id == machete.id);
         while (!team.IsShown) yield return null;
-        yield return Say("Superbe ! Avec ça, il coupe le beurre avec une conviction rare. Ses caractéristiques montent, et il frappe plus fort.");
+        yield return Say(L.T("tuto.36"));
     }
 
     private IEnumerator Sell()
     {
         if (Trinkets().Count == 0) yield break;
-        yield return Say("Maintenant, les babioles. Un trésor ne sert à rien dans un placard : il sert sur un compte en banque.");
+        yield return Say(L.T("tuto.37"));
         InventoryPanel inventory = InventoryPanel.instance;
         yield return Do(() =>
         {
             if (inventory.IsShown && !inventory.IsEquipMode)
             {
-                if (!inventory.sellMode) return Guide("Touchez « Vendre ».", inventory.sellModeButton.GetComponent<RectTransform>());
+                if (!inventory.sellMode) return Guide(L.T("tuto.38"), inventory.sellModeButton.GetComponent<RectTransform>());
                 Item toCheck = Trinkets().FirstOrDefault(item => !inventory.IsChecked(item));
-                if (toCheck != null) return Guide("Cochez les quatre babioles. Toutes. Même Gérard.", inventory.ToggleOf(toCheck));
-                return Guide("Touchez « Oui ». Adieu, Gérard.", inventory.sellYesButton.GetComponent<RectTransform>());
+                if (toCheck != null) return Guide(L.T("tuto.39"), inventory.ToggleOf(toCheck));
+                return Guide(L.T("tuto.40"), inventory.sellYesButton.GetComponent<RectTransform>());
             }
-            return Guide("Ouvrez l'inventaire.", InventoryButton());
+            return Guide(L.T("tuto.41"), InventoryButton());
         }, () => Trinkets().Count == 0);
         // the message of the sale is closed by the player first
         while (MessagePanel.instance.messagePanel.activeInHierarchy) yield return null;
-        yield return Say("Et voilà de quoi payer une invocation ! Le musée en aurait offert le double. Mais le musée pose des questions.");
+        yield return Say(L.T("tuto.42"));
     }
 
     private IEnumerator Summon()
@@ -312,12 +312,12 @@ public class TutorialManager : MonoBehaviour
         RecruitPanel recruit = RecruitPanel.instance;
         yield return Do(() =>
         {
-            if (CrewMenu.IsOpen) return Guide("« Recrutement ».", CrewMenu.RecruitButton);
-            return Guide("Pour recruter, c'est encore le bouton de l'équipe.", CrewButton());
+            if (CrewMenu.IsOpen) return Guide(L.T("tuto.43"), CrewMenu.RecruitButton);
+            return Guide(L.T("tuto.44"), CrewButton());
         }, () => recruit.IsShown);
         yield return Say(
-            "Le Portail ! Je l'ai trouvé dans une cave à Carcassonne. On y jette de l'or, il en sort des aventuriers.",
-            "D'où ils viennent ? Personne ne sait. Et franchement, personne ne demande.");
+            L.T("tuto.45"),
+            L.T("tuto.46"));
         float nextLoad = 0f;
         yield return Do(() =>
         {
@@ -329,22 +329,22 @@ public class TutorialManager : MonoBehaviour
                     nextLoad = Time.unscaledTime + 3f;
                     recruit.LoadPortals();
                 }
-                return Guide("Le Portail se réveille. Un instant…", null);
+                return Guide(L.T("tuto.47"), null);
             }
-            if (recruit.IsShown) return Guide("Touchez « Invoquer x1 ». C'est payé avec la vente, pile ce qu'il faut. Le hasard fait bien les choses.",
+            if (recruit.IsShown) return Guide(L.T("tuto.48"),
                 recruit.SingleButton);
-            if (CrewMenu.IsOpen) return Guide("« Recrutement ».", CrewMenu.RecruitButton);
-            return Guide("Le bouton de l'équipe, puis « Recrutement ».", CrewButton());
+            if (CrewMenu.IsOpen) return Guide(L.T("tuto.43"), CrewMenu.RecruitButton);
+            return Guide(L.T("tuto.49"), CrewButton());
         }, () => summoned && !SummonAnimation.IsPlaying);
-        yield return Say("Bienvenue à bord ! Ne touchez à rien de doré pendant votre première semaine.");
+        yield return Say(L.T("tuto.50"));
     }
 
     private IEnumerator Farewell()
     {
         yield return Say(
-            "Voilà, vous savez tout. Enfin, tout ce dont je me souviens.",
-            "Explorez, revendez, recrutez, équipez. Et ouvrez les coffres avec prudence : regardez où ça a mené votre prédécesseur.",
-            "Moi, je vais faire la sieste dans le sarcophage du bureau. En cas de problème… ne me réveillez pas.");
+            L.T("tuto.51"),
+            L.T("tuto.52"),
+            L.T("tuto.53"));
     }
 
     // ---- what the steps are made of

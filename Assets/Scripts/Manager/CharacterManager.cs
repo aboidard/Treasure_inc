@@ -168,7 +168,7 @@ public class CharacterManager : MonoBehaviour
         }
         else if (errorMessage != null)
         {
-            MessagePanel.instance.DisplayMessage("Erreur !", errorMessage(lastStatus, lastResponse));
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), errorMessage(lastStatus, lastResponse));
         }
         else
         {
@@ -181,10 +181,10 @@ public class CharacterManager : MonoBehaviour
     {
         switch (status)
         {
-            case 409: return "Ce personnage est en expédition : son équipement ne peut pas être changé avant son retour.";
-            case 404: return "Cet objet n'est plus dans votre inventaire.";
-            case 400: return "Cet objet ne va pas à cet emplacement.";
-            default: return "Impossible de changer l'équipement, veuillez réessayer ultérieurement !\n" + response;
+            case 409: return L.T("equip.error.busy");
+            case 404: return L.T("error.item_gone");
+            case 400: return L.T("equip.error.slot");
+            default: return L.T("equip.error.failed") + "\n" + response;
         }
     }
 
@@ -217,13 +217,13 @@ public class CharacterManager : MonoBehaviour
     {
         switch (status)
         {
-            case 409: return "L'invocation offerte par Marius a déjà été faite.";
+            case 409: return L.T("recruit.error.tutorial");
             case 402:
                 return response != null && response.Contains("\"money\"")
-                    ? "Vous n'avez pas assez d'or pour cette invocation."
-                    : "Vous n'avez pas assez de gemmes pour cette invocation.";
-            case 404: return "Ce portail n'existe plus.";
-            default: return "Le portail ne répond pas, veuillez réessayer ultérieurement !\n" + response;
+                    ? L.T("recruit.error.gold")
+                    : L.T("recruit.error.gems");
+            case 404: return L.T("recruit.error.portal");
+            default: return L.T("recruit.error.failed") + "\n" + response;
         }
     }
 
@@ -242,7 +242,7 @@ public class CharacterManager : MonoBehaviour
             GameCharacter character = new GameCharacter
             {
                 num = api.num,
-                name = string.IsNullOrEmpty(api.name) ? "Personnage " + api.num : api.name,
+                name = string.IsNullOrEmpty(api.name) ? L.F("character.unnamed", api.num) : api.name,
                 rank = string.IsNullOrEmpty(api.rank) ? "D" : api.rank,
                 copies = Mathf.Max(1, api.copies),
                 level = Mathf.Max(1, api.level),

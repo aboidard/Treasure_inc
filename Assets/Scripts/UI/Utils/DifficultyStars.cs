@@ -40,8 +40,8 @@ public static class DifficultyStars
     /// <summary>"Facile", "Moyen", "Difficile": what the stars mean, for the texts.</summary>
     public static string Label(int level)
     {
-        if (level <= 1) return "Facile";
-        if (level == 2) return "Moyen";
-        return "Difficile";
+        if (level <= 1) return L.T("difficulty.easy");
+        if (level == 2) return L.T("difficulty.medium");
+        return L.T("difficulty.hard");
     }
 }

@@ -1,0 +1,388 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Texts_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b3ef3305f58cd6b4dace2dbafe06b58b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1522651136
+    m_Localized: Team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1552011264
+    m_Localized: Recruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205568
+    m_Localized: Forge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205569
+    m_Localized: Inventory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205570
+    m_Localized: Sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205571
+    m_Localized: '{0}: choose'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205572
+    m_Localized: '{0}: no item'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205573
+    m_Localized: Remove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205574
+    m_Localized: item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205575
+    m_Localized: Sold!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205576
+    m_Localized: '{0} items sold for {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205577
+    m_Localized: 'Price: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205578
+    m_Localized: Head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205579
+    m_Localized: Armor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205580
+    m_Localized: Weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205581
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205582
+    m_Localized: Boots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205583
+    m_Localized: Gloves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205584
+    m_Localized: Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205585
+    m_Localized: Amulet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205586
+    m_Localized: Talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205587
+    m_Localized: Slot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205588
+    m_Localized: Strength
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205589
+    m_Localized: Constitution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205590
+    m_Localized: Agility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205591
+    m_Localized: Luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205592
+    m_Localized: Fragile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205593
+    m_Localized: this item can break
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205594
+    m_Localized: Lucky charm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205595
+    m_Localized: 25% chance to bring back one more item at the end of the expedition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205596
+    m_Localized: Finish him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205597
+    m_Localized: when the enemy is below 10% HP, critical hit for 2x damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205598
+    m_Localized: Engagement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205599
+    m_Localized: at the start of a fight, defense +50% for 5 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205600
+    m_Localized: Second wind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205601
+    m_Localized: below 30% HP, recovers 25% HP (once per fight)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205602
+    m_Localized: Rage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205603
+    m_Localized: below 50% HP, attacks 50% faster for 6 s (once per fight)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205604
+    m_Localized: Riposte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205605
+    m_Localized: 25% chance to strike back at once on every hit taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205606
+    m_Localized: Shield bash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205607
+    m_Localized: stuns the enemy for 1.5 s, every 8 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205608
+    m_Localized: Double strike
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205609
+    m_Localized: one attack in four hits twice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205610
+    m_Localized: Ambush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205611
+    m_Localized: opens the fight with an attack at 150% damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205612
+    m_Localized: Poisoned blade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205613
+    m_Localized: poisons the enemy for 5 s (30% of attack per second), every 10 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205614
+    m_Localized: Last stand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205615
+    m_Localized: survives the first fatal blow of the expedition, then untouchable
+      for 2 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205616
+    m_Localized: War cry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205617
+    m_Localized: at the start of a fight, enemy attack -25% for 6 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205618
+    m_Localized: Life drain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205619
+    m_Localized: when wounded, an attack restores the damage dealt as HP, every 6
+      s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205620
+    m_Localized: Tough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205621
+    m_Localized: HP +20%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205622
+    m_Localized: Sharp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205623
+    m_Localized: attack +15%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205624
+    m_Localized: Swift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205625
+    m_Localized: attack speed +20%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205626
+    m_Localized: Thick skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205627
+    m_Localized: defense +25%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205628
+    m_Localized: Keen eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205629
+    m_Localized: critical chance +15%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205630
+    m_Localized: Demolisher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205631
+    m_Localized: breaks barricades 2x faster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205632
+    m_Localized: Regeneration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205633
+    m_Localized: recovers 10% HP at the end of each floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205634
+    m_Localized: Thorns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205635
+    m_Localized: returns 20% of the damage taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205636
+    m_Localized: Looter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205637
+    m_Localized: every defeated monster has a 20% chance to drop one more item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205638
+    m_Localized: Dodge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205639
+    m_Localized: 15% chance to dodge an attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205640
+    m_Localized: tap to start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205641
+    m_Localized: Sell all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205642
+    m_Localized: Auto select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205643
+    m_Localized: Send!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205644
+    m_Localized: team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205645
+    m_Localized: Very ancient coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205646
+    m_Localized: From 2003 at least. A coin collector cried when he saw them; nobody
+      knows if it was joy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205647
+    m_Localized: Parking lot treasure map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205648
+    m_Localized: The red cross marks the exact spot of a treasure. Or of a hatchback,
+      opinions differ.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205649
+    m_Localized: Kentucky's blunt machete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205650
+    m_Localized: It mostly cuts butter, but with rare conviction. Kentucky had been
+      looking for it since 1987.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205651
+    m_Localized: An object out of the ordinary.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205652
+    m_Localized: A rare and precious object.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205653
+    m_Localized: It belongs in a museum!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205654
+    m_Localized: 1.21 gigawatts!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205655
+    m_Localized: This is absolutely useless.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

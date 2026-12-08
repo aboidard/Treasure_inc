@@ -74,11 +74,11 @@ public class MaintenanceInfos
     {
         get
         {
-            string text = string.IsNullOrEmpty(reason) ? "Le jeu est en maintenance." : reason;
+            string text = string.IsNullOrEmpty(reason) ? L.T("maintenance.default") : reason;
             DateTime? localEnd = LocalEnd;
             if (localEnd.HasValue)
             {
-                text += "\n\nFin prévue le " + localEnd.Value.ToString("dd/MM/yyyy 'à' HH:mm", CultureInfo.GetCultureInfo("fr-FR"));
+                text += "\n\n" + L.F("maintenance.end", L.DateTime(localEnd.Value));
             }
             return text;
         }

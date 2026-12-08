@@ -117,7 +117,7 @@ public class QuestManager : MonoBehaviour
 
         if (status != 200)
         {
-            MessagePanel.instance.DisplayMessage("Erreur !", ClaimError(status, response));
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), ClaimError(status, response));
             // what the client shows is not what the server knows
             Refresh();
             onDone?.Invoke(null, null);
@@ -142,9 +142,9 @@ public class QuestManager : MonoBehaviour
     {
         switch (status)
         {
-            case 404: return "Cette quête n'est plus disponible : de nouvelles quêtes l'ont remplacée.";
-            case 409: return "Cette quête n'est pas terminée, ou sa récompense a déjà été récupérée.";
-            default: return "Impossible de récupérer la récompense, veuillez réessayer ultérieurement !\n" + response;
+            case 404: return L.T("quest.error.gone");
+            case 409: return L.T("quest.error.claimed");
+            default: return L.T("quest.error.failed") + "\n" + response;
         }
     }
 

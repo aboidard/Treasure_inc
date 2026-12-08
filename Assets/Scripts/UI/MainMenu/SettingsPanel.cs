@@ -35,7 +35,7 @@ public class SettingsPanel : Panel
 
     private void UpdateSoundLabel()
     {
-        soundLabel.text = SoundManager.Instance.Muted ? "Sons : coupés" : "Sons : activés";
+        soundLabel.text = SoundManager.Instance.Muted ? L.T("settings.sound_off") : L.T("settings.sound_on");
     }
 
     protected override void WillShow()

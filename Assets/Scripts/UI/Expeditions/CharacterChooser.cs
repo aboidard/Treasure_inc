@@ -86,7 +86,7 @@ public class CharacterChooser : MonoBehaviour
         RectTransform title = UIBuilder.Child("Title", window, new Vector2(0.06f, 1f), new Vector2(0.94f, 1f));
         title.offsetMin = new Vector2(0f, -titleBottom);
         title.offsetMax = new Vector2(0f, -35f);
-        UIBuilder.Text(title, model, "Qui part en expédition ?", 64, TextAnchor.MiddleCenter);
+        UIBuilder.Text(title, model, L.T("chooser.title"), 64, TextAnchor.MiddleCenter);
 
         options = CharacterListOptions.For("chooser");
         RectTransform filters = UIBuilder.Child("Filters", window, new Vector2(0.04f, 1f), new Vector2(0.96f, 1f));
@@ -112,7 +112,7 @@ public class CharacterChooser : MonoBehaviour
         {
             window.sizeDelta = windowSize;
             UIBuilder.Text(UIBuilder.Child("NoMatch", list, new Vector2(0.1f, 0.3f), new Vector2(0.9f, 0.7f)),
-                model, "Aucun personnage ne correspond aux filtres.", 44, TextAnchor.MiddleCenter);
+                model, L.T("filter.none"), 44, TextAnchor.MiddleCenter);
             return;
         }
         bool small = characters.Count > 3;
@@ -155,7 +155,7 @@ public class CharacterChooser : MonoBehaviour
                 Fill();
             });
 
-            string label = character.name + "\n" + CharacterRank.Colored(character.rank) + "   Nv " + character.level
+            string label = character.name + "\n" + CharacterRank.Colored(character.rank) + "   " + L.F("character.lv", character.level)
                 + (character.IsAvailable ? "" : "\n<color=red>" + character.AwayText + "</color>");
             UIBuilder.Text(UIBuilder.Child("Name", entry, new Vector2(0.5f, 0f), new Vector2(0f, -65f * scale), new Vector2(280f, 120f) * scale),
                 model, label, 34, TextAnchor.UpperCenter);

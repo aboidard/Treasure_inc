@@ -1,0 +1,388 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Texts Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Texts
+  m_TableCollectionNameGuidString: b3ef3305f58cd6b4dace2dbafe06b58b
+  m_Entries:
+  - m_Id: 1522651136
+    m_Key: menu.team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1552011264
+    m_Key: menu.recruit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205568
+    m_Key: menu.forge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205569
+    m_Key: inventory.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205570
+    m_Key: inventory.sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205571
+    m_Key: inventory.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205572
+    m_Key: inventory.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205573
+    m_Key: inventory.remove1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205574
+    m_Key: inventory.remove2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205575
+    m_Key: inventory.sold.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205576
+    m_Key: inventory.sold.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205577
+    m_Key: item.price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205578
+    m_Key: slot.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205579
+    m_Key: slot.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205580
+    m_Key: slot.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205581
+    m_Key: slot.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205582
+    m_Key: slot.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205583
+    m_Key: slot.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205584
+    m_Key: slot.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205585
+    m_Key: slot.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205586
+    m_Key: slot.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205587
+    m_Key: slot.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205588
+    m_Key: stat.for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205589
+    m_Key: stat.con
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205590
+    m_Key: stat.agi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205591
+    m_Key: stat.luk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205592
+    m_Key: skill.breakable.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205593
+    m_Key: skill.breakable.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205594
+    m_Key: skill.luck_charm.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205595
+    m_Key: skill.luck_charm.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205596
+    m_Key: skill.finish_him.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205597
+    m_Key: skill.finish_him.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205598
+    m_Key: skill.engagement.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205599
+    m_Key: skill.engagement.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205600
+    m_Key: skill.second_wind.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205601
+    m_Key: skill.second_wind.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205602
+    m_Key: skill.berserk.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205603
+    m_Key: skill.berserk.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205604
+    m_Key: skill.riposte.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205605
+    m_Key: skill.riposte.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205606
+    m_Key: skill.shield_bash.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205607
+    m_Key: skill.shield_bash.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205608
+    m_Key: skill.double_strike.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205609
+    m_Key: skill.double_strike.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205610
+    m_Key: skill.ambush.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205611
+    m_Key: skill.ambush.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205612
+    m_Key: skill.poison.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205613
+    m_Key: skill.poison.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205614
+    m_Key: skill.last_stand.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205615
+    m_Key: skill.last_stand.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205616
+    m_Key: skill.war_cry.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205617
+    m_Key: skill.war_cry.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205618
+    m_Key: skill.drain.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205619
+    m_Key: skill.drain.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205620
+    m_Key: skill.tough.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205621
+    m_Key: skill.tough.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205622
+    m_Key: skill.sharp.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205623
+    m_Key: skill.sharp.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205624
+    m_Key: skill.swift.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205625
+    m_Key: skill.swift.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205626
+    m_Key: skill.thick_skin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205627
+    m_Key: skill.thick_skin.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205628
+    m_Key: skill.keen_eye.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205629
+    m_Key: skill.keen_eye.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205630
+    m_Key: skill.demolisher.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205631
+    m_Key: skill.demolisher.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205632
+    m_Key: skill.regeneration.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205633
+    m_Key: skill.regeneration.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205634
+    m_Key: skill.thorns.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205635
+    m_Key: skill.thorns.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205636
+    m_Key: skill.looter.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205637
+    m_Key: skill.looter.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205638
+    m_Key: skill.dodge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205639
+    m_Key: skill.dodge.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205640
+    m_Key: scene.press_start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205641
+    m_Key: scene.sell_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205642
+    m_Key: scene.auto_select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205643
+    m_Key: scene.send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205644
+    m_Key: scene.team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205645
+    m_Key: item.tutorial.coins.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205646
+    m_Key: item.tutorial.coins.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205647
+    m_Key: item.tutorial.map.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205648
+    m_Key: item.tutorial.map.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205649
+    m_Key: item.tutorial.machete.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205650
+    m_Key: item.tutorial.machete.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205651
+    m_Key: item.desc.uncommon.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205652
+    m_Key: item.desc.rare.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205653
+    m_Key: item.desc.legendary.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205654
+    m_Key: item.desc.common.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205655
+    m_Key: item.desc.common.39
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 720634408399798296
+  references:
+    version: 2
+    RefIds:
+    - rid: 720634408399798296
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796736487094

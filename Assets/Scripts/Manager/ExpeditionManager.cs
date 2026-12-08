@@ -178,7 +178,7 @@ public class ExpeditionManager : MonoBehaviour
 
             Expedition lost = new Expedition();
             lost.expeditionId = character.expeditionId;
-            lost.expeditionName = "Expédition de " + character.name;
+            lost.expeditionName = L.F("expedition.of", character.name);
             lost.character = character;
             lost.over = true;
             lost.readyAt = character.expeditionReadyAt;
@@ -204,18 +204,18 @@ public class ExpeditionManager : MonoBehaviour
 
         if (status == 402)
         {
-            MessagePanel.instance.DisplayMessage("Pas assez d'argent !", "Vous n'avez pas assez d'argent pour envoyer cette expédition.");
+            MessagePanel.instance.DisplayMessage(L.T("error.no_money.title"), L.T("expedition.error.money"));
             yield break;
         }
         if (status == 409)
         {
-            MessagePanel.instance.DisplayMessage("En expédition", character.name + " est déjà en expédition : ouvrez son coffre pour le revoir.");
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.name));
             CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
             yield break;
         }
         if (status != 200)
         {
-            MessagePanel.instance.DisplayMessage("Erreur !", "Impossible d'envoyer l'expédition, veuillez réessayer ultérieurement !\n" + response);
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("expedition.error.failed") + "\n" + response);
             yield break;
         }
 
@@ -252,23 +252,23 @@ public class ExpeditionManager : MonoBehaviour
 
         if (status == 429)
         {
-            MessagePanel.instance.DisplayMessage("Déjà fait !", "Vous avez déjà participé à \"" + ev.name + "\" aujourd'hui : revenez demain !");
+            MessagePanel.instance.DisplayMessage(L.T("events.error.done.title"), L.F("events.error.done", ev.name));
             yield break;
         }
         if (status == 404)
         {
-            MessagePanel.instance.DisplayMessage("Évènement terminé", "\"" + ev.name + "\" n'est plus ouvert.");
+            MessagePanel.instance.DisplayMessage(L.T("events.error.closed.title"), L.F("events.error.closed", ev.name));
             yield break;
         }
         if (status == 409)
         {
-            MessagePanel.instance.DisplayMessage("En expédition", character.name + " est déjà en expédition : ouvrez son coffre pour le revoir.");
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.name));
             CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
             yield break;
         }
         if (status != 200)
         {
-            MessagePanel.instance.DisplayMessage("Erreur !", "Impossible de partir à l'évènement, veuillez réessayer ultérieurement !\n" + response);
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("events.error.failed") + "\n" + response);
             yield break;
         }
 
@@ -306,7 +306,7 @@ public class ExpeditionManager : MonoBehaviour
         if (status == 409)
         {
             // already sent: its chest is found again
-            MessagePanel.instance.DisplayMessage("Déjà partie", "L'expédition de " + character.name + " est déjà en route.");
+            MessagePanel.instance.DisplayMessage(L.T("expedition.error.sent.title"), L.F("expedition.error.sent", character.name));
             CharacterManager.Instance.Refresh(ok =>
             {
                 if (!ok) return;
@@ -318,14 +318,14 @@ public class ExpeditionManager : MonoBehaviour
         }
         if (status != 200)
         {
-            MessagePanel.instance.DisplayMessage("Erreur !", "Impossible d'envoyer l'expédition, veuillez réessayer ultérieurement !\n" + response);
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("expedition.error.failed") + "\n" + response);
             yield break;
         }
 
         SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
         Location location = LocationsDatabase.instance.allLocations.FirstOrDefault(l =>
             string.Equals(l.name, sent.location, StringComparison.OrdinalIgnoreCase)) ?? fallback;
-        Expedition expedition = Launch(sent, location, sent.floors, "Expédition de " + character.name, character);
+        Expedition expedition = Launch(sent, location, sent.floors, L.F("expedition.of", character.name), character);
         expedition.tutorial = true;
         onSuccess?.Invoke();
     }

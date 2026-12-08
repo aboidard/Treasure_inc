@@ -63,10 +63,10 @@ public class XpGainView : MonoBehaviour
         portrait.preserveAspect = true;
         portrait.enabled = graphics != null;
 
-        string name = before != null ? before.name : "Personnage " + gain.character;
+        string name = before != null ? before.name : L.F("character.unnamed", gain.character);
         string level = levelUp
-            ? "Niveau " + gain.levelBefore + " > <color=" + goodColor + ">" + gain.level + " !</color>"
-            : "Niveau " + gain.level;
+            ? L.F("character.level", gain.levelBefore) + " > <color=" + goodColor + ">" + gain.level + L.Bang + "</color>"
+            : L.F("character.level", gain.level);
         UIBuilder.Text(UIBuilder.Child("Name", rect, new Vector2(0.3f, 0.6f), new Vector2(0.98f, 0.93f)),
             model, name + "\n" + level, 46, TextAnchor.MiddleLeft);
 
@@ -75,7 +75,7 @@ public class XpGainView : MonoBehaviour
         fill = UIBuilder.Child("Fill", bar, Vector2.zero, new Vector2(startRatio, 1f));
         UIBuilder.Image(fill, null, barColor, false);
 
-        string points = max ? "Niveau maximum" : UIBuilder.Number(gain.xp) + " / " + UIBuilder.Number(gain.xpNext) + " XP";
+        string points = max ? L.T("character.level_top") : UIBuilder.Number(gain.xp) + " / " + UIBuilder.Number(gain.xpNext) + " XP";
         UIBuilder.Text(UIBuilder.Child("Gained", rect, new Vector2(0.3f, 0.29f), new Vector2(0.6f, 0.42f)),
             model, "+" + UIBuilder.Number(gain.gained) + " XP", 38, TextAnchor.MiddleLeft);
         UIBuilder.Text(UIBuilder.Child("Points", rect, new Vector2(0.6f, 0.29f), new Vector2(0.98f, 0.42f)),

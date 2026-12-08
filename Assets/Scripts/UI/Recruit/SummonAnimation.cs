@@ -143,7 +143,7 @@ public class SummonAnimation : MonoBehaviour
             model, "", 48, TextAnchor.MiddleCenter);
         counterText.color = Color.white;
         RectTransform skipRect = UIBuilder.Child("Skip", transform, new Vector2(1f, 1f), new Vector2(-160f, -170f), new Vector2(240f, 90f));
-        UIBuilder.Button(skipRect, "Passer", 40, () =>
+        UIBuilder.Button(skipRect, L.T("summon.skip"), 40, () =>
         {
             skip = true;
             tapped = true;
@@ -288,7 +288,7 @@ public class SummonAnimation : MonoBehaviour
         rankText.text = draw.rank;
         rankText.rectTransform.localScale = Vector3.zero;
         nameText.text = draw.name;
-        statusText.text = draw.isNew ? "NOUVEAU !" : "Doublon  x" + draw.copies;
+        statusText.text = draw.isNew ? L.T("summon.new") : L.F("summon.duplicate", draw.copies);
         statusText.color = draw.isNew ? newColor : duplicateColor;
         statusText.rectTransform.localScale = Vector3.one;
         tierText.text = "";
@@ -366,7 +366,7 @@ public class SummonAnimation : MonoBehaviour
         {
             yield return TierBreak(draw);
         }
-        hintText.text = "Toucher pour continuer";
+        hintText.text = L.T("summon.continue");
 
         // the touches made during the entrance do not count
         tapped = false;
@@ -406,7 +406,7 @@ public class SummonAnimation : MonoBehaviour
             yield return null;
         }
         statusText.rectTransform.localScale = Vector3.one;
-        statusText.text = "PALIER FRANCHI !  (x" + draw.copies + ")";
+        statusText.text = L.F("summon.tier", draw.copies);
         statusText.color = tierColor;
 
         tierText.text = string.Join("\n", draw.tiersReached.Select(tier => tier.Describe()));
@@ -438,8 +438,8 @@ public class SummonAnimation : MonoBehaviour
         rayAlpha = 0f;
         spin = 40f;
         shakeFloor = 0f;
-        counterText.text = "Résultat";
-        hintText.text = "Toucher pour continuer";
+        counterText.text = L.T("summon.result");
+        hintText.text = L.T("summon.continue");
         skipButton.SetActive(false);
 
         const int columns = 5;
@@ -470,7 +470,7 @@ public class SummonAnimation : MonoBehaviour
             {
                 // a duplicate that broke a tier: its gain is marked over the portrait
                 Text gain = UIBuilder.Text(UIBuilder.Child("Tier", cell, new Vector2(0.02f, 0.84f), new Vector2(0.98f, 0.99f)),
-                    UIBuilder.ModelText, "PALIER !", 30, TextAnchor.MiddleCenter);
+                    UIBuilder.ModelText, L.T("summon.tier_badge"), 30, TextAnchor.MiddleCenter);
                 gain.color = tierColor;
                 Outline outline = gain.gameObject.AddComponent<Outline>();
                 outline.effectColor = new Color(0f, 0f, 0f, 0.9f);

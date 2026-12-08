@@ -99,7 +99,7 @@ public class RecruitPanel : Panel
         Text model = UIBuilder.ModelText;
 
         UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, "Recrutement", 73, TextAnchor.MiddleCenter);
+            model, L.T("menu.recruit"), 73, TextAnchor.MiddleCenter);
 
         // the portal: its picture, or two rings turning around a light when it has none
         RectTransform visual = UIBuilder.Child("Portal", root, new Vector2(0.25f, 0.765f), Vector2.zero, new Vector2(400f, 400f));
@@ -225,7 +225,7 @@ public class RecruitPanel : Panel
         Sprite sprite = gold ? GoldIcon() : Gems.Icon;
         icon.sprite = sprite;
         icon.gameObject.SetActive(sprite != null);
-        if (gold && sprite == null) cost.text += " or";
+        if (gold && sprite == null) cost.text += " " + L.T("currency.gold");
     }
 
     void Update()
@@ -270,7 +270,7 @@ public class RecruitPanel : Panel
             if (ok) portalsLoaded = true;
             if (!IsOpen()) return;
             if (ok) Render();
-            else if (manager.portals.Count == 0) portalName.text = "Portail injoignable";
+            else if (manager.portals.Count == 0) portalName.text = L.T("recruit.unreachable");
         });
     }
 
@@ -300,13 +300,13 @@ public class RecruitPanel : Panel
         }
         if (portal == null)
         {
-            portalName.text = portalsLoaded ? "Aucun portail ouvert" : "Chargement...";
+            portalName.text = portalsLoaded ? L.T("recruit.none") : L.T("common.loading");
             portalContent.text = "";
             rateRanks.text = "";
             rates.text = "";
             collectionTitle.text = "";
-            singleLabel.text = "Invoquer x1";
-            multiLabel.text = "Invoquer x10";
+            singleLabel.text = L.F("recruit.summon", 1);
+            multiLabel.text = L.F("recruit.summon", 10);
             singleCost.text = "";
             multiCost.text = "";
             return;
@@ -314,14 +314,14 @@ public class RecruitPanel : Panel
 
         List<CharacterAPI> content = portal.characters ?? new List<CharacterAPI>();
         portalName.text = portal.name;
-        portalContent.text = content.Count + " personnages"
-            + (portals.Count > 1 ? "  ·  portail " + (portals.IndexOf(portal) + 1) + " / " + portals.Count : "");
+        portalContent.text = L.N("count.character", content.Count)
+            + (portals.Count > 1 ? "  ·  " + L.F("recruit.portal_index", portals.IndexOf(portal) + 1, portals.Count) : "");
         List<RankRateAPI> portalRates = portal.rates ?? new List<RankRateAPI>();
         rateRanks.text = string.Join("\n", portalRates.Select(rate => CharacterRank.Colored(rate.rank)));
         rates.text = string.Join("\n", portalRates.Select(rate =>
             rate.percent.ToString("0.###", CultureInfo.InvariantCulture).Replace(".", ",") + " %"));
-        singleLabel.text = "Invoquer x1";
-        multiLabel.text = "Invoquer x" + portal.multi;
+        singleLabel.text = L.F("recruit.summon", 1);
+        multiLabel.text = L.F("recruit.summon", portal.multi);
         singleCost.text = UIBuilder.Number(portal.cost);
         multiCost.text = UIBuilder.Number(portal.cost * portal.multi);
         ShowCurrency(singleIcon, singleCost, portal.PaidInGold);
@@ -334,7 +334,7 @@ public class RecruitPanel : Panel
         }
 
         int owned = content.Count(c => CharacterManager.Instance.Get(c.num) != null);
-        collectionTitle.text = "Collection : " + owned + " / " + content.Count;
+        collectionTitle.text = L.F("recruit.collection", owned, content.Count);
 
         List<CharacterAPI> sorted = options.Apply(content, Describe);
         // the cells keep their size when the filters leave fewer characters
@@ -342,7 +342,7 @@ public class RecruitPanel : Panel
         if (sorted.Count == 0 && content.Count > 0)
         {
             UIBuilder.Text(UIBuilder.Child("NoMatch", collection, new Vector2(0.1f, 0.4f), new Vector2(0.9f, 0.6f)),
-                UIBuilder.ModelText, "Aucun personnage ne correspond aux filtres.", 40, TextAnchor.MiddleCenter);
+                UIBuilder.ModelText, L.T("filter.none"), 40, TextAnchor.MiddleCenter);
         }
         for (int i = 0; i < sorted.Count; i++)
         {
@@ -455,7 +455,7 @@ public class RecruitPanel : Panel
         }
         else
         {
-            string state = "Nv " + owned.level + (owned.copies > 1 ? "  x" + owned.copies : "");
+            string state = L.F("character.lv", owned.level) + (owned.copies > 1 ? "  x" + owned.copies : "");
             Text level = UIBuilder.Text(UIBuilder.Child("Level", frame, new Vector2(0.4f, 0.01f), new Vector2(0.95f, 0.21f)),
                 UIBuilder.ModelText, state, 30, TextAnchor.MiddleRight);
             level.color = Color.white;
@@ -477,8 +477,8 @@ public class RecruitPanel : Panel
     {
         if (Inventory.Instance.CurrentMoney < TutorialManager.RecruitCost)
         {
-            MessagePanel.instance.DisplayMessage("Pas assez d'or",
-                "Il faut " + UIBuilder.Number(TutorialManager.RecruitCost) + " pièces pour cette invocation : vendez d'abord vos babioles !");
+            MessagePanel.instance.DisplayMessage(L.T("error.no_gold.title"),
+                L.F("recruit.tutorial_poor", L.Money(TutorialManager.RecruitCost)));
             return;
         }
         CharacterManager.Instance.RecruitTutorial(portal, response =>
@@ -509,17 +509,16 @@ public class RecruitPanel : Panel
         int price = portal.cost * count;
         if (portal.PaidInGold && Inventory.Instance.CurrentMoney < price)
         {
-            MessagePanel.instance.DisplayMessage("Pas assez d'or",
-                "Il faut " + UIBuilder.Number(price) + " pièces pour cette invocation, vous n'en avez que "
-                + UIBuilder.Number(Inventory.Instance.CurrentMoney) + ".\n"
-                + "Partez en expédition et vendez vos objets pour en gagner !");
+            MessagePanel.instance.DisplayMessage(L.T("error.no_gold.title"),
+                L.F("recruit.poor_gold", L.Money(price), UIBuilder.Number(Inventory.Instance.CurrentMoney))
+                + "\n" + L.T("recruit.poor_gold_hint"));
             return;
         }
         if (!portal.PaidInGold && Inventory.Instance.CurrentGems < price)
         {
-            MessagePanel.instance.DisplayMessage("Pas assez de gemmes",
-                "Il faut " + Gems.Amount(price) + " pour cette invocation.\n"
-                + "Terminez vos quêtes quotidiennes pour remporter le super-bonus de gemmes, et ouvrez vos cadeaux !");
+            MessagePanel.instance.DisplayMessage(L.T("error.no_gems.title"),
+                L.F("recruit.poor_gems", Gems.Amount(price)) + "\n"
+                + L.T("recruit.poor_gems_hint"));
             return;
         }
         CharacterManager.Instance.Recruit(portal, count, response =>

@@ -59,19 +59,19 @@ public class CrewMenu : MonoBehaviour
         frame.type = UIBuilder.ModelPanel.type;
 
         UIBuilder.Button(UIBuilder.Child("Team", box, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.93f)),
-            "Équipe", 52, () =>
+            L.T("menu.team"), 52, () =>
             {
                 Close();
                 TeamPanel.instance.OpenTeam();
             });
         UIBuilder.Button(UIBuilder.Child("Recruit", box, new Vector2(0.08f, 0.38f), new Vector2(0.92f, 0.62f)),
-            "Recrutement", 52, () =>
+            L.T("menu.recruit"), 52, () =>
             {
                 Close();
                 RecruitPanel.instance.OpenRecruit();
             });
         UIBuilder.Button(UIBuilder.Child("Forge", box, new Vector2(0.08f, 0.07f), new Vector2(0.92f, 0.31f)),
-            "Forge", 52, () =>
+            L.T("menu.forge"), 52, () =>
             {
                 Close();
                 ForgePanel.instance.OpenForge();

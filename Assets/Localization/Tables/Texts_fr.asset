@@ -1,0 +1,390 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Texts_fr
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: b3ef3305f58cd6b4dace2dbafe06b58b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1522651136
+    m_Localized: "\xC9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1552011264
+    m_Localized: Recrutement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205568
+    m_Localized: Forge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205569
+    m_Localized: Inventaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205570
+    m_Localized: Vendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205571
+    m_Localized: '{0} : choisir'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205572
+    m_Localized: '{0} : aucun objet'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205573
+    m_Localized: Retirer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205574
+    m_Localized: l'objet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205575
+    m_Localized: Vendu !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205576
+    m_Localized: "{0} objets ont \xE9t\xE9 vendu pour {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205577
+    m_Localized: 'Prix : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205578
+    m_Localized: "T\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205579
+    m_Localized: Armure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205580
+    m_Localized: Arme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205581
+    m_Localized: Bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205582
+    m_Localized: Bottes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205583
+    m_Localized: Gants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205584
+    m_Localized: Anneau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205585
+    m_Localized: Amulette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205586
+    m_Localized: Talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205587
+    m_Localized: Emplacement {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205588
+    m_Localized: Force
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205589
+    m_Localized: Constitution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205590
+    m_Localized: "Agilit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205591
+    m_Localized: Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205592
+    m_Localized: Fragile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205593
+    m_Localized: cet objet peut casser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205594
+    m_Localized: Porte-bonheur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205595
+    m_Localized: "25% de chance de rapporter un objet de plus \xE0 la fin de l'exp\xE9dition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205596
+    m_Localized: Finish him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205597
+    m_Localized: "si l'ennemi a moins de 10% de ses PV, attaque critique \xE0 2x
+      d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205598
+    m_Localized: Engagement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205599
+    m_Localized: "au d\xE9but du combat, d\xE9fense +50% pendant 5 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205600
+    m_Localized: Second souffle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205601
+    m_Localized: "sous 30% de PV, r\xE9cup\xE8re 25% des PV (1 fois par combat)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205602
+    m_Localized: Rage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205603
+    m_Localized: sous 50% de PV, attaque 50% plus vite pendant 6 s (1 fois par combat)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205604
+    m_Localized: Riposte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205605
+    m_Localized: "25% de chance de rendre aussit\xF4t chaque coup re\xE7u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205606
+    m_Localized: Coup de bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205607
+    m_Localized: "\xE9tourdit l'ennemi 1,5 s, toutes les 8 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205608
+    m_Localized: Double frappe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205609
+    m_Localized: une attaque sur quatre frappe deux fois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205610
+    m_Localized: Embuscade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205611
+    m_Localized: "ouvre le combat par une attaque \xE0 150% de d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205612
+    m_Localized: "Lame empoisonn\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205613
+    m_Localized: empoisonne l'ennemi 5 s (30% de l'attaque par seconde), toutes les
+      10 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205614
+    m_Localized: Dernier rempart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205615
+    m_Localized: "survit au premier coup fatal de l'exp\xE9dition, puis intouchable
+      2 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205616
+    m_Localized: Cri de guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205617
+    m_Localized: "au d\xE9but du combat, attaque de l'ennemi -25% pendant 6 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205618
+    m_Localized: Drain de vie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205619
+    m_Localized: "bless\xE9, une attaque rend en PV les d\xE9g\xE2ts inflig\xE9s,
+      toutes les 6 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205620
+    m_Localized: Robuste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205621
+    m_Localized: PV +20%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205622
+    m_Localized: "Aff\xFBt\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205623
+    m_Localized: attaque +15%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205624
+    m_Localized: Vif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205625
+    m_Localized: vitesse d'attaque +20%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205626
+    m_Localized: "Cuir \xE9pais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205627
+    m_Localized: "d\xE9fense +25%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205628
+    m_Localized: "\u0152il de lynx"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205629
+    m_Localized: chance de critique +15%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205630
+    m_Localized: "D\xE9molisseur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205631
+    m_Localized: "d\xE9truit les barricades 2x plus vite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205632
+    m_Localized: "R\xE9g\xE9n\xE9ration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205633
+    m_Localized: "r\xE9cup\xE8re 10% des PV \xE0 la fin de chaque \xE9tage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205634
+    m_Localized: "\xC9pines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205635
+    m_Localized: "renvoie 20% des d\xE9g\xE2ts re\xE7us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205636
+    m_Localized: Pillard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205637
+    m_Localized: chaque monstre vaincu a 20% de chance de rapporter un objet de plus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205638
+    m_Localized: Esquive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205639
+    m_Localized: 15% de chance d'esquiver une attaque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205640
+    m_Localized: appuyer pour commencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205641
+    m_Localized: Tout vendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205642
+    m_Localized: Selection automatique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205643
+    m_Localized: Envoyer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205644
+    m_Localized: equipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205645
+    m_Localized: "Pi\xE8ces de monnaie tr\xE8s anciennes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205646
+    m_Localized: "Au moins 2003. Un numismate a pleur\xE9 en les voyant ; personne
+      ne sait si c'\xE9tait de joie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205647
+    m_Localized: "Carte au tr\xE9sor du parking"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205648
+    m_Localized: "La croix rouge indique l'emplacement exact d'un tr\xE9sor. Ou d'une
+      Twingo, les avis divergent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205649
+    m_Localized: "Machette \xE9mouss\xE9e de Kentucky"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205650
+    m_Localized: Elle coupe surtout le beurre, mais avec une conviction rare. Kentucky
+      la cherchait depuis 1987.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205651
+    m_Localized: C'est un objet qui sort de l'ordinaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205652
+    m_Localized: "Un objet rare et pr\xE9cieux."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205653
+    m_Localized: "Sa place est dans un mus\xE9e !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205654
+    m_Localized: 2,21 gigawatts !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205655
+    m_Localized: Ceci est absolument inutile.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
