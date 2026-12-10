@@ -37,7 +37,7 @@ public class TutorialManager : MonoBehaviour
     /// <summary>The trinkets of the chest of the tutorial, those Marius has sold.</summary>
     private static readonly string[] trinkets =
     {
-        "Pièces de monnaie très anciennes", "Carte au trésor du parking", "Gérard, ver de terre sacré", "Parchemin maudit",
+        "item.tutorial.coins.name", "item.tutorial.map.name", "item.tutorial.worm.name", "item.tutorial.scroll.name",
     };
 
     private static TutorialManager instance;

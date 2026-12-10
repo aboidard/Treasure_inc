@@ -279,7 +279,7 @@ public class MainMenu : MonoBehaviour
         MaintenanceInfos maintenance = CurrentMaintenance();
         if (maintenance != null)
         {
-            string reason = string.IsNullOrEmpty(maintenance.reason) ? L.T("infos.maintenance_now") : maintenance.reason;
+            string reason = maintenance.DisplayReason ?? L.T("infos.maintenance_now");
             if (reason.Length > 120) reason = reason.Substring(0, 117) + "...";
             infos.text += "\n\n" + L.F("infos.maintenance", reason);
             DateTime? end = maintenance.LocalEnd;

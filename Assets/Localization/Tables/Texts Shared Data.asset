@@ -331,50 +331,6 @@ MonoBehaviour:
     m_Key: scene.team
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205645
-    m_Key: item.tutorial.coins.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205646
-    m_Key: item.tutorial.coins.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205647
-    m_Key: item.tutorial.map.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205648
-    m_Key: item.tutorial.map.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205649
-    m_Key: item.tutorial.machete.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205650
-    m_Key: item.tutorial.machete.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205651
-    m_Key: item.desc.uncommon.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205652
-    m_Key: item.desc.rare.0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205653
-    m_Key: item.desc.legendary.4
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205654
-    m_Key: item.desc.common.6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205655
-    m_Key: item.desc.common.39
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646635290624
     m_Key: common.loading
     m_Metadata:
@@ -1505,6 +1461,1170 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 24795047645184
     m_Key: scene.user_id
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603723530240
+    m_Key: item.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084672
+    m_Key: noun.babiole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084673
+    m_Key: noun.breloque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084674
+    m_Key: noun.bibelot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084675
+    m_Key: noun.broutille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084676
+    m_Key: noun.bijou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084677
+    m_Key: noun.porte_bonheur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084678
+    m_Key: noun.bricole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084679
+    m_Key: noun.bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084680
+    m_Key: noun.curiosite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084681
+    m_Key: noun.etrangete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084682
+    m_Key: noun.ornement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084683
+    m_Key: noun.bizarrerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084684
+    m_Key: noun.decoration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084685
+    m_Key: noun.chef_d_oeuvre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084686
+    m_Key: noun.epee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084687
+    m_Key: noun.lame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084688
+    m_Key: noun.glaive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084689
+    m_Key: noun.bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084690
+    m_Key: noun.ecu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084691
+    m_Key: noun.targe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084692
+    m_Key: noun.armure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084693
+    m_Key: noun.cuirasse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084694
+    m_Key: noun.plastron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084695
+    m_Key: noun.casque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084696
+    m_Key: noun.heaume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084697
+    m_Key: noun.paire_de_bottes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084698
+    m_Key: noun.paire_de_gants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084699
+    m_Key: noun.gantelet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084700
+    m_Key: noun.anneau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084701
+    m_Key: noun.bague
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084702
+    m_Key: noun.amulette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084703
+    m_Key: noun.pendentif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084704
+    m_Key: noun.collier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084705
+    m_Key: noun.talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084706
+    m_Key: noun.gri_gri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084707
+    m_Key: noun.couronne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084708
+    m_Key: noun.diademe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084709
+    m_Key: noun.hache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084710
+    m_Key: noun.hache_de_guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084711
+    m_Key: noun.faux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084712
+    m_Key: noun.lance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084713
+    m_Key: noun.pique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084714
+    m_Key: noun.masse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084715
+    m_Key: noun.fleau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084716
+    m_Key: noun.marteau_de_guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084717
+    m_Key: noun.arc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084718
+    m_Key: noun.baton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084719
+    m_Key: noun.sceptre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084720
+    m_Key: adj.insignifiant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084721
+    m_Key: adj.insignifiant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084722
+    m_Key: adj.ininteressant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084723
+    m_Key: adj.ininteressant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084724
+    m_Key: adj.terne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084725
+    m_Key: adj.fade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084726
+    m_Key: adj.livide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084727
+    m_Key: adj.quelconque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084728
+    m_Key: adj.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084729
+    m_Key: adj.use.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084730
+    m_Key: adj.grisatre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084731
+    m_Key: adj.delave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084732
+    m_Key: adj.delave.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084733
+    m_Key: adj.banal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084734
+    m_Key: adj.banal.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084735
+    m_Key: adj.ordinaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084736
+    m_Key: adj.courant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084737
+    m_Key: adj.courant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084738
+    m_Key: adj.habituel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084739
+    m_Key: adj.habituel.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084740
+    m_Key: adj.original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084741
+    m_Key: adj.original.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084742
+    m_Key: adj.etonnant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084743
+    m_Key: adj.etonnant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084744
+    m_Key: adj.etrange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084745
+    m_Key: adj.atypique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084746
+    m_Key: adj.inhabituel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084747
+    m_Key: adj.inhabituel.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084748
+    m_Key: adj.singulier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084749
+    m_Key: adj.singulier.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084750
+    m_Key: adj.anormal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084751
+    m_Key: adj.anormal.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084752
+    m_Key: adj.inusuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084753
+    m_Key: adj.inusuel.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084754
+    m_Key: adj.insolite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084755
+    m_Key: adj.interessant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084756
+    m_Key: adj.interessant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084757
+    m_Key: adj.brillant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084758
+    m_Key: adj.brillant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084759
+    m_Key: adj.admirable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084760
+    m_Key: adj.precieux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084761
+    m_Key: adj.precieux.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084762
+    m_Key: adj.remarquable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084763
+    m_Key: adj.surprenant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084764
+    m_Key: adj.surprenant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084765
+    m_Key: adj.rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084766
+    m_Key: adj.rarissime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084767
+    m_Key: adj.incroyable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084768
+    m_Key: adj.etincelant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084769
+    m_Key: adj.etincelant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084770
+    m_Key: adj.exceptionnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084771
+    m_Key: adj.exceptionnel.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278976
+    m_Key: adj.spectaculaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278977
+    m_Key: adj.d_exception
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278978
+    m_Key: adj.sans_pareil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278979
+    m_Key: adj.sans_pareil.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278980
+    m_Key: adj.parfait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278981
+    m_Key: adj.parfait.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278982
+    m_Key: adj.sensationnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278983
+    m_Key: adj.sensationnel.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278984
+    m_Key: adj.prodigieux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278985
+    m_Key: adj.prodigieux.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278986
+    m_Key: adj.legendaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278987
+    m_Key: adj.fabuleux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278988
+    m_Key: adj.fabuleux.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278989
+    m_Key: adj.mithique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278990
+    m_Key: adj.fantastique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278991
+    m_Key: adj.transcendant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278992
+    m_Key: adj.transcendant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278993
+    m_Key: item.desc.common.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278994
+    m_Key: item.desc.common.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278995
+    m_Key: item.desc.common.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278996
+    m_Key: item.desc.common.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278997
+    m_Key: item.desc.common.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278998
+    m_Key: item.desc.common.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205654
+    m_Key: item.desc.common.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278999
+    m_Key: item.desc.common.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279000
+    m_Key: item.desc.common.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279001
+    m_Key: item.desc.common.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279002
+    m_Key: item.desc.common.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279003
+    m_Key: item.desc.common.11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279004
+    m_Key: item.desc.common.12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279005
+    m_Key: item.desc.common.13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279006
+    m_Key: item.desc.common.14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279007
+    m_Key: item.desc.common.15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279008
+    m_Key: item.desc.common.16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279009
+    m_Key: item.desc.common.17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279010
+    m_Key: item.desc.common.18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279011
+    m_Key: item.desc.common.19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279012
+    m_Key: item.desc.common.20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279013
+    m_Key: item.desc.common.21
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279014
+    m_Key: item.desc.common.22
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279015
+    m_Key: item.desc.common.23
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279016
+    m_Key: item.desc.common.24
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279017
+    m_Key: item.desc.common.25
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279018
+    m_Key: item.desc.common.26
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279019
+    m_Key: item.desc.common.27
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279020
+    m_Key: item.desc.common.28
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279021
+    m_Key: item.desc.common.29
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279022
+    m_Key: item.desc.common.30
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279023
+    m_Key: item.desc.common.31
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279024
+    m_Key: item.desc.common.32
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279025
+    m_Key: item.desc.common.33
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279026
+    m_Key: item.desc.common.34
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279027
+    m_Key: item.desc.common.35
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279028
+    m_Key: item.desc.common.36
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279029
+    m_Key: item.desc.common.37
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279030
+    m_Key: item.desc.common.38
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205655
+    m_Key: item.desc.common.39
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279031
+    m_Key: item.desc.common.40
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279032
+    m_Key: item.desc.common.41
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279033
+    m_Key: item.desc.common.42
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279034
+    m_Key: item.desc.common.43
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279035
+    m_Key: item.desc.common.44
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279036
+    m_Key: item.desc.common.45
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279037
+    m_Key: item.desc.common.46
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279038
+    m_Key: item.desc.common.47
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279039
+    m_Key: item.desc.common.48
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279040
+    m_Key: item.desc.common.49
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279041
+    m_Key: item.desc.common.50
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279042
+    m_Key: item.desc.common.51
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205651
+    m_Key: item.desc.uncommon.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279043
+    m_Key: item.desc.uncommon.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279044
+    m_Key: item.desc.uncommon.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279045
+    m_Key: item.desc.uncommon.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279046
+    m_Key: item.desc.uncommon.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279047
+    m_Key: item.desc.uncommon.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279048
+    m_Key: item.desc.uncommon.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279049
+    m_Key: item.desc.uncommon.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205652
+    m_Key: item.desc.rare.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279050
+    m_Key: item.desc.rare.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279051
+    m_Key: item.desc.rare.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279052
+    m_Key: item.desc.rare.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279053
+    m_Key: item.desc.rare.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279054
+    m_Key: item.desc.rare.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279055
+    m_Key: item.desc.rare.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279056
+    m_Key: item.desc.rare.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279057
+    m_Key: item.desc.epic.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279058
+    m_Key: item.desc.epic.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279059
+    m_Key: item.desc.epic.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279060
+    m_Key: item.desc.epic.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279061
+    m_Key: item.desc.epic.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279062
+    m_Key: item.desc.epic.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279063
+    m_Key: item.desc.epic.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279064
+    m_Key: item.desc.epic.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279065
+    m_Key: item.desc.epic.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279066
+    m_Key: item.desc.epic.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279067
+    m_Key: item.desc.epic.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279068
+    m_Key: item.desc.legendary.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279069
+    m_Key: item.desc.legendary.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279070
+    m_Key: item.desc.legendary.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279071
+    m_Key: item.desc.legendary.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205653
+    m_Key: item.desc.legendary.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279072
+    m_Key: item.desc.legendary.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279073
+    m_Key: item.desc.legendary.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279074
+    m_Key: item.desc.legendary.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279075
+    m_Key: item.desc.legendary.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279076
+    m_Key: item.desc.legendary.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279077
+    m_Key: item.desc.legendary.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205645
+    m_Key: item.tutorial.coins.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205646
+    m_Key: item.tutorial.coins.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205647
+    m_Key: item.tutorial.map.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205648
+    m_Key: item.tutorial.map.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205649
+    m_Key: item.tutorial.machete.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205650
+    m_Key: item.tutorial.machete.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279078
+    m_Key: item.tutorial.worm.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279079
+    m_Key: item.tutorial.worm.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279080
+    m_Key: item.tutorial.scroll.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279081
+    m_Key: item.tutorial.scroll.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279082
+    m_Key: monster.rat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279083
+    m_Key: monster.bat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279084
+    m_Key: monster.goblin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279085
+    m_Key: monster.spider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279086
+    m_Key: monster.slime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279087
+    m_Key: monster.skeleton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279088
+    m_Key: monster.mummy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279089
+    m_Key: monster.ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279090
+    m_Key: monster.troll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279091
+    m_Key: monster.golem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279092
+    m_Key: monster.guardian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279093
+    m_Key: character.1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279094
+    m_Key: character.2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279095
+    m_Key: character.3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279096
+    m_Key: character.4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279097
+    m_Key: character.5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279098
+    m_Key: character.6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279099
+    m_Key: character.7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279100
+    m_Key: character.8.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279101
+    m_Key: character.9.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279102
+    m_Key: character.10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279103
+    m_Key: character.11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279104
+    m_Key: character.12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279105
+    m_Key: character.13.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279106
+    m_Key: character.14.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279107
+    m_Key: character.15.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279108
+    m_Key: character.16.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279109
+    m_Key: character.17.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279110
+    m_Key: character.18.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279111
+    m_Key: character.19.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279112
+    m_Key: character.20.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279113
+    m_Key: expedition.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279114
+    m_Key: expedition.noun.expedition.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279115
+    m_Key: expedition.noun.adventure.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279116
+    m_Key: expedition.noun.raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279117
+    m_Key: expedition.noun.wandering.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279118
+    m_Key: expedition.noun.episode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279119
+    m_Key: expedition.noun.ordeal.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279120
+    m_Key: expedition.noun.escapade.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279121
+    m_Key: expedition.noun.folly.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279122
+    m_Key: expedition.noun.conquest.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279123
+    m_Key: expedition.noun.encounter.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279124
+    m_Key: expedition.noun.mishap.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279125
+    m_Key: expedition.noun.venture.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279126
+    m_Key: expedition.noun.destiny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279127
+    m_Key: expedition.noun.undertaking.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279128
+    m_Key: expedition.noun.odyssey.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279129
+    m_Key: expedition.noun.event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279130
+    m_Key: expedition.adj.painful
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279131
+    m_Key: expedition.adj.painful.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279132
+    m_Key: expedition.adj.incredible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279133
+    m_Key: expedition.adj.fruitful
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279134
+    m_Key: expedition.adj.fruitful.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279135
+    m_Key: expedition.adj.enriching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279136
+    m_Key: expedition.adj.enriching.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279137
+    m_Key: expedition.adj.rewarding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279138
+    m_Key: expedition.adj.rewarding.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279139
+    m_Key: expedition.adj.lucrative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279140
+    m_Key: expedition.adj.lucrative.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279141
+    m_Key: expedition.adj.profitable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279142
+    m_Key: expedition.adj.salutary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279143
+    m_Key: expedition.adj.fertile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279144
+    m_Key: expedition.adj.productive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279145
+    m_Key: expedition.adj.productive.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279146
+    m_Key: expedition.adj.interesting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279147
+    m_Key: expedition.adj.interesting.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279148
+    m_Key: expedition.adj.juicy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279149
+    m_Key: expedition.adj.juicy.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279150
+    m_Key: expedition.adj.abundant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279151
+    m_Key: expedition.adj.abundant.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279152
+    m_Key: expedition.adj.inexhaustible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279153
+    m_Key: expedition.adj.generous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279154
+    m_Key: expedition.adj.generous.f
     m_Metadata:
       m_Items: []
   m_Metadata:

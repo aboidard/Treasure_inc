@@ -58,8 +58,8 @@ public static class L
     public static string DateTime(System.DateTime value) => value.ToString(T("format.datetime"), Culture);
 
     /// <summary>
-    /// The translation of a French text written elsewhere (a scene, the server); the text itself when strings.csv does
-    /// not have it. To be replaced by keys, little by little.
+    /// The translation of a French text written elsewhere (a scene, the administration); the text itself when
+    /// strings.csv does not have it. To be replaced by keys, little by little.
     /// </summary>
     public static string FromSource(string french)
     {
@@ -76,25 +76,12 @@ public static class L
         Language == "en" && !string.IsNullOrWhiteSpace(english) ? english.Trim() : FromSource(french);
 
     /// <summary>
-    /// The name of an item made by the engine: a noun and an adjective agreeing with it ("babiole terne"), both keys
-    /// of strings.csv ("noun.*", "adj.*", the feminine in "adj.*.f"), put in the order of the language (key
-    /// "item.name"). Any other name (tutorial, forge) is looked up whole; unknown, it is shown as it is.
+    /// The name of an item, from the keys of strings.csv the engine sends: a noun ("noun.babiole") and the adjective
+    /// agreeing with it ("adj.terne", "adj.insignifiant.f" for a feminine noun), put in the order of the language
+    /// (key "item.name"); with no adjective, a whole name ("item.tutorial.map.name").
     /// </summary>
-    public static string ItemName(string french)
-    {
-        if (string.IsNullOrEmpty(french) || Language == SOURCE_LOCALE) return french;
-        if (keysBySource == null) keysBySource = ReadSources();
-        string name = french.Trim();
-        if (keysBySource.ContainsKey(name)) return FromSource(name);
-        // the longest noun first: "hache de guerre" before "hache"
-        foreach (KeyValuePair<string, string> noun in nounsBySource)
-        {
-            if (!name.StartsWith(noun.Key + " ")) continue;
-            if (adjectivesBySource.TryGetValue(name.Substring(noun.Key.Length + 1), out string adjective))
-                return F("item.name", T(noun.Value), T(adjective));
-        }
-        return french;
-    }
+    public static string ItemName(string name, string adjective) =>
+        string.IsNullOrEmpty(adjective) ? T(name) : F("item.name", T(name), T(adjective));
 
     /// <summary>The name of a monster sent by the engine: "Squelette", or "Squelette, gardien du coffre".</summary>
     public static string MonsterName(string french)
@@ -134,27 +121,18 @@ public static class L
         return LocalizationSettings.StringDatabase.GetTable(TABLE, locale);
     }
 
-    // the nouns and adjectives of the names of items, by their French text; the longest nouns first
-    private static List<KeyValuePair<string, string>> nounsBySource;
-    private static Dictionary<string, string> adjectivesBySource;
-
     private static Dictionary<string, string> ReadSources()
     {
         var keys = new Dictionary<string, string>();
-        var nouns = new List<KeyValuePair<string, string>>();
-        adjectivesBySource = new Dictionary<string, string>();
         StringTable table = Table(SOURCE_LOCALE);
         foreach (StringTableEntry entry in table.Values)
         {
             string key = table.SharedData.GetKey(entry.KeyId);
             string text = entry.Value.Trim();
-            // the words of the generated names are not whole texts: "rare" is also a rarity
-            if (key.StartsWith("noun.")) nouns.Add(new KeyValuePair<string, string>(text, key));
-            else if (key.StartsWith("adj.")) adjectivesBySource[text] = key;
-            else if (!key.StartsWith("expedition.noun.") && !key.StartsWith("expedition.adj.")) keys[text] = key;
+            // the words of the names are not whole texts: "rare" is also a rarity
+            if (!key.StartsWith("noun.") && !key.StartsWith("adj.")
+                && !key.StartsWith("expedition.noun.") && !key.StartsWith("expedition.adj.")) keys[text] = key;
         }
-        nouns.Sort((a, b) => b.Key.Length.CompareTo(a.Key.Length));
-        nounsBySource = nouns;
         return keys;
     }
 }

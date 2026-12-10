@@ -1,4 +1,4 @@
-// Reads the French catalog of the engine: nouns, adjectives, descriptions, monsters, characters, tutorial items.
+// Reads the French catalog of the engine: nouns, adjectives, descriptions, monsters, characters, tutorial item ids.
 // The engine is expected next to this repository (../TreasureIncENGINE_rebirth), or in the ENGINE variable.
 const fs = require('fs');
 const path = require('path');
@@ -33,8 +33,8 @@ for (const r of ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY']) out.descrip
 
 for (const m of read('combat/Monster.java').matchAll(/new Kind\("(\w+)", "([^"]+)"/g)) out.monsters.push({ id: m[1], fr: m[2] });
 for (const m of read('character/CharacterCatalog.java').matchAll(/character\((\d+), "([^"]+)"/g)) out.characters.push({ num: +m[1], fr: m[2] });
-const tuto = read('tutorial/Tutorial.java');
-for (const m of tuto.matchAll(/(?:trinket\(|new ItemInfo\(0, )"([^"]+)",\s*"([^"]+)"/g)) out.tutorial.push({ name: m[1], desc: m[2] });
+// the items of the tutorial are keys: "item.tutorial.<id>.name" and ".desc"; their texts are in i18n-names.js
+for (const m of read('tutorial/Tutorial.java').matchAll(/trinket\("(\w+)"/g)) out.tutorial.push(m[1]);
 
 module.exports = out;
 if (require.main === module) console.log(JSON.stringify(out, null, 1));

@@ -171,7 +171,7 @@ public class ForgePanel : Panel
         List<Item> forgeable = Inventory.Instance.Items
             .Where(Equipment.CanForge)
             .OrderByDescending(item => (int)item.rarity)
-            .ThenBy(item => item.name)
+            .ThenBy(item => item.DisplayName)
             .ToList();
         bool priced = ForgeManager.Instance.costs != null;
         empty.text = !priced ? L.T("forge.loading")

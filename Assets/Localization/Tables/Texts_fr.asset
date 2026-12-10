@@ -1583,6 +1583,1142 @@ MonoBehaviour:
     m_Localized: 'Id utilisateur :'
     m_Metadata:
       m_Items: []
+  - m_Id: 109603723530240
+    m_Localized: '{0} {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084672
+    m_Localized: babiole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084673
+    m_Localized: breloque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084674
+    m_Localized: bibelot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084675
+    m_Localized: broutille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084676
+    m_Localized: bijou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084677
+    m_Localized: porte-bonheur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084678
+    m_Localized: bricole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084679
+    m_Localized: bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084680
+    m_Localized: "curiosit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084681
+    m_Localized: "\xE9tranget\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084682
+    m_Localized: ornement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084683
+    m_Localized: bizarrerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084684
+    m_Localized: "d\xE9coration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084685
+    m_Localized: chef-d'oeuvre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084686
+    m_Localized: "\xE9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084687
+    m_Localized: lame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084688
+    m_Localized: glaive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084689
+    m_Localized: bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084690
+    m_Localized: "\xE9cu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084691
+    m_Localized: targe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084692
+    m_Localized: armure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084693
+    m_Localized: cuirasse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084694
+    m_Localized: plastron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084695
+    m_Localized: casque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084696
+    m_Localized: heaume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084697
+    m_Localized: paire de bottes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084698
+    m_Localized: paire de gants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084699
+    m_Localized: gantelet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084700
+    m_Localized: anneau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084701
+    m_Localized: bague
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084702
+    m_Localized: amulette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084703
+    m_Localized: pendentif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084704
+    m_Localized: collier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084705
+    m_Localized: talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084706
+    m_Localized: gri-gri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084707
+    m_Localized: couronne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084708
+    m_Localized: "diad\xE8me"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084709
+    m_Localized: hache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084710
+    m_Localized: hache de guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084711
+    m_Localized: faux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084712
+    m_Localized: lance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084713
+    m_Localized: pique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084714
+    m_Localized: masse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084715
+    m_Localized: "fl\xE9au"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084716
+    m_Localized: marteau de guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084717
+    m_Localized: arc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084718
+    m_Localized: "b\xE2ton"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084719
+    m_Localized: sceptre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084720
+    m_Localized: insignifiant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084721
+    m_Localized: insignifiante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084722
+    m_Localized: "inint\xE9ressant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084723
+    m_Localized: "inint\xE9ressante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084724
+    m_Localized: terne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084725
+    m_Localized: fade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084726
+    m_Localized: livide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084727
+    m_Localized: quelconque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084728
+    m_Localized: "us\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084729
+    m_Localized: "us\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084730
+    m_Localized: "gris\xE2tre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084731
+    m_Localized: "d\xE9lav\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084732
+    m_Localized: "d\xE9lav\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084733
+    m_Localized: banal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084734
+    m_Localized: banale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084735
+    m_Localized: ordinaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084736
+    m_Localized: courant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084737
+    m_Localized: courante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084738
+    m_Localized: habituel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084739
+    m_Localized: habituelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084740
+    m_Localized: original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084741
+    m_Localized: originale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084742
+    m_Localized: "\xE9tonnant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084743
+    m_Localized: "\xE9tonnante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084744
+    m_Localized: "\xE9trange"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084745
+    m_Localized: atypique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084746
+    m_Localized: inhabituel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084747
+    m_Localized: inhabituelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084748
+    m_Localized: singulier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084749
+    m_Localized: "singuli\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084750
+    m_Localized: anormal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084751
+    m_Localized: anormale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084752
+    m_Localized: inusuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084753
+    m_Localized: inusuelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084754
+    m_Localized: insolite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084755
+    m_Localized: "int\xE9ressant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084756
+    m_Localized: "int\xE9ressante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084757
+    m_Localized: brillant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084758
+    m_Localized: brillante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084759
+    m_Localized: admirable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084760
+    m_Localized: "pr\xE9cieux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084761
+    m_Localized: "pr\xE9cieuse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084762
+    m_Localized: remarquable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084763
+    m_Localized: surprenant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084764
+    m_Localized: surprenante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084765
+    m_Localized: rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084766
+    m_Localized: rarissime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084767
+    m_Localized: incroyable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084768
+    m_Localized: "\xE9tincelant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084769
+    m_Localized: "\xE9tincelante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084770
+    m_Localized: exceptionnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084771
+    m_Localized: exceptionnelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278976
+    m_Localized: spectaculaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278977
+    m_Localized: d'exception
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278978
+    m_Localized: sans pareil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278979
+    m_Localized: sans pareille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278980
+    m_Localized: parfait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278981
+    m_Localized: parfaite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278982
+    m_Localized: sensationnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278983
+    m_Localized: sensationnelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278984
+    m_Localized: prodigieux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278985
+    m_Localized: prodigieuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278986
+    m_Localized: "l\xE9gendaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278987
+    m_Localized: fabuleux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278988
+    m_Localized: fabuleuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278989
+    m_Localized: mithique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278990
+    m_Localized: fantastique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278991
+    m_Localized: transcendant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278992
+    m_Localized: transcendante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278993
+    m_Localized: "Objet bien mais pas top, il aurait \xE9t\xE9 invent\xE9 il y a
+      longtemps avant JC."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278994
+    m_Localized: "Mais qu'est ce que c'est que cette mati\xE8re ? mais c'est... c'est..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278995
+    m_Localized: "De fabrication artisanale, il a \xE9t\xE9 r\xE9alis\xE9 grace \xE0
+      un mouvement manuel rotatif en s'aidant de la r\xE9gion axillaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278996
+    m_Localized: "Mais commen\xE7ons par le d\xE9but, qu'est-ce qu'un pont suspendu
+      ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278997
+    m_Localized: "C'est un objet qui a \xE9t\xE9 fabriqu\xE9 par un artisan, et qui
+      a \xE9t\xE9 utilis\xE9 par un artisan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278998
+    m_Localized: "Bon sang mais c'est bien s\xFBr !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278999
+    m_Localized: 'Il y a une etiquette : ''Made in Mordak'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279000
+    m_Localized: 'Il y a une inscription : ''frottez moi'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279001
+    m_Localized: 'Il y a une inscription : ''mangez moi'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279002
+    m_Localized: "Il y a une inscription : 'Lavage \xE0 la main uniquement'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279003
+    m_Localized: 'Il y a une inscription : ''ne pas mettre au micro-ondes'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279004
+    m_Localized: 'Il y a une inscription : ''ne pas mettre au four'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279005
+    m_Localized: 'Il y a une inscription : ''ne pas mettre au lave-vaisselle'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279006
+    m_Localized: "Il y a une inscription : 'lavage 40 degr\xE9s maximum'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279007
+    m_Localized: "J'ai trouv\xE9 \xE7a dans un grenier, je ne sais pas ce que c'est..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279008
+    m_Localized: "J'ai d\xE9pens\xE9 1000 euros pour \xE7a, c'est une arnaque !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279009
+    m_Localized: "J'ai d\xE9pens\xE9 sans compter !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279010
+    m_Localized: On en aprend pas plus sur le lore avec cette description, on est
+      pas dans dans Dark Souls !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279011
+    m_Localized: "Semble onereux, mais en r\xE9alit\xE9 tr\xE8s bon march\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279012
+    m_Localized: "Il y a une inscription : 'ne pas mettre au cong\xE9lateur'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279013
+    m_Localized: "Il y a une inscription : 'ne pas mettre au r\xE9frig\xE9rateur'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279014
+    m_Localized: "Ma grand-m\xE8re m'a donn\xE9 \xE7a, elle l'a trouv\xE9 dans un
+      grenier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279015
+    m_Localized: "Mon grand-p\xE8re en utilisait pour faire des cr\xEApes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279016
+    m_Localized: "Utilis\xE9 par les plus grands chefs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279017
+    m_Localized: Utile dans certaines situations.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279018
+    m_Localized: Parfaitement incassable regardez ! *crush* *crush* *crush*
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279019
+    m_Localized: "D'une solidit\xE9 \xE0 toute \xE9preuve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279020
+    m_Localized: Incroyable, mais vrai !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279021
+    m_Localized: "Incroyablement l\xE9ger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279022
+    m_Localized: Incroyablement lourd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279023
+    m_Localized: "Il y une \xE9tiquette sur laquelle on trouve un lien vers un site
+      de vente en ligne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279024
+    m_Localized: "Avez-vous projet\xE9 de mettre du gameplay dans ce jeu ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279025
+    m_Localized: Je vais vous faire une offre que vous ne pourrez refuser.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279026
+    m_Localized: "Vous avez de la chance, c'est la derni\xE8re pi\xE8ce de ce type."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279027
+    m_Localized: Un objet de collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279028
+    m_Localized: "Elle se h\xE2te trop, Burrhus, de triompher : J'embrasse mon rival,
+      mais c'est pour l'\xE9touffer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279029
+    m_Localized: Il faut cultiver son jardin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279030
+    m_Localized: "Mais qu'est-ce que c'est que \xE7a ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279031
+    m_Localized: "Je ne sais pas pourquoi j'ai achet\xE9 \xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279032
+    m_Localized: "Est-ce que quelqu'un peut m'expliquer \xE0 quoi \xE7a sert ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279033
+    m_Localized: "Je parie que \xE7a ne sert \xE0 rien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279034
+    m_Localized: C'est juste pour le style.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279035
+    m_Localized: "\xC7a pourrait \xEAtre utile un jour, peut-\xEAtre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279036
+    m_Localized: "Il y a une inscription : 'ne pas donner \xE0 manger apr\xE8s minuit'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279037
+    m_Localized: "Il y a une inscription : 'garder hors de port\xE9e des enfants
+      et des huissiers'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279038
+    m_Localized: "\xC7a sent le fond de tiroir et la nostalgie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279039
+    m_Localized: "Mon chat l'a renvers\xE9 de la table trois fois, donc il est solide."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279040
+    m_Localized: "Il y a un post-it : '\xE0 jeter, mais pas tout de suite'."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279041
+    m_Localized: "Garanti 2 ans, mais le magasin a ferm\xE9 il y a 10 ans."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279042
+    m_Localized: Il manque la notice. Et le reste, aussi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279043
+    m_Localized: "Il attire l'attention par sa singularit\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279044
+    m_Localized: On ne voit pas souvent ce genre d'objet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279045
+    m_Localized: "Il a quelque chose de sp\xE9cial."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279046
+    m_Localized: Pas commun, mais pas extraordinaire non plus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279047
+    m_Localized: "Mon beau-fr\xE8re jure qu'il en a vu un pareil, mais il dit \xE7a
+      de tout."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279048
+    m_Localized: Il fait un petit bruit de hamster quand on le secoue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279049
+    m_Localized: 'Ni bon, ni mauvais : juste suspect.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279050
+    m_Localized: "Il se distingue par sa qualit\xE9 exceptionnelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279051
+    m_Localized: Peu d'exemplaires existent dans le monde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279052
+    m_Localized: "Il est recherch\xE9 par les collectionneurs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279053
+    m_Localized: "Sa raret\xE9 en fait un objet de valeur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279054
+    m_Localized: "Un expert l'a regard\xE9 longuement avant de dire \xAB hmm \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279055
+    m_Localized: "Il brille tellement que les pies font la queue devant ma fen\xEAtre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279056
+    m_Localized: "Certifi\xE9 authentique par un monsieur tr\xE8s s\xFBr de lui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279057
+    m_Localized: "Un objet \xE9pique digne des l\xE9gendes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279058
+    m_Localized: "Il poss\xE8de des caract\xE9ristiques hors du commun."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279059
+    m_Localized: Sa puissance est reconnue par tous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279060
+    m_Localized: Il est au centre de nombreuses histoires.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279061
+    m_Localized: "C'est une de mes plus belle pi\xE8ce..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279062
+    m_Localized: Incroyable, mais vrai !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279063
+    m_Localized: "J'ai d\xE9pech\xE9 un de mes meilleurs hommes pour aller chercher
+      \xE7a !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279064
+    m_Localized: "Un v\xE9ritable chef-d'\u0153uvre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279065
+    m_Localized: "Les dragons eux-m\xEAmes demandent \xE0 le voir en vitrine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279066
+    m_Localized: "Il a surv\xE9cu \xE0 trois d\xE9m\xE9nagements et une belle-m\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279067
+    m_Localized: "Si vous l'astiquez, une petite musique d'ascenseur \xE9pique se
+      d\xE9clenche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279068
+    m_Localized: "Un objet l\xE9gendaire, unique en son genre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279069
+    m_Localized: "Il est entour\xE9 de myst\xE8re et de fascination."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279070
+    m_Localized: "Sa renomm\xE9e d\xE9passe les fronti\xE8res."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279071
+    m_Localized: "Il est convoit\xE9 par les plus grands aventuriers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279072
+    m_Localized: "Un certain professeur Johanes l'a cherch\xE9 toute sa vie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279073
+    m_Localized: Nulle part dans le monde on ne trouve de tel objet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279074
+    m_Localized: "Un tr\xE9sor inestimable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279075
+    m_Localized: "Les bardes ont renonc\xE9 \xE0 rimer avec son nom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279076
+    m_Localized: "Il a \xE9t\xE9 sign\xE9 par Dieu, enfin je crois, l'\xE9criture
+      est illisible."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279077
+    m_Localized: "On raconte qu'il fait automatiquement gagner aux jeux de soci\xE9t\xE9.
+      On raconte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279078
+    m_Localized: "G\xE9rard, ver de terre sacr\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279079
+    m_Localized: "V\xE9n\xE9r\xE9 par une civilisation disparue. Lui, en revanche,
+      est toujours l\xE0, et il a faim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279080
+    m_Localized: Parchemin maudit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279081
+    m_Localized: "Mal\xE9diction ancestrale ou conditions g\xE9n\xE9rales de vente
+      : les experts h\xE9sitent encore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279082
+    m_Localized: Rat des mines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279083
+    m_Localized: Chauve-souris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279084
+    m_Localized: Gobelin chapardeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279085
+    m_Localized: "Araign\xE9e g\xE9ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279086
+    m_Localized: Slime visqueux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279087
+    m_Localized: Squelette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279088
+    m_Localized: Momie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279089
+    m_Localized: Spectre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279090
+    m_Localized: Troll des cavernes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279091
+    m_Localized: Golem de pierre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279092
+    m_Localized: '{0}, gardien du coffre'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279093
+    m_Localized: Kentucky Johanes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279094
+    m_Localized: "Brok le quartier-ma\xEEtre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279095
+    m_Localized: Vax le caporal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279096
+    m_Localized: Gnik le gobelin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279097
+    m_Localized: "Ma\xEBlle l'\xE9cuy\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279098
+    m_Localized: Durgan le nain porteur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279099
+    m_Localized: Samir l'explorateur des sables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279100
+    m_Localized: Grokk l'orque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279101
+    m_Localized: "Pattes-de-Velours la f\xE9line"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279102
+    m_Localized: Brann Cuivrebarbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279103
+    m_Localized: "Dame Aurore la chevali\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279104
+    m_Localized: "Rouage le chevalier m\xE9canique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279105
+    m_Localized: Tariq le gardien turquoise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279106
+    m_Localized: Brunhilde la Nordique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279107
+    m_Localized: "Sylva\xEBlle l'elfe \xE9carlate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279108
+    m_Localized: Elwyn l'elfe d'argent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279109
+    m_Localized: Rakham le vieux paladin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279110
+    m_Localized: "Aur\xE9lio le guerrier d'or"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279111
+    m_Localized: Baron Minuit le chevalier pourpre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279112
+    m_Localized: Malphas la Cornue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279113
+    m_Localized: '{0} {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279114
+    m_Localized: "Exp\xE9dition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279115
+    m_Localized: Aventure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279116
+    m_Localized: Baroud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279117
+    m_Localized: Errance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279118
+    m_Localized: "\xC9pisode"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279119
+    m_Localized: "\xC9preuve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279120
+    m_Localized: "P\xE9rip\xE9tie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279121
+    m_Localized: Imprudence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279122
+    m_Localized: "Conqu\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279123
+    m_Localized: Rencontre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279124
+    m_Localized: "M\xE9saventure"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279125
+    m_Localized: "\xC9quip\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279126
+    m_Localized: Destin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279127
+    m_Localized: Entreprise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279128
+    m_Localized: "Odyss\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279129
+    m_Localized: "\xC9v\xE9nement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279130
+    m_Localized: douloureux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279131
+    m_Localized: douloureuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279132
+    m_Localized: incroyable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279133
+    m_Localized: fructueux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279134
+    m_Localized: fructueuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279135
+    m_Localized: enrichissant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279136
+    m_Localized: enrichissante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279137
+    m_Localized: "r\xE9mun\xE9rateur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279138
+    m_Localized: "r\xE9mun\xE9ratrice"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279139
+    m_Localized: lucratif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279140
+    m_Localized: lucrative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279141
+    m_Localized: rentable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279142
+    m_Localized: salutaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279143
+    m_Localized: fertile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279144
+    m_Localized: productif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279145
+    m_Localized: productive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279146
+    m_Localized: "int\xE9ressant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279147
+    m_Localized: "int\xE9ressante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279148
+    m_Localized: juteux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279149
+    m_Localized: juteuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279150
+    m_Localized: "f\xE9cond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279151
+    m_Localized: "f\xE9conde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279152
+    m_Localized: intarissable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279153
+    m_Localized: "g\xE9n\xE9reux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279154
+    m_Localized: "g\xE9n\xE9reuse"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

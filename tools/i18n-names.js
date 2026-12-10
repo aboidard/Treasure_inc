@@ -2,8 +2,9 @@
 // client into Assets/Localization/strings.csv, with the English below. The other keys of the file are kept.
 //   node tools/i18n-names.js           rewrites these keys (then menu Treasure Inc > Importer les textes in Unity)
 //   node tools/i18n-names.js --check   fails if the engine has a text without English, or the file is not up to date
-// The engine stores the French names: a new noun, adjective, description, monster or character there needs its
-// English here, or it is shown in French. Never reorder the descriptions of the engine (their index is stored).
+// The engine stores keys of strings.csv, never text (see ItemInfo): a new noun, adjective, description, monster or
+// character in its catalogue needs its English here, or the check fails. Never reorder the descriptions of the engine
+// (their index is stored).
 const fs = require('fs');
 const path = require('path');
 const c = require('./i18n-engine-catalog.js');
@@ -143,12 +144,23 @@ const CHARACTERS = {
   19: 'Baron Midnight the purple knight', 20: 'Malphas the Horned',
 };
 
+// the items of the tutorial: id (see Tutorial.java), French name and description, English name and description
 const TUTORIAL = [
-  ['coins', 'Very ancient coins', 'From 2003 at least. A coin collector cried when he saw them; nobody knows if it was joy.'],
-  ['map', 'Parking lot treasure map', 'The red cross marks the exact spot of a treasure. Or of a hatchback, opinions differ.'],
-  ['machete', "Kentucky's blunt machete", 'It mostly cuts butter, but with rare conviction. Kentucky had been looking for it since 1987.'],
-  ['worm', 'Gérard, sacred earthworm', 'Worshipped by a lost civilization. He, on the other hand, is still here, and he is hungry.'],
-  ['scroll', 'Cursed scroll', 'Ancestral curse or terms and conditions of sale: experts are still undecided.'],
+  ['coins', 'Pièces de monnaie très anciennes',
+    "Au moins 2003. Un numismate a pleuré en les voyant ; personne ne sait si c'était de joie.",
+    'Very ancient coins', 'From 2003 at least. A coin collector cried when he saw them; nobody knows if it was joy.'],
+  ['map', 'Carte au trésor du parking',
+    "La croix rouge indique l'emplacement exact d'un trésor. Ou d'une Twingo, les avis divergent.",
+    'Parking lot treasure map', 'The red cross marks the exact spot of a treasure. Or of a hatchback, opinions differ.'],
+  ['machete', 'Machette émoussée de Kentucky',
+    'Elle coupe surtout le beurre, mais avec une conviction rare. Kentucky la cherchait depuis 1987.',
+    "Kentucky's blunt machete", 'It mostly cuts butter, but with rare conviction. Kentucky had been looking for it since 1987.'],
+  ['worm', 'Gérard, ver de terre sacré',
+    'Vénéré par une civilisation disparue. Lui, en revanche, est toujours là, et il a faim.',
+    'Gérard, sacred earthworm', 'Worshipped by a lost civilization. He, on the other hand, is still here, and he is hungry.'],
+  ['scroll', 'Parchemin maudit',
+    'Malédiction ancestrale ou conditions générales de vente : les experts hésitent encore.',
+    'Cursed scroll', 'Ancestral curse or terms and conditions of sale: experts are still undecided.'],
 ];
 
 // the random expedition names of the client (StringGenerator): "Expédition,F" and "douloureux,douloureuse"
@@ -188,11 +200,10 @@ for (const a of c.adjectives) {
   if (a.f && a.f !== a.m) add('adj.' + slug(a.m) + '.f', ADJECTIVES[a.m], a.f);
 }
 for (const r in c.descriptions) c.descriptions[r].forEach((d, i) => add('item.desc.' + r + '.' + i, DESCRIPTIONS[d], d));
-if (c.tutorial.length !== TUTORIAL.length) throw new Error('tutorial items: ' + c.tutorial.length);
-for (const [i, [id, name, desc]] of TUTORIAL.entries()) {
-  const t = c.tutorial[i];
-  add('item.tutorial.' + id + '.name', name, t.name);
-  add('item.tutorial.' + id + '.desc', desc, t.desc);
+if (c.tutorial.join() !== TUTORIAL.map(t => t[0]).join()) throw new Error('tutorial items: ' + c.tutorial.join());
+for (const [id, frName, frDesc, name, desc] of TUTORIAL) {
+  add('item.tutorial.' + id + '.name', name, frName);
+  add('item.tutorial.' + id + '.desc', desc, frDesc);
 }
 for (const m of c.monsters) add('monster.' + m.id, MONSTERS[m.id], m.fr);
 add('monster.guardian', '{0}, guardian of the chest', '{0}, gardien du coffre');
