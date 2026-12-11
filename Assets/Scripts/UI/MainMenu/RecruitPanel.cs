@@ -421,7 +421,7 @@ public class RecruitPanel : Panel
         return new CharacterEntry
         {
             num = character.num,
-            name = L.Admin(character.name, character.nameEn),
+            name = L.CharacterName(character.num, character.name, character.nameEn),
             rank = character.rank,
             level = 0,
             power = Equipment.Power(character.stats),

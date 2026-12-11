@@ -287,7 +287,7 @@ public class SummonAnimation : MonoBehaviour
         portrait.rectTransform.localScale = Vector3.zero;
         rankText.text = draw.rank;
         rankText.rectTransform.localScale = Vector3.zero;
-        nameText.text = L.Admin(draw.name, draw.nameEn);
+        nameText.text = L.CharacterName(draw.num, draw.name, draw.nameEn);
         statusText.text = draw.isNew ? L.T("summon.new") : L.F("summon.duplicate", draw.copies);
         statusText.color = draw.isNew ? newColor : duplicateColor;
         statusText.rectTransform.localScale = Vector3.one;

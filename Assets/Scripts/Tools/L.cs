@@ -12,7 +12,7 @@ public static class L
 {
     public const string TABLE = "Texts";
 
-    // the language the server and the scenes still write in: FromSource looks texts up by it
+    // the language the server and the scenes are written in; FromSource looks the texts of the scenes up by it
     private const string SOURCE_LOCALE = "fr";
 
     private static Dictionary<string, string> keysBySource;
@@ -58,8 +58,8 @@ public static class L
     public static string DateTime(System.DateTime value) => value.ToString(T("format.datetime"), Culture);
 
     /// <summary>
-    /// The translation of a French text written elsewhere (a scene, the administration); the text itself when
-    /// strings.csv does not have it. To be replaced by keys, little by little.
+    /// The translation of a French text written in a scene; the text itself when strings.csv does not have it. Never
+    /// for a text of the server: the administration changes them at any time (see Admin and CharacterName).
     /// </summary>
     public static string FromSource(string french)
     {
@@ -70,10 +70,21 @@ public static class L
 
     /// <summary>
     /// A text written in the administration: its English version when the game is in English and there is one,
-    /// otherwise the translation of the French one by strings.csv, otherwise the French one.
+    /// otherwise the French one. The French words are never used to find a translation: they change at any time.
     /// </summary>
     public static string Admin(string french, string english) =>
-        Language == "en" && !string.IsNullOrWhiteSpace(english) ? english.Trim() : FromSource(french);
+        Language != SOURCE_LOCALE && !string.IsNullOrWhiteSpace(english) ? english.Trim() : french;
+
+    /// <summary>
+    /// The name of a character. In French, the one of the administration. Otherwise its English name written there,
+    /// or else the one strings.csv has for its number: renaming it in French changes nothing in the other languages.
+    /// </summary>
+    public static string CharacterName(int num, string french, string english)
+    {
+        if (Language == SOURCE_LOCALE) return french;
+        if (!string.IsNullOrWhiteSpace(english)) return english.Trim();
+        return T("character." + num + ".name", french);
+    }
 
     /// <summary>
     /// The name of an item, from the keys of strings.csv the engine sends: a noun ("noun.babiole") and the adjective
@@ -83,15 +94,16 @@ public static class L
     public static string ItemName(string name, string adjective) =>
         string.IsNullOrEmpty(adjective) ? T(name) : F("item.name", T(name), T(adjective));
 
-    /// <summary>The name of a monster sent by the engine: "Squelette", or "Squelette, gardien du coffre".</summary>
-    public static string MonsterName(string french)
+    /// <summary>
+    /// The name of a monster, found by its kind ("skeleton"): "Skeleton", or "Skeleton, guardian of the chest". The
+    /// name sent by the engine is shown in French, and for a kind strings.csv does not know.
+    /// </summary>
+    public static string MonsterName(string kind, bool guardian, string french)
     {
-        if (string.IsNullOrEmpty(french) || Language == SOURCE_LOCALE) return french;
-        string guardian = T("monster.guardian");
-        string suffix = Table(SOURCE_LOCALE).GetEntry("monster.guardian")?.Value.Replace("{0}", "") ?? "\u0000";
-        return french.EndsWith(suffix)
-            ? string.Format(guardian, FromSource(french.Substring(0, french.Length - suffix.Length)))
-            : FromSource(french);
+        if (Language == SOURCE_LOCALE) return french;
+        string name = T("monster." + kind, "");
+        if (name.Length == 0) return french;
+        return guardian ? F("monster.guardian", name) : name;
     }
 
     /// <summary>The keys of strings.csv that start with this prefix, e.g. "expedition.noun.".</summary>

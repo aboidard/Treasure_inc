@@ -34,10 +34,16 @@ public class TutorialManager : MonoBehaviour
     /// <summary>The character of the expedition of the tutorial: Kentucky Johanes.</summary>
     public const int KENTUCKY = 1;
 
-    /// <summary>The trinkets of the chest of the tutorial, those Marius has sold.</summary>
-    private static readonly string[] trinkets =
+    /// <summary>
+    /// The trinkets of the chest of the tutorial, those Marius has sold: their sprite and their price, as the engine
+    /// gives them (Tutorial). Not their names, which are texts or keys depending on the version of the server.
+    /// </summary>
+    private static readonly (int graphics, int price)[] trinkets =
     {
-        "item.tutorial.coins.name", "item.tutorial.map.name", "item.tutorial.worm.name", "item.tutorial.scroll.name",
+        (46, 1500),  // the coins
+        (48, 3200),  // the map
+        (153, 1100), // the worm
+        (142, 1200), // the scroll
     };
 
     private static TutorialManager instance;
@@ -416,7 +422,7 @@ public class TutorialManager : MonoBehaviour
 
     private static List<Item> Trinkets()
     {
-        return Inventory.Instance.Items.Where(item => !item.IsEquipable && trinkets.Contains(item.name)).ToList();
+        return Inventory.Instance.Items.Where(item => !item.IsEquipable && trinkets.Contains((item.graphicsId, item.price))).ToList();
     }
 
     private static RectTransform ExpeditionButton()

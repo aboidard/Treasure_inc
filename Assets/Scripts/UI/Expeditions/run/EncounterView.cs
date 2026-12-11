@@ -48,7 +48,7 @@ public class EncounterView : MonoBehaviour
         fill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
         UIBuilder.Image(fill, null, encounter.IsBarricade ? barricadeBarColor : barColor, false);
 
-        string name = encounter.IsBarricade || encounter.monster == null ? L.T("run.barricade") : L.MonsterName(encounter.monster.name);
+        string name = encounter.IsBarricade || encounter.monster == null ? L.T("run.barricade") : L.MonsterName(encounter.monster.kind, encounter.IsGuardian, encounter.monster.name);
         Text label = UIBuilder.Text(UIBuilder.Child("Name", rect, new Vector2(-0.6f, 1.16f), new Vector2(1.6f, 1.5f)),
             model, name, 22, TextAnchor.LowerCenter);
         label.color = Color.white;

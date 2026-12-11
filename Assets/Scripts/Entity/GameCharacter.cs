@@ -13,7 +13,7 @@ public class GameCharacter
     /// <summary>The English name written in the administration; null when none.</summary>
     public string nameEn;
     /// <summary>The name in the language of the game.</summary>
-    public string DisplayName => L.Admin(name, nameEn);
+    public string DisplayName => L.CharacterName(num, name, nameEn);
     /// <summary>"D" to "SSS", see CharacterRank.</summary>
     public string rank;
     /// <summary>How many times the user obtained the character: more than 1 after a duplicate was drawn.</summary>
