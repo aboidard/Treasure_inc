@@ -69,7 +69,7 @@ public class LootPanel : MonoBehaviour
             // the server decides when the character is back: the clock of the phone may run ahead of it
             ClosePanel();
             CharacterManager.Instance.Refresh(ok => { if (ok) ExpeditionManager.instance.RecoverLostExpeditions(); });
-            MessagePanel.instance.DisplayMessage("Pas encore de retour", "L'expédition n'est pas encore revenue : son coffre pourra être ouvert dans quelques instants.");
+            MessagePanel.instance.DisplayMessage(L.T("loot.error.not_back.title"), L.T("loot.error.not_back"));
             yield break;
         }
         if (status != 201)
@@ -77,7 +77,7 @@ public class LootPanel : MonoBehaviour
             // the server knows whether the character of the expedition is back; if it is not, the chest can be
             // opened again later
             CharacterManager.Instance.Refresh(ok => { if (ok) ExpeditionManager.instance.RecoverLostExpeditions(); });
-            MessagePanel.instance.DisplayMessage("Erreur !", "Impossible d'ouvrir le coffre, veuillez réessayer ultérieurement !\n" + response);
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("loot.error.failed") + "\n" + response);
             yield break;
         }
 
@@ -103,9 +103,8 @@ public class LootPanel : MonoBehaviour
         {
             // the character died on the way: it only brings back what it found before
             GameCharacter fallen = chest.xp != null ? CharacterManager.Instance.Get(chest.xp.character) : null;
-            lootTitle.text = (fallen != null ? fallen.name : "Votre personnage") + " est tombé à l'étage "
-                + (chest.floorsCompleted + 1) + "/" + chest.floors
-                + (this.items.Count == 0 ? " et revient les mains vides..." : " : voici ce qu'il a pu rapporter.");
+            lootTitle.text = L.F(this.items.Count == 0 ? "loot.fallen_empty" : "loot.fallen", fallen != null ? fallen.DisplayName : L.T("loot.your_character"),
+                chest.floorsCompleted + 1, chest.floors);
         }
         // the chest of an event also gives gems or money
         if (chest.balance != null)
@@ -117,7 +116,7 @@ public class LootPanel : MonoBehaviour
         {
             List<string> won = new List<string>();
             if (chest.gems > 0) won.Add("<color=#" + ColorUtility.ToHtmlStringRGB(Gems.TextColor) + ">+ " + Gems.Amount(chest.gems) + "</color>");
-            if (chest.money > 0) won.Add("+ " + UIBuilder.Number(chest.money) + " pièces");
+            if (chest.money > 0) won.Add("+ " + L.Money(chest.money));
             lootTitle.text += "\n" + string.Join("   ", won);
         }
         FillPanel();

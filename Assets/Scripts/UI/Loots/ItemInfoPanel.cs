@@ -34,12 +34,12 @@ public class ItemInfoPanel : MonoBehaviour
         BuildScroll();
         name.text = item.GetColoredName();
         // the stats of an equipment are shown with the price, above the description
-        properties.text = "Prix : " + item.price;
+        properties.text = L.F("item.price", item.price);
         if (item.IsEquipable)
         {
             properties.text += "\n<b>" + Equipment.SlotName(item.Slot) + "</b>\n" + Equipment.Describe(item.stats);
         }
-        description.text = item.description;
+        description.text = item.DisplayDescription;
         description.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(item.description));
         image.sprite = item.graphics;
 

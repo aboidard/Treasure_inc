@@ -15,7 +15,7 @@ public class ObjectPanel : MonoBehaviour
     public void SetItem(Item item)
     {
         this.item = item;
-        itemName.text = item.name;
+        itemName.text = item.DisplayName;
         itemImage.sprite = item.graphics;
         itemBorder.color = Item.getRarityColor(item.rarity);
         ShowGear(item.IsEquipable);

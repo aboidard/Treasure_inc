@@ -95,7 +95,7 @@ public class ForgeManager : MonoBehaviour
         if (!Equipment.CanForge(item))
         {
             // the server would refuse it as well (422): a potion, a book... or an equipment already
-            MessagePanel.instance.DisplayMessage("Erreur !", ForgeError(item != null && item.IsEquipable ? 409 : 422, item, null));
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), ForgeError(item != null && item.IsEquipable ? 409 : 422, item, null));
             onDone?.Invoke(null);
             return;
         }
@@ -117,7 +117,7 @@ public class ForgeManager : MonoBehaviour
 
         if (status != 200)
         {
-            MessagePanel.instance.DisplayMessage(status == 402 ? "Pas assez d'or" : "Erreur !", ForgeError(status, item, response));
+            MessagePanel.instance.DisplayMessage(status == 402 ? L.T("error.no_gold.title") : L.T("error.title"), ForgeError(status, item, response));
             onDone?.Invoke(null);
             yield break;
         }
@@ -139,13 +139,12 @@ public class ForgeManager : MonoBehaviour
         {
             case 402:
                 int cost = CostOf(item);
-                return "La forge demande " + (cost > 0 ? UIBuilder.Number(cost) + " pièces" : "plus d'or")
-                    + " pour cet objet, vous n'en avez que " + UIBuilder.Number(Inventory.Instance.CurrentMoney) + ".\n"
-                    + "Partez en expédition et vendez votre butin pour remplir vos coffres !";
-            case 404: return "Cet objet n'est plus dans votre inventaire.";
-            case 409: return "Cet objet est déjà un équipement.";
-            case 422: return "La forge ne sait rien faire de cet objet : seuls les anneaux, amulettes, gemmes, armes et pièces d'armure se forgent.";
-            default: return "La forge ne répond pas, veuillez réessayer ultérieurement !\n" + response;
+                return L.F("forge.poor", cost > 0 ? L.Money(cost) : L.T("forge.more_gold"), UIBuilder.Number(Inventory.Instance.CurrentMoney))
+                    + "\n" + L.T("forge.poor_hint");
+            case 404: return L.T("error.item_gone");
+            case 409: return L.T("forge.error.equipable");
+            case 422: return L.T("forge.error.not_forgeable");
+            default: return L.T("forge.error.failed") + "\n" + response;
         }
     }
 }

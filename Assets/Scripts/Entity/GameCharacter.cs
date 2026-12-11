@@ -10,6 +10,10 @@ public class GameCharacter
     /// <summary>Number of the character in the catalog of the server, from 1.</summary>
     public int num;
     public string name;
+    /// <summary>The English name written in the administration; null when none.</summary>
+    public string nameEn;
+    /// <summary>The name in the language of the game.</summary>
+    public string DisplayName => L.CharacterName(num, name, nameEn);
     /// <summary>"D" to "SSS", see CharacterRank.</summary>
     public string rank;
     /// <summary>How many times the user obtained the character: more than 1 after a duplicate was drawn.</summary>
@@ -44,7 +48,7 @@ public class GameCharacter
         get
         {
             float left = ServerTime.SecondsUntil(expeditionReadyAt);
-            return "En expédition" + (left > 0f ? " (retour dans " + Quest.Duration(left) + ")" : "");
+            return (left > 0f ? L.F("character.away_back", Quest.Duration(left)) : L.T("character.away"));
         }
     }
 
@@ -57,7 +61,7 @@ public class GameCharacter
     public bool IsFavorite => CharacterFavorites.Contains(num);
 
     /// <summary>"Niveau 12   50 / 200 XP", or "Niveau 100 (max)".</summary>
-    public string LevelText => "Niveau " + level + (IsMaxLevel ? " (max)" : "   " + UIBuilder.Number(xp) + " / " + UIBuilder.Number(xpNext) + " XP");
+    public string LevelText => (IsMaxLevel ? L.F("character.level_max", level) : L.F("character.level_xp", level, UIBuilder.Number(xp), UIBuilder.Number(xpNext)));
 
     public Item Equipped(int slot)
     {
@@ -122,6 +126,8 @@ public class CharacterAPI
 {
     public int num { get; set; }
     public string name { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string nameEn { get; set; }
     public string rank { get; set; }
     public Dictionary<string, object> stats { get; set; }
     public List<string> skills { get; set; }
@@ -155,10 +161,10 @@ public class CombatStatsAPI
     /// <summary>"PV 84   Attaque 14   Défense 3" then "1 attaque / 1,7 s   Critique 6%".</summary>
     public string Describe()
     {
-        string text = "PV " + hp + "   Attaque " + attack + "   Défense " + defense
-            + "\n1 attaque / " + (interval / 1000f).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',')
-            + " s   Critique " + crit + "%";
-        if (dodge > 0) text += "   Esquive " + dodge + "%";
+        string text = L.F("combat.stats", hp, attack, defense)
+            + "\n" + L.F("combat.interval", L.Decimal(interval / 1000f, "0.0"))
+            + "   " + L.F("combat.crit", crit);
+        if (dodge > 0) text += "   " + L.F("combat.dodge", dodge);
         return text;
     }
 }
@@ -189,6 +195,8 @@ public class PortalAPI
 {
     public string id { get; set; }
     public string name { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string nameEn { get; set; }
     /// <summary>
     /// A sprite of Resources/Portals, or the URL of a picture, shown instead of the animated rings; null: the rings.
     /// </summary>
@@ -242,6 +250,8 @@ public class DrawAPI
 {
     public int num { get; set; }
     public string name { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string nameEn { get; set; }
     public string rank { get; set; }
     public Dictionary<string, object> stats { get; set; }
     public bool isNew { get; set; }
@@ -270,9 +280,9 @@ public class TierAPI
     /// <summary>What the tier gives, as shown to the player: "+2 % sur toutes les stats", "Nouvelle compétence : Épines".</summary>
     public string Describe()
     {
-        if (!string.IsNullOrEmpty(skill)) return "Nouvelle compétence : " + Equipment.SkillName(skill);
+        if (!string.IsNullOrEmpty(skill)) return L.F("tier.skill", Equipment.SkillName(skill));
         double percent = statsPercent ?? 0;
-        return "+" + percent.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',') + " % sur toutes les stats";
+        return L.F("tier.stats", L.Decimal(percent, "0.##"));
     }
 }
 

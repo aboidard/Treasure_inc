@@ -87,7 +87,7 @@ public class ForgePanel : Panel
         Text model = UIBuilder.ModelText;
 
         UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, "Forge", 73, TextAnchor.MiddleCenter);
+            model, L.T("menu.forge"), 73, TextAnchor.MiddleCenter);
         subtitle = UIBuilder.Text(UIBuilder.Child("Subtitle", root, new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.92f)),
             model, "", 40, TextAnchor.MiddleCenter);
 
@@ -118,7 +118,7 @@ public class ForgePanel : Panel
             model, "", 44, TextAnchor.MiddleCenter);
 
         UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.025f), new Vector2(0.95f, 0.075f)),
-            model, "Seuls les objets en forme d'équipement se forgent. Leurs caractéristiques dépendent du hasard et de leur rareté.",
+            model, L.T("forge.hint"),
             30, TextAnchor.MiddleCenter);
 
         BuildOverlay(root);
@@ -142,7 +142,7 @@ public class ForgePanel : Panel
             {
                 if (!IsOpen()) return;
                 if (ok) Render();
-                else empty.text = "La forge est fermée pour le moment, réessayez plus tard.";
+                else empty.text = L.T("forge.closed");
             });
         }
     }
@@ -166,16 +166,16 @@ public class ForgePanel : Panel
             content.GetChild(i).gameObject.SetActive(false);
             Destroy(content.GetChild(i).gameObject);
         }
-        subtitle.text = "Votre or : " + UIBuilder.Number(Inventory.Instance.CurrentMoney) + " pièces";
+        subtitle.text = L.F("forge.gold", L.Money(Inventory.Instance.CurrentMoney));
 
         List<Item> forgeable = Inventory.Instance.Items
             .Where(Equipment.CanForge)
             .OrderByDescending(item => (int)item.rarity)
-            .ThenBy(item => item.name)
+            .ThenBy(item => item.DisplayName)
             .ToList();
         bool priced = ForgeManager.Instance.costs != null;
-        empty.text = !priced ? "Chargement des prix..."
-            : forgeable.Count == 0 ? "Aucun objet à forger dans votre inventaire : seuls les anneaux, amulettes, gemmes, armes et pièces d'armure se forgent." : "";
+        empty.text = !priced ? L.T("forge.loading")
+            : forgeable.Count == 0 ? L.T("forge.empty") : "";
         if (!priced) return;
 
         foreach (Item item in forgeable)
@@ -210,11 +210,11 @@ public class ForgePanel : Panel
         int cost = ForgeManager.Instance.CostOf(item);
         bool affordable = cost >= 0 && Inventory.Instance.CurrentMoney >= cost;
         Text price = UIBuilder.Text(UIBuilder.Child("Cost", row, new Vector2(0.22f, 0.05f), new Vector2(0.72f, 0.3f)),
-            model, cost >= 0 ? "Coût : " + UIBuilder.Number(cost) + " pièces" : "Prix inconnu", 32, TextAnchor.MiddleLeft);
+            model, cost >= 0 ? L.F("forge.cost", L.Money(cost)) : L.T("forge.unknown_price"), 32, TextAnchor.MiddleLeft);
         price.color = affordable ? costColor : tooDearColor;
 
         Button forge = UIBuilder.Button(UIBuilder.Child("Forge", row, new Vector2(0.75f, 0.2f), new Vector2(0.98f, 0.8f)),
-            "Forger", 40, () => AskConfirmation(item));
+            L.T("forge.button"), 40, () => AskConfirmation(item));
         forge.interactable = cost >= 0;
     }
 
@@ -252,8 +252,8 @@ public class ForgePanel : Panel
 
         RectTransform buttons = UIBuilder.Child("Buttons", box, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.18f));
         confirmButtons = buttons.gameObject;
-        UIBuilder.Button(UIBuilder.Child("Yes", buttons, new Vector2(0f, 0f), new Vector2(0.47f, 1f)), "Forger", 40, Confirm);
-        UIBuilder.Button(UIBuilder.Child("No", buttons, new Vector2(0.53f, 0f), new Vector2(1f, 1f)), "Annuler", 40, HideOverlay);
+        UIBuilder.Button(UIBuilder.Child("Yes", buttons, new Vector2(0f, 0f), new Vector2(0.47f, 1f)), L.T("forge.button"), 40, Confirm);
+        UIBuilder.Button(UIBuilder.Child("No", buttons, new Vector2(0.53f, 0f), new Vector2(1f, 1f)), L.T("common.cancel"), 40, HideOverlay);
 
         overlay.gameObject.SetActive(false);
     }
@@ -265,10 +265,9 @@ public class ForgePanel : Panel
         if (cost < 0) return;
         if (Inventory.Instance.CurrentMoney < cost)
         {
-            MessagePanel.instance.DisplayMessage("Pas assez d'or",
-                "La forge demande " + UIBuilder.Number(cost) + " pièces pour cet objet, vous n'en avez que "
-                + UIBuilder.Number(Inventory.Instance.CurrentMoney) + ".\n"
-                + "Partez en expédition et vendez votre butin pour remplir vos coffres !");
+            MessagePanel.instance.DisplayMessage(L.T("error.no_gold.title"),
+                L.F("forge.poor", L.Money(cost), UIBuilder.Number(Inventory.Instance.CurrentMoney))
+                + "\n" + L.T("forge.poor_hint"));
             return;
         }
         chosen = item;
@@ -277,9 +276,8 @@ public class ForgePanel : Panel
         overlayIconRect.localScale = Vector3.one;
         overlayIconRect.localRotation = Quaternion.identity;
         overlayGlow.color = fireColor;
-        overlayText.text = "Forger cet objet pour <b>" + UIBuilder.Number(cost) + " pièces</b> ?\n"
-            + "Il deviendra un équipement " + RarityLabel(item).ToLowerInvariant()
-            + " de la forme de son icône, aux caractéristiques tirées au hasard.";
+        overlayText.text = L.F("forge.confirm", L.Money(cost)) + "\n"
+            + L.F("forge.confirm_hint", RarityLabel(item).ToLowerInvariant());
         confirmButtons.SetActive(true);
         overlay.gameObject.SetActive(true);
         overlay.SetAsLastSibling();
@@ -314,7 +312,7 @@ public class ForgePanel : Panel
     {
         striking = true;
         confirmButtons.SetActive(false);
-        overlayText.text = "La forge chauffe...";
+        overlayText.text = L.T("forge.heating");
 
         bool answered = false;
         Item made = null;
@@ -372,7 +370,7 @@ public class ForgePanel : Panel
         CloseOverlay();
         Render();
         TeamPanel.instance.RenderIfOpen();
-        LootPanel.instance.ShowItems("Forge réussie !", new List<Item> { made });
+        LootPanel.instance.ShowItems(L.T("forge.done"), new List<Item> { made });
         // its stats, above the list of the items
         ItemInfoPanel.instance.ShowItemInfo(made);
     }

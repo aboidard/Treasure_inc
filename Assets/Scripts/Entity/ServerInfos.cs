@@ -53,10 +53,15 @@ public class MaintenanceInfos
 {
     public string status { get; set; }
     public string reason { get; set; }
+    /// <summary>The reason in English, written in the administration; null when none.</summary>
+    public string reasonEn { get; set; }
     public string start { get; set; }
     public string end { get; set; }
 
     public bool IsOn => status == "on";
+
+    /// <summary>The reason in the language of the game (the French one when there is no English one); null when none.</summary>
+    public string DisplayReason => string.IsNullOrEmpty(reason) ? null : L.Admin(reason, reasonEn);
 
     /// <summary>The planned end in the local time of the phone, null when none is planned.</summary>
     public DateTime? LocalEnd
@@ -74,11 +79,11 @@ public class MaintenanceInfos
     {
         get
         {
-            string text = string.IsNullOrEmpty(reason) ? "Le jeu est en maintenance." : reason;
+            string text = DisplayReason ?? L.T("maintenance.default");
             DateTime? localEnd = LocalEnd;
             if (localEnd.HasValue)
             {
-                text += "\n\nFin prévue le " + localEnd.Value.ToString("dd/MM/yyyy 'à' HH:mm", CultureInfo.GetCultureInfo("fr-FR"));
+                text += "\n\n" + L.F("maintenance.end", L.DateTime(localEnd.Value));
             }
             return text;
         }

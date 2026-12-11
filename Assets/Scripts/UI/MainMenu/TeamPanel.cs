@@ -106,7 +106,7 @@ public class TeamPanel : Panel
         descriptionText.anchorMax = Vector2.one;
         descriptionText.offsetMin = descriptionText.offsetMax = Vector2.zero;
         UIBuilder.Button(UIBuilder.Child("Details", descriptionBox, new Vector2(0f, 0.02f), new Vector2(0.36f, 0.28f)),
-            "Stats", 40, OnClickDetails);
+            L.T("team.stats"), 40, OnClickDetails);
 
         // the prototype was hidden behind this text
         Transform soon = root.Find("SOON");
@@ -150,7 +150,7 @@ public class TeamPanel : Panel
         CharacterFilterBar.Create(UIBuilder.Child("Filters", root, new Vector2(0.5f, 0.5f), filtersPosition, filtersSize),
             options, true, Render);
         noMatch = UIBuilder.Text(UIBuilder.Child("NoMatch", listCrew.parent, new Vector2(0.05f, 0.1f), new Vector2(0.95f, 0.9f)),
-            description, "Aucun personnage ne correspond aux filtres.", 40, TextAnchor.MiddleCenter);
+            description, L.T("filter.none"), 40, TextAnchor.MiddleCenter);
         noMatch.enabled = false;
 
         // the star of the big portrait: the selected character is a favorite, or not
@@ -277,12 +277,12 @@ public class TeamPanel : Panel
         GameCharacter character = CharacterManager.Instance.Get(selected);
         if (character == null)
         {
-            MessagePanel.instance.DisplayMessage("Erreur !", "Les personnages n'ont pas pu être chargés, veuillez réessayer ultérieurement !");
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("error.characters"));
             return;
         }
         if (!character.IsAvailable)
         {
-            MessagePanel.instance.DisplayMessage("En expédition", character.name + " est en expédition : son équipement ne peut pas être changé avant son retour.");
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("team.busy", character.DisplayName));
             return;
         }
         InventoryPanel.instance.ShowForEquip(character, slot);
@@ -378,7 +378,7 @@ public class TeamPanel : Panel
             rank.color = CharacterRank.Color(character.rank);
             Outlined(rank);
             Text level = UIBuilder.Text(UIBuilder.Child("Level", member.transform, new Vector2(0.5f, 0.03f), new Vector2(0.92f, 0.24f)),
-                description, "Nv " + character.level, 34, TextAnchor.MiddleRight);
+                description, L.F("character.lv", character.level), 34, TextAnchor.MiddleRight);
             level.color = Color.white;
             Outlined(level);
             if (character.IsFavorite)
@@ -408,9 +408,9 @@ public class TeamPanel : Panel
     {
         if (character == null)
         {
-            return "Chargement...";
+            return L.T("common.loading");
         }
-        string text = character.name + "\nRang " + CharacterRank.Colored(character.rank);
+        string text = character.DisplayName + "\n" + L.F("character.rank", CharacterRank.Colored(character.rank));
         if (character.copies > 1)
         {
             text += "   x" + character.copies;

@@ -22,7 +22,7 @@ public struct CharacterEntry
         return new CharacterEntry
         {
             num = character.num,
-            name = character.name,
+            name = character.DisplayName,
             rank = character.rank,
             level = character.level,
             power = character.Power,
@@ -43,11 +43,11 @@ public class CharacterListOptions
 
     private static readonly KeyValuePair<CharacterSort, string>[] sortNames =
     {
-        new KeyValuePair<CharacterSort, string>(CharacterSort.Number, "Numéro"),
-        new KeyValuePair<CharacterSort, string>(CharacterSort.Rank, "Rang"),
-        new KeyValuePair<CharacterSort, string>(CharacterSort.Level, "Niveau"),
-        new KeyValuePair<CharacterSort, string>(CharacterSort.Power, "Puissance"),
-        new KeyValuePair<CharacterSort, string>(CharacterSort.Name, "Nom"),
+        new KeyValuePair<CharacterSort, string>(CharacterSort.Number, "sort.number"),
+        new KeyValuePair<CharacterSort, string>(CharacterSort.Rank, "sort.rank"),
+        new KeyValuePair<CharacterSort, string>(CharacterSort.Level, "sort.level"),
+        new KeyValuePair<CharacterSort, string>(CharacterSort.Power, "sort.power"),
+        new KeyValuePair<CharacterSort, string>(CharacterSort.Name, "sort.name"),
     };
 
     private readonly string screen;
@@ -79,7 +79,7 @@ public class CharacterListOptions
         return options;
     }
 
-    public string SortName => sortNames.First(s => s.Key == Sort).Value;
+    public string SortName => L.T(sortNames.First(s => s.Key == Sort).Value);
 
     /// <summary>Whether some characters may be left out of the list.</summary>
     public bool IsFiltering => FavoritesOnly || AvailableOnly || hiddenRanks.Count > 0;

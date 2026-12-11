@@ -79,10 +79,10 @@ public class EquipTooltip
 
         float y = pad;
         Text title = UIBuilder.Text(Row(rect, "Title", ref y, titleHeight, pad, width, height),
-            textModel, item.name, FontSize(titleHeight), TextAnchor.MiddleLeft);
+            textModel, item.DisplayName, FontSize(titleHeight), TextAnchor.MiddleLeft);
         title.color = Color.white;
         Text subtitle = UIBuilder.Text(Row(rect, "Subtitle", ref y, subtitleHeight, pad, width, height),
-            textModel, current != null ? "à la place de : " + current.name : "emplacement vide", FontSize(subtitleHeight), TextAnchor.MiddleLeft);
+            textModel, current != null ? L.F("equip.instead", current.DisplayName) : L.T("equip.empty_slot"), FontSize(subtitleHeight), TextAnchor.MiddleLeft);
         subtitle.color = secondaryColor;
 
         float iconSize = line * 0.6f;
@@ -100,7 +100,7 @@ public class EquipTooltip
         if (changes.Count == 0)
         {
             Text none = UIBuilder.Text(Row(rect, "NoChange", ref y, line, pad, width, height),
-                textModel, "Aucun changement", FontSize(line), TextAnchor.MiddleLeft);
+                textModel, L.T("equip.no_change"), FontSize(line), TextAnchor.MiddleLeft);
             none.color = secondaryColor;
         }
 
@@ -111,7 +111,7 @@ public class EquipTooltip
         buttonImage.type = buttonModel.type;
         buttonRect.gameObject.AddComponent<Button>().onClick.AddListener(() => onEquip());
         Text label = UIBuilder.Text(UIBuilder.Child("Text", buttonRect, new Vector2(0.08f, 0.15f), new Vector2(0.92f, 0.85f)),
-            textModel, "Équiper", FontSize(buttonHeight), TextAnchor.MiddleCenter);
+            textModel, L.T("equip.button"), FontSize(buttonHeight), TextAnchor.MiddleCenter);
         label.color = buttonTextColor;
     }
 

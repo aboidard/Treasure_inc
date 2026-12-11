@@ -83,12 +83,12 @@ public class CharacterDetails : MonoBehaviour
         scroll.scrollSensitivity = 40f;
 
         UIBuilder.Button(UIBuilder.Child("Close", box, new Vector2(0.3f, 0.03f), new Vector2(0.7f, 0.105f)),
-            "Fermer", 46, Close);
+            L.T("common.close"), 46, Close);
     }
 
     private void Fill(GameCharacter character)
     {
-        title.text = character.name;
+        title.text = character.DisplayName;
         body.text = Describe(character);
 
         foreach (SkillBox box in skillBoxes)
@@ -109,7 +109,7 @@ public class CharacterDetails : MonoBehaviour
     private static string Describe(GameCharacter character)
     {
         List<string> lines = new List<string>();
-        string rank = "Rang " + CharacterRank.Colored(character.rank);
+        string rank = L.F("character.rank", CharacterRank.Colored(character.rank));
         if (character.copies > 1) rank += "   x" + character.copies;
         lines.Add(rank);
         lines.Add(character.LevelText);
@@ -117,16 +117,16 @@ public class CharacterDetails : MonoBehaviour
 
         if (character.combat != null)
         {
-            lines.Add(Heading("Combat"));
+            lines.Add(Heading(L.T("details.combat")));
             lines.Add(character.combat.Describe());
         }
 
-        lines.Add(Heading("Caractéristiques"));
+        lines.Add(Heading(L.T("details.stats")));
         lines.Add(Equipment.DescribeTotalStats(character.equipment.Values, character.stats));
 
         // the skills follow the text, each in its box (see Fill)
-        lines.Add(Heading("Compétences"));
-        if (Equipment.TotalSkills(character.equipment.Values, character.skills).Count == 0) lines.Add("Aucune");
+        lines.Add(Heading(L.T("details.skills")));
+        if (Equipment.TotalSkills(character.equipment.Values, character.skills).Count == 0) lines.Add(L.T("details.no_skill"));
         return string.Join("\n", lines);
     }
 

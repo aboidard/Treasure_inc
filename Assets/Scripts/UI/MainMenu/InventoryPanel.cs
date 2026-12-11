@@ -169,7 +169,7 @@ public class InventoryPanel : Panel
             if (IsEquipMode)
             {
                 // the stats help to choose, as a click equips the item at once
-                objectPanel.itemName.text = item.name + "\n" + Equipment.Summary(item.stats);
+                objectPanel.itemName.text = item.DisplayName + "\n" + Equipment.Summary(item.stats);
                 objectPanel.itemName.resizeTextForBestFit = true;
                 objectPanel.itemName.resizeTextMinSize = 10;
                 objectPanel.itemName.resizeTextMaxSize = Mathf.Max(objectPanel.itemName.fontSize, 10);
@@ -190,10 +190,10 @@ public class InventoryPanel : Panel
     {
         if (!IsEquipMode)
         {
-            title.text = sellMode ? "Vendre" : "Inventaire";
+            title.text = L.T(sellMode ? "inventory.sell" : "inventory.title");
             return;
         }
-        title.text = Equipment.SlotName(equipSlot) + (listObjectPanel.Count == 0 ? " : aucun objet" : " : choisir");
+        title.text = L.F(listObjectPanel.Count == 0 ? "inventory.none" : "inventory.choose", Equipment.SlotName(equipSlot));
     }
 
     /// <summary>"Retirer" takes the place of the sell button while a slot holding an item is being filled.</summary>
@@ -213,8 +213,8 @@ public class InventoryPanel : Panel
             rect.anchoredPosition = place.anchoredPosition;
             rect.sizeDelta = place.sizeDelta;
             Text[] texts = unequipButton.GetComponentsInChildren<Text>(true);
-            if (texts.Length > 0) texts[0].text = "Retirer";
-            if (texts.Length > 1) texts[1].text = "l'objet";
+            if (texts.Length > 0) texts[0].text = L.T("inventory.remove1");
+            if (texts.Length > 1) texts[1].text = L.T("inventory.remove2");
             // the texts were sized for "Auto" and "Selection": a longer word was cut ("Reti")
             foreach (Text text in texts)
             {
@@ -319,7 +319,7 @@ public class InventoryPanel : Panel
         }
         if (nb > 0)
         {
-            MessagePanel.instance.DisplayMessage("Vendu !", nb + " objets ont été vendu pour " + cost, Sfx.Coins);
+            MessagePanel.instance.DisplayMessage(L.T("inventory.sold.title"), L.F("inventory.sold.body", nb, cost), Sfx.Coins);
             ToggleSellMode();
             Close();
         }

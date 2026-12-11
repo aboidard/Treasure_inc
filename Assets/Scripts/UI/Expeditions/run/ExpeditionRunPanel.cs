@@ -176,7 +176,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         if (floor != null)
         {
             // what the character recovers at the end of a floor
-            if (floor.healed > 0) Float(CrewPosition() + new Vector2(0f, 60f), "+" + floor.healed + " PV", healColor, 34);
+            if (floor.healed > 0) Float(CrewPosition() + new Vector2(0f, 60f), L.F("run.healed", floor.healed), healColor, 34);
             SetHealth(floor.hpEnd);
         }
         updateUI();
@@ -198,7 +198,7 @@ public class ExpeditionRunPanel : MonoBehaviour
 
     public void updateUI()
     {
-        title.text = expedition.expeditionName + " - étage " + expedition.currentFloor + "/" + expedition.nbTtotalFloor;
+        title.text = expedition.expeditionName + " - " + L.F("run.floor", expedition.currentFloor, expedition.nbTtotalFloor);
         lootNumberText.text = expedition.LootFound().ToString();
     }
 
@@ -423,7 +423,7 @@ public class ExpeditionRunPanel : MonoBehaviour
                 break;
             case FightEventAPI.DODGE:
                 if (view != null) view.Lunge();
-                Float(crew + spread, e.skill == "last_stand" ? "Intouchable" : "Esquive", skillColor, 30);
+                Float(crew + spread, e.skill == "last_stand" ? L.T("run.untouchable") : L.T("run.dodge"), skillColor, 30);
                 break;
         }
         if (named)

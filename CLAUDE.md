@@ -17,6 +17,9 @@ Vérifier la compilation (éditeur fermé) :
 & "C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe" -batchmode -quit -projectPath . -logFile -
 ```
 N'afficher que les lignes `error CS`.
+Textes : `Assets/Localization/strings.csv` (`key,en,fr`), importé par le menu Treasure Inc > Importer les textes.
+Les noms d'objets, descriptions, monstres et personnages du moteur y sont écrits par `node tools/i18n-names.js`
+(anglais dans ce script) ; `node tools/i18n-names.js --check` échoue si le moteur a un texte sans anglais.
 
 ## Règles
 - Ne pas modifier scènes ni prefabs pour une fonctionnalité : créer les éléments par script au lancement

@@ -110,16 +110,16 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             Unselect();
             if (status == 402)
             {
-                MessagePanel.instance.DisplayMessage("Pas assez d'argent !", "Vous n'avez pas assez d'argent pour creuser ici.");
+                MessagePanel.instance.DisplayMessage(L.T("error.no_money.title"), L.T("dig.error.money"));
             }
             else if (status == 409)
             {
-                MessagePanel.instance.DisplayMessage("Personne de disponible", "Tous vos personnages sont en expédition. Ouvrez le coffre d'une expédition revenue pour en retrouver un.");
+                MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.T("error.nobody"));
                 CharacterManager.Instance.Refresh(ok => { if (ok) ExpeditionManager.instance.RecoverLostExpeditions(); });
             }
             else
             {
-                MessagePanel.instance.DisplayMessage("Erreur !", "Impossible de creuser, veuillez réessayer ultérieurement !\n" + response);
+                MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("dig.error.failed") + "\n" + response);
             }
         }
     }

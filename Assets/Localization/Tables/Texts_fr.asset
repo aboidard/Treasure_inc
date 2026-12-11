@@ -1,0 +1,2724 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Texts_fr
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: b3ef3305f58cd6b4dace2dbafe06b58b, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1522651136
+    m_Localized: "\xC9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1552011264
+    m_Localized: Recrutement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205568
+    m_Localized: Forge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205569
+    m_Localized: Inventaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205570
+    m_Localized: Vendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205571
+    m_Localized: '{0} : choisir'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205572
+    m_Localized: '{0} : aucun objet'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205573
+    m_Localized: Retirer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205574
+    m_Localized: l'objet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205575
+    m_Localized: Vendu !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205576
+    m_Localized: "{0} objets ont \xE9t\xE9 vendu pour {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205577
+    m_Localized: 'Prix : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205578
+    m_Localized: "T\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205579
+    m_Localized: Armure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205580
+    m_Localized: Arme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205581
+    m_Localized: Bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205582
+    m_Localized: Bottes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205583
+    m_Localized: Gants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205584
+    m_Localized: Anneau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205585
+    m_Localized: Amulette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205586
+    m_Localized: Talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205587
+    m_Localized: Emplacement {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205588
+    m_Localized: Force
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205589
+    m_Localized: Constitution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205590
+    m_Localized: "Agilit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205591
+    m_Localized: Chance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205592
+    m_Localized: Fragile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205593
+    m_Localized: cet objet peut casser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205594
+    m_Localized: Porte-bonheur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205595
+    m_Localized: "25% de chance de rapporter un objet de plus \xE0 la fin de l'exp\xE9dition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205596
+    m_Localized: Finish him
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205597
+    m_Localized: "si l'ennemi a moins de 10% de ses PV, attaque critique \xE0 2x
+      d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205598
+    m_Localized: Engagement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205599
+    m_Localized: "au d\xE9but du combat, d\xE9fense +50% pendant 5 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205600
+    m_Localized: Second souffle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205601
+    m_Localized: "sous 30% de PV, r\xE9cup\xE8re 25% des PV (1 fois par combat)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205602
+    m_Localized: Rage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205603
+    m_Localized: sous 50% de PV, attaque 50% plus vite pendant 6 s (1 fois par combat)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205604
+    m_Localized: Riposte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205605
+    m_Localized: "25% de chance de rendre aussit\xF4t chaque coup re\xE7u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205606
+    m_Localized: Coup de bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205607
+    m_Localized: "\xE9tourdit l'ennemi 1,5 s, toutes les 8 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205608
+    m_Localized: Double frappe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205609
+    m_Localized: une attaque sur quatre frappe deux fois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205610
+    m_Localized: Embuscade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205611
+    m_Localized: "ouvre le combat par une attaque \xE0 150% de d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205612
+    m_Localized: "Lame empoisonn\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205613
+    m_Localized: empoisonne l'ennemi 5 s (30% de l'attaque par seconde), toutes les
+      10 s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205614
+    m_Localized: Dernier rempart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205615
+    m_Localized: "survit au premier coup fatal de l'exp\xE9dition, puis intouchable
+      2 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205616
+    m_Localized: Cri de guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205617
+    m_Localized: "au d\xE9but du combat, attaque de l'ennemi -25% pendant 6 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205618
+    m_Localized: Drain de vie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205619
+    m_Localized: "bless\xE9, une attaque rend en PV les d\xE9g\xE2ts inflig\xE9s,
+      toutes les 6 s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205620
+    m_Localized: Robuste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205621
+    m_Localized: PV +20%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205622
+    m_Localized: "Aff\xFBt\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205623
+    m_Localized: attaque +15%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205624
+    m_Localized: Vif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205625
+    m_Localized: vitesse d'attaque +20%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205626
+    m_Localized: "Cuir \xE9pais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205627
+    m_Localized: "d\xE9fense +25%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205628
+    m_Localized: "\u0152il de lynx"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205629
+    m_Localized: chance de critique +15%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205630
+    m_Localized: "D\xE9molisseur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205631
+    m_Localized: "d\xE9truit les barricades 2x plus vite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205632
+    m_Localized: "R\xE9g\xE9n\xE9ration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205633
+    m_Localized: "r\xE9cup\xE8re 10% des PV \xE0 la fin de chaque \xE9tage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205634
+    m_Localized: "\xC9pines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205635
+    m_Localized: "renvoie 20% des d\xE9g\xE2ts re\xE7us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205636
+    m_Localized: Pillard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205637
+    m_Localized: chaque monstre vaincu a 20% de chance de rapporter un objet de plus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205638
+    m_Localized: Esquive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205639
+    m_Localized: 15% de chance d'esquiver une attaque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205640
+    m_Localized: appuyer pour commencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205641
+    m_Localized: Tout vendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205642
+    m_Localized: Selection automatique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205643
+    m_Localized: Envoyer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205644
+    m_Localized: equipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205645
+    m_Localized: "Pi\xE8ces de monnaie tr\xE8s anciennes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205646
+    m_Localized: "Au moins 2003. Un numismate a pleur\xE9 en les voyant ; personne
+      ne sait si c'\xE9tait de joie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205647
+    m_Localized: "Carte au tr\xE9sor du parking"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205648
+    m_Localized: "La croix rouge indique l'emplacement exact d'un tr\xE9sor. Ou d'une
+      Twingo, les avis divergent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205649
+    m_Localized: "Machette \xE9mouss\xE9e de Kentucky"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205650
+    m_Localized: Elle coupe surtout le beurre, mais avec une conviction rare. Kentucky
+      la cherchait depuis 1987.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205651
+    m_Localized: C'est un objet qui sort de l'ordinaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205652
+    m_Localized: "Un objet rare et pr\xE9cieux."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205653
+    m_Localized: "Sa place est dans un mus\xE9e !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205654
+    m_Localized: 2,21 gigawatts !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1556205655
+    m_Localized: Ceci est absolument inutile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646635290624
+    m_Localized: Chargement...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845056
+    m_Localized: Erreur !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845057
+    m_Localized: "{0} pi\xE8ce"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845058
+    m_Localized: "{0} pi\xE8ces"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845059
+    m_Localized: '{0} objet'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845060
+    m_Localized: '{0} objets'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845061
+    m_Localized: '{0} objet {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845062
+    m_Localized: '{0} objets {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845063
+    m_Localized: '{0} gemme'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845064
+    m_Localized: '{0} gemmes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845065
+    m_Localized: "{0} \xE9tage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845066
+    m_Localized: "{0} \xE9tages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845067
+    m_Localized: '{0} personnage'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845068
+    m_Localized: '{0} personnages'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845069
+    m_Localized: "dd/MM/yyyy '\xE0' HH:mm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845070
+    m_Localized: dd/MM HH:mm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845071
+    m_Localized: '{0} j {1} h'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845072
+    m_Localized: '{0} h {1} min'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845073
+    m_Localized: '{0} min'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845074
+    m_Localized: '{0} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845075
+    m_Localized: Personnage {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845076
+    m_Localized: Nv {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845077
+    m_Localized: Niveau {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845078
+    m_Localized: Rang {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845079
+    m_Localized: "Fin pr\xE9vue le {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845080
+    m_Localized: commun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845081
+    m_Localized: communs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845082
+    m_Localized: peu commun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845083
+    m_Localized: peu communs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845084
+    m_Localized: rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845085
+    m_Localized: rares
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845086
+    m_Localized: "\xE9pique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845087
+    m_Localized: "\xE9piques"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845088
+    m_Localized: "l\xE9gendaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845089
+    m_Localized: "l\xE9gendaires"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845090
+    m_Localized: "En exp\xE9dition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845091
+    m_Localized: "En exp\xE9dition (retour dans {0})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845092
+    m_Localized: Niveau {0} (max)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845093
+    m_Localized: Niveau {0}   {1} / {2} XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845094
+    m_Localized: "PV {0}   Attaque {1}   D\xE9fense {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845095
+    m_Localized: 1 attaque / {0} s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845096
+    m_Localized: Critique {0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845097
+    m_Localized: Esquive {0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845098
+    m_Localized: "Nouvelle comp\xE9tence : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845099
+    m_Localized: +{0} % sur toutes les stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845100
+    m_Localized: Expire dans {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845101
+    m_Localized: "Expir\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845102
+    m_Localized: "R\xE9alisez {0} exp\xE9ditions"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845103
+    m_Localized: "Terminez {0} \xE9tages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845104
+    m_Localized: "Menez {0} exp\xE9ditions jusqu'au dernier \xE9tage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845105
+    m_Localized: Combattez {0} monstres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845106
+    m_Localized: Ramassez {0} objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845107
+    m_Localized: "Trouvez {0} \xE9quipements"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845108
+    m_Localized: Invoquez {0} personnages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845109
+    m_Localized: Vendez {0} objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845110
+    m_Localized: Creusez {0} cases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845111
+    m_Localized: "Accomplissez {0} qu\xEAtes quotidiennes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845112
+    m_Localized: "Qu\xEAte myst\xE8re ({0}) : {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845113
+    m_Localized: Le jeu est en maintenance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845114
+    m_Localized: "Ce personnage est en exp\xE9dition : son \xE9quipement ne peut
+      pas \xEAtre chang\xE9 avant son retour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845115
+    m_Localized: Cet objet n'est plus dans votre inventaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845116
+    m_Localized: "Cet objet ne va pas \xE0 cet emplacement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845117
+    m_Localized: "Impossible de changer l'\xE9quipement, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845118
+    m_Localized: "L'invocation offerte par Marius a d\xE9j\xE0 \xE9t\xE9 faite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845119
+    m_Localized: Vous n'avez pas assez d'or pour cette invocation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845120
+    m_Localized: Vous n'avez pas assez de gemmes pour cette invocation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845121
+    m_Localized: Ce portail n'existe plus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845122
+    m_Localized: "Le portail ne r\xE9pond pas, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845123
+    m_Localized: "Exp\xE9dition de {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845124
+    m_Localized: Pas assez d'argent !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845125
+    m_Localized: "Vous n'avez pas assez d'argent pour envoyer cette exp\xE9dition."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845126
+    m_Localized: "{0} est d\xE9j\xE0 en exp\xE9dition : ouvrez son coffre pour le
+      revoir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845127
+    m_Localized: "Impossible d'envoyer l'exp\xE9dition, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845128
+    m_Localized: "D\xE9j\xE0 fait !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845129
+    m_Localized: "Vous avez d\xE9j\xE0 particip\xE9 \xE0 \"{0}\" aujourd'hui : revenez
+      demain !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845130
+    m_Localized: "\xC9v\xE8nement termin\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845131
+    m_Localized: '"{0}" n''est plus ouvert.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845132
+    m_Localized: "Impossible de partir \xE0 l'\xE9v\xE8nement, veuillez r\xE9essayer
+      ult\xE9rieurement !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845133
+    m_Localized: "D\xE9j\xE0 partie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845134
+    m_Localized: "L'exp\xE9dition de {0} est d\xE9j\xE0 en route."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845135
+    m_Localized: Pas assez d'or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845136
+    m_Localized: La forge demande {0} pour cet objet, vous n'en avez que {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845137
+    m_Localized: plus d'or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845138
+    m_Localized: "Partez en exp\xE9dition et vendez votre butin pour remplir vos
+      coffres !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646668845139
+    m_Localized: "Cet objet est d\xE9j\xE0 un \xE9quipement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039360
+    m_Localized: "La forge ne sait rien faire de cet objet : seuls les anneaux, amulettes,
+      gemmes, armes et pi\xE8ces d'armure se forgent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039361
+    m_Localized: "La forge ne r\xE9pond pas, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039362
+    m_Localized: "Ce cadeau n'est plus dans votre bo\xEEte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039363
+    m_Localized: "Ce cadeau a d\xE9j\xE0 \xE9t\xE9 r\xE9cup\xE9r\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039364
+    m_Localized: "Trop tard : ce cadeau a expir\xE9 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039365
+    m_Localized: "Impossible de r\xE9cup\xE9rer le cadeau, veuillez r\xE9essayer
+      ult\xE9rieurement !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039366
+    m_Localized: "Cette qu\xEAte n'est plus disponible : de nouvelles qu\xEAtes l'ont
+      remplac\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039367
+    m_Localized: "Cette qu\xEAte n'est pas termin\xE9e, ou sa r\xE9compense a d\xE9j\xE0
+      \xE9t\xE9 r\xE9cup\xE9r\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039368
+    m_Localized: "Impossible de r\xE9cup\xE9rer la r\xE9compense, veuillez r\xE9essayer
+      ult\xE9rieurement !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039369
+    m_Localized: "Impossible de joindre le bureau. Touchez l'\xE9cran, on r\xE9essaie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039370
+    m_Localized: "Vos aventuriers ne r\xE9pondent pas. Touchez l'\xE9cran, on r\xE9essaie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039371
+    m_Localized: "Ah ! Vous voil\xE0 enfin ! Marius, fondateur de Treasure Inc. 87
+      ans, dont 60 pass\xE9s dans des temples qui ne voulaient pas de moi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039372
+    m_Localized: "Treasure Inc. r\xE9cup\xE8re des objets anciens. Les mus\xE9es
+      appellent \xE7a du \xAB pillage \xBB. Nous, on dit \xAB relocalisation patrimoniale
+      non sollicit\xE9e \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039373
+    m_Localized: "Notre ancien PDG a ouvert un coffre maudit la semaine derni\xE8re.
+      Enfin\u2026 c'est surtout le coffre qui l'a ouvert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039374
+    m_Localized: "Le conseil d'administration, c'est-\xE0-dire moi et un perroquet,
+      a donc publi\xE9 une annonce : \xAB Cherche PDG. Exp\xE9rience non requise.
+      Survie non garantie. \xBB"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039375
+    m_Localized: "Vous \xEAtes le seul \xE0 avoir r\xE9pondu. F\xE9licitations, la
+      soci\xE9t\xE9 est \xE0 vous !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039376
+    m_Localized: "Le m\xE9tier : envoyer des aventuriers dans des endroits dangereux,
+      revendre ce qu'ils rapportent, et en recruter de plus solides."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039377
+    m_Localized: "Assez parl\xE9, je vous montre. Mon genou n'aime pas attendre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039378
+    m_Localized: "\xAB Histoire \xBB. Les \xE9v\xE8nements, ce sera pour quand vous
+      saurez lire une carte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039379
+    m_Localized: "Touchez le bouton \xAB Exp\xE9dition \xBB. Le gros, l\xE0. Non,
+      pas l'autre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039380
+    m_Localized: "Pour une premi\xE8re, deux \xE9tages suffiront. Je ne voudrais
+      pas vous traumatiser d\xE8s le premier jour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039381
+    m_Localized: "Et voici Kentucky Johanes, notre meilleur \xE9l\xE9ment. Il a peur
+      des serpents, des araign\xE9es, du noir et des ch\xE8vres. Mais quelle motivation
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039382
+    m_Localized: "Touchez \xAB Envoyer \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039383
+    m_Localized: "\xAB Histoire \xBB, je vous dis."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039384
+    m_Localized: "Le bouton \xAB Exp\xE9dition \xBB, s'il vous pla\xEEt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039385
+    m_Localized: "Kentucky descend dans les profondeurs. Touchez son exp\xE9dition
+      pour l'encourager : il marche plus vite quand on le regarde. Comme mon chat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039386
+    m_Localized: Encouragez-le ! Tapotez, tapotez !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039387
+    m_Localized: "Une barricade ! Kentucky va la d\xE9molir. Il est tr\xE8s dou\xE9
+      pour casser des choses, demandez au mus\xE9e du Caire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039388
+    m_Localized: "\xC7a ne fait que lui prendre du temps. Les monstres, en revanche\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039389
+    m_Localized: "En avant pour le deuxi\xE8me \xE9tage !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039390
+    m_Localized: "Un monstre ! Les combats sont automatiques : vos aventuriers se
+      battent avec leurs caract\xE9ristiques et leur \xE9quipement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039391
+    m_Localized: Vous, vous regardez et vous priez. C'est tout un art.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039392
+    m_Localized: "Allez Kentucky ! Le coffre est juste l\xE0 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039393
+    m_Localized: "Ah, vous revoil\xE0 ! Kentucky a continu\xE9 sans vous. Il fait
+      \xE7a, parfois."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039394
+    m_Localized: "Kentucky est encore en route\u2026 Patience."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039395
+    m_Localized: "Il est revenu ! Et en un seul morceau, en plus. Ouvrez le coffre,
+      je tr\xE9pigne !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039396
+    m_Localized: "Regardez-moi ces merveilles ! Enfin, \xAB merveilles \xBB\u2026
+      Kentucky a aussi gagn\xE9 de l'exp\xE9rience. Il dit qu'il en avait d\xE9j\xE0
+      beaucoup."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039397
+    m_Localized: "La machette, on la garde : un \xE9quipement, \xE7a se reconna\xEEt
+      \xE0 son petit engrenage. Le reste, c'est de la d\xE9coration pour antiquaire
+      cr\xE9dule."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039398
+    m_Localized: "Commen\xE7ons par \xE9quiper Kentucky de sa machette. Un aventurier
+      d\xE9sarm\xE9, c'est un touriste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039399
+    m_Localized: "Touchez la machette pour voir ce qu'elle change, puis touchez-la
+      encore pour l'\xE9quiper."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039400
+    m_Localized: Choisissez Kentucky Johanes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039401
+    m_Localized: "Touchez l'emplacement de l'arme, \xE0 gauche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039402
+    m_Localized: "\xAB \xC9quipe \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039403
+    m_Localized: "Touchez le bouton de l'\xE9quipe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039404
+    m_Localized: "Superbe ! Avec \xE7a, il coupe le beurre avec une conviction rare.
+      Ses caract\xE9ristiques montent, et il frappe plus fort."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039405
+    m_Localized: "Maintenant, les babioles. Un tr\xE9sor ne sert \xE0 rien dans un
+      placard : il sert sur un compte en banque."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039406
+    m_Localized: "Touchez \xAB Vendre \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039407
+    m_Localized: "Cochez les quatre babioles. Toutes. M\xEAme G\xE9rard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039408
+    m_Localized: "Touchez \xAB Oui \xBB. Adieu, G\xE9rard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039409
+    m_Localized: Ouvrez l'inventaire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039410
+    m_Localized: "Et voil\xE0 de quoi payer une invocation ! Le mus\xE9e en aurait
+      offert le double. Mais le mus\xE9e pose des questions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039411
+    m_Localized: "\xAB Recrutement \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039412
+    m_Localized: "Pour recruter, c'est encore le bouton de l'\xE9quipe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039413
+    m_Localized: "Le Portail ! Je l'ai trouv\xE9 dans une cave \xE0 Carcassonne.
+      On y jette de l'or, il en sort des aventuriers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039414
+    m_Localized: "D'o\xF9 ils viennent ? Personne ne sait. Et franchement, personne
+      ne demande."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039415
+    m_Localized: "Le Portail se r\xE9veille. Un instant\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039416
+    m_Localized: "Touchez \xAB Invoquer x1 \xBB. C'est pay\xE9 avec la vente, pile
+      ce qu'il faut. Le hasard fait bien les choses."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039417
+    m_Localized: "Le bouton de l'\xE9quipe, puis \xAB Recrutement \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039418
+    m_Localized: "Bienvenue \xE0 bord ! Ne touchez \xE0 rien de dor\xE9 pendant votre
+      premi\xE8re semaine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039419
+    m_Localized: "Voil\xE0, vous savez tout. Enfin, tout ce dont je me souviens."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039420
+    m_Localized: "Explorez, revendez, recrutez, \xE9quipez. Et ouvrez les coffres
+      avec prudence : regardez o\xF9 \xE7a a men\xE9 votre pr\xE9d\xE9cesseur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039421
+    m_Localized: "Moi, je vais faire la sieste dans le sarcophage du bureau. En cas
+      de probl\xE8me\u2026 ne me r\xE9veillez pas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039422
+    m_Localized: "Voici {0}. Gratuit, peu dangereux, et l'assurance ne nous y rembourse
+      plus. Parfait pour d\xE9buter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039423
+    m_Localized: "Qui part en exp\xE9dition ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039424
+    m_Localized: Aucun personnage ne correspond aux filtres.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039425
+    m_Localized: "\xC9v\xE8nements"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039426
+    m_Localized: "Impossible de charger les \xE9v\xE8nements, veuillez r\xE9essayer
+      ult\xE9rieurement !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039427
+    m_Localized: "Aucun \xE9v\xE8nement en ce moment : revenez bient\xF4t !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039428
+    m_Localized: Demain !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039429
+    m_Localized: Partir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039430
+    m_Localized: 'Gains : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039431
+    m_Localized: Fait aujourd'hui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039432
+    m_Localized: '{0}/{1} aujourd''hui'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039433
+    m_Localized: Sans limite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039434
+    m_Localized: jusqu'au {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039435
+    m_Localized: "Trop d'exp\xE9ditions"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039436
+    m_Localized: "Attendez le retour d'une exp\xE9dition avant d'en envoyer une autre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039437
+    m_Localized: Histoire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039438
+    m_Localized: Vous n'avez pas assez d'argent pour creuser ici.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039439
+    m_Localized: Personne de disponible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039440
+    m_Localized: "Tous vos personnages sont en exp\xE9dition. Ouvrez le coffre d'une
+      exp\xE9dition revenue pour en retrouver un."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039441
+    m_Localized: "Impossible de creuser, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039442
+    m_Localized: Barricade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039443
+    m_Localized: +{0} PV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039444
+    m_Localized: "\xE9tage {0}/{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039445
+    m_Localized: Intouchable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039446
+    m_Localized: Esquive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039447
+    m_Localized: "\xE9quipables"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039448
+    m_Localized: "\xE0 la place de : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039449
+    m_Localized: emplacement vide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039450
+    m_Localized: Aucun changement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039451
+    m_Localized: "\xC9quiper"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039452
+    m_Localized: "l'exp\xE9dition \"{0}\" est de retour !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039453
+    m_Localized: "l'exp\xE9dition \"{0}\" a tourn\xE9 court..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039454
+    m_Localized: Pas encore de retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039455
+    m_Localized: "L'exp\xE9dition n'est pas encore revenue : son coffre pourra \xEAtre
+      ouvert dans quelques instants."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039456
+    m_Localized: "Impossible d'ouvrir le coffre, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039457
+    m_Localized: Votre personnage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039458
+    m_Localized: "{0} est tomb\xE9 \xE0 l'\xE9tage {1}/{2} : voici ce qu'il a pu
+      rapporter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039459
+    m_Localized: "{0} est tomb\xE9 \xE0 l'\xE9tage {1}/{2} et revient les mains vides..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039460
+    m_Localized: Niveau maximum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039461
+    m_Localized: Fermer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039462
+    m_Localized: Combat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039463
+    m_Localized: "Caract\xE9ristiques"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039464
+    m_Localized: "Comp\xE9tences"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039465
+    m_Localized: Aucune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039466
+    m_Localized: "Seuls les objets en forme d'\xE9quipement se forgent. Leurs caract\xE9ristiques
+      d\xE9pendent du hasard et de leur raret\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039467
+    m_Localized: "La forge est ferm\xE9e pour le moment, r\xE9essayez plus tard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039468
+    m_Localized: 'Votre or : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039469
+    m_Localized: Chargement des prix...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039470
+    m_Localized: "Aucun objet \xE0 forger dans votre inventaire : seuls les anneaux,
+      amulettes, gemmes, armes et pi\xE8ces d'armure se forgent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039471
+    m_Localized: "Co\xFBt : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039472
+    m_Localized: Prix inconnu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039473
+    m_Localized: Forger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039474
+    m_Localized: Annuler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039475
+    m_Localized: Forger cet objet pour <b>{0}</b> ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039476
+    m_Localized: "Il deviendra un \xE9quipement {0} de la forme de son ic\xF4ne,
+      aux caract\xE9ristiques tir\xE9es au hasard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039477
+    m_Localized: La forge chauffe...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039478
+    m_Localized: "Forge r\xE9ussie !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039479
+    m_Localized: Cadeaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039480
+    m_Localized: "R\xE9compenses, \xE9v\xE9nements, surprises de l'\xE9quipe : tout
+      arrive ici !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039481
+    m_Localized: Aucun cadeau en attente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039482
+    m_Localized: Un cadeau vous attend !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039483
+    m_Localized: '{0} cadeaux vous attendent !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039484
+    m_Localized: "Votre bo\xEEte est vide... pour l'instant !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039485
+    m_Localized: Cadeau !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039486
+    m_Localized: "Impossible de se connecter, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039487
+    m_Localized: Maintenance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039488
+    m_Localized: "Mise \xE0 jour requise"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039489
+    m_Localized: "Une nouvelle version de Treasure Inc. est disponible : mettez l'application
+      \xE0 jour pour continuer \xE0 jouer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039490
+    m_Localized: 'Votre version : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039491
+    m_Localized: 'Version minimale : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039492
+    m_Localized: 'Identifiant : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039493
+    m_Localized: 'Version : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039494
+    m_Localized: 'Serveur : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039495
+    m_Localized: en cours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039496
+    m_Localized: 'Maintenance : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039497
+    m_Localized: "Mise \xE0 jour requise (version minimale {0})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039498
+    m_Localized: "Qu\xEAtes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039499
+    m_Localized: Quotidiennes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039500
+    m_Localized: Hebdomadaires
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039501
+    m_Localized: "Ouvrez le coffre d'une qu\xEAte termin\xE9e avant l'arriv\xE9e
+      des nouvelles qu\xEAtes !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039502
+    m_Localized: "Gemmes empoch\xE9es. Revenez demain pour remettre \xE7a !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039503
+    m_Localized: "JACKPOT ! Le coffre \xE0 gemmes vous attend !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039504
+    m_Localized: "Au boulot, chasseur de tr\xE9sors !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039505
+    m_Localized: "Plus qu'une ! \xC7a sent la gemme..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039506
+    m_Localized: "Encore {0} qu\xEAtes et les gemmes sont \xE0 vous !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039507
+    m_Localized: Super-bonus du jour !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039508
+    m_Localized: Super-bonus du jour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039509
+    m_Localized: "Nouvelles qu\xEAtes dans {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039510
+    m_Localized: "Nouvelles qu\xEAtes..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039511
+    m_Localized: "Aucune qu\xEAte pour le moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039512
+    m_Localized: "R\xE9compense r\xE9cup\xE9r\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039513
+    m_Localized: "R\xE9compense : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039514
+    m_Localized: "Qu\xEAte accomplie !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039515
+    m_Localized: or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039516
+    m_Localized: Portail injoignable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039517
+    m_Localized: Aucun portail ouvert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039518
+    m_Localized: Invoquer x{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039519
+    m_Localized: portail {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039520
+    m_Localized: 'Collection : {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039521
+    m_Localized: 'Il faut {0} pour cette invocation : vendez d''abord vos babioles
+      !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039522
+    m_Localized: Il faut {0} pour cette invocation, vous n'en avez que {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039523
+    m_Localized: "Partez en exp\xE9dition et vendez vos objets pour en gagner !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039524
+    m_Localized: Pas assez de gemmes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039525
+    m_Localized: Il faut {0} pour cette invocation.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039526
+    m_Localized: "Terminez vos qu\xEAtes quotidiennes pour remporter le super-bonus
+      de gemmes, et ouvrez vos cadeaux !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039527
+    m_Localized: Gratuit !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039528
+    m_Localized: "Les personnages n'ont pas pu \xEAtre charg\xE9s, veuillez r\xE9essayer
+      ult\xE9rieurement !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039529
+    m_Localized: "Sons : coup\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039530
+    m_Localized: "Sons : activ\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039531
+    m_Localized: Stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039532
+    m_Localized: "{0} est en exp\xE9dition : son \xE9quipement ne peut pas \xEAtre
+      chang\xE9 avant son retour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039533
+    m_Localized: Passer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039534
+    m_Localized: NOUVEAU !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039535
+    m_Localized: Doublon  x{0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039536
+    m_Localized: Toucher pour continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039537
+    m_Localized: PALIER FRANCHI !  (x{0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039538
+    m_Localized: "R\xE9sultat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039539
+    m_Localized: PALIER !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039540
+    m_Localized: Dispo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039541
+    m_Localized: 'Tri : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039542
+    m_Localized: "Num\xE9ro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039543
+    m_Localized: Rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039544
+    m_Localized: Niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039545
+    m_Localized: Puissance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039546
+    m_Localized: Nom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039547
+    m_Localized: Facile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039548
+    m_Localized: Moyen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039549
+    m_Localized: Difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039550
+    m_Localized: Configuration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039551
+    m_Localized: Connexion...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039552
+    m_Localized: GO !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039553
+    m_Localized: Rendez vous sur www.treasure-inc.fr/chest pour voir votre inventaire
+      !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039554
+    m_Localized: Commun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039555
+    m_Localized: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21646673039556
+    m_Localized: "L\xE9gendaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24795047645184
+    m_Localized: 'Id utilisateur :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603723530240
+    m_Localized: '{0} {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084672
+    m_Localized: babiole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084673
+    m_Localized: breloque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084674
+    m_Localized: bibelot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084675
+    m_Localized: broutille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084676
+    m_Localized: bijou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084677
+    m_Localized: porte-bonheur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084678
+    m_Localized: bricole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084679
+    m_Localized: bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084680
+    m_Localized: "curiosit\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084681
+    m_Localized: "\xE9tranget\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084682
+    m_Localized: ornement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084683
+    m_Localized: bizarrerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084684
+    m_Localized: "d\xE9coration"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084685
+    m_Localized: chef-d'oeuvre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084686
+    m_Localized: "\xE9p\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084687
+    m_Localized: lame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084688
+    m_Localized: glaive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084689
+    m_Localized: bouclier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084690
+    m_Localized: "\xE9cu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084691
+    m_Localized: targe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084692
+    m_Localized: armure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084693
+    m_Localized: cuirasse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084694
+    m_Localized: plastron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084695
+    m_Localized: casque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084696
+    m_Localized: heaume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084697
+    m_Localized: paire de bottes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084698
+    m_Localized: paire de gants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084699
+    m_Localized: gantelet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084700
+    m_Localized: anneau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084701
+    m_Localized: bague
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084702
+    m_Localized: amulette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084703
+    m_Localized: pendentif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084704
+    m_Localized: collier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084705
+    m_Localized: talisman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084706
+    m_Localized: gri-gri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084707
+    m_Localized: couronne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084708
+    m_Localized: "diad\xE8me"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084709
+    m_Localized: hache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084710
+    m_Localized: hache de guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084711
+    m_Localized: faux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084712
+    m_Localized: lance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084713
+    m_Localized: pique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084714
+    m_Localized: masse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084715
+    m_Localized: "fl\xE9au"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084716
+    m_Localized: marteau de guerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084717
+    m_Localized: arc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084718
+    m_Localized: "b\xE2ton"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084719
+    m_Localized: sceptre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084720
+    m_Localized: insignifiant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084721
+    m_Localized: insignifiante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084722
+    m_Localized: "inint\xE9ressant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084723
+    m_Localized: "inint\xE9ressante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084724
+    m_Localized: terne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084725
+    m_Localized: fade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084726
+    m_Localized: livide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084727
+    m_Localized: quelconque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084728
+    m_Localized: "us\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084729
+    m_Localized: "us\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084730
+    m_Localized: "gris\xE2tre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084731
+    m_Localized: "d\xE9lav\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084732
+    m_Localized: "d\xE9lav\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084733
+    m_Localized: banal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084734
+    m_Localized: banale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084735
+    m_Localized: ordinaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084736
+    m_Localized: courant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084737
+    m_Localized: courante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084738
+    m_Localized: habituel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084739
+    m_Localized: habituelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084740
+    m_Localized: original
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084741
+    m_Localized: originale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084742
+    m_Localized: "\xE9tonnant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084743
+    m_Localized: "\xE9tonnante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084744
+    m_Localized: "\xE9trange"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084745
+    m_Localized: atypique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084746
+    m_Localized: inhabituel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084747
+    m_Localized: inhabituelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084748
+    m_Localized: singulier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084749
+    m_Localized: "singuli\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084750
+    m_Localized: anormal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084751
+    m_Localized: anormale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084752
+    m_Localized: inusuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084753
+    m_Localized: inusuelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084754
+    m_Localized: insolite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084755
+    m_Localized: "int\xE9ressant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084756
+    m_Localized: "int\xE9ressante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084757
+    m_Localized: brillant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084758
+    m_Localized: brillante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084759
+    m_Localized: admirable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084760
+    m_Localized: "pr\xE9cieux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084761
+    m_Localized: "pr\xE9cieuse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084762
+    m_Localized: remarquable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084763
+    m_Localized: surprenant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084764
+    m_Localized: surprenante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084765
+    m_Localized: rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084766
+    m_Localized: rarissime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084767
+    m_Localized: incroyable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084768
+    m_Localized: "\xE9tincelant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084769
+    m_Localized: "\xE9tincelante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084770
+    m_Localized: exceptionnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603757084771
+    m_Localized: exceptionnelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278976
+    m_Localized: spectaculaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278977
+    m_Localized: d'exception
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278978
+    m_Localized: sans pareil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278979
+    m_Localized: sans pareille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278980
+    m_Localized: parfait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278981
+    m_Localized: parfaite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278982
+    m_Localized: sensationnel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278983
+    m_Localized: sensationnelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278984
+    m_Localized: prodigieux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278985
+    m_Localized: prodigieuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278986
+    m_Localized: "l\xE9gendaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278987
+    m_Localized: fabuleux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278988
+    m_Localized: fabuleuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278989
+    m_Localized: mithique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278990
+    m_Localized: fantastique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278991
+    m_Localized: transcendant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278992
+    m_Localized: transcendante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278993
+    m_Localized: "Objet bien mais pas top, il aurait \xE9t\xE9 invent\xE9 il y a
+      longtemps avant JC."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278994
+    m_Localized: "Mais qu'est ce que c'est que cette mati\xE8re ? mais c'est... c'est..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278995
+    m_Localized: "De fabrication artisanale, il a \xE9t\xE9 r\xE9alis\xE9 grace \xE0
+      un mouvement manuel rotatif en s'aidant de la r\xE9gion axillaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278996
+    m_Localized: "Mais commen\xE7ons par le d\xE9but, qu'est-ce qu'un pont suspendu
+      ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278997
+    m_Localized: "C'est un objet qui a \xE9t\xE9 fabriqu\xE9 par un artisan, et qui
+      a \xE9t\xE9 utilis\xE9 par un artisan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278998
+    m_Localized: "Bon sang mais c'est bien s\xFBr !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761278999
+    m_Localized: 'Il y a une etiquette : ''Made in Mordak'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279000
+    m_Localized: 'Il y a une inscription : ''frottez moi'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279001
+    m_Localized: 'Il y a une inscription : ''mangez moi'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279002
+    m_Localized: "Il y a une inscription : 'Lavage \xE0 la main uniquement'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279003
+    m_Localized: 'Il y a une inscription : ''ne pas mettre au micro-ondes'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279004
+    m_Localized: 'Il y a une inscription : ''ne pas mettre au four'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279005
+    m_Localized: 'Il y a une inscription : ''ne pas mettre au lave-vaisselle'''
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279006
+    m_Localized: "Il y a une inscription : 'lavage 40 degr\xE9s maximum'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279007
+    m_Localized: "J'ai trouv\xE9 \xE7a dans un grenier, je ne sais pas ce que c'est..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279008
+    m_Localized: "J'ai d\xE9pens\xE9 1000 euros pour \xE7a, c'est une arnaque !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279009
+    m_Localized: "J'ai d\xE9pens\xE9 sans compter !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279010
+    m_Localized: On en aprend pas plus sur le lore avec cette description, on est
+      pas dans dans Dark Souls !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279011
+    m_Localized: "Semble onereux, mais en r\xE9alit\xE9 tr\xE8s bon march\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279012
+    m_Localized: "Il y a une inscription : 'ne pas mettre au cong\xE9lateur'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279013
+    m_Localized: "Il y a une inscription : 'ne pas mettre au r\xE9frig\xE9rateur'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279014
+    m_Localized: "Ma grand-m\xE8re m'a donn\xE9 \xE7a, elle l'a trouv\xE9 dans un
+      grenier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279015
+    m_Localized: "Mon grand-p\xE8re en utilisait pour faire des cr\xEApes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279016
+    m_Localized: "Utilis\xE9 par les plus grands chefs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279017
+    m_Localized: Utile dans certaines situations.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279018
+    m_Localized: Parfaitement incassable regardez ! *crush* *crush* *crush*
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279019
+    m_Localized: "D'une solidit\xE9 \xE0 toute \xE9preuve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279020
+    m_Localized: Incroyable, mais vrai !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279021
+    m_Localized: "Incroyablement l\xE9ger."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279022
+    m_Localized: Incroyablement lourd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279023
+    m_Localized: "Il y une \xE9tiquette sur laquelle on trouve un lien vers un site
+      de vente en ligne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279024
+    m_Localized: "Avez-vous projet\xE9 de mettre du gameplay dans ce jeu ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279025
+    m_Localized: Je vais vous faire une offre que vous ne pourrez refuser.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279026
+    m_Localized: "Vous avez de la chance, c'est la derni\xE8re pi\xE8ce de ce type."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279027
+    m_Localized: Un objet de collection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279028
+    m_Localized: "Elle se h\xE2te trop, Burrhus, de triompher : J'embrasse mon rival,
+      mais c'est pour l'\xE9touffer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279029
+    m_Localized: Il faut cultiver son jardin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279030
+    m_Localized: "Mais qu'est-ce que c'est que \xE7a ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279031
+    m_Localized: "Je ne sais pas pourquoi j'ai achet\xE9 \xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279032
+    m_Localized: "Est-ce que quelqu'un peut m'expliquer \xE0 quoi \xE7a sert ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279033
+    m_Localized: "Je parie que \xE7a ne sert \xE0 rien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279034
+    m_Localized: C'est juste pour le style.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279035
+    m_Localized: "\xC7a pourrait \xEAtre utile un jour, peut-\xEAtre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279036
+    m_Localized: "Il y a une inscription : 'ne pas donner \xE0 manger apr\xE8s minuit'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279037
+    m_Localized: "Il y a une inscription : 'garder hors de port\xE9e des enfants
+      et des huissiers'"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279038
+    m_Localized: "\xC7a sent le fond de tiroir et la nostalgie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279039
+    m_Localized: "Mon chat l'a renvers\xE9 de la table trois fois, donc il est solide."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279040
+    m_Localized: "Il y a un post-it : '\xE0 jeter, mais pas tout de suite'."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279041
+    m_Localized: "Garanti 2 ans, mais le magasin a ferm\xE9 il y a 10 ans."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279042
+    m_Localized: Il manque la notice. Et le reste, aussi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279043
+    m_Localized: "Il attire l'attention par sa singularit\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279044
+    m_Localized: On ne voit pas souvent ce genre d'objet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279045
+    m_Localized: "Il a quelque chose de sp\xE9cial."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279046
+    m_Localized: Pas commun, mais pas extraordinaire non plus.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279047
+    m_Localized: "Mon beau-fr\xE8re jure qu'il en a vu un pareil, mais il dit \xE7a
+      de tout."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279048
+    m_Localized: Il fait un petit bruit de hamster quand on le secoue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279049
+    m_Localized: 'Ni bon, ni mauvais : juste suspect.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279050
+    m_Localized: "Il se distingue par sa qualit\xE9 exceptionnelle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279051
+    m_Localized: Peu d'exemplaires existent dans le monde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279052
+    m_Localized: "Il est recherch\xE9 par les collectionneurs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279053
+    m_Localized: "Sa raret\xE9 en fait un objet de valeur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279054
+    m_Localized: "Un expert l'a regard\xE9 longuement avant de dire \xAB hmm \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279055
+    m_Localized: "Il brille tellement que les pies font la queue devant ma fen\xEAtre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279056
+    m_Localized: "Certifi\xE9 authentique par un monsieur tr\xE8s s\xFBr de lui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279057
+    m_Localized: "Un objet \xE9pique digne des l\xE9gendes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279058
+    m_Localized: "Il poss\xE8de des caract\xE9ristiques hors du commun."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279059
+    m_Localized: Sa puissance est reconnue par tous.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279060
+    m_Localized: Il est au centre de nombreuses histoires.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279061
+    m_Localized: "C'est une de mes plus belle pi\xE8ce..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279062
+    m_Localized: Incroyable, mais vrai !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279063
+    m_Localized: "J'ai d\xE9pech\xE9 un de mes meilleurs hommes pour aller chercher
+      \xE7a !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279064
+    m_Localized: "Un v\xE9ritable chef-d'\u0153uvre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279065
+    m_Localized: "Les dragons eux-m\xEAmes demandent \xE0 le voir en vitrine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279066
+    m_Localized: "Il a surv\xE9cu \xE0 trois d\xE9m\xE9nagements et une belle-m\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279067
+    m_Localized: "Si vous l'astiquez, une petite musique d'ascenseur \xE9pique se
+      d\xE9clenche."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279068
+    m_Localized: "Un objet l\xE9gendaire, unique en son genre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279069
+    m_Localized: "Il est entour\xE9 de myst\xE8re et de fascination."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279070
+    m_Localized: "Sa renomm\xE9e d\xE9passe les fronti\xE8res."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279071
+    m_Localized: "Il est convoit\xE9 par les plus grands aventuriers."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279072
+    m_Localized: "Un certain professeur Johanes l'a cherch\xE9 toute sa vie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279073
+    m_Localized: Nulle part dans le monde on ne trouve de tel objet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279074
+    m_Localized: "Un tr\xE9sor inestimable."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279075
+    m_Localized: "Les bardes ont renonc\xE9 \xE0 rimer avec son nom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279076
+    m_Localized: "Il a \xE9t\xE9 sign\xE9 par Dieu, enfin je crois, l'\xE9criture
+      est illisible."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279077
+    m_Localized: "On raconte qu'il fait automatiquement gagner aux jeux de soci\xE9t\xE9.
+      On raconte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279078
+    m_Localized: "G\xE9rard, ver de terre sacr\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279079
+    m_Localized: "V\xE9n\xE9r\xE9 par une civilisation disparue. Lui, en revanche,
+      est toujours l\xE0, et il a faim."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279080
+    m_Localized: Parchemin maudit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279081
+    m_Localized: "Mal\xE9diction ancestrale ou conditions g\xE9n\xE9rales de vente
+      : les experts h\xE9sitent encore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279082
+    m_Localized: Rat des mines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279083
+    m_Localized: Chauve-souris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279084
+    m_Localized: Gobelin chapardeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279085
+    m_Localized: "Araign\xE9e g\xE9ante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279086
+    m_Localized: Slime visqueux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279087
+    m_Localized: Squelette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279088
+    m_Localized: Momie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279089
+    m_Localized: Spectre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279090
+    m_Localized: Troll des cavernes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279091
+    m_Localized: Golem de pierre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279092
+    m_Localized: '{0}, gardien du coffre'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279093
+    m_Localized: Kentucky Johanes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279094
+    m_Localized: "Brok le quartier-ma\xEEtre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279095
+    m_Localized: Vax le caporal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279096
+    m_Localized: Gnik le gobelin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279097
+    m_Localized: "Ma\xEBlle l'\xE9cuy\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279098
+    m_Localized: Durgan le nain porteur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279099
+    m_Localized: Samir l'explorateur des sables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279100
+    m_Localized: Grokk l'orque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279101
+    m_Localized: "Pattes-de-Velours la f\xE9line"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279102
+    m_Localized: Brann Cuivrebarbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279103
+    m_Localized: "Dame Aurore la chevali\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279104
+    m_Localized: "Rouage le chevalier m\xE9canique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279105
+    m_Localized: Tariq le gardien turquoise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279106
+    m_Localized: Brunhilde la Nordique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279107
+    m_Localized: "Sylva\xEBlle l'elfe \xE9carlate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279108
+    m_Localized: Elwyn l'elfe d'argent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279109
+    m_Localized: Rakham le vieux paladin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279110
+    m_Localized: "Aur\xE9lio le guerrier d'or"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279111
+    m_Localized: Baron Minuit le chevalier pourpre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279112
+    m_Localized: Malphas le Cornu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279113
+    m_Localized: '{0} {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279114
+    m_Localized: "Exp\xE9dition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279115
+    m_Localized: Aventure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279116
+    m_Localized: Baroud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279117
+    m_Localized: Errance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279118
+    m_Localized: "\xC9pisode"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279119
+    m_Localized: "\xC9preuve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279120
+    m_Localized: "P\xE9rip\xE9tie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279121
+    m_Localized: Imprudence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279122
+    m_Localized: "Conqu\xEAte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279123
+    m_Localized: Rencontre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279124
+    m_Localized: "M\xE9saventure"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279125
+    m_Localized: "\xC9quip\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279126
+    m_Localized: Destin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279127
+    m_Localized: Entreprise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279128
+    m_Localized: "Odyss\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279129
+    m_Localized: "\xC9v\xE9nement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279130
+    m_Localized: douloureux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279131
+    m_Localized: douloureuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279132
+    m_Localized: incroyable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279133
+    m_Localized: fructueux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279134
+    m_Localized: fructueuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279135
+    m_Localized: enrichissant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279136
+    m_Localized: enrichissante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279137
+    m_Localized: "r\xE9mun\xE9rateur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279138
+    m_Localized: "r\xE9mun\xE9ratrice"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279139
+    m_Localized: lucratif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279140
+    m_Localized: lucrative
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279141
+    m_Localized: rentable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279142
+    m_Localized: salutaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279143
+    m_Localized: fertile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279144
+    m_Localized: productif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279145
+    m_Localized: productive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279146
+    m_Localized: "int\xE9ressant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279147
+    m_Localized: "int\xE9ressante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279148
+    m_Localized: juteux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279149
+    m_Localized: juteuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279150
+    m_Localized: "f\xE9cond"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279151
+    m_Localized: "f\xE9conde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279152
+    m_Localized: intarissable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279153
+    m_Localized: "g\xE9n\xE9reux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 109603761279154
+    m_Localized: "g\xE9n\xE9reuse"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

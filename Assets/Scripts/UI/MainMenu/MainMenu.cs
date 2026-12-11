@@ -45,7 +45,7 @@ public class MainMenu : MonoBehaviour
                 || webRequest.result == UnityWebRequest.Result.ProtocolError)
             {
                 Debug.Log("Error: " + webRequest.error);
-                MessagePanel.instance.DisplayMessage("Erreur !", "Impossible de se connecter, veuillez réessayer ultérieurement !\n" + webRequest.error);
+                MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("login.error") + "\n" + webRequest.error);
             }
             else
             {
@@ -88,15 +88,15 @@ public class MainMenu : MonoBehaviour
         MaintenanceInfos maintenance = CurrentMaintenance();
         if (maintenance != null)
         {
-            MessagePanel.instance.DisplayMessage("Maintenance", maintenance.Text);
+            MessagePanel.instance.DisplayMessage(L.T("maintenance.title"), maintenance.Text);
             return true;
         }
         if (NetworkManager.serverInfos != null && NetworkManager.serverInfos.UpdateRequired)
         {
-            MessagePanel.instance.DisplayMessage("Mise à jour requise",
-                "Une nouvelle version de Treasure Inc. est disponible : mettez l'application à jour pour continuer à jouer."
-                + "\n\nVotre version : " + Application.version
-                + "\nVersion minimale : " + NetworkManager.serverInfos.minClientVersion);
+            MessagePanel.instance.DisplayMessage(L.T("update.title"),
+                L.T("update.body")
+                + "\n\n" + L.F("update.yours", Application.version)
+                + "\n" + L.F("update.min", NetworkManager.serverInfos.minClientVersion));
             return true;
         }
         return false;
@@ -168,7 +168,7 @@ public class MainMenu : MonoBehaviour
                     // started since the healthcheck
                     NetworkManager.pendingMaintenance = maintenance;
                     MajInfosUI();
-                    MessagePanel.instance.DisplayMessage("Maintenance", maintenance.Text);
+                    MessagePanel.instance.DisplayMessage(L.T("maintenance.title"), maintenance.Text);
                 }
                 else if (webRequest.result == UnityWebRequest.Result.ProtocolError)
                 {
@@ -196,7 +196,7 @@ public class MainMenu : MonoBehaviour
             catch (LoginException e)
             {
                 Debug.Log("Error: " + e.Message);
-                MessagePanel.instance.DisplayMessage("Erreur !", "Impossible de se connecter, veuillez réessayer ultérieurement !\n" + e.Message);
+                MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("login.error") + "\n" + e.Message);
             }
             finally
             {
@@ -269,28 +269,28 @@ public class MainMenu : MonoBehaviour
 
     void MajInfosUI()
     {
-        infos.text = "Identifiant : " + NetworkManager.Instance.publicKey
-        + "\nVersion : " + Application.version;
+        infos.text = L.F("infos.id", NetworkManager.Instance.publicKey)
+        + "\n" + L.F("infos.version", Application.version);
         if (null != NetworkManager.serverVersion)
         {
-            infos.text += "\nServeur : " + NetworkManager.serverVersion;
+            infos.text += "\n" + L.F("infos.server", NetworkManager.serverVersion);
         }
         // stays on screen when the message is closed
         MaintenanceInfos maintenance = CurrentMaintenance();
         if (maintenance != null)
         {
-            string reason = string.IsNullOrEmpty(maintenance.reason) ? "en cours" : maintenance.reason;
+            string reason = maintenance.DisplayReason ?? L.T("infos.maintenance_now");
             if (reason.Length > 120) reason = reason.Substring(0, 117) + "...";
-            infos.text += "\n\nMaintenance : " + reason;
+            infos.text += "\n\n" + L.F("infos.maintenance", reason);
             DateTime? end = maintenance.LocalEnd;
             if (end.HasValue)
             {
-                infos.text += "\nFin prévue le " + end.Value.ToString("dd/MM/yyyy 'à' HH:mm", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"));
+                infos.text += "\n" + L.F("maintenance.end", L.DateTime(end.Value));
             }
         }
         else if (NetworkManager.serverInfos != null && NetworkManager.serverInfos.UpdateRequired)
         {
-            infos.text += "\n\nMise à jour requise (version minimale " + NetworkManager.serverInfos.minClientVersion + ")";
+            infos.text += "\n\n" + L.F("infos.update", NetworkManager.serverInfos.minClientVersion);
         }
     }
 

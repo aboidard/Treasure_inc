@@ -7,8 +7,12 @@ using System.Collections.Generic;
 public class Item : ScriptableObject
 {
     public int id;
+    /// <summary>Key of strings.csv of the noun of the name, or of the whole name; see L.ItemName.</summary>
     public new string name;
+    /// <summary>Key of strings.csv of the adjective of the name; null when the name has none.</summary>
+    public string adjective;
     public int price;
+    /// <summary>Key of strings.csv of the description.</summary>
     public string description;
     public Rarity rarity = Rarity.Common;
     public Sprite graphics;
@@ -29,9 +33,13 @@ public class Item : ScriptableObject
         return result;
     }
 
+    // name, adjective and description stay as the server sends them (keys): only what is shown is translated
+    public string DisplayName => L.ItemName(name, adjective);
+    public string DisplayDescription => string.IsNullOrEmpty(description) ? "" : L.T(description);
+
     public string GetColoredName()
     {
-        return "<color=" + getRarityColorString(this.rarity) + ">" + this.name + "</color>";
+        return "<color=" + getRarityColorString(this.rarity) + ">" + DisplayName + "</color>";
     }
 
     /*public static List<Item> GenerateRandomItems(int nb)
@@ -105,6 +113,7 @@ public class Item : ScriptableObject
         Item item = ScriptableObject.CreateInstance("Item") as Item;
         item.id = itemAPI.id;
         item.name = itemAPI.name;
+        item.adjective = itemAPI.adjective;
         item.price = itemAPI.price;
         item.rarity = (Rarity)System.Enum.Parse(typeof(Rarity), itemAPI.rarity, true);
         item.description = itemAPI.description;
@@ -175,6 +184,7 @@ public class ItemAPI
 {
     public int id { get; set; }
     public string name { get; set; }
+    public string adjective { get; set; }
     public string description { get; set; }
     public string rarity { get; set; }
     public int graphics { get; set; }
@@ -191,6 +201,7 @@ public class ItemAPI
     {
         this.id = item.id;
         this.name = item.name;
+        this.adjective = item.adjective;
         this.description = item.description;
         this.rarity = item.rarity.ToString();
         this.graphics = item.graphicsId;

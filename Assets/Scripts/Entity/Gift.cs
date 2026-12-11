@@ -19,6 +19,8 @@ public class GiftAPI
     public int id { get; set; }
     /// <summary>What the gift is for, written by whoever sent it.</summary>
     public string title { get; set; }
+    /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
+    public string titleEn { get; set; }
     public GiftRewardAPI reward { get; set; }
     public string createdAt { get; set; }
     /// <summary>When the gift can no longer be taken (ISO-8601); null when it never expires.</summary>
@@ -66,12 +68,12 @@ public static class Gift
         if (reward == null) return "";
         List<string> parts = new List<string>();
         if (reward.gems > 0) parts.Add(Gems.Amount(reward.gems));
-        if (reward.money > 0) parts.Add(UIBuilder.Number(reward.money) + " pièces");
+        if (reward.money > 0) parts.Add(L.Money(reward.money));
         if (reward.items > 0)
         {
-            string items = reward.items + (reward.items > 1 ? " objets" : " objet");
+            string items = L.N("count.item", reward.items);
             string rarity = RarityName(reward.rarity, reward.items > 1);
-            parts.Add(rarity == null ? items : items + " " + rarity);
+            parts.Add(rarity == null ? items : L.F(L.Plural("count.item_rarity", reward.items), UIBuilder.Number(reward.items), rarity));
         }
         return string.Join(" + ", parts);
     }
@@ -87,20 +89,20 @@ public static class Gift
             return null;
         }
         double left = (expiresAt - System.DateTime.UtcNow).TotalSeconds;
-        return left > 0 ? "Expire dans " + Quest.Duration((float)left) : "Expiré";
+        return left > 0 ? L.F("gift.expires", Quest.Duration((float)left)) : L.T("gift.expired");
     }
 
     /// <summary>The name of a rarity of the server ("common"... "legendary"), in French; null when unknown.</summary>
     public static string RarityName(string rarity, bool plural)
     {
-        string s = plural ? "s" : "";
+        string s = plural ? ".other" : ".one";
         switch (rarity)
         {
-            case "common": return "commun" + s;
-            case "uncommon": return "peu commun" + s;
-            case "rare": return "rare" + s;
-            case "epic": return "épique" + s;
-            case "legendary": return "légendaire" + s;
+            case "common": return L.T("rarity.common" + s);
+            case "uncommon": return L.T("rarity.uncommon" + s);
+            case "rare": return L.T("rarity.rare" + s);
+            case "epic": return L.T("rarity.epic" + s);
+            case "legendary": return L.T("rarity.legendary" + s);
             default: return null;
         }
     }

@@ -26,8 +26,7 @@ public class LootButton : MonoBehaviour
     {
         // the chest sounds like the best of what the expedition brings back, when the server told it
         SoundManager.Play(ex != null && ex.BestLoot(out string best) ? ChestContent.Sound(best) : Sfx.ChestOpen);
-        LootPanel.instance.ShowLoot(ex.expeditionId, "l'expedition \"" + ex.expeditionName + "\" "
-            + (ex.failed ? "a tourné court..." : "est de retour !"));
+        LootPanel.instance.ShowLoot(ex.expeditionId, L.F(ex.failed ? "loot.failed" : "loot.back", ex.expeditionName));
         Destroy(lootButton);
     }
 }

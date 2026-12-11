@@ -49,7 +49,7 @@ public class SendExpeditionPanel : Panel
         if (difficultyStars == null) difficultyStars = CreateDifficultyStars();
         DifficultyStars.Show(difficultyStars, location.level);
         int cost = ExpeditionManager.instance.ComputeCost(floor, location);
-        costText.text = cost == 0 ? "Gratuit !" : "- " + cost;
+        costText.text = cost == 0 ? L.T("expedition.free") : "- " + cost;
     }
 
     /// <summary>The difficulty of the location as stars, under its name.</summary>
@@ -183,7 +183,7 @@ public class SendExpeditionPanel : Panel
     {
         if (CharacterManager.Instance.AnyAvailable()) return true;
 
-        MessagePanel.instance.DisplayMessage("Personne de disponible", "Tous vos personnages sont en expédition. Ouvrez le coffre d'une expédition revenue pour en retrouver un.");
+        MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.T("error.nobody"));
         return false;
     }
 
@@ -198,7 +198,7 @@ public class SendExpeditionPanel : Panel
             CharacterManager.Instance.Refresh(ok =>
             {
                 if (ok) OnClickSend();
-                else MessagePanel.instance.DisplayMessage("Erreur !", "Les personnages n'ont pas pu être chargés, veuillez réessayer ultérieurement !");
+                else MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("error.characters"));
             });
             return;
         }

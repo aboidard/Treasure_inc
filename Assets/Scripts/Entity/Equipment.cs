@@ -22,74 +22,18 @@ public static class Equipment
     public const int SLOT_TALISMAN = 9;
     public const int SLOT_COUNT = 9;
 
-    private static readonly Dictionary<int, string> slotNames = new Dictionary<int, string>
-    {
-        { SLOT_HEAD, "Tête" },
-        { SLOT_ARMOR, "Armure" },
-        { SLOT_WEAPON, "Arme" },
-        { SLOT_SHIELD, "Bouclier" },
-        { SLOT_BOOTS, "Bottes" },
-        { SLOT_GLOVES, "Gants" },
-        { SLOT_RING, "Anneau" },
-        { SLOT_AMULET, "Amulette" },
-        { SLOT_TALISMAN, "Talisman" },
-    };
+    // the stats added to a character, in the order they are shown; their names are in strings.csv ("stat.<id>")
+    private static readonly string[] statIds = { "for", "con", "agi", "luk" };
 
-    // the stats added to a character, in the order they are shown
-    private static readonly KeyValuePair<string, string>[] statNames =
-    {
-        new KeyValuePair<string, string>("for", "Force"),
-        new KeyValuePair<string, string>("con", "Constitution"),
-        new KeyValuePair<string, string>("agi", "Agilité"),
-        new KeyValuePair<string, string>("luk", "Chance"),
-    };
+    private static string StatName(string id) => L.T("stat." + id);
 
-    // the engine only sends the id of a skill: its description is local to the client
-    private static readonly Dictionary<string, string> skillDescriptions = new Dictionary<string, string>
-    {
-        { "breakable", "Fragile : cet objet peut casser" },
-        { "luck_charm", "Porte-bonheur : 25% de chance de rapporter un objet de plus à la fin de l'expédition" },
-        // active: used by the character during a fight
-        { "finish_him", "Finish him : si l'ennemi a moins de 10% de ses PV, attaque critique à 2x dégâts" },
-        { "engagement", "Engagement : au début du combat, défense +50% pendant 5 s" },
-        { "second_wind", "Second souffle : sous 30% de PV, récupère 25% des PV (1 fois par combat)" },
-        { "berserk", "Rage : sous 50% de PV, attaque 50% plus vite pendant 6 s (1 fois par combat)" },
-        { "riposte", "Riposte : 25% de chance de rendre aussitôt chaque coup reçu" },
-        { "shield_bash", "Coup de bouclier : étourdit l'ennemi 1,5 s, toutes les 8 s" },
-        { "double_strike", "Double frappe : une attaque sur quatre frappe deux fois" },
-        { "ambush", "Embuscade : ouvre le combat par une attaque à 150% de dégâts" },
-        { "poison", "Lame empoisonnée : empoisonne l'ennemi 5 s (30% de l'attaque par seconde), toutes les 10 s" },
-        { "last_stand", "Dernier rempart : survit au premier coup fatal de l'expédition, puis intouchable 2 s" },
-        { "war_cry", "Cri de guerre : au début du combat, attaque de l'ennemi -25% pendant 6 s" },
-        { "drain", "Drain de vie : blessé, une attaque rend en PV les dégâts infligés, toutes les 6 s" },
-        // passive: they last for the whole expedition
-        { "tough", "Robuste : PV +20%" },
-        { "sharp", "Affûté : attaque +15%" },
-        { "swift", "Vif : vitesse d'attaque +20%" },
-        { "thick_skin", "Cuir épais : défense +25%" },
-        { "keen_eye", "Œil de lynx : chance de critique +15%" },
-        { "demolisher", "Démolisseur : détruit les barricades 2x plus vite" },
-        { "regeneration", "Régénération : récupère 10% des PV à la fin de chaque étage" },
-        { "thorns", "Épines : renvoie 20% des dégâts reçus" },
-        { "looter", "Pillard : chaque monstre vaincu a 20% de chance de rapporter un objet de plus" },
-        { "dodge", "Esquive : 15% de chance d'esquiver une attaque" },
-    };
+    // the engine only sends the id of a skill: its texts are in strings.csv ("skill.<id>.name" and ".effect")
 
     /// <summary>The name of a skill alone, e.g. "Finish him": what is shown above a character using it.</summary>
-    public static string SkillName(string skill)
-    {
-        string description = SkillDescription(skill);
-        int end = description.IndexOf(" :");
-        return end > 0 ? description.Substring(0, end) : description;
-    }
+    public static string SkillName(string skill) => L.T("skill." + skill + ".name", skill);
 
-    /// <summary>What a skill does, without its name, e.g. "si l'ennemi a moins de 10% de ses PV...".</summary>
-    public static string SkillEffect(string skill)
-    {
-        string description = SkillDescription(skill);
-        int end = description.IndexOf(" : ");
-        return end > 0 ? description.Substring(end + 3) : "";
-    }
+    /// <summary>What a skill does, without its name; empty for a skill this version does not know.</summary>
+    public static string SkillEffect(string skill) => L.T("skill." + skill + ".effect", "");
 
     // the icons of the sprite sheet that show an equipment, as the engine knows them (Equipment.forgeable): rings,
     // amulets, crowns and circlets (33-37), talisman gems, then the weapons, helmets, armors, gloves and boots (86-140,
@@ -115,7 +59,7 @@ public static class Equipment
 
     public static string SlotName(int slot)
     {
-        return slotNames.TryGetValue(slot, out string name) ? name : "Emplacement " + slot;
+        return slot >= 1 && slot <= SLOT_COUNT ? L.T("slot." + slot) : L.F("slot.unknown", slot);
     }
 
     /// <summary>The slot number of the stats of an item; 0 when the item cannot be equipped.</summary>
@@ -136,7 +80,8 @@ public static class Equipment
 
     public static string SkillDescription(string skill)
     {
-        return skillDescriptions.TryGetValue(skill, out string description) ? description : skill;
+        string effect = SkillEffect(skill);
+        return effect == "" ? SkillName(skill) : SkillName(skill) + L.Colon + effect;
     }
 
     /// <summary>One line per stat ("Force +5") then one per skill; empty when the item cannot be equipped.</summary>
@@ -144,10 +89,10 @@ public static class Equipment
     {
         if (stats == null) return "";
         List<string> lines = new List<string>();
-        foreach (var stat in statNames)
+        foreach (string stat in statIds)
         {
-            int value = Number(stats, stat.Key);
-            if (value != 0) lines.Add(stat.Value + " " + Signed(value));
+            int value = Number(stats, stat);
+            if (value != 0) lines.Add(StatName(stat) + " " + Signed(value));
         }
         foreach (string skill in Skills(stats))
         {
@@ -161,10 +106,10 @@ public static class Equipment
     {
         if (stats == null) return "";
         List<string> parts = new List<string>();
-        foreach (var stat in statNames)
+        foreach (string stat in statIds)
         {
-            int value = Number(stats, stat.Key);
-            if (value != 0) parts.Add(stat.Value.Substring(0, 3).ToUpper() + " " + Signed(value));
+            int value = Number(stats, stat);
+            if (value != 0) parts.Add(StatName(stat).Substring(0, 3).ToUpper() + " " + Signed(value));
         }
         if (Skills(stats).Count > 0) parts.Add("★");
         return string.Join(" ", parts);
@@ -177,14 +122,14 @@ public static class Equipment
     public static string DescribeTotalStats(IEnumerable<Item> items, Dictionary<string, object> baseStats = null)
     {
         List<string> lines = new List<string>();
-        foreach (var stat in statNames)
+        foreach (string stat in statIds)
         {
-            int total = Number(baseStats, stat.Key);
+            int total = Number(baseStats, stat);
             foreach (Item item in items)
             {
-                total += Number(item.stats, stat.Key);
+                total += Number(item.stats, stat);
             }
-            lines.Add(stat.Value + " " + Signed(total));
+            lines.Add(StatName(stat) + " " + Signed(total));
         }
         return string.Join("\n", lines);
     }
@@ -207,13 +152,13 @@ public static class Equipment
     public static int Power(Dictionary<string, object> baseStats, IEnumerable<Item> items = null)
     {
         int power = 0;
-        foreach (var stat in statNames)
+        foreach (string stat in statIds)
         {
-            power += Number(baseStats, stat.Key);
+            power += Number(baseStats, stat);
             if (items == null) continue;
             foreach (Item item in items)
             {
-                power += Number(item.stats, stat.Key);
+                power += Number(item.stats, stat);
             }
         }
         return power;
@@ -238,14 +183,14 @@ public static class Equipment
     public static List<Change> Compare(Dictionary<string, object> current, Dictionary<string, object> next)
     {
         List<Change> changes = new List<Change>();
-        foreach (var stat in statNames)
+        foreach (string stat in statIds)
         {
-            int delta = Number(next, stat.Key) - Number(current, stat.Key);
+            int delta = Number(next, stat) - Number(current, stat);
             if (delta == 0) continue;
             changes.Add(new Change
             {
                 kind = delta > 0 ? ChangeKind.StatUp : ChangeKind.StatDown,
-                text = stat.Value + " " + Signed(delta),
+                text = StatName(stat) + " " + Signed(delta),
             });
         }
         List<string> before = Skills(current);

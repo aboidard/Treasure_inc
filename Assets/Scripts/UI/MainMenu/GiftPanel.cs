@@ -78,7 +78,7 @@ public class GiftPanel : Panel
         Text model = UIBuilder.ModelText;
 
         UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, "Cadeaux", 73, TextAnchor.MiddleCenter);
+            model, L.T("gift.title"), 73, TextAnchor.MiddleCenter);
         subtitle = UIBuilder.Text(UIBuilder.Child("Subtitle", root, new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.92f)),
             model, "", 40, TextAnchor.MiddleCenter);
 
@@ -109,7 +109,7 @@ public class GiftPanel : Panel
             model, "", 44, TextAnchor.MiddleCenter);
 
         UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.025f), new Vector2(0.95f, 0.075f)),
-            model, "Récompenses, événements, surprises de l'équipe : tout arrive ici !", 30, TextAnchor.MiddleCenter);
+            model, L.T("gift.subtitle"), 30, TextAnchor.MiddleCenter);
 
         manager = GiftManager.Instance;
         manager.Changed += OnGiftsChanged;
@@ -163,10 +163,10 @@ public class GiftPanel : Panel
         GiftsAPI gifts = GiftManager.Instance.gifts;
         int count = gifts != null ? gifts.count : 0;
         subtitle.text = gifts == null ? ""
-            : count == 0 ? "Aucun cadeau en attente"
-            : count == 1 ? "Un cadeau vous attend !"
-            : count + " cadeaux vous attendent !";
-        empty.text = gifts == null ? "Chargement..." : count == 0 ? "Votre boîte est vide... pour l'instant !" : "";
+            : count == 0 ? L.T("gift.waiting.none")
+            : count == 1 ? L.T("gift.waiting.one")
+            : L.F("gift.waiting.other", count);
+        empty.text = gifts == null ? L.T("common.loading") : count == 0 ? L.T("gift.empty") : "";
         if (gifts == null) return;
 
         foreach (GiftAPI gift in gifts.gifts)
@@ -186,7 +186,7 @@ public class GiftPanel : Panel
         Text model = UIBuilder.ModelText;
 
         Text title = UIBuilder.Text(UIBuilder.Child("Title", row, new Vector2(0.03f, 0.5f), new Vector2(0.75f, 0.95f)),
-            model, gift.title, 40, TextAnchor.MiddleLeft);
+            model, L.Admin(gift.title, gift.titleEn), 40, TextAnchor.MiddleLeft);
         title.color = Color.white;
 
         Text reward = UIBuilder.Text(UIBuilder.Child("Reward", row, new Vector2(0.03f, 0.25f), new Vector2(0.75f, 0.5f)),
@@ -223,8 +223,8 @@ public class GiftPanel : Panel
             int money = claimed.reward != null ? claimed.reward.money : 0;
             int gems = claimed.reward != null ? claimed.reward.gems : 0;
             string gains = (gems > 0 ? "  +" + Gems.Amount(gems) : "")
-                + (money > 0 ? "  +" + UIBuilder.Number(money) + " pièces" : "");
-            LootPanel.instance.ShowItems("Cadeau !" + gains, items);
+                + (money > 0 ? "  +" + L.Money(money) : "");
+            LootPanel.instance.ShowItems(L.T("gift.claimed") + gains, items);
         });
     }
 }

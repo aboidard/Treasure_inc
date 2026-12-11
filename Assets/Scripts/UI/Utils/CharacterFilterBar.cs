@@ -118,7 +118,7 @@ public class CharacterFilterBar : MonoBehaviour
 
         if (withAvailability)
         {
-            Button available = UIBuilder.Button(cells[cell++], "Dispo", 30, () => Change(options.ToggleAvailableOnly));
+            Button available = UIBuilder.Button(cells[cell++], L.T("filter.available"), 30, () => Change(options.ToggleAvailableOnly));
             availableButton = available.GetComponent<Image>();
         }
 
@@ -153,7 +153,7 @@ public class CharacterFilterBar : MonoBehaviour
     /// <summary>Shows the options as they are: a filter that is off is dimmed, like a rank that is hidden.</summary>
     public void Refresh()
     {
-        sortLabel.text = "Tri : " + options.SortName;
+        sortLabel.text = L.F("filter.sort", options.SortName);
         // the arrow points down when the best come first
         directionIcon.localScale = new Vector3(1f, options.Descending ? 1f : -1f, 1f);
 

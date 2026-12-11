@@ -85,18 +85,18 @@ public static class Quest
         string goal = UIBuilder.Number(quest.goal);
         switch (quest.metric)
         {
-            case "expeditions": return "Réalisez " + goal + " expéditions";
-            case "floors": return "Terminez " + goal + " étages";
-            case "clears": return "Menez " + goal + " expéditions jusqu'au dernier étage";
-            case "monsters": return "Combattez " + goal + " monstres";
-            case "items": return "Ramassez " + goal + " objets";
-            case "equipment": return "Trouvez " + goal + " équipements";
-            case "recruits": return "Invoquez " + goal + " personnages";
-            case "sales": return "Vendez " + goal + " objets";
-            case "digs": return "Creusez " + goal + " cases";
-            case "quests": return "Accomplissez " + goal + " quêtes quotidiennes";
+            case "expeditions": return L.F("quest.expeditions", goal);
+            case "floors": return L.F("quest.floors", goal);
+            case "clears": return L.F("quest.clears", goal);
+            case "monsters": return L.F("quest.monsters", goal);
+            case "items": return L.F("quest.items", goal);
+            case "equipment": return L.F("quest.equipment", goal);
+            case "recruits": return L.F("quest.recruits", goal);
+            case "sales": return L.F("quest.sales", goal);
+            case "digs": return L.F("quest.digs", goal);
+            case "quests": return L.F("quest.quests", goal);
             // a quest added to the server after this version of the game
-            default: return "Quête mystère (" + quest.metric + ") : " + goal;
+            default: return L.F("quest.unknown", quest.metric, goal);
         }
     }
 
@@ -104,9 +104,9 @@ public static class Quest
     {
         if (reward == null) return "";
         List<string> parts = new List<string>();
-        if (reward.money > 0) parts.Add(UIBuilder.Number(reward.money) + " pièces");
+        if (reward.money > 0) parts.Add(L.Money(reward.money));
         if (reward.gems > 0) parts.Add(Gems.Amount(reward.gems));
-        if (reward.items > 0) parts.Add(reward.items + (reward.items > 1 ? " objets" : " objet"));
+        if (reward.items > 0) parts.Add(L.N("count.item", reward.items));
         return string.Join(" + ", parts);
     }
 
@@ -114,9 +114,9 @@ public static class Quest
     public static string Duration(float seconds)
     {
         int left = (int)System.Math.Max(0, System.Math.Ceiling(seconds));
-        if (left >= 86400) return left / 86400 + " j " + left % 86400 / 3600 + " h";
-        if (left >= 3600) return left / 3600 + " h " + left % 3600 / 60 + " min";
-        if (left >= 60) return left / 60 + " min";
-        return left + " s";
+        if (left >= 86400) return L.F("duration.dh", left / 86400, left % 86400 / 3600);
+        if (left >= 3600) return L.F("duration.hm", left / 3600, left % 3600 / 60);
+        if (left >= 60) return L.F("duration.m", left / 60);
+        return L.F("duration.s", left);
     }
 }

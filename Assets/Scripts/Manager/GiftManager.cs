@@ -105,7 +105,7 @@ public class GiftManager : MonoBehaviour
 
         if (status != 200)
         {
-            MessagePanel.instance.DisplayMessage("Erreur !", ClaimError(status, response));
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), ClaimError(status, response));
             // what the client shows is not what the server knows
             Refresh();
             onDone?.Invoke(null, null);
@@ -130,10 +130,10 @@ public class GiftManager : MonoBehaviour
     {
         switch (status)
         {
-            case 404: return "Ce cadeau n'est plus dans votre boîte.";
-            case 409: return "Ce cadeau a déjà été récupéré.";
-            case 410: return "Trop tard : ce cadeau a expiré !";
-            default: return "Impossible de récupérer le cadeau, veuillez réessayer ultérieurement !\n" + response;
+            case 404: return L.T("gift.error.gone");
+            case 409: return L.T("gift.error.claimed");
+            case 410: return L.T("gift.error.expired");
+            default: return L.T("gift.error.failed") + "\n" + response;
         }
     }
 
