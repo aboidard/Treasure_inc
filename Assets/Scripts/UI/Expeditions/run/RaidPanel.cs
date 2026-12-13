@@ -186,6 +186,19 @@ public class RaidPanel : MonoBehaviour
     /// </summary>
     private void BuildCave(RectTransform stage)
     {
+        // the prefab of the raids, when the database of the scene has one
+        GameObject cave = BackgroundDatabase.instance != null ? BackgroundDatabase.instance.raid : null;
+        if (cave != null)
+        {
+            GameObject instance = Instantiate(cave, stage, false);
+            RectTransform caveRect = instance.GetComponent<RectTransform>();
+            caveRect.anchorMin = Vector2.zero;
+            caveRect.anchorMax = Vector2.one;
+            caveRect.offsetMin = Vector2.zero;
+            caveRect.offsetMax = Vector2.zero;
+            AddShade(stage);
+            return;
+        }
         List<Sprite>[] rows = MineTiles();
         if (rows == null) return;
         const float cellWidth = 92f;
@@ -207,7 +220,12 @@ public class RaidPanel : MonoBehaviour
                 UIBuilder.Image(tile, pool[Random.Range(0, pool.Count)], Color.white, false);
             }
         }
-        // darker at the top, where the light of the torches does not reach
+        AddShade(stage);
+    }
+
+    /// <summary>Darker at the top, where the light of the torches does not reach.</summary>
+    private static void AddShade(RectTransform stage)
+    {
         RectTransform shade = UIBuilder.Child("Shade", stage, new Vector2(0f, 0.55f), Vector2.one);
         UIBuilder.Image(shade, null, new Color(0f, 0f, 0f, 0.25f), false);
     }
