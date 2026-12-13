@@ -75,6 +75,18 @@ contient `run`, le chemin du personnage étage par étage, que le mini-jeu (`Exp
   désactivé par `ExpeditionRunPanel`).
 - Nouvelle caractéristique : l'agilité (`agi`), surtout donnée par les bottes.
 
+## Raids
+
+Un évènement de type `raid` (ex. « Raid à Gardakan ») envoie un groupe de personnages différents (`partySize`, 3 pour
+l'instant) contre un boss. Le moteur joue le combat à l'envoi (`POST /V1/user/{key}/events/{code}/raid`) ; le client le
+rejoue dans `RaidPanel`, construit par code sur deux emplacements consécutifs de la grille des expéditions :
+- les personnages arrivent par la gauche et se placent en ligne décalée, le boss attend à droite ;
+- tous les `smashEvery` coups le boss charge un gros coup (`charge`, image massue levée qui clignote) qui frappe tout le
+  groupe (`smash`) ; sous `ragePercent` % de vie il enrage (`rage`) ;
+- les images du boss sont dans `Resources/Sprites/Bosses/<kind>.png`, découpées de haut en bas : repos, massue levée,
+  coup, récupération (`BossArt`) ; le nom vient de la clé `boss.<kind>` de `strings.csv`.
+Le choix du groupe se fait dans `CharacterChooser.ShowParty` ; le coffre donne l'expérience à chaque membre (`xps`).
+
 ## Niveaux et expérience
 
 Les règles (gain, longueur des niveaux, points de caractéristique) sont dans le moteur : voir « Niveaux et expérience »

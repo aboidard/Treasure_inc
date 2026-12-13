@@ -153,9 +153,20 @@ public class ExpeditionManager : MonoBehaviour
     /// </summary>
     public void SendExpedition(Location location, int floor, int? caseId, GameCharacter character, Action onSuccess = null)
     {
-        if (expeditionList.Count >= 5) throw new TooMuchExpeditionsException();
+        if (!HasRoom(ExpeditionGridPanel.SIZE_S)) throw new TooMuchExpeditionsException();
 
         StartCoroutine(PostExpedition(location, floor, caseId, character, onSuccess));
+    }
+
+    /// <summary>
+    /// Whether the grid of the expeditions has room for one more: a place for an expedition, two places one above the
+    /// other for a raid.
+    /// </summary>
+    public bool HasRoom(int size)
+    {
+        if (ExpeditionGridPanel.instance == null) return expeditionList.Count < 5;
+        if (size <= ExpeditionGridPanel.SIZE_S) return ExpeditionGridPanel.instance.isFreeSpot(ExpeditionGridPanel.SIZE_S);
+        return ExpeditionGridPanel.instance.GetConsecutiveFreeSpots(size) != null;
     }
 
     /// <summary>
@@ -180,6 +191,9 @@ public class ExpeditionManager : MonoBehaviour
             lost.expeditionId = character.expeditionId;
             lost.expeditionName = L.F("expedition.of", character.DisplayName);
             lost.character = character;
+            // the characters of a raid share its expedition: they come back together
+            List<GameCharacter> party = CharacterManager.Instance.characters.FindAll(c => c.expeditionId == character.expeditionId);
+            if (party.Count > 1) lost.party = party;
             lost.over = true;
             lost.readyAt = character.expeditionReadyAt;
             if (ServerTime.SecondsUntil(lost.readyAt) > 0f) waiting.Add(lost);
@@ -230,7 +244,7 @@ public class ExpeditionManager : MonoBehaviour
     /// </summary>
     public void SendEventExpedition(GameEventAPI ev, GameCharacter character, Action onSuccess = null)
     {
-        if (expeditionList.Count >= 5) throw new TooMuchExpeditionsException();
+        if (!HasRoom(ExpeditionGridPanel.SIZE_S)) throw new TooMuchExpeditionsException();
 
         StartCoroutine(PostEventExpedition(ev, character, onSuccess));
     }
@@ -284,7 +298,7 @@ public class ExpeditionManager : MonoBehaviour
     /// </summary>
     public void SendTutorialExpedition(GameCharacter character, Location fallback, Action onSuccess = null)
     {
-        if (expeditionList.Count >= 5) throw new TooMuchExpeditionsException();
+        if (!HasRoom(ExpeditionGridPanel.SIZE_S)) throw new TooMuchExpeditionsException();
 
         StartCoroutine(PostTutorialExpedition(character, fallback, onSuccess));
     }
@@ -330,6 +344,111 @@ public class ExpeditionManager : MonoBehaviour
         onSuccess?.Invoke();
     }
 
+    /// <summary>
+    /// Asks the API to send a party to a raid, for free: the server plays its fight against the boss at once, and the
+    /// fight is shown here, over two places of the grid (see RaidPanel). onSuccess is called once the API accepts it.
+    /// </summary>
+    public void SendRaid(GameEventAPI ev, List<GameCharacter> party, Action onSuccess = null)
+    {
+        if (!HasRoom(ExpeditionGridPanel.SIZE_M)) throw new TooMuchExpeditionsException();
+
+        StartCoroutine(PostRaid(ev, party, onSuccess));
+    }
+
+    private IEnumerator PostRaid(GameEventAPI ev, List<GameCharacter> party, Action onSuccess)
+    {
+        isSending = true;
+        Loader.instance.SetLoading(true);
+        long status = 0;
+        string response = null;
+        string endPoint = String.Format(NetworkManager.raidEndPoint, "{0}", Uri.EscapeDataString(ev.code));
+        SendRaidRequest body = new SendRaidRequest { characters = party.Select(c => c.num).ToList() };
+        yield return NetworkManager.Instance.PostJson(endPoint, body, (code, text) =>
+        {
+            status = code;
+            response = text;
+        });
+        Loader.instance.SetLoading(false);
+        isSending = false;
+
+        if (status == 429)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("events.error.done.title"), L.F("events.error.done", ev.DisplayName));
+            yield break;
+        }
+        if (status == 404)
+        {
+            // the event closed, or a character is unknown to the server: the list of the characters is read again
+            MessagePanel.instance.DisplayMessage(L.T("events.error.closed.title"), L.F("events.error.closed", ev.DisplayName));
+            CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
+            yield break;
+        }
+        if (status == 409)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.T("raid.error.away"));
+            CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
+            yield break;
+        }
+        if (status == 400)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.F("raid.error.party", Mathf.Max(1, ev.partySize)));
+            yield break;
+        }
+        if (status != 200)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("events.error.failed") + "\n" + response);
+            yield break;
+        }
+
+        SendRaidResponse sent = JsonConvert.DeserializeObject<SendRaidResponse>(response);
+        LaunchRaid(sent, ev, party);
+        onSuccess?.Invoke();
+    }
+
+    /// <summary>The party the API accepted arrives in front of the boss.</summary>
+    private Expedition LaunchRaid(SendRaidResponse sent, GameEventAPI ev, List<GameCharacter> chosen)
+    {
+        Inventory.Instance.CurrentMoney = sent.money;
+        // the party in the order the server placed it: the events of the fight name its characters by this order
+        List<GameCharacter> party = new List<GameCharacter>();
+        IEnumerable<int> numbers = sent.characters != null && sent.characters.Count > 0
+            ? sent.characters : chosen.Select(c => c.num);
+        foreach (int num in numbers)
+        {
+            GameCharacter member = CharacterManager.Instance.Get(num) ?? chosen.FirstOrDefault(c => c.num == num);
+            if (member != null) party.Add(member);
+        }
+
+        Expedition expedition = new Expedition();
+        expedition.expeditionId = sent.expeditionId;
+        expedition.itemCount = sent.itemCount;
+        expedition.expeditionName = ev.DisplayName;
+        expedition.location = EventsWindow.LocationOf(ev);
+        expedition.nbTtotalFloor = Mathf.Max(1, sent.floors);
+        expedition.party = party;
+        expedition.character = party.FirstOrDefault();
+        expedition.raid = sent.raid;
+        if (sent.timing != null)
+        {
+            if (sent.timing.introMs > 0) expedition.raidIntroSeconds = sent.timing.introMs / 1000f;
+            if (sent.timing.endMs > 0) expedition.raidEndSeconds = sent.timing.endMs / 1000f;
+        }
+        expedition.readyAt = ServerTime.Parse(sent.readyAt);
+        foreach (GameCharacter member in party)
+        {
+            CharacterManager.Instance.MarkBusy(member.num, sent.expeditionId, expedition.readyAt);
+        }
+        List<GameObject> places = ExpeditionGridPanel.instance.GetConsecutiveFreeSpots(ExpeditionGridPanel.SIZE_M);
+        if (places == null) throw new TooMuchExpeditionsException();
+        expedition.positionInGrid = places[0];
+        expedition.panelRun = RaidPanel.Create(expedition, places[0], places[1]).gameObject;
+        expeditionList.Add(expedition);
+        SoundManager.Play(Sfx.ExpeditionSend);
+
+        Debug.Log("Raid send " + expedition);
+        return expedition;
+    }
+
     /// <summary>The expedition the API accepted starts its way here.</summary>
     private Expedition Launch(SendExpeditionResponse sent, Location location, int floor, string name, GameCharacter character)
     {
@@ -371,8 +490,11 @@ public class ExpeditionManager : MonoBehaviour
     {
         Debug.Log("Expedition returned : " + ex);
         // it is back: its chest waits to be opened, there is no time left to show
-        GameCharacter leader = ex.character != null ? CharacterManager.Instance.Get(ex.character.num) : null;
-        if (leader != null && leader.expeditionId == ex.expeditionId) leader.expeditionReadyAt = null;
+        foreach (GameCharacter member in ex.Members())
+        {
+            GameCharacter known = CharacterManager.Instance.Get(member.num);
+            if (known != null && known.expeditionId == ex.expeditionId) known.expeditionReadyAt = null;
+        }
         if (LootButtonPrefab == null || LootPanelGrid == null)
         {
             throw new InvalidOperationException("the loot panel of the scene is missing, the chest of " + ex + " cannot be shown");

@@ -652,3 +652,19 @@ expedition.adj.abundant.f,abundant,féconde
 expedition.adj.inexhaustible,inexhaustible,intarissable
 expedition.adj.generous,generous,généreux
 expedition.adj.generous.f,generous,généreuse
+boss.fulbubulg,Fulbubulg the Terrible,Fulbubulg le terrible
+raid.fight,Fight!,Au combat !
+raid.charge,He is charging a big blow...,Il prépare un gros coup...
+raid.smash,Crushing blow!,Coup écrasant !
+raid.rage,RAGE!,RAGE !
+raid.victory,Victory!,Victoire !
+raid.defeat,Defeat...,Défaite...
+raid.error.away,A character of the party is already away.,Un personnage du groupe est déjà parti.
+raid.error.party,The raid needs {0} different characters.,Le raid demande {0} personnages différents.
+raid.error.not_enough,This raid needs {0} available characters.,Ce raid demande {0} personnages disponibles.
+raid.error.room,A raid takes two places: wait for expeditions to come back.,Un raid prend deux emplacements : attendez le retour d'expéditions.
+chooser.party,Choose {0} characters,Choisissez {0} personnages
+chooser.send_party,Go! ({0}/{1}),Partir ! ({0}/{1})
+events.raid,Raid · {0} characters,Raid · {0} personnages
+events.reward_min,1 {0} item guaranteed,1 objet {0} garanti
+loot.raid_lost,"The boss was too strong: the party comes back empty-handed, but wiser.","Le boss était trop fort : le groupe revient les mains vides, mais plus expérimenté."

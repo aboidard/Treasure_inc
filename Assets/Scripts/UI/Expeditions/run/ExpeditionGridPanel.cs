@@ -68,6 +68,29 @@ public class ExpeditionGridPanel : MonoBehaviour
         return maxConsecutiveFreeSpot >= size ? spot : null;
     }
 
+    /// <summary>
+    /// Places of the grid that are free and stand one above the other, from the top: the lowest such places, like
+    /// GetFreeSpot; null when the grid has no such room (a raid takes two places, see RaidPanel).
+    /// </summary>
+    public List<GameObject> GetConsecutiveFreeSpots(int size)
+    {
+        if (size <= 0) return null;
+        // from the top of the screen to its bottom, whatever the order of the list
+        List<GameObject> ordered = new List<GameObject>(positions);
+        ordered.Sort((a, b) => b.transform.position.y.CompareTo(a.transform.position.y));
+        List<GameObject> found = null;
+        for (int start = 0; start + size <= ordered.Count; start++)
+        {
+            bool free = true;
+            for (int i = start; i < start + size; i++)
+            {
+                if (ordered[i].transform.childCount > 0) free = false;
+            }
+            if (free) found = ordered.GetRange(start, size);
+        }
+        return found;
+    }
+
     public GameObject GetFreeSpot(int size)
     {
         GameObject spot = null;
