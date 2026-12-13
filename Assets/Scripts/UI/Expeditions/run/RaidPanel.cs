@@ -39,6 +39,7 @@ public class RaidPanel : MonoBehaviour
     private static readonly Color chargeColor = new Color(1f, 0.35f, 0.25f);
     private static readonly Color rageColor = new Color(1f, 0.62f, 0.58f);
     private static readonly Color downColor = new Color(0.55f, 0.55f, 0.55f);
+    private static readonly Color fetterColor = new Color(0.55f, 0.65f, 1f);
 
     /// <summary>A character of the party: where it stands, its look, its life.</summary>
     private class Hero
@@ -53,6 +54,9 @@ public class RaidPanel : MonoBehaviour
         public int maxHp;
         public int hp;
         public bool down;
+        /// <summary>Until when (Time.time) it is fettered by the boss.</summary>
+        public float fetteredUntil;
+        public GameObject chains;
     }
 
     private readonly List<Hero> heroes = new List<Hero>();
@@ -420,6 +424,9 @@ public class RaidPanel : MonoBehaviour
                 SoundManager.Play(Sfx.SkillUse, 0.5f, 0.9f);
                 Punch(bossRoot, new Vector2(0f, 20f), 0.3f);
                 break;
+            case RaidEventAPI.FETTER:
+                if (hero != null) StartCoroutine(Fetter(hero, Mathf.Max(0.5f, e.amount / 1000f)));
+                break;
             case RaidEventAPI.DOWN:
                 if (hero != null) StartCoroutine(Fall(hero));
                 break;
@@ -479,6 +486,38 @@ public class RaidPanel : MonoBehaviour
     {
         Sprite sprite = BossArt.Frame(bossKind, frame);
         if (sprite != null) bossImage.sprite = sprite;
+    }
+
+    /// <summary>
+    /// The boss fetters a character: chains hold it, bluish, for as long as the server said; it does not attack
+    /// meanwhile (the server already left its blows out).
+    /// </summary>
+    private IEnumerator Fetter(Hero hero, float duration)
+    {
+        Punch(bossBody, new Vector2(-18f, 0f), 0.2f);
+        Float(HeroPosition(hero) + new Vector2(0f, 70f), L.T("raid.fetter"), fetterColor, 34);
+        SoundManager.Play(Sfx.SkillUse, 0.8f, 0.8f);
+        hero.fetteredUntil = Time.time + duration;
+        if (hero.chains == null)
+        {
+            // two crossed chains over the character, made of a dark band with light links
+            RectTransform chains = UIBuilder.Child("Chains", hero.root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(hero.root.sizeDelta.x * 1.1f, hero.root.sizeDelta.y * 0.12f));
+            UIBuilder.Image(chains, null, new Color(0.25f, 0.28f, 0.35f, 0.9f), false);
+            chains.localRotation = Quaternion.Euler(0f, 0f, 25f);
+            RectTransform other = UIBuilder.Child("Chain", chains, new Vector2(0.5f, 0.5f), Vector2.zero, chains.sizeDelta);
+            UIBuilder.Image(other, null, new Color(0.25f, 0.28f, 0.35f, 0.9f), false);
+            other.localRotation = Quaternion.Euler(0f, 0f, -50f);
+            hero.chains = chains.gameObject;
+        }
+        hero.chains.SetActive(true);
+        while (Time.time < hero.fetteredUntil && !hero.down && !endMiniGame)
+        {
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 6f);
+            hero.image.color = Color.Lerp(Color.white, fetterColor, 0.6f + 0.4f * pulse);
+            yield return null;
+        }
+        if (hero.chains != null) hero.chains.SetActive(false);
+        if (!hero.down) hero.image.color = Color.white;
     }
 
     /// <summary>A character fell: it lies on its back, grey, out of the fight.</summary>

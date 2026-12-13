@@ -319,6 +319,8 @@ public class RaidBossAPI
     public int chargeMs { get; set; }
     /// <summary>Below this share of its life, in percent, it gets angry.</summary>
     public int ragePercent { get; set; }
+    /// <summary>How long a character it fetters cannot attack, in milliseconds; 0 when it never does.</summary>
+    public int fetterMs { get; set; }
 }
 
 [System.Serializable]
@@ -344,6 +346,8 @@ public class RaidEventAPI
     public const string SMASH = "smash";
     /// <summary>The boss gets angry: faster and stronger until the end.</summary>
     public const string RAGE = "rage";
+    /// <summary>The boss fetters a character: it cannot attack for amount milliseconds.</summary>
+    public const string FETTER = "fetter";
     public const string CHARACTER = "c";
 
     /// <summary>Milliseconds since the fight started.</summary>

@@ -189,7 +189,9 @@ public class CharacterChooser : MonoBehaviour
                 portrait.color = Color.white;
                 RectTransform badge = UIBuilder.Child("Picked", entry, new Vector2(0f, 0.78f), new Vector2(0.3f, 1f));
                 UIBuilder.Image(badge, null, pickedColor, false);
-                Text number = UIBuilder.Text(badge, model, (place + 1).ToString(), 48, TextAnchor.MiddleCenter);
+                // a text cannot share the object of an image: it goes in a child
+                Text number = UIBuilder.Text(UIBuilder.Child("Number", badge, Vector2.zero, Vector2.one), model,
+                    (place + 1).ToString(), 48, TextAnchor.MiddleCenter);
                 number.color = Color.black;
                 Outline frame = entry.gameObject.AddComponent<Outline>();
                 frame.effectColor = pickedColor;
