@@ -15,8 +15,8 @@ public static class BossArt
     public const int WINDUP = 1;
     /// <summary>The blow itself: the big one, or an ordinary attack.</summary>
     public const int STRIKE = 2;
-    /// <summary>Recovering after a blow, or hurt.</summary>
-    public const int RECOVER = 3;
+    /// <summary>Hurt: shown when the boss takes a critical hit.</summary>
+    public const int HURT = 3;
 
     private const string resourcePath = "Sprites/Bosses/";
     private const string fallbackMonster = "troll";

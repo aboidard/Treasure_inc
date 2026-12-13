@@ -181,8 +181,8 @@ public class RaidPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// The cave: the tiles of a background of the mine, on more rows than an expedition has. The first row of the
-    /// mine is its ceiling, the last one its floor: the rows between repeat the walls.
+    /// The cave: the tiles of a background of the mine, on more rows than an expedition has. The top third is the
+    /// wall (the ceiling row of the mine, then its wall rows), the rest is the floor.
     /// </summary>
     private void BuildCave(RectTransform stage)
     {
@@ -194,9 +194,11 @@ public class RaidPanel : MonoBehaviour
         float height = Mathf.Max(1f, rect.sizeDelta.y - 20f);
         int columns = Mathf.CeilToInt(width / cellWidth) + 1;
         int lines = Mathf.Max(3, Mathf.CeilToInt(height / cellHeight));
+        int wallLines = Mathf.Clamp(Mathf.RoundToInt(lines / 3f), 1, lines - 1);
         for (int line = 0; line < lines; line++)
         {
-            List<Sprite> pool = line == 0 ? rows[0] : line == lines - 1 ? rows[2] : rows[1];
+            // a third of walls (the ceiling row, then wall rows), the rest is the floor
+            List<Sprite> pool = line == 0 ? rows[0] : line < wallLines ? rows[1] : rows[2];
             if (pool.Count == 0) continue;
             for (int column = 0; column < columns; column++)
             {
@@ -384,6 +386,7 @@ public class RaidPanel : MonoBehaviour
                     bool indirect = e.skill == "poison" || e.skill == "thorns";
                     if (hero != null && !indirect) Punch(hero.body, new Vector2(22f, 0f), 0.15f);
                     Punch(bossBody, new Vector2(e.crit ? 16f : 8f, 0f), 0.15f);
+                    if (e.crit) Hurt();
                     Float(BossPosition() + spread, "-" + e.amount + (e.crit ? " !" : ""),
                         e.skill == "poison" ? poisonColor : e.crit ? criticalColor : damageColor, e.crit ? 44 : 34);
                     SoundManager.Play(e.crit ? Sfx.CriticalHit : Sfx.Hit, indirect ? 1.4f : 1f, fightSoundVolume);
@@ -476,8 +479,23 @@ public class RaidPanel : MonoBehaviour
     {
         SetPose(BossArt.STRIKE);
         yield return new WaitForSeconds(big ? 0.35f : 0.18f);
-        SetPose(BossArt.RECOVER);
-        yield return new WaitForSeconds(big ? 0.4f : 0.18f);
+        yield return new WaitForSeconds(big ? 0.3f : 0.1f);
+        if (!charging) SetPose(BossArt.IDLE);
+        bossPose = null;
+    }
+
+    /// <summary>The boss takes a critical hit: the last frame of its sheet (hurt) shows for a moment.</summary>
+    private void Hurt()
+    {
+        if (charging) return;
+        if (bossPose != null) StopCoroutine(bossPose);
+        bossPose = StartCoroutine(HurtPose());
+    }
+
+    private IEnumerator HurtPose()
+    {
+        SetPose(BossArt.HURT);
+        yield return new WaitForSeconds(0.35f);
         if (!charging) SetPose(BossArt.IDLE);
         bossPose = null;
     }

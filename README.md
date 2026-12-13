@@ -85,7 +85,7 @@ rejoue dans `RaidPanel`, construit par code sur deux emplacements consécutifs d
   groupe (`smash`) ; sous `ragePercent` % de vie il enrage (`rage`) ; il entrave un personnage (`fetter`, chaînes et
   teinte bleue pendant `amount` ms) ;
 - les images du boss sont dans `Resources/Sprites/Bosses/<kind>.png`, découpées de haut en bas : repos, massue levée,
-  coup, récupération (`BossArt`) ; le nom vient de la clé `boss.<kind>` de `strings.csv`.
+  coup, blessé (`BossArt.HURT`, montré sur un coup critique reçu) ; le nom vient de la clé `boss.<kind>` de `strings.csv`.
 Le choix du groupe se fait dans `CharacterChooser.ShowParty` ; le coffre donne l'expérience à chaque membre (`xps`).
 
 ## Niveaux et expérience

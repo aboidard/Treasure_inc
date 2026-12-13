@@ -29,7 +29,7 @@ public class CharacterChooser : MonoBehaviour
     private const float listTop = 230f;
     // the button sending a party, below the characters
     private const float partyButtonHeight = 120f;
-    private static readonly Color pickedColor = new Color(1f, 0.8f, 0.2f);
+    private static readonly Color pickedColor = Color.white;
 
     private RectTransform window;
     private RectTransform list;
