@@ -52,7 +52,7 @@ skill.last_stand.effect,"survives the first fatal blow of the expedition, then u
 skill.war_cry.name,War cry,Cri de guerre
 skill.war_cry.effect,"at the start of a fight, enemy attack -25% for 6 s","au début du combat, attaque de l'ennemi -25% pendant 6 s"
 skill.drain.name,Life drain,Drain de vie
-skill.drain.effect,"when wounded, an attack restores the damage dealt as HP, every 6 s","blessé, une attaque rend en PV les dégâts infligés, toutes les 6 s"
+skill.drain.effect,"when wounded, an attack restores 2% of the damage dealt as HP, every 6 s","blessé, une attaque rend en PV 2 % des dégâts infligés, toutes les 6 s"
 skill.tough.name,Tough,Robuste
 skill.tough.effect,HP +20%,PV +20%
 skill.sharp.name,Sharp,Affûté
