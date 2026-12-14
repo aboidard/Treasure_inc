@@ -9,7 +9,10 @@ Les règles (génération des objets équipables, caractéristiques, compétence
 
 - Un objet équipable a des `stats` (JSON du serveur, ex. `{"slot": 3, "for": 5, "spe1": "finish_him"}`) : elles sont
   affichées dans l'écran de l'objet au-dessus de la description, et l'objet porte une icône « gear » dans l'inventaire.
-- Les textes des compétences (`spe1`, `spe2`…) sont locaux au client : `Equipment.cs`.
+- Les textes des compétences (`spe1`, `spe2`…) sont locaux au client : `strings.csv` (`skill.<famille>.name`, `skill.<famille>_<niveau>.effect`), lus par `Equipment.cs`.
+  Une compétence est une famille et un niveau (`riposte_1` ; un id sans niveau vaut le niveau 1 ; les évènements des
+  combats portent la famille). Les chiffres importants d'un effet sont entre `<y>` et `</y>` dans `strings.csv` :
+  `L.Highlight` les passe en jaune. Une compétence dont le client n'a pas les textes (`breakable`, retirée) n'est pas affichée.
 - La sélection automatique de la vente a une case « équipables », décochée par défaut : les objets équipables ne sont
   alors jamais sélectionnés.
 - Écran d'équipe (`TeamPanel`) : un clic sur un emplacement ouvre l'inventaire sur les objets qui y vont, un clic sur

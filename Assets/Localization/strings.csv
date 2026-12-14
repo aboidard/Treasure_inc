@@ -25,54 +25,52 @@ stat.for,Strength,Force
 stat.con,Constitution,Constitution
 stat.agi,Agility,Agilité
 stat.luk,Luck,Chance
-skill.breakable.name,Fragile,Fragile
-skill.breakable.effect,this item can break,cet objet peut casser
 skill.luck_charm.name,Lucky charm,Porte-bonheur
-skill.luck_charm.effect,25% chance to bring back one more item at the end of the expedition,25% de chance de rapporter un objet de plus à la fin de l'expédition
+skill.luck_charm_1.effect,<y>25%</y> chance to bring back one more item at the end of the expedition,<y>25%</y> de chance de rapporter un objet de plus à la fin de l'expédition
 skill.finish_him.name,Finish him,Finish him
-skill.finish_him.effect,"when the enemy is below 10% HP, critical hit for 2x damage","si l'ennemi a moins de 10% de ses PV, attaque critique à 2x dégâts"
+skill.finish_him_1.effect,"when the enemy is below <y>10%</y> HP, critical hit for <y>2x</y> damage","si l'ennemi a moins de <y>10%</y> de ses PV, attaque critique à <y>2x</y> dégâts"
 skill.engagement.name,Engagement,Engagement
-skill.engagement.effect,"at the start of a fight, defense +50% for 5 s","au début du combat, défense +50% pendant 5 s"
+skill.engagement_1.effect,"at the start of a fight, defense <y>+50%</y> for <y>5 s</y>","au début du combat, défense <y>+50%</y> pendant <y>5 s</y>"
 skill.second_wind.name,Second wind,Second souffle
-skill.second_wind.effect,"below 30% HP, recovers 25% HP (once per fight)","sous 30% de PV, récupère 25% des PV (1 fois par combat)"
+skill.second_wind_1.effect,"below <y>30%</y> HP, recovers <y>25%</y> HP (once per fight)","sous <y>30%</y> de PV, récupère <y>25%</y> des PV (1 fois par combat)"
 skill.berserk.name,Rage,Rage
-skill.berserk.effect,"below 50% HP, attacks 50% faster for 6 s (once per fight)","sous 50% de PV, attaque 50% plus vite pendant 6 s (1 fois par combat)"
+skill.berserk_1.effect,"below <y>50%</y> HP, attacks <y>50%</y> faster for <y>6 s</y> (once per fight)","sous <y>50%</y> de PV, attaque <y>50%</y> plus vite pendant <y>6 s</y> (1 fois par combat)"
 skill.riposte.name,Riposte,Riposte
-skill.riposte.effect,25% chance to strike back at once on every hit taken,25% de chance de rendre aussitôt chaque coup reçu
+skill.riposte_1.effect,<y>25%</y> chance to strike back at once on every hit taken,<y>25%</y> de chance de rendre aussitôt chaque coup reçu
 skill.shield_bash.name,Shield bash,Coup de bouclier
-skill.shield_bash.effect,"stuns the enemy for 1.5 s, every 8 s","étourdit l'ennemi 1,5 s, toutes les 8 s"
+skill.shield_bash_1.effect,"stuns the enemy for <y>1.5 s</y>, every <y>8 s</y>","étourdit l'ennemi <y>1,5 s</y>, toutes les <y>8 s</y>"
 skill.double_strike.name,Double strike,Double frappe
-skill.double_strike.effect,one attack in four hits twice,une attaque sur quatre frappe deux fois
+skill.double_strike_1.effect,one attack in <y>four</y> hits twice,une attaque sur <y>quatre</y> frappe deux fois
 skill.ambush.name,Ambush,Embuscade
-skill.ambush.effect,opens the fight with an attack at 150% damage,ouvre le combat par une attaque à 150% de dégâts
+skill.ambush_1.effect,opens the fight with an attack at <y>150%</y> damage,ouvre le combat par une attaque à <y>150%</y> de dégâts
 skill.poison.name,Poisoned blade,Lame empoisonnée
-skill.poison.effect,"poisons the enemy for 5 s (30% of attack per second), every 10 s","empoisonne l'ennemi 5 s (30% de l'attaque par seconde), toutes les 10 s"
+skill.poison_1.effect,"poisons the enemy for <y>5 s</y> (<y>30%</y> of attack per second), every <y>10 s</y>","empoisonne l'ennemi <y>5 s</y> (<y>30%</y> de l'attaque par seconde), toutes les <y>10 s</y>"
 skill.last_stand.name,Last stand,Dernier rempart
-skill.last_stand.effect,"survives the first fatal blow of the expedition, then untouchable for 2 s","survit au premier coup fatal de l'expédition, puis intouchable 2 s"
+skill.last_stand_1.effect,"survives the first fatal blow of the expedition, then untouchable for <y>2 s</y>","survit au premier coup fatal de l'expédition, puis intouchable <y>2 s</y>"
 skill.war_cry.name,War cry,Cri de guerre
-skill.war_cry.effect,"at the start of a fight, enemy attack -25% for 6 s","au début du combat, attaque de l'ennemi -25% pendant 6 s"
+skill.war_cry_1.effect,"at the start of a fight, enemy attack <y>-25%</y> for <y>6 s</y>","au début du combat, attaque de l'ennemi <y>-25%</y> pendant <y>6 s</y>"
 skill.drain.name,Life drain,Drain de vie
-skill.drain.effect,"when wounded, an attack restores 2% of the damage dealt as HP, every 6 s","blessé, une attaque rend en PV 2 % des dégâts infligés, toutes les 6 s"
+skill.drain_1.effect,"when wounded, an attack restores <y>2%</y> of the damage dealt as HP, every <y>6 s</y>","blessé, une attaque rend en PV <y>2 %</y> des dégâts infligés, toutes les <y>6 s</y>"
 skill.tough.name,Tough,Robuste
-skill.tough.effect,HP +20%,PV +20%
+skill.tough_1.effect,HP <y>+20%</y>,PV <y>+20%</y>
 skill.sharp.name,Sharp,Affûté
-skill.sharp.effect,attack +15%,attaque +15%
+skill.sharp_1.effect,attack <y>+15%</y>,attaque <y>+15%</y>
 skill.swift.name,Swift,Vif
-skill.swift.effect,attack speed +20%,vitesse d'attaque +20%
+skill.swift_1.effect,attack speed <y>+20%</y>,vitesse d'attaque <y>+20%</y>
 skill.thick_skin.name,Thick skin,Cuir épais
-skill.thick_skin.effect,defense +25%,défense +25%
+skill.thick_skin_1.effect,defense <y>+25%</y>,défense <y>+25%</y>
 skill.keen_eye.name,Keen eye,Œil de lynx
-skill.keen_eye.effect,critical chance +15%,chance de critique +15%
+skill.keen_eye_1.effect,critical chance <y>+15%</y>,chance de critique <y>+15%</y>
 skill.demolisher.name,Demolisher,Démolisseur
-skill.demolisher.effect,breaks barricades 2x faster,détruit les barricades 2x plus vite
+skill.demolisher_1.effect,breaks barricades <y>2x</y> faster,détruit les barricades <y>2x</y> plus vite
 skill.regeneration.name,Regeneration,Régénération
-skill.regeneration.effect,recovers 10% HP at the end of each floor,récupère 10% des PV à la fin de chaque étage
+skill.regeneration_1.effect,recovers <y>10%</y> HP at the end of each floor,récupère <y>10%</y> des PV à la fin de chaque étage
 skill.thorns.name,Thorns,Épines
-skill.thorns.effect,returns 20% of the damage taken,renvoie 20% des dégâts reçus
+skill.thorns_1.effect,returns <y>20%</y> of the damage taken,renvoie <y>20%</y> des dégâts reçus
 skill.looter.name,Looter,Pillard
-skill.looter.effect,every defeated monster has a 20% chance to drop one more item,chaque monstre vaincu a 20% de chance de rapporter un objet de plus
+skill.looter_1.effect,every defeated monster has a <y>20%</y> chance to drop one more item,chaque monstre vaincu a <y>20%</y> de chance de rapporter un objet de plus
 skill.dodge.name,Dodge,Esquive
-skill.dodge.effect,15% chance to dodge an attack,15% de chance d'esquiver une attaque
+skill.dodge_1.effect,<y>15%</y> chance to dodge an attack,<y>15%</y> de chance d'esquiver une attaque
 scene.press_start,tap to start,appuyer pour commencer
 scene.sell_all,Sell all,Tout vendre
 scene.auto_select,Auto select,Selection automatique
