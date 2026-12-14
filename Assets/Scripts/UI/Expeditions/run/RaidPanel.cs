@@ -196,7 +196,6 @@ public class RaidPanel : MonoBehaviour
             caveRect.anchorMax = Vector2.one;
             caveRect.offsetMin = Vector2.zero;
             caveRect.offsetMax = Vector2.zero;
-            AddShade(stage);
             return;
         }
         List<Sprite>[] rows = MineTiles();
@@ -220,14 +219,6 @@ public class RaidPanel : MonoBehaviour
                 UIBuilder.Image(tile, pool[Random.Range(0, pool.Count)], Color.white, false);
             }
         }
-        AddShade(stage);
-    }
-
-    /// <summary>Darker at the top, where the light of the torches does not reach.</summary>
-    private static void AddShade(RectTransform stage)
-    {
-        RectTransform shade = UIBuilder.Child("Shade", stage, new Vector2(0f, 0.55f), Vector2.one);
-        UIBuilder.Image(shade, null, new Color(0f, 0f, 0f, 0.25f), false);
     }
 
     /// <summary>
