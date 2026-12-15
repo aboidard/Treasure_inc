@@ -28,19 +28,25 @@ stat.luk,Luck,Chance
 skill.luck_charm.name,Lucky charm,Porte-bonheur
 skill.luck_charm_1.effect,<y>25%</y> chance to bring back one more item at the end of the expedition,<y>25%</y> de chance de rapporter un objet de plus à la fin de l'expédition
 skill.finish_him.name,Finish him,Finish him
-skill.finish_him_1.effect,"when the enemy is below <y>20%</y> (item: <y>10%</y>) HP, critical hit for <y>2x</y> (item: <y>1.5x</y>) damage","si l'ennemi a moins de <y>20%</y> (objet : <y>10%</y>) de ses PV, attaque critique à <y>2x</y> (objet : <y>1,5x</y>) dégâts"
+skill.finish_him_1.effect,"when the enemy is below <y>20%</y> HP, critical hit for <y>2x</y> damage","si l'ennemi a moins de <y>20%</y> de ses PV, attaque critique à <y>2x</y> dégâts"
+skill.finish_him_1.effect_item,"when the enemy is below <y>10%</y> HP, critical hit for <y>1.5x</y> damage","si l'ennemi a moins de <y>10%</y> de ses PV, attaque critique à <y>1,5x</y> dégâts"
 skill.engagement.name,Engagement,Engagement
-skill.engagement_1.effect,"at the start of a fight, defense <y>+10%</y> (item: <y>+5%</y>) for <y>5 s</y>","au début du combat, défense <y>+10%</y> (objet : <y>+5%</y>) pendant <y>5 s</y>"
+skill.engagement_1.effect,"at the start of a fight, defense <y>+10%</y> for <y>5 s</y>","au début du combat, défense <y>+10%</y> pendant <y>5 s</y>"
+skill.engagement_1.effect_item,"at the start of a fight, defense <y>+5%</y> for <y>5 s</y>","au début du combat, défense <y>+5%</y> pendant <y>5 s</y>"
 skill.second_wind.name,Second wind,Second souffle
-skill.second_wind_1.effect,"below <y>30%</y> HP, recovers <y>25%</y> (item: <y>10%</y>) HP (once per fight)","sous <y>30%</y> de PV, récupère <y>25%</y> (objet : <y>10%</y>) des PV (1 fois par combat)"
+skill.second_wind_1.effect,"below <y>30%</y> HP, recovers <y>25%</y> HP (once per fight)","sous <y>30%</y> de PV, récupère <y>25%</y> des PV (1 fois par combat)"
+skill.second_wind_1.effect_item,"below <y>30%</y> HP, recovers <y>10%</y> HP (once per fight)","sous <y>30%</y> de PV, récupère <y>10%</y> des PV (1 fois par combat)"
 skill.berserk.name,Rage,Rage
-skill.berserk_1.effect,"below <y>50%</y> HP, attacks <y>30%</y> (item: <y>10%</y>) faster for <y>6 s</y> (once per fight)","sous <y>50%</y> de PV, attaque <y>30%</y> (objet : <y>10%</y>) plus vite pendant <y>6 s</y> (1 fois par combat)"
+skill.berserk_1.effect,"below <y>50%</y> HP, attacks <y>30%</y> faster for <y>6 s</y> (once per fight)","sous <y>50%</y> de PV, attaque <y>30%</y> plus vite pendant <y>6 s</y> (1 fois par combat)"
+skill.berserk_1.effect_item,"below <y>50%</y> HP, attacks <y>10%</y> faster for <y>6 s</y> (once per fight)","sous <y>50%</y> de PV, attaque <y>10%</y> plus vite pendant <y>6 s</y> (1 fois par combat)"
 skill.riposte.name,Riposte,Riposte
-skill.riposte_1.effect,"<y>10%</y> chance to strike back at once on every hit taken, for <y>50%</y> (item: <y>20%</y>) of the damage","<y>10%</y> de chance de rendre aussitôt chaque coup reçu, à <y>50%</y> (objet : <y>20%</y>) des dégâts"
+skill.riposte_1.effect,"<y>10%</y> chance to strike back at once on every hit taken, for <y>50%</y> of the damage","<y>10%</y> de chance de rendre aussitôt chaque coup reçu, à <y>50%</y> des dégâts"
+skill.riposte_1.effect_item,"<y>10%</y> chance to strike back at once on every hit taken, for <y>20%</y> of the damage","<y>10%</y> de chance de rendre aussitôt chaque coup reçu, à <y>20%</y> des dégâts"
 skill.shield_bash.name,Shield bash,Coup de bouclier
 skill.shield_bash_1.effect,"each attack has <y>25%</y> chance to stun the enemy for <y>1.5 s</y>, not again within <y>8 s</y>","chaque attaque a <y>25%</y> de chance d'étourdir l'ennemi <y>1,5 s</y>, pas deux fois en moins de <y>8 s</y>"
 skill.double_strike.name,Double strike,Double frappe
-skill.double_strike_1.effect,one attack in <y>4</y> (item: <y>10</y>) hits twice,une attaque sur <y>4</y> (objet : <y>10</y>) frappe deux fois
+skill.double_strike_1.effect,one attack in <y>4</y> hits twice,une attaque sur <y>4</y> frappe deux fois
+skill.double_strike_1.effect_item,one attack in <y>10</y> hits twice,une attaque sur <y>10</y> frappe deux fois
 skill.ambush.name,Ambush,Embuscade
 skill.ambush_1.effect,opens the fight with an attack at <y>150%</y> damage,ouvre le combat par une attaque à <y>150%</y> de dégâts
 skill.poison.name,Poisoned blade,Lame empoisonnée
@@ -54,25 +60,34 @@ skill.drain_1.effect,"when wounded, an attack restores <y>2%</y> of the damage d
 skill.healing_aura.name,Healing aura,Aura de soin
 skill.healing_aura_1.effect,"every <y>15 s</y>, heals the party by <y>3%</y> of max HP","toutes les <y>15 s</y>, soigne le groupe de <y>3 %</y> des PV max"
 skill.tough.name,Tough,Robuste
-skill.tough_1.effect,HP <y>+2%</y> (item: <y>+1%</y> each),PV <y>+2%</y> (objet : <y>+1%</y> chacun)
+skill.tough_1.effect,HP <y>+2%</y>,PV <y>+2%</y>
+skill.tough_1.effect_item,HP <y>+1%</y>,PV <y>+1%</y>
 skill.sharp.name,Sharp,Affûté
-skill.sharp_1.effect,attack <y>+2%</y> (item: <y>+1%</y> each),attaque <y>+2%</y> (objet : <y>+1%</y> chacun)
+skill.sharp_1.effect,attack <y>+2%</y>,attaque <y>+2%</y>
+skill.sharp_1.effect_item,attack <y>+1%</y>,attaque <y>+1%</y>
 skill.swift.name,Swift,Vif
-skill.swift_1.effect,attack speed <y>+2%</y> (item: <y>+1%</y> each),vitesse d'attaque <y>+2%</y> (objet : <y>+1%</y> chacun)
+skill.swift_1.effect,attack speed <y>+2%</y>,vitesse d'attaque <y>+2%</y>
+skill.swift_1.effect_item,attack speed <y>+1%</y>,vitesse d'attaque <y>+1%</y>
 skill.thick_skin.name,Thick skin,Cuir épais
-skill.thick_skin_1.effect,defense <y>+2%</y> (item: <y>+1%</y> each),défense <y>+2%</y> (objet : <y>+1%</y> chacun)
+skill.thick_skin_1.effect,defense <y>+2%</y>,défense <y>+2%</y>
+skill.thick_skin_1.effect_item,defense <y>+1%</y>,défense <y>+1%</y>
 skill.keen_eye.name,Keen eye,Œil de lynx
-skill.keen_eye_1.effect,critical chance <y>+5%</y> (item: <y>+1%</y> each),chance de critique <y>+5%</y> (objet : <y>+1%</y> chacun)
+skill.keen_eye_1.effect,critical chance <y>+5%</y>,chance de critique <y>+5%</y>
+skill.keen_eye_1.effect_item,critical chance <y>+1%</y>,chance de critique <y>+1%</y>
 skill.demolisher.name,Demolisher,Démolisseur
 skill.demolisher_1.effect,breaks barricades <y>2x</y> faster,détruit les barricades <y>2x</y> plus vite
 skill.regeneration.name,Regeneration,Régénération
-skill.regeneration_1.effect,recovers <y>10%</y> (item: <y>2%</y> each) HP at the end of each floor,récupère <y>10%</y> (objet : <y>2%</y> chacun) des PV à la fin de chaque étage
+skill.regeneration_1.effect,recovers <y>10%</y> HP at the end of each floor,récupère <y>10%</y> des PV à la fin de chaque étage
+skill.regeneration_1.effect_item,recovers <y>2%</y> HP at the end of each floor,récupère <y>2%</y> des PV à la fin de chaque étage
 skill.thorns.name,Thorns,Épines
-skill.thorns_1.effect,returns <y>5%</y> (item: <y>2%</y> each) of the damage taken,renvoie <y>5%</y> (objet : <y>2%</y> chacun) des dégâts reçus
+skill.thorns_1.effect,returns <y>5%</y> of the damage taken,renvoie <y>5%</y> des dégâts reçus
+skill.thorns_1.effect_item,returns <y>2%</y> of the damage taken,renvoie <y>2%</y> des dégâts reçus
 skill.looter.name,Looter,Pillard
-skill.looter_1.effect,every defeated monster has a <y>20%</y> (item: <y>5%</y> each) chance to drop one more item,chaque monstre vaincu a <y>20%</y> (objet : <y>5%</y> chacun) de chance de rapporter un objet de plus
+skill.looter_1.effect,every defeated monster has a <y>20%</y> chance to drop one more item,chaque monstre vaincu a <y>20%</y> de chance de rapporter un objet de plus
+skill.looter_1.effect_item,every defeated monster has a <y>5%</y> chance to drop one more item,chaque monstre vaincu a <y>5%</y> de chance de rapporter un objet de plus
 skill.dodge.name,Dodge,Esquive
-skill.dodge_1.effect,<y>10%</y> (item: <y>2%</y> each) chance to dodge an attack,<y>10%</y> (objet : <y>2%</y> chacun) de chance d'esquiver une attaque
+skill.dodge_1.effect,<y>10%</y> chance to dodge an attack,<y>10%</y> de chance d'esquiver une attaque
+skill.dodge_1.effect_item,<y>2%</y> chance to dodge an attack,<y>2%</y> de chance d'esquiver une attaque
 scene.press_start,tap to start,appuyer pour commencer
 scene.sell_all,Sell all,Tout vendre
 scene.auto_select,Auto select,Selection automatique

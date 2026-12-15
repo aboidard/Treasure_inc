@@ -65,10 +65,15 @@ public static class Equipment
 
     /// <summary>
     /// What a skill does, without its name, its numbers that matter in yellow; empty for a skill this version does
-    /// not know.
+    /// not know. The numbers are those of the source: the character ("skill.riposte_1.effect"), or an item, which
+    /// has smaller ones ("skill.riposte_1.effect_item", when the skill has distinct numbers for items).
     /// </summary>
-    public static string SkillEffect(string skill) =>
-        L.Highlight(L.T("skill." + SkillFamily(skill) + "_" + SkillLevel(skill) + ".effect", ""));
+    public static string SkillEffect(string skill, bool fromItem = false)
+    {
+        string key = "skill." + SkillFamily(skill) + "_" + SkillLevel(skill) + ".effect";
+        string text = fromItem ? L.T(key + "_item", "") : "";
+        return L.Highlight(text != "" ? text : L.T(key, ""));
+    }
 
     /// <summary>Whether this version has the texts of the skill: one the game dropped ("breakable") has none.</summary>
     public static bool IsKnownSkill(string skill) =>
@@ -118,9 +123,10 @@ public static class Equipment
             .ToList();
     }
 
-    public static string SkillDescription(string skill)
+    /// <summary>The name and the effect of a skill, with the numbers of an item when fromItem.</summary>
+    public static string SkillDescription(string skill, bool fromItem = false)
     {
-        string effect = SkillEffect(skill);
+        string effect = SkillEffect(skill, fromItem);
         return effect == "" ? SkillName(skill) : SkillName(skill) + L.Colon + effect;
     }
 
@@ -136,7 +142,7 @@ public static class Equipment
         }
         foreach (string skill in Skills(stats))
         {
-            lines.Add("<i>" + SkillDescription(skill) + "</i>");
+            lines.Add("<i>" + SkillDescription(skill, true) + "</i>");
         }
         return string.Join("\n", lines);
     }

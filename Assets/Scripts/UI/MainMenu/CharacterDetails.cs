@@ -100,7 +100,9 @@ public class CharacterDetails : MonoBehaviour
         skillBoxes.Clear();
         foreach (string skill in Equipment.TotalSkills(character.equipment.Values, character.skills))
         {
-            skillBoxes.Add(SkillBox.Create(content, body, Equipment.SkillName(skill), Equipment.SkillEffect(skill), textSize));
+            // the numbers are those of the character when it has the skill by itself, else those of the item
+            bool fromItem = !Equipment.TotalSkills(new Item[0], character.skills).Contains(skill);
+            skillBoxes.Add(SkillBox.Create(content, body, Equipment.SkillName(skill), Equipment.SkillEffect(skill, fromItem), textSize));
         }
         // back to the top, whatever was read before
         content.anchoredPosition = Vector2.zero;
