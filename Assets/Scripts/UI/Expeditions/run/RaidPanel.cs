@@ -180,68 +180,17 @@ public class RaidPanel : MonoBehaviour
         StartCoroutine(Play());
     }
 
-    /// <summary>
-    /// The cave: the tiles of a background of the mine, on more rows than an expedition has. The top third is the
-    /// wall (the ceiling row of the mine, then its wall rows), the rest is the floor.
-    /// </summary>
+    /// <summary>The cave of the raids: the prefab of the database of the scene (Prefabs/LevelBackdround/raid).</summary>
     private void BuildCave(RectTransform stage)
     {
-        // the prefab of the raids, when the database of the scene has one
         GameObject cave = BackgroundDatabase.instance != null ? BackgroundDatabase.instance.raid : null;
-        if (cave != null)
-        {
-            GameObject instance = Instantiate(cave, stage, false);
-            RectTransform caveRect = instance.GetComponent<RectTransform>();
-            caveRect.anchorMin = Vector2.zero;
-            caveRect.anchorMax = Vector2.one;
-            caveRect.offsetMin = Vector2.zero;
-            caveRect.offsetMax = Vector2.zero;
-            return;
-        }
-        List<Sprite>[] rows = MineTiles();
-        if (rows == null) return;
-        const float cellWidth = 92f;
-        const float cellHeight = 86.4f;
-        float width = Mathf.Max(1f, rect.sizeDelta.x - 20f);
-        float height = Mathf.Max(1f, rect.sizeDelta.y - 20f);
-        int columns = Mathf.CeilToInt(width / cellWidth) + 1;
-        int lines = Mathf.Max(3, Mathf.CeilToInt(height / cellHeight));
-        int wallLines = Mathf.Clamp(Mathf.RoundToInt(lines / 3f), 1, lines - 1);
-        for (int line = 0; line < lines; line++)
-        {
-            // a third of walls (the ceiling row, then wall rows), the rest is the floor
-            List<Sprite> pool = line == 0 ? rows[0] : line < wallLines ? rows[1] : rows[2];
-            if (pool.Count == 0) continue;
-            for (int column = 0; column < columns; column++)
-            {
-                RectTransform tile = UIBuilder.Child("Tile", stage, new Vector2(0f, 1f),
-                    new Vector2((column + 0.5f) * cellWidth, -(line + 0.5f) * cellHeight), new Vector2(cellWidth + 0.5f, cellHeight + 0.5f));
-                UIBuilder.Image(tile, pool[Random.Range(0, pool.Count)], Color.white, false);
-            }
-        }
-    }
-
-    /// <summary>
-    /// The tiles of a background of the mine, by row (ceiling, walls, floor): its first layer is a grid of three rows
-    /// filled column after column. Null when the scene has no background of the mine.
-    /// </summary>
-    private static List<Sprite>[] MineTiles()
-    {
-        if (BackgroundDatabase.instance == null) return null;
-        GameObject prefab = BackgroundDatabase.instance.PickBackground(Biome.MINE);
-        if (prefab == null || prefab.transform.childCount == 0) return null;
-        Transform layer = prefab.transform.GetChild(0);
-        List<Sprite>[] rows = { new List<Sprite>(), new List<Sprite>(), new List<Sprite>() };
-        for (int i = 0; i < layer.childCount; i++)
-        {
-            Image image = layer.GetChild(i).GetComponent<Image>();
-            if (image != null && image.sprite != null) rows[i % 3].Add(image.sprite);
-        }
-        if (rows[1].Count == 0) return null;
-        // a row without tiles takes those of the walls
-        if (rows[0].Count == 0) rows[0] = rows[1];
-        if (rows[2].Count == 0) rows[2] = rows[1];
-        return rows;
+        if (cave == null) return;
+        GameObject instance = Instantiate(cave, stage, false);
+        RectTransform caveRect = instance.GetComponent<RectTransform>();
+        caveRect.anchorMin = Vector2.zero;
+        caveRect.anchorMax = Vector2.one;
+        caveRect.offsetMin = Vector2.zero;
+        caveRect.offsetMax = Vector2.zero;
     }
 
     private void BuildBoss()

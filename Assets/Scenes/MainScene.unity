@@ -18149,6 +18149,7 @@ MonoBehaviour:
   - {fileID: 8384239026671510054, guid: 3c687bdeee544d288291cee1fed6d436, type: 3}
   - {fileID: 8384239026671510054, guid: e451d08e2d114c2ab1efc154b94fe3ab, type: 3}
   - {fileID: 8384239026671510054, guid: 20a92ef0b7e244fb81d601fd6c05ee57, type: 3}
+  raid: {fileID: 1000000000000000001, guid: 9f2d2b9f509955b40967e89b944dc116, type: 3}
 --- !u!224 &1555597997 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2084600284670524234, guid: 25b3deaf568f55a4da2427fb7fa2e620, type: 3}
