@@ -42,9 +42,11 @@ public class NetworkManager : MonoBehaviour
     public static string removeUserItemsEndPoint = "/V1/user/{0}/sellitems";
     public static string sendExpeditionEndPoint = "/V1/user/{0}/expedition";
     /// <summary>The events open now, with what the player may still do there today.</summary>
-    public static string eventsEndPoint = "/V1/user/{0}/events";
+    public static string eventsEndPoint = "/V1/user/{0}/events?raids=1";
     /// <summary>{1}: the code of the event.</summary>
     public static string eventExpeditionEndPoint = "/V1/user/{0}/events/{1}/expedition";
+    /// <summary>{1}: the code of the event; the characters go in the body.</summary>
+    public static string raidEndPoint = "/V1/user/{0}/events/{1}/raid";
     public static string digCaseEndPoint = "/V1/user/{0}/expedition/dig";
     public static string charactersEndPoint = "/V1/user/{0}/characters";
     // {1} is the number of the character

@@ -11,6 +11,7 @@ using UnityEngine.UI;
 /// changed from Maestro. Each one shows its picture, its name, its difficulty in stars, its floors, its rewards and
 /// what the player may still do there today; "Partir" asks which character goes, and sends it for free.
 /// Built by code, like CharacterChooser.
+/// A raid shows its boss when it has no picture; "Partir" asks for its whole party, different characters.
 /// </summary>
 public class EventsWindow : MonoBehaviour
 {
@@ -141,8 +142,9 @@ public class EventsWindow : MonoBehaviour
         frame.type = Image.Type.Sliced;
         Text model = UIBuilder.ModelText;
 
+        Sprite fallback = ev.IsRaid && string.IsNullOrEmpty(ev.image) ? BossArt.Portrait(ev.boss) : FallbackPicture();
         Image picture = UIBuilder.Image(UIBuilder.Child("Picture", entry, new Vector2(0.03f, 0.1f), new Vector2(0.27f, 0.9f)),
-            FallbackPicture(), Color.white, false);
+            fallback, Color.white, false);
         picture.preserveAspect = true;
         StartCoroutine(LoadPicture(ev.image, picture));
 
@@ -150,7 +152,8 @@ public class EventsWindow : MonoBehaviour
             model, ev.DisplayName, 46, TextAnchor.MiddleLeft));
         DifficultyStars.Create(entry, new Vector2(0.3f, 0.58f), new Vector2(0.48f, 0.72f), ev.level);
         UIBuilder.Text(UIBuilder.Child("Difficulty", entry, new Vector2(0.49f, 0.58f), new Vector2(0.72f, 0.72f)),
-            model, DifficultyStars.Label(ev.level) + " · " + L.N("count.floor", ev.floors), 30, TextAnchor.MiddleLeft);
+            model, DifficultyStars.Label(ev.level) + " · " + (ev.IsRaid ? L.F("events.raid", Mathf.Max(1, ev.partySize))
+                : L.N("count.floor", ev.floors)), 30, TextAnchor.MiddleLeft);
         if (!string.IsNullOrEmpty(ev.DisplayDescription))
         {
             UIBuilder.Text(UIBuilder.Child("Description", entry, new Vector2(0.3f, 0.3f), new Vector2(0.97f, 0.56f)),
@@ -174,6 +177,10 @@ public class EventsWindow : MonoBehaviour
         if (rewards.gems > 0) parts.Add("<color=#" + ColorUtility.ToHtmlStringRGB(Gems.TextColor) + ">" + Gems.Amount(rewards.gems) + "</color>");
         if (rewards.money > 0) parts.Add(L.Money(rewards.money));
         if (rewards.items > 0) parts.Add(L.N("count.item", rewards.items));
+        if (!string.IsNullOrEmpty(rewards.minRarity))
+        {
+            parts.Add(L.F("events.reward_min", L.T("rarity." + rewards.minRarity + ".one", rewards.minRarity)));
+        }
         return parts.Count == 0 ? "" : L.F("events.rewards", string.Join(", ", parts));
     }
 
@@ -230,6 +237,11 @@ public class EventsWindow : MonoBehaviour
     private void Go(GameEventAPI ev)
     {
         if (ExpeditionManager.instance.isSending) return;
+        if (ev.IsRaid)
+        {
+            GoRaid(ev);
+            return;
+        }
         if (!SendExpeditionPanel.instance.CheckCharacterAvailable()) return;
 
         CharacterChooser.Show(transform, UIBuilder.ModelText, background, character =>
@@ -245,6 +257,39 @@ public class EventsWindow : MonoBehaviour
             catch (TooMuchExpeditionsException)
             {
                 MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"), L.T("expedition.error.too_many"));
+            }
+        });
+    }
+
+    /// <summary>A raid: its party is chosen, then sent if the grid of the expeditions has room for its fight.</summary>
+    private void GoRaid(GameEventAPI ev)
+    {
+        int size = Mathf.Max(1, ev.partySize);
+        int available = CharacterManager.Instance.characters.FindAll(c => c.IsAvailable).Count;
+        if (available < size)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.F("raid.error.not_enough", size));
+            return;
+        }
+        if (!ExpeditionManager.instance.HasRoom(ExpeditionGridPanel.SIZE_M))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"), L.T("raid.error.room"));
+            return;
+        }
+
+        CharacterChooser.ShowParty(transform, UIBuilder.ModelText, background, size, party =>
+        {
+            if (ExpeditionManager.instance.isSending) return;
+            try
+            {
+                ExpeditionManager.instance.SendRaid(ev, party, () =>
+                {
+                    gameObject.SetActive(false);
+                });
+            }
+            catch (TooMuchExpeditionsException)
+            {
+                MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"), L.T("raid.error.room"));
             }
         });
     }

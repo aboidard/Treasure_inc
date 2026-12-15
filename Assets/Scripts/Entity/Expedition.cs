@@ -37,6 +37,24 @@ public class Expedition
     public System.DateTime? readyAt;
     /// <summary>True for the expedition of the tutorial (see TutorialManager): Marius explains its obstacles.</summary>
     public bool tutorial;
+    /// <summary>
+    /// A raid: the fight of its party against a boss, as the server played it (see RaidPanel); null for an expedition.
+    /// </summary>
+    public RaidAPI raid;
+    /// <summary>The characters of a raid, in the order they stand; character is the first of them.</summary>
+    public List<GameCharacter> party;
+    /// <summary>How long the party of a raid takes to arrive, then to celebrate its victory.</summary>
+    public float raidIntroSeconds = RaidTimingAPI.DEFAULT_INTRO_MS / 1000f;
+    public float raidEndSeconds = RaidTimingAPI.DEFAULT_END_MS / 1000f;
+
+    public bool IsRaid => raid != null;
+
+    /// <summary>The characters it keeps busy: the party of a raid, the character leading an expedition.</summary>
+    public List<GameCharacter> Members()
+    {
+        if (party != null && party.Count > 0) return party;
+        return character != null ? new List<GameCharacter> { character } : new List<GameCharacter>();
+    }
 
     /// <summary>What the server planned for the current floor; null when it planned nothing.</summary>
     public ExpeditionFloorAPI CurrentFloor
@@ -50,7 +68,8 @@ public class Expedition
 
     public void Init()
     {
-        panelRun.GetComponent<ExpeditionRunPanel>().updateUI();
+        ExpeditionRunPanel runPanel = panelRun != null ? panelRun.GetComponent<ExpeditionRunPanel>() : null;
+        if (runPanel != null) runPanel.updateUI();
     }
 
     public override string ToString()
@@ -60,6 +79,9 @@ public class Expedition
 
     public bool IsOver()
     {
+        if (panelRun == null) return over;
+        RaidPanel raidPanel = panelRun.GetComponent<RaidPanel>();
+        if (raidPanel != null) return raidPanel.endMiniGame;
         return panelRun.GetComponent<ExpeditionRunPanel>().endMiniGame;
     }
 
@@ -70,6 +92,11 @@ public class Expedition
     public bool BestLoot(out string best)
     {
         best = null;
+        if (raid != null)
+        {
+            best = raid.chest;
+            return true;
+        }
         if (run == null || run.floors == null) return false;
         List<string> chests = new List<string>();
         foreach (ExpeditionFloorAPI floor in run.floors) chests.Add(floor.chest);
@@ -181,6 +208,8 @@ public class GameEventRewardsAPI
     public int gems { get; set; }
     public int money { get; set; }
     public int items { get; set; }
+    /// <summary>The chest also holds one item of at least this rarity ("rare"...) when the end is reached; null: none.</summary>
+    public string minRarity { get; set; }
 }
 
 /// <summary>An event open now, as the API describes it to a player.</summary>
@@ -211,6 +240,131 @@ public class GameEventAPI
     public int? remainingToday { get; set; }
     /// <summary>ISO-8601; null when the event does not end.</summary>
     public string end { get; set; }
+    /// <summary>"expedition" (one character goes down the floors) or "raid" (a party fights a boss); null from an older server.</summary>
+    public string kind { get; set; }
+    /// <summary>How many different characters a raid asks for; 1 for an expedition.</summary>
+    public int partySize { get; set; }
+    /// <summary>The boss of a raid (see BossArt); null for an expedition.</summary>
+    public string boss { get; set; }
+
+    public const string RAID = "raid";
+    public bool IsRaid => kind == RAID;
+}
+
+/// <summary>The party sent to a raid: the numbers of its characters, all different, in the order they stand.</summary>
+[System.Serializable]
+public class SendRaidRequest
+{
+    public List<int> characters { get; set; }
+}
+
+/// <summary>A party that left for a raid: its fight is already played by the server, the client only shows it.</summary>
+[System.Serializable]
+public class SendRaidResponse
+{
+    public string expeditionId { get; set; }
+    public List<int> characters { get; set; }
+    public int money { get; set; }
+    /// <summary>How many items the chest holds: none when the boss won.</summary>
+    public int itemCount { get; set; }
+    /// <summary>The experience each character of the party earns when the chest is opened.</summary>
+    public int xp { get; set; }
+    public RaidAPI raid { get; set; }
+    public int floors { get; set; }
+    public string readyAt { get; set; }
+    public string fastestAt { get; set; }
+    public string location { get; set; }
+    public RaidTimingAPI timing { get; set; }
+}
+
+/// <summary>How long the client shows the party arriving, then the end of the fight.</summary>
+[System.Serializable]
+public class RaidTimingAPI
+{
+    public const int DEFAULT_INTRO_MS = 3000;
+    public const int DEFAULT_END_MS = 2500;
+
+    public int introMs { get; set; }
+    public int endMs { get; set; }
+}
+
+/// <summary>The fight of a raid, as the server played it: its events are shown at their time.</summary>
+[System.Serializable]
+public class RaidAPI
+{
+    public RaidBossAPI boss { get; set; }
+    /// <summary>The characters, in the order they stand: the events name them by their index here.</summary>
+    public List<RaidHeroAPI> party { get; set; }
+    public bool win { get; set; }
+    public int duration { get; set; }
+    public int bossHp { get; set; }
+    public List<RaidEventAPI> events { get; set; }
+    /// <summary>The best rarity of the items of the chest, null when it is empty.</summary>
+    public string chest { get; set; }
+}
+
+[System.Serializable]
+public class RaidBossAPI
+{
+    /// <summary>Which boss it is: see BossArt for its look.</summary>
+    public string kind { get; set; }
+    public string name { get; set; }
+    public int hp { get; set; }
+    public int attack { get; set; }
+    public int defense { get; set; }
+    public int interval { get; set; }
+    /// <summary>Every how many attacks it charges its big blow.</summary>
+    public int smashEvery { get; set; }
+    /// <summary>How long it charges it, in milliseconds.</summary>
+    public int chargeMs { get; set; }
+    /// <summary>Below this share of its life, in percent, it gets angry.</summary>
+    public int ragePercent { get; set; }
+    /// <summary>How long a character it fetters cannot attack, in milliseconds; 0 when it never does.</summary>
+    public int fetterMs { get; set; }
+}
+
+[System.Serializable]
+public class RaidHeroAPI
+{
+    public int character { get; set; }
+    public int maxHp { get; set; }
+    public int hpEnd { get; set; }
+}
+
+[System.Serializable]
+public class RaidEventAPI
+{
+    public const string HIT = "hit";
+    public const string HEAL = "heal";
+    public const string DODGE = "dodge";
+    public const string SKILL = "skill";
+    /// <summary>A character fell: it is out of the fight.</summary>
+    public const string DOWN = "down";
+    /// <summary>The boss starts charging its big blow.</summary>
+    public const string CHARGE = "charge";
+    /// <summary>The big blow falls: the hits on each character follow.</summary>
+    public const string SMASH = "smash";
+    /// <summary>The boss gets angry: faster and stronger until the end.</summary>
+    public const string RAGE = "rage";
+    /// <summary>The boss fetters a character: it cannot attack for amount milliseconds.</summary>
+    public const string FETTER = "fetter";
+    public const string CHARACTER = "c";
+
+    /// <summary>Milliseconds since the fight started.</summary>
+    public int t { get; set; }
+    public string type { get; set; }
+    /// <summary>"c" for a character, "m" for the boss.</summary>
+    public string by { get; set; }
+    /// <summary>The index in the party of the character concerned: who acts, or who the boss hits; null for the boss alone.</summary>
+    public int? hero { get; set; }
+    public string skill { get; set; }
+    public int amount { get; set; }
+    public bool crit { get; set; }
+    /// <summary>The life of that character afterwards.</summary>
+    public int? hp { get; set; }
+    public int bossHp { get; set; }
+
+    public bool ByCharacter => by == CHARACTER;
 }
 
 [System.Serializable]
@@ -348,4 +502,8 @@ public class OpenChestResponse
     public int money { get; set; }
     /// <summary>The balances afterwards; null from a server older than the events.</summary>
     public BalanceAPI balance { get; set; }
+    /// <summary>A raid: what each character of its party earned (xp is the first); null otherwise.</summary>
+    public List<XpGainAPI> xps { get; set; }
+    /// <summary>A raid: the characters of its party; null otherwise.</summary>
+    public List<int> characters { get; set; }
 }

@@ -9,6 +9,8 @@ using UnityEngine.UI;
 /// Up to 3 characters stand on one row; a bigger crew is shown smaller, on rows of 5.
 /// The row of buttons below the title sorts and filters the characters (CharacterFilterBar); the star of a
 /// character makes it a favorite.
+/// For a raid (ShowParty) several different characters are chosen: a click picks a character or puts it back, its
+/// number in the party is shown on it, and a button below sends the party once it is complete.
 /// </summary>
 public class CharacterChooser : MonoBehaviour
 {
@@ -25,6 +27,9 @@ public class CharacterChooser : MonoBehaviour
     private const float titleBottom = 140f;
     private const float filtersBottom = 215f;
     private const float listTop = 230f;
+    // the button sending a party, below the characters
+    private const float partyButtonHeight = 120f;
+    private static readonly Color pickedColor = Color.white;
 
     private RectTransform window;
     private RectTransform list;
@@ -33,6 +38,12 @@ public class CharacterChooser : MonoBehaviour
     private CharacterListOptions options;
     /// <summary>The only characters shown, when set (the tutorial: Kentucky Johanes alone).</summary>
     private Func<GameCharacter, bool> only;
+    private Text title;
+    /// <summary>How many characters a party has; 0 when one character is chosen.</summary>
+    private int partySize;
+    private readonly List<GameCharacter> picked = new List<GameCharacter>();
+    private Action<List<GameCharacter>> onParty;
+    private Button partyButton;
 
     /// <summary>Whether the window is on the screen.</summary>
     public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
@@ -62,9 +73,24 @@ public class CharacterChooser : MonoBehaviour
         }
         instance.onChosen = onChosen;
         instance.only = only;
+        instance.partySize = 0;
+        instance.onParty = null;
+        instance.picked.Clear();
         instance.Fill();
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
+    }
+
+    /// <summary>
+    /// Opens the window to choose a party of size different characters; onChosen is called with them, in the order
+    /// they were picked, and not at all when the window is closed.
+    /// </summary>
+    public static void ShowParty(Transform owner, Text model, Sprite background, int size, Action<List<GameCharacter>> onChosen)
+    {
+        Show(owner, model, background, null);
+        instance.partySize = Mathf.Max(1, size);
+        instance.onParty = onChosen;
+        instance.Fill();
     }
 
     private void Build(Text model, Sprite background)
@@ -86,7 +112,7 @@ public class CharacterChooser : MonoBehaviour
         RectTransform title = UIBuilder.Child("Title", window, new Vector2(0.06f, 1f), new Vector2(0.94f, 1f));
         title.offsetMin = new Vector2(0f, -titleBottom);
         title.offsetMax = new Vector2(0f, -35f);
-        UIBuilder.Text(title, model, L.T("chooser.title"), 64, TextAnchor.MiddleCenter);
+        this.title = UIBuilder.Text(title, model, L.T("chooser.title"), 64, TextAnchor.MiddleCenter);
 
         options = CharacterListOptions.For("chooser");
         RectTransform filters = UIBuilder.Child("Filters", window, new Vector2(0.04f, 1f), new Vector2(0.96f, 1f));
@@ -96,6 +122,11 @@ public class CharacterChooser : MonoBehaviour
 
         list = UIBuilder.Child("List", window, new Vector2(0f, 0f), new Vector2(1f, 1f));
         list.offsetMax = new Vector2(0f, -listTop);
+
+        RectTransform send = UIBuilder.Child("SendParty", window, new Vector2(0.3f, 0f), new Vector2(0.7f, 0f));
+        send.offsetMin = new Vector2(0f, 30f);
+        send.offsetMax = new Vector2(0f, partyButtonHeight);
+        partyButton = UIBuilder.Button(send, "", 40, SendParty);
     }
 
     private void Fill()
@@ -104,13 +135,24 @@ public class CharacterChooser : MonoBehaviour
         {
             Destroy(list.GetChild(i).gameObject);
         }
+        bool party = partySize > 0;
+        title.text = party ? L.F("chooser.party", partySize) : L.T("chooser.title");
+        partyButton.gameObject.SetActive(party);
+        // room for the button below the characters
+        list.offsetMin = new Vector2(0f, party ? partyButtonHeight : 0f);
+        if (party)
+        {
+            partyButton.interactable = picked.Count == partySize;
+            Text label = partyButton.GetComponentInChildren<Text>();
+            if (label != null) label.text = L.F("chooser.send_party", picked.Count, partySize);
+        }
 
         // the characters the tutorial asks for are shown whatever the filters of the player
         List<GameCharacter> characters = only != null ? CharacterManager.Instance.characters.FindAll(c => only(c))
             : options.Apply(CharacterManager.Instance.characters);
         if (characters.Count == 0)
         {
-            window.sizeDelta = windowSize;
+            window.sizeDelta = windowSize + new Vector2(0f, party ? partyButtonHeight : 0f);
             UIBuilder.Text(UIBuilder.Child("NoMatch", list, new Vector2(0.1f, 0.3f), new Vector2(0.9f, 0.7f)),
                 model, L.T("filter.none"), 44, TextAnchor.MiddleCenter);
             return;
@@ -119,7 +161,8 @@ public class CharacterChooser : MonoBehaviour
         int columns = small ? smallColumns : Mathf.Max(1, characters.Count);
         float scale = small ? smallScale : 1f;
         int rows = Mathf.Max(1, Mathf.CeilToInt(characters.Count / (float)columns));
-        window.sizeDelta = new Vector2(windowSize.x, small ? titleHeight + rows * rowSpacing * scale : windowSize.y);
+        window.sizeDelta = new Vector2(windowSize.x, (small ? titleHeight + rows * rowSpacing * scale : windowSize.y)
+            + (party ? partyButtonHeight : 0f));
 
         for (int i = 0; i < characters.Count; i++)
         {
@@ -138,6 +181,22 @@ public class CharacterChooser : MonoBehaviour
             button.targetGraphic = portrait;
             button.interactable = character.IsAvailable;
             button.onClick.AddListener(() => Choose(character));
+
+            // its place in the party being chosen
+            int place = picked.IndexOf(character);
+            if (place >= 0)
+            {
+                portrait.color = Color.white;
+                RectTransform badge = UIBuilder.Child("Picked", entry, new Vector2(0f, 0.78f), new Vector2(0.3f, 1f));
+                UIBuilder.Image(badge, null, pickedColor, false);
+                // a text cannot share the object of an image: it goes in a child
+                Text number = UIBuilder.Text(UIBuilder.Child("Number", badge, Vector2.zero, Vector2.one), model,
+                    (place + 1).ToString(), 48, TextAnchor.MiddleCenter);
+                number.color = Color.black;
+                Outline frame = entry.gameObject.AddComponent<Outline>();
+                frame.effectColor = pickedColor;
+                frame.effectDistance = new Vector2(6f, -6f);
+            }
 
             // its star: a click makes the character a favorite, or no longer one, without choosing it
             RectTransform star = UIBuilder.Child("Favorite", entry, new Vector2(0.7f, 0.8f), new Vector2(1f, 1f));
@@ -164,8 +223,25 @@ public class CharacterChooser : MonoBehaviour
 
     private void Choose(GameCharacter character)
     {
+        if (partySize > 0)
+        {
+            // a character is picked once: a second click puts it back
+            if (picked.Contains(character)) picked.Remove(character);
+            else if (picked.Count < partySize) picked.Add(character);
+            Fill();
+            return;
+        }
         Close();
         onChosen?.Invoke(character);
+    }
+
+    private void SendParty()
+    {
+        if (partySize <= 0 || picked.Count != partySize) return;
+        List<GameCharacter> party = new List<GameCharacter>(picked);
+        Action<List<GameCharacter>> chosen = onParty;
+        Close();
+        chosen?.Invoke(party);
     }
 
     public void Close()

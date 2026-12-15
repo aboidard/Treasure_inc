@@ -9,7 +9,10 @@ Les règles (génération des objets équipables, caractéristiques, compétence
 
 - Un objet équipable a des `stats` (JSON du serveur, ex. `{"slot": 3, "for": 5, "spe1": "finish_him"}`) : elles sont
   affichées dans l'écran de l'objet au-dessus de la description, et l'objet porte une icône « gear » dans l'inventaire.
-- Les textes des compétences (`spe1`, `spe2`…) sont locaux au client : `Equipment.cs`.
+- Les textes des compétences (`spe1`, `spe2`…) sont locaux au client : `strings.csv` (`skill.<famille>.name`, `skill.<famille>_<niveau>.effect`), lus par `Equipment.cs`.
+  Une compétence est une famille et un niveau (`riposte_1` ; un id sans niveau vaut le niveau 1 ; les évènements des
+  combats portent la famille). Les chiffres importants d'un effet sont entre `<y>` et `</y>` dans `strings.csv` :
+  `L.Highlight` les passe en jaune. Une compétence dont le client n'a pas les textes (`breakable`, retirée) n'est pas affichée.
 - La sélection automatique de la vente a une case « équipables », décochée par défaut : les objets équipables ne sont
   alors jamais sélectionnés.
 - Écran d'équipe (`TeamPanel`) : un clic sur un emplacement ouvre l'inventaire sur les objets qui y vont, un clic sur
@@ -74,6 +77,19 @@ contient `run`, le chemin du personnage étage par étage, que le mini-jeu (`Exp
 - Le doigt qui invitait à toucher l'écran pendant le mini-jeu n'est plus affiché (l'objet `Touch` du prefab est
   désactivé par `ExpeditionRunPanel`).
 - Nouvelle caractéristique : l'agilité (`agi`), surtout donnée par les bottes.
+
+## Raids
+
+Un évènement de type `raid` (ex. « Raid à Gardakan ») envoie un groupe de personnages différents (`partySize`, 3 pour
+l'instant) contre un boss. Le moteur joue le combat à l'envoi (`POST /V1/user/{key}/events/{code}/raid`) ; le client le
+rejoue dans `RaidPanel`, construit par code sur deux emplacements consécutifs de la grille des expéditions :
+- les personnages arrivent par la gauche et se placent en ligne décalée, le boss attend à droite ;
+- tous les `smashEvery` coups le boss charge un gros coup (`charge`, image massue levée qui clignote) qui frappe tout le
+  groupe (`smash`) ; sous `ragePercent` % de vie il enrage (`rage`) ; il entrave un personnage (`fetter`, chaînes et
+  teinte bleue pendant `amount` ms) ;
+- les images du boss sont dans `Resources/Sprites/Bosses/<kind>.png`, découpées de haut en bas : repos, massue levée,
+  coup, blessé (`BossArt.HURT`, montré sur un coup critique reçu) ; le nom vient de la clé `boss.<kind>` de `strings.csv`.
+Le choix du groupe se fait dans `CharacterChooser.ShowParty` ; le coffre donne l'expérience à chaque membre (`xps`).
 
 ## Niveaux et expérience
 

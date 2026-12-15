@@ -14,7 +14,7 @@ public class LootPanel : MonoBehaviour
     private List<Item> items;
     // the items then the experience, which scroll together when they are taller than the panel
     private RectTransform content;
-    private XpGainView xpView;
+    private readonly List<XpGainView> xpViews = new List<XpGainView>();
 
     void Awake()
     {
@@ -99,7 +99,13 @@ public class LootPanel : MonoBehaviour
             //add the item to the inventory
             Inventory.Instance.AddItem(myItem);
         }
-        if (chest.floors > 0 && chest.floorsCompleted < chest.floors)
+        bool raid = chest.xps != null && chest.xps.Count > 0;
+        if (raid && chest.floors > 0 && chest.floorsCompleted < chest.floors)
+        {
+            // the boss won: the party comes back empty-handed, with what it learned
+            lootTitle.text = L.T("loot.raid_lost");
+        }
+        else if (chest.floors > 0 && chest.floorsCompleted < chest.floors)
         {
             // the character died on the way: it only brings back what it found before
             GameCharacter fallen = chest.xp != null ? CharacterManager.Instance.Get(chest.xp.character) : null;
@@ -120,7 +126,8 @@ public class LootPanel : MonoBehaviour
             lootTitle.text += "\n" + string.Join("   ", won);
         }
         FillPanel();
-        ShowXp(chest.xp);
+        if (raid) chest.xps.ForEach(ShowXp);
+        else ShowXp(chest.xp);
         if (TeamPanel.instance != null) TeamPanel.instance.RenderIfOpen();
         bool rare = this.items.Exists(item => item.rarity == Rarity.Epic || item.rarity == Rarity.Legendary);
         SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
@@ -139,8 +146,11 @@ public class LootPanel : MonoBehaviour
         {
             Destroy(listObject.GetChild(i).gameObject);
         }
-        if (xpView != null) Destroy(xpView.gameObject);
-        xpView = null;
+        foreach (XpGainView view in xpViews)
+        {
+            if (view != null) Destroy(view.gameObject);
+        }
+        xpViews.Clear();
         content.anchoredPosition = Vector2.zero;
     }
 
@@ -182,13 +192,16 @@ public class LootPanel : MonoBehaviour
         scroll.scrollSensitivity = 40f;
     }
 
-    /// <summary>After the items: what the expedition brought to its character. Nothing when nobody led it.</summary>
+    /// <summary>
+    /// After the items: what the expedition brought to its character, one after the other for the party of a raid.
+    /// Nothing when nobody led it.
+    /// </summary>
     private void ShowXp(XpGainAPI gain)
     {
         if (gain == null) return;
 
         // the view shows where the character comes from, so it is built before the character changes
-        xpView = XpGainView.Create(content, lootTitle, gain, CharacterManager.Instance.Get(gain.character));
+        xpViews.Add(XpGainView.Create(content, lootTitle, gain, CharacterManager.Instance.Get(gain.character)));
         CharacterManager.Instance.ApplyXp(gain);
     }
     public void FillPanel()
