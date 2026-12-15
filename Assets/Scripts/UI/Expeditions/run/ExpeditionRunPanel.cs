@@ -396,7 +396,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         bool named = !string.IsNullOrEmpty(e.skill) && e.skill != "thorns" && e.skill != "dodge"
             && !(e.skill == "poison" && e.type == FightEventAPI.HIT)
             && !(e.skill == "last_stand" && e.type == FightEventAPI.DODGE)
-            && !(e.skill == "drain" && e.type == FightEventAPI.HEAL);
+            && !((e.skill == "drain" || e.skill == "healing_aura") && e.type == FightEventAPI.HEAL);
 
         switch (e.type)
         {

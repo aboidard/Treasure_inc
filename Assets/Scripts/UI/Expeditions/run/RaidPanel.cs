@@ -385,7 +385,7 @@ public class RaidPanel : MonoBehaviour
         bool named = !string.IsNullOrEmpty(e.skill) && e.skill != "thorns" && e.skill != "dodge"
             && !(e.skill == "poison" && e.type == RaidEventAPI.HIT)
             && !(e.skill == "last_stand" && e.type == RaidEventAPI.DODGE)
-            && !(e.skill == "drain" && e.type == RaidEventAPI.HEAL);
+            && !((e.skill == "drain" || e.skill == "healing_aura") && e.type == RaidEventAPI.HEAL);
 
         switch (e.type)
         {
