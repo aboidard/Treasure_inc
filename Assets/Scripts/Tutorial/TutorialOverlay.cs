@@ -42,6 +42,10 @@ public class TutorialOverlay : MonoBehaviour
     private string line = "";
     private float shownCharacters;
     private Action onNext;
+    // touches made right after Marius starts talking are ignored: a player who taps several times (to cheer an
+    // expedition on, for instance) would skip the line without reading it
+    private const float tapGuard = 0.7f;
+    private float talkStart;
     private Func<RectTransform> target;
 
     /// <summary>Creates the overlay on a canvas of its own, scaled as the canvas of the game.</summary>
@@ -174,6 +178,7 @@ public class TutorialOverlay : MonoBehaviour
         mode = Mode.Talk;
         target = null;
         this.onNext = onNext;
+        talkStart = Time.unscaledTime;
         Say(text);
     }
 
@@ -216,6 +221,7 @@ public class TutorialOverlay : MonoBehaviour
     private void OnTap()
     {
         if (mode != Mode.Talk) return;
+        if (Time.unscaledTime - talkStart < tapGuard) return;
         if (shownCharacters < line.Length)
         {
             // the first touch shows the whole line
