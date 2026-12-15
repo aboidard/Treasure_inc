@@ -5,7 +5,7 @@ public class BackgroundDatabase : MonoBehaviour
     public GameObject[] mine;
     public GameObject[] garden;
     public GameObject[] lac;
-    /// <summary>The cave of the raids (Prefabs/LevelBackdround/raid); when empty, RaidPanel builds one by code.</summary>
+    /// <summary>The cave of the raids (Prefabs/LevelBackdround/raid); RaidPanel instantiates it.</summary>
     public GameObject raid;
     public static BackgroundDatabase instance;
     private void Awake()
