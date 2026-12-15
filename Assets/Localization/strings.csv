@@ -50,7 +50,7 @@ skill.last_stand_1.effect,"survives the first fatal blow of the expedition, then
 skill.war_cry.name,War cry,Cri de guerre
 skill.war_cry_1.effect,"at the start of a fight, enemy attack <y>-10%</y> for <y>6 s</y>","au début du combat, attaque de l'ennemi <y>-10%</y> pendant <y>6 s</y>"
 skill.drain.name,Life drain,Drain de vie
-skill.drain_1.effect,"when wounded, an attack restores <y>5%</y> of the damage dealt as HP, every <y>6 s</y>","blessé, une attaque rend en PV <y>5 %</y> des dégâts infligés, toutes les <y>6 s</y>"
+skill.drain_1.effect,"when wounded, an attack restores <y>2%</y> of the damage dealt as HP, every <y>6 s</y>","blessé, une attaque rend en PV <y>2 %</y> des dégâts infligés, toutes les <y>6 s</y>"
 skill.healing_aura.name,Healing aura,Aura de soin
 skill.healing_aura_1.effect,"every <y>15 s</y>, heals the party by <y>3%</y> of max HP","toutes les <y>15 s</y>, soigne le groupe de <y>3 %</y> des PV max"
 skill.tough.name,Tough,Robuste
