@@ -77,18 +77,21 @@ public class StoryRevealOverlay : MonoBehaviour
         close.transition = Selectable.Transition.None;
         close.onClick.AddListener(() => { if (closable) closed = true; });
 
-        Text title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.05f, 0.72f), new Vector2(0.95f, 0.82f)),
+        // the map and its texts in a blue panel, like the other screens of the game
+        RectTransform box = UIBuilder.Child("Panel", root, new Vector2(0.03f, 0.32f), new Vector2(0.97f, 0.68f));
+        Image panel = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, false);
+        panel.type = UIBuilder.ModelPanel.type;
+
+        UIBuilder.Text(UIBuilder.Child("Title", box, new Vector2(0.06f, 0.8f), new Vector2(0.94f, 0.95f)),
             UIBuilder.ModelText, L.T("story.reveal.title"), 64, TextAnchor.MiddleCenter);
-        title.color = Color.white;
-        hint = UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.2f), new Vector2(0.95f, 0.27f)),
+        hint = UIBuilder.Text(UIBuilder.Child("Hint", box, new Vector2(0.06f, 0.05f), new Vector2(0.94f, 0.16f)),
             UIBuilder.ModelText, L.T("story.reveal.close"), 40, TextAnchor.MiddleCenter);
-        hint.color = Color.white;
         hint.gameObject.SetActive(false);
 
         // the map keeps the shape of its drawing (of its grid when it has none), as wide as the screen allows
         Sprite art = StoryMapStyle.Background(map.region);
         float aspect = art != null ? art.rect.width / art.rect.height : (float)map.columns / Mathf.Max(1, map.rows);
-        RectTransform holder = UIBuilder.Child("Holder", root, new Vector2(0.05f, 0.3f), new Vector2(0.95f, 0.7f));
+        RectTransform holder = UIBuilder.Child("Holder", box, new Vector2(0.05f, 0.18f), new Vector2(0.95f, 0.78f));
         RectTransform frame = UIBuilder.Child("Map", holder, Vector2.zero, Vector2.one);
         AspectRatioFitter fitter = frame.gameObject.AddComponent<AspectRatioFitter>();
         fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
@@ -110,13 +113,6 @@ public class StoryRevealOverlay : MonoBehaviour
             Color paper = art != null ? StoryMapStyle.Clear : StoryMapStyle.Paper;
             Color highlight = art != null ? new Color(1f, 0.92f, 0.6f, 0.35f) : new Color(1f, 0.92f, 0.6f, 1f);
             UIBuilder.Image(cell, null, explored ? highlight : paper, false);
-            if (id == map.village)
-            {
-                Text village = UIBuilder.Text(UIBuilder.Child("Village", cell, Vector2.zero, Vector2.one),
-                    UIBuilder.ModelText, L.T("story.village"), 28, TextAnchor.MiddleCenter);
-                village.color = StoryMapStyle.Ink;
-                StoryMapStyle.Halo(village);
-            }
 
             StoryCaseAPI state = map.Case(id);
             bool isNew = revealed.Contains(id);

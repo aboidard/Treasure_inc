@@ -65,7 +65,6 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         string text = "";
         if (revealed)
         {
-            if (village) text = L.T("story.village");
             if (state.exploring) text = AddLine(text, L.T("story.exploring"));
             else if (state.passes > 0) text = AddLine(text, L.F("story.loot", state.lootPercent));
         }
@@ -84,7 +83,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
     {
         SendExpeditionPanel panel = SendExpeditionPanel.instance;
         if (panel.isDiging) return;
-        if (State == null || !State.revealed)
+        if (State == null || !State.revealed || panel.ComingSoon)
         {
             SoundManager.Play(Sfx.Error);
             return;

@@ -19,6 +19,16 @@ public partial class SendExpeditionPanel
     private int columns = 6;
     private int rows = 4;
     private RectTransform backdrop;
+    private RectTransform soon;
+
+    /// <summary>
+    /// The locations open in the story: the others show their map under a "SOON" veil, and nothing can be sent
+    /// there, until a future update adds them here.
+    /// </summary>
+    public static readonly string[] OpenLocations = { "mordak" };
+
+    /// <summary>Whether the location shown comes in a future update (see OpenLocations).</summary>
+    public bool ComingSoon => location != null && Array.IndexOf(OpenLocations, location.name.ToLowerInvariant()) < 0;
     private string backdropRegion;
     private Button scoutButton;
     private Button mapButton;
@@ -151,6 +161,28 @@ public partial class SendExpeditionPanel
         RefreshControls();
     }
 
+    /// <summary>The "SOON" veil over the map of a location of a future update; it takes the touches of its cases.</summary>
+    private void ShowComingSoon()
+    {
+        if (soon == null)
+        {
+            soon = UIBuilder.Child("Soon", locationGridPanel.transform, Vector2.zero, Vector2.one);
+            soon.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            UIBuilder.Image(soon, null, new Color(0.05f, 0.05f, 0.1f, 0.72f), true);
+            Text big = UIBuilder.Text(UIBuilder.Child("Text", soon, new Vector2(0.05f, 0.3f), new Vector2(0.95f, 0.85f)),
+                UIBuilder.ModelText, L.T("story.soon.label"), 120, TextAnchor.MiddleCenter);
+            big.color = new Color(1f, 0.85f, 0.3f, 1f);
+            Text small = UIBuilder.Text(UIBuilder.Child("Info", soon, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.3f)),
+                UIBuilder.ModelText, L.T("story.soon"), 36, TextAnchor.MiddleCenter);
+            small.color = Color.white;
+        }
+        soon.gameObject.SetActive(ComingSoon);
+        // above the cases, under the buttons of the map
+        soon.SetAsLastSibling();
+        if (scoutButton != null) scoutButton.transform.SetAsLastSibling();
+        if (mapButton != null) mapButton.transform.SetAsLastSibling();
+    }
+
     /// <summary>The scout and treasure map buttons, above the top right corner of the map.</summary>
     private void EnsureStoryControls()
     {
@@ -209,11 +241,11 @@ public partial class SendExpeditionPanel
     {
         if (scoutButton == null) return;
         LocationGridButton selected = locationButtonSelected;
-        scoutButton.interactable = selected != null && selected.CanBeSent && !selected.IsScouted;
+        scoutButton.interactable = !ComingSoon && selected != null && selected.CanBeSent && !selected.IsScouted;
 
         List<Item> maps = TreasureMap.InInventory();
         if (treasureMap != null && !maps.Any(m => m.id == treasureMap.id)) treasureMap = null;
-        mapButton.gameObject.SetActive(maps.Count > 0);
+        mapButton.gameObject.SetActive(maps.Count > 0 && !ComingSoon);
         if (treasureMap == null)
         {
             mapIcon.sprite = TreasureMapArt.Sprites[0];

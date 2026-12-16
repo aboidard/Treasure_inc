@@ -218,6 +218,12 @@ public partial class SendExpeditionPanel : Panel
             return;
         }
 
+        if (ComingSoon)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.soon.title"), L.T("story.soon"));
+            return;
+        }
+
         // an expedition of the story explores a case of the map, revealed and that no expedition explores
         LocationGridButton chosen = locationButtonSelected;
         if (chosen == null || !chosen.CanBeSent)
@@ -260,7 +266,8 @@ public partial class SendExpeditionPanel : Panel
     {
         map = null;
         BuildCases();
-        LoadMap();
+        // a location of a future update has no map to read yet
+        if (!ComingSoon) LoadMap();
     }
 
     private void BuildCases()
@@ -276,6 +283,7 @@ public partial class SendExpeditionPanel : Panel
         }
         HideLocationButtons();
         LayoutCases();
+        ShowComingSoon();
         RefreshControls();
     }
 

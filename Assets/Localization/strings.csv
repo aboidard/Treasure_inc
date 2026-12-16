@@ -247,7 +247,6 @@ tuto.map.3,Tap the village to choose it.,Touchez le village pour le choisir.
 tuto.scout.1,"Before sending anyone, a scout can tell you what a case hides. One per case and per expedition, at the price of a dig.","Avant d'envoyer qui que ce soit, un éclaireur peut vous dire ce que cache une case. Un par case et par expédition, au prix d'une fouille."
 tuto.scout.2,"Tap ""Send a scout"".",Touchez « Envoyer un éclaireur ».
 tuto.scout.3,"The color of the case tells its rarity. Pretty, isn't it? And if you find a treasure map, give it to the expedition: it brings back an item of its rarity.","La couleur de la case indique sa rareté. Joli, non ? Et si vous trouvez une carte au trésor, confiez-la à l'expédition : elle rapporte un objet de sa rareté."
-story.village,Village,Village
 story.exploring,Exploring…,En exploration…
 story.loot,Loot {0}%,Butin {0} %
 story.scout,Send a scout,Envoyer un éclaireur
@@ -264,6 +263,9 @@ story.map.missing,This treasure map is not in your inventory any more.,Cette car
 story.error.map,"Could not read the map, please try again later!","Impossible de lire la carte, veuillez réessayer ultérieurement !"
 story.reveal.title,New lands discovered!,Nouvelles terres découvertes !
 story.reveal.close,Tap to continue,Touchez pour continuer
+story.soon.label,SOON,SOON
+story.soon.title,Coming soon,Bientôt disponible
+story.soon,This region opens in a future update.,Cette région ouvrira dans une prochaine mise à jour.
 loot.bonus,Bonus,Bonus
 loot.origin.scout,scout,éclaireur
 loot.origin.character,character,personnage
