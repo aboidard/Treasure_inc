@@ -250,7 +250,13 @@ tuto.scout.3,"The color of the case tells its rarity. Pretty, isn't it? And if y
 story.exploring,Exploring…,En exploration…
 story.vein,Vein left,Filon restant
 story.passes,Passes: {0},Passages : {0}
-story.rarity.unknown,Unknown rarity,Rareté inconnue
+story.rarity.unknown,Nobody knows what sleeps here… Send a scout!,Nul ne sait ce qui dort ici… Envoie un éclaireur !
+story.scout.saw,Your scout swears they saw something {0}!,Ton éclaireur jure avoir aperçu {0} !
+story.scout.seen.common,common,du commun
+story.scout.seen.uncommon,uncommon,du peu commun
+story.scout.seen.rare,rare,du rare
+story.scout.seen.epic,epic,de l'épique
+story.scout.seen.legendary,legendary,du légendaire
 story.choose.case,Choose a case,Choisissez une case
 story.scout,Send a scout,Envoyer un éclaireur
 story.map.none,No map,Sans carte
