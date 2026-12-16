@@ -85,14 +85,15 @@ public class StoryRevealOverlay : MonoBehaviour
         hint.color = Color.white;
         hint.gameObject.SetActive(false);
 
-        // the map keeps the shape of its grid, as wide as the screen allows
-        float aspect = (float)map.columns / Mathf.Max(1, map.rows);
+        // the map keeps the shape of its drawing (of its grid when it has none), as wide as the screen allows
+        Sprite art = StoryMapStyle.Background(map.region);
+        float aspect = art != null ? art.rect.width / art.rect.height : (float)map.columns / Mathf.Max(1, map.rows);
         RectTransform holder = UIBuilder.Child("Holder", root, new Vector2(0.05f, 0.3f), new Vector2(0.95f, 0.7f));
         RectTransform frame = UIBuilder.Child("Map", holder, Vector2.zero, Vector2.one);
         AspectRatioFitter fitter = frame.gameObject.AddComponent<AspectRatioFitter>();
         fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
         fitter.aspectRatio = aspect;
-        UIBuilder.Image(frame, null, StoryMapStyle.Grid, false);
+        UIBuilder.Image(frame, art, art != null ? Color.white : StoryMapStyle.Grid, false);
 
         HashSet<int> revealed = new HashSet<int>(outcome.revealed);
         List<Image> lifting = new List<Image>();
@@ -106,12 +107,15 @@ public class StoryRevealOverlay : MonoBehaviour
             cell.offsetMin = new Vector2(2f, 2f);
             cell.offsetMax = new Vector2(-2f, -2f);
             bool explored = id == outcome.@case;
-            UIBuilder.Image(cell, null, explored ? new Color(1f, 0.92f, 0.6f, 1f) : StoryMapStyle.Paper, false);
+            Color paper = art != null ? StoryMapStyle.Clear : StoryMapStyle.Paper;
+            Color highlight = art != null ? new Color(1f, 0.92f, 0.6f, 0.35f) : new Color(1f, 0.92f, 0.6f, 1f);
+            UIBuilder.Image(cell, null, explored ? highlight : paper, false);
             if (id == map.village)
             {
                 Text village = UIBuilder.Text(UIBuilder.Child("Village", cell, Vector2.zero, Vector2.one),
                     UIBuilder.ModelText, L.T("story.village"), 28, TextAnchor.MiddleCenter);
                 village.color = StoryMapStyle.Ink;
+                StoryMapStyle.Halo(village);
             }
 
             StoryCaseAPI state = map.Case(id);

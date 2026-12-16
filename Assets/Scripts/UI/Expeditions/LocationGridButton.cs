@@ -55,6 +55,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             info = UIBuilder.Text(UIBuilder.Child("Info", transform, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f)),
                 UIBuilder.ModelText, "", 22, TextAnchor.MiddleCenter);
             info.color = StoryMapStyle.Ink;
+            StoryMapStyle.Halo(info);
             // the border of the selection stays above the fog and the texts
             if (border != null) border.transform.SetAsLastSibling();
         }
@@ -247,6 +248,21 @@ public static class StoryMapStyle
     public static readonly Color Grid = new Color(0.75f, 0.75f, 0.75f, 1f);
     public static readonly Color Fog = new Color(0.32f, 0.34f, 0.40f, 0.95f);
     public static readonly Color Ink = new Color(0.15f, 0.12f, 0.10f, 1f);
+    public static readonly Color Clear = new Color(1f, 1f, 1f, 0f);
+
+    /// <summary>A light halo around a text of the map, so that it reads on the drawing as on the white map.</summary>
+    public static void Halo(Text text)
+    {
+        Outline outline = text.gameObject.AddComponent<Outline>();
+        outline.effectColor = new Color(1f, 0.97f, 0.88f, 0.9f);
+        outline.effectDistance = new Vector2(2f, -2f);
+    }
+
+    /// <summary>The drawing of the map of a region (Resources/Sprites/StoryMaps/&lt;region&gt;); null: none, the map is white.</summary>
+    public static Sprite Background(string region)
+    {
+        return Resources.Load<Sprite>("Sprites/StoryMaps/" + (string.IsNullOrEmpty(region) ? "mine" : region));
+    }
 }
 
 /// <summary>

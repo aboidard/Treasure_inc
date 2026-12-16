@@ -19,6 +19,7 @@ public partial class SendExpeditionPanel
     private int columns = 6;
     private int rows = 4;
     private RectTransform backdrop;
+    private string backdropRegion;
     private Button scoutButton;
     private Button mapButton;
     private Image mapIcon;
@@ -74,14 +75,20 @@ public partial class SendExpeditionPanel
         }
     }
 
-    /// <summary>The white map under the cases, one white cell for each with a thin grey line between them.</summary>
+    /// <summary>
+    /// The map under the cases: the drawing of the region when there is one, otherwise a white cell for each case with
+    /// a thin grey line between them.
+    /// </summary>
     private void BuildBackdrop()
     {
-        if (backdrop != null && backdrop.childCount == CaseCount) return;
+        string region = map != null && !string.IsNullOrEmpty(map.region) ? map.region : "mine";
+        if (backdrop != null && backdrop.childCount == CaseCount && backdropRegion == region) return;
         if (backdrop != null) Destroy(backdrop.gameObject);
+        backdropRegion = region;
+        Sprite art = StoryMapStyle.Background(region);
         backdrop = UIBuilder.Child("StoryMap", locationGridPanel.transform, Vector2.zero, Vector2.one);
         backdrop.SetAsFirstSibling();
-        UIBuilder.Image(backdrop, null, StoryMapStyle.Grid, false);
+        UIBuilder.Image(backdrop, art, art != null ? Color.white : StoryMapStyle.Grid, false);
         for (int id = 0; id < CaseCount; id++)
         {
             int column = id % columns;
@@ -91,7 +98,7 @@ public partial class SendExpeditionPanel
                 new Vector2((float)(column + 1) / columns, 1f - (float)row / rows));
             cell.offsetMin = new Vector2(1f, 1f);
             cell.offsetMax = new Vector2(-1f, -1f);
-            UIBuilder.Image(cell, null, StoryMapStyle.Paper, false);
+            UIBuilder.Image(cell, null, art != null ? StoryMapStyle.Clear : StoryMapStyle.Paper, false);
         }
         LayoutElement ignored = backdrop.gameObject.AddComponent<LayoutElement>();
         ignored.ignoreLayout = true;
