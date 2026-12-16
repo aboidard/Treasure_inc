@@ -37,8 +37,13 @@ public class StoryRevealOverlay : MonoBehaviour
         go.AddComponent<GraphicRaycaster>();
         StoryRevealOverlay overlay = go.AddComponent<StoryRevealOverlay>();
         List<Image> fogs = overlay.Build(map, outcome);
-        SoundManager.Play(Sfx.EventReach);
+        // the overlay plays on itself: it closes, and goes, even if whoever waits for it stops meanwhile
+        yield return overlay.StartCoroutine(overlay.Animate(fogs));
+    }
 
+    private IEnumerator Animate(List<Image> fogs)
+    {
+        SoundManager.Play(Sfx.EventReach);
         float start = Time.unscaledTime;
         while (Time.unscaledTime - start < FogTime)
         {
@@ -54,10 +59,10 @@ public class StoryRevealOverlay : MonoBehaviour
             yield return null;
         }
         foreach (Image fog in fogs) fog.gameObject.SetActive(false);
-        overlay.closable = true;
-        overlay.hint.gameObject.SetActive(true);
-        while (!overlay.closed) yield return null;
-        Destroy(go);
+        closable = true;
+        hint.gameObject.SetActive(true);
+        while (!closed) yield return null;
+        Destroy(gameObject);
     }
 
     private Text hint;

@@ -141,9 +141,14 @@ public class LootPanel : MonoBehaviour
             yield return ReadMap(read => map = read);
             if (map != null)
             {
-                lootPanel.SetActive(false);
+                // the panel is only made invisible: deactivating it would stop this coroutine, which runs on it
+                CanvasGroup group = lootPanel.GetComponent<CanvasGroup>();
+                if (group == null) group = lootPanel.AddComponent<CanvasGroup>();
+                group.alpha = 0f;
+                group.blocksRaycasts = false;
                 yield return StoryRevealOverlay.Play(map, chest.map);
-                OpenPanel();
+                group.alpha = 1f;
+                group.blocksRaycasts = true;
             }
         }
         FillPanel();
