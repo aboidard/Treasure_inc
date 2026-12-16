@@ -20,6 +20,15 @@ public partial class SendExpeditionPanel
     private int rows = 4;
     private RectTransform backdrop;
     private RectTransform soon;
+    // the strip under the map that tells what is left of the chosen case
+    private RectTransform caseInfo;
+    private RectTransform veinFill;
+    private Image veinColor;
+    private Text veinPercent;
+    private Text caseDetails;
+    private Text casePrompt;
+    /// <summary>The least share of its loot a case keeps (engine.story.min-loot-percent).</summary>
+    private const int VeinFloor = 20;
 
     /// <summary>
     /// The locations open in the story: the others show their map under a "SOON" veil, and nothing can be sent
@@ -183,6 +192,87 @@ public partial class SendExpeditionPanel
         if (mapButton != null) mapButton.transform.SetAsLastSibling();
     }
 
+    /// <summary>
+    /// The strip under the map: for the chosen case, the vein left (a bar that empties at each pass, down to its
+    /// floor), the passes done there, the rarity the scout found and whether it is being explored.
+    /// </summary>
+    private void BuildCaseInfo()
+    {
+        const float height = 64f;
+        caseInfo = UIBuilder.Child("CaseInfo", locationGridPanel.transform, Vector2.zero, new Vector2(1f, 0f));
+        caseInfo.pivot = new Vector2(0.5f, 1f);
+        caseInfo.offsetMin = new Vector2(0f, -6f - height);
+        caseInfo.offsetMax = new Vector2(0f, -6f);
+        caseInfo.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        UIBuilder.Image(caseInfo, null, new Color(0f, 0f, 0f, 0.45f), false);
+
+        Text label = UIBuilder.Text(UIBuilder.Child("Label", caseInfo, new Vector2(0.02f, 0.52f), new Vector2(0.3f, 0.98f)),
+            UIBuilder.ModelText, L.T("story.vein"), 26, TextAnchor.MiddleLeft);
+        label.color = Color.white;
+        RectTransform bar = UIBuilder.Child("Bar", caseInfo, new Vector2(0.31f, 0.6f), new Vector2(0.84f, 0.9f));
+        UIBuilder.Image(bar, null, new Color(0.15f, 0.12f, 0.1f, 1f), false);
+        veinFill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
+        veinColor = UIBuilder.Image(veinFill, null, Color.yellow, false);
+        // the floor: a case never gives less than this
+        RectTransform floor = UIBuilder.Child("Floor", bar, new Vector2(VeinFloor / 100f, 0f), new Vector2(VeinFloor / 100f, 1f));
+        floor.offsetMin = new Vector2(-2f, -4f);
+        floor.offsetMax = new Vector2(2f, 4f);
+        UIBuilder.Image(floor, null, Color.white, false);
+        veinPercent = UIBuilder.Text(UIBuilder.Child("Percent", caseInfo, new Vector2(0.85f, 0.52f), new Vector2(0.98f, 0.98f)),
+            UIBuilder.ModelText, "", 26, TextAnchor.MiddleRight);
+        veinPercent.color = Color.white;
+        caseDetails = UIBuilder.Text(UIBuilder.Child("Details", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.5f)),
+            UIBuilder.ModelText, "", 24, TextAnchor.MiddleLeft);
+        caseDetails.color = Color.white;
+        casePrompt = UIBuilder.Text(UIBuilder.Child("Prompt", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.96f)),
+            UIBuilder.ModelText, L.T("story.choose.case"), 28, TextAnchor.MiddleCenter);
+        casePrompt.color = Color.white;
+    }
+
+    private void ShowCaseInfo(LocationGridButton selected)
+    {
+        if (caseInfo == null) BuildCaseInfo();
+        caseInfo.gameObject.SetActive(!ComingSoon);
+        StoryCaseAPI state = selected != null ? selected.State : null;
+        bool chosen = state != null && state.revealed;
+        casePrompt.gameObject.SetActive(!chosen);
+        foreach (Transform child in caseInfo)
+        {
+            if (child != casePrompt.transform) child.gameObject.SetActive(chosen);
+        }
+        if (!chosen) return;
+
+        int percent = Mathf.Clamp(state.lootPercent, 0, 100);
+        veinFill.anchorMax = new Vector2(percent / 100f, 1f);
+        // gold when untouched, ochre then red as the vein runs out
+        Color gold = new Color(1f, 0.82f, 0.2f), ochre = new Color(0.8f, 0.5f, 0.15f), red = new Color(0.75f, 0.2f, 0.12f);
+        float t = Mathf.InverseLerp(100f, VeinFloor, percent);
+        veinColor.color = t < 0.5f ? Color.Lerp(gold, ochre, t * 2f) : Color.Lerp(ochre, red, (t - 0.5f) * 2f);
+        veinPercent.text = percent + " %";
+
+        string details = L.F("story.passes", state.passes) + "   ";
+        if (state.rarity.HasValue)
+        {
+            Color color = state.rarity.Value > 0
+                ? LocationGridButton.RarityColor((EventLocationType)state.rarity.Value, Color.white) : Color.white;
+            details += "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">" + RarityName(state.rarity.Value) + "</color>";
+        }
+        else
+        {
+            details += L.T("story.rarity.unknown");
+        }
+        if (state.exploring) details += "   " + L.T("story.exploring");
+        caseDetails.text = details;
+    }
+
+    /// <summary>The rarity the scout found, by its number (0: common to 4: legendary).</summary>
+    private static string RarityName(int rarity)
+    {
+        string[] keys = { "common", "uncommon", "rare", "epic", "legendary" };
+        string name = L.T("rarity." + keys[Mathf.Clamp(rarity, 0, keys.Length - 1)] + ".one");
+        return name.Length > 0 ? char.ToUpper(name[0]) + name.Substring(1) : name;
+    }
+
     /// <summary>The scout and treasure map buttons, above the top right corner of the map.</summary>
     private void EnsureStoryControls()
     {
@@ -246,6 +336,7 @@ public partial class SendExpeditionPanel
         List<Item> maps = TreasureMap.InInventory();
         if (treasureMap != null && !maps.Any(m => m.id == treasureMap.id)) treasureMap = null;
         mapButton.gameObject.SetActive(maps.Count > 0 && !ComingSoon);
+        ShowCaseInfo(selected);
         if (treasureMap == null)
         {
             mapIcon.sprite = TreasureMapArt.Sprites[0];

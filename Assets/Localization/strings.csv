@@ -248,7 +248,10 @@ tuto.scout.1,"Before sending anyone, a scout can tell you what a case hides. One
 tuto.scout.2,"Tap ""Send a scout"".",Touchez « Envoyer un éclaireur ».
 tuto.scout.3,"The color of the case tells its rarity. Pretty, isn't it? And if you find a treasure map, give it to the expedition: it brings back an item of its rarity.","La couleur de la case indique sa rareté. Joli, non ? Et si vous trouvez une carte au trésor, confiez-la à l'expédition : elle rapporte un objet de sa rareté."
 story.exploring,Exploring…,En exploration…
-story.loot,Loot {0}%,Butin {0} %
+story.vein,Vein left,Filon restant
+story.passes,Passes: {0},Passages : {0}
+story.rarity.unknown,Unknown rarity,Rareté inconnue
+story.choose.case,Choose a case,Choisissez une case
 story.scout,Send a scout,Envoyer un éclaireur
 story.map.none,No map,Sans carte
 story.map.given,Map,Carte

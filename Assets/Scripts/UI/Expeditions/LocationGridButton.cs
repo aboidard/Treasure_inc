@@ -65,8 +65,8 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         string text = "";
         if (revealed)
         {
+            // what is left of the case is told under the map, when it is chosen (SendExpeditionPanel.ShowCaseInfo)
             if (state.exploring) text = AddLine(text, L.T("story.exploring"));
-            else if (state.passes > 0) text = AddLine(text, L.F("story.loot", state.lootPercent));
         }
         info.text = text;
 
