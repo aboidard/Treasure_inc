@@ -28,9 +28,10 @@ public partial class SendExpeditionPanel
     private Text caseDetails;
     private Text casePrompt;
     /// <summary>How many lines of story.rarity.unknown.N there are, for a case no scout went to.</summary>
-    private const int UnknownLines = 5;
-    // the line drawn for each case not scouted yet (by location and case): it stays the same while the game runs
-    private readonly Dictionary<string, int> unknownLines = new Dictionary<string, int>();
+    private const int UnknownLines = 8;
+    // the line drawn when the case was chosen, and the case it was drawn for
+    private int unknownLine;
+    private LocationGridButton unknownLineCase;
     /// <summary>The least share of its loot a case keeps (engine.story.min-loot-percent).</summary>
     private const int VeinFloor = 20;
 
@@ -264,22 +265,28 @@ public partial class SendExpeditionPanel
         }
         else
         {
-            details += UnknownLine(selected.caseId);
+            details += UnknownLine(selected);
         }
         if (state.exploring) details += "   " + L.T("story.exploring");
         caseDetails.text = details;
     }
 
-    /// <summary>One of the lines for a case no scout went to yet, drawn at random the first time it is chosen.</summary>
-    private string UnknownLine(int caseId)
+    /// <summary>
+    /// One of the lines for a case no scout went to yet, drawn at random each time a case is chosen (not when the
+    /// panel is refreshed), never the same twice in a row.
+    /// </summary>
+    private string UnknownLine(LocationGridButton selected)
     {
-        string key = location.name + "/" + caseId;
-        if (!unknownLines.TryGetValue(key, out int line))
+        if (selected != unknownLineCase || unknownLine == 0)
         {
-            line = UnityEngine.Random.Range(1, UnknownLines + 1);
-            unknownLines[key] = line;
+            int line = UnityEngine.Random.Range(1, UnknownLines);
+            // the last line is left out of the draw: the numbers from it on move up by one
+            if (unknownLine > 0 && line >= unknownLine) line++;
+            else if (unknownLine == 0) line = UnityEngine.Random.Range(1, UnknownLines + 1);
+            unknownLine = line;
+            unknownLineCase = selected;
         }
-        return L.T("story.rarity.unknown." + line);
+        return L.T("story.rarity.unknown." + unknownLine);
     }
 
     /// <summary>
