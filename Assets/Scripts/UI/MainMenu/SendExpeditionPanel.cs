@@ -281,9 +281,10 @@ public partial class SendExpeditionPanel : Panel
 
     public void HideLocationButtons()
     {
-        for (int i = 0; i < locationGridPanel.transform.childCount; i++)
+        // the cases only: the drawing of the map and the buttons above it must stay visible
+        foreach (LocationGridButton button in locationGridPanel.GetComponentsInChildren<LocationGridButton>(true))
         {
-            var image = locationGridPanel.transform.GetChild(i).gameObject.GetComponent<Image>();
+            var image = button.GetComponent<Image>();
             var tempColor = image.color;
             tempColor.a = 0f;
             image.color = tempColor;

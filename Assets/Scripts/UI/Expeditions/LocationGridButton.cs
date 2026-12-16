@@ -258,10 +258,14 @@ public static class StoryMapStyle
         outline.effectDistance = new Vector2(2f, -2f);
     }
 
-    /// <summary>The drawing of the map of a region (Resources/Sprites/StoryMaps/&lt;region&gt;); null: none, the map is white.</summary>
+    /// <summary>
+    /// The drawing of the map of a region, that is of a location (Resources/Sprites/StoryMaps/&lt;region&gt;, e.g.
+    /// mordak); null: none, the map is white.
+    /// </summary>
     public static Sprite Background(string region)
     {
-        return Resources.Load<Sprite>("Sprites/StoryMaps/" + (string.IsNullOrEmpty(region) ? "mine" : region));
+        if (string.IsNullOrEmpty(region)) return null;
+        return Resources.Load<Sprite>("Sprites/StoryMaps/" + region.ToLowerInvariant());
     }
 }
 

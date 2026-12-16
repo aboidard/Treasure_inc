@@ -81,7 +81,8 @@ public partial class SendExpeditionPanel
     /// </summary>
     private void BuildBackdrop()
     {
-        string region = map != null && !string.IsNullOrEmpty(map.region) ? map.region : "mine";
+        // each location has a map of its own, named after it (mordak, gardakan, ondrakar)
+        string region = map != null && !string.IsNullOrEmpty(map.region) ? map.region : location.name.ToLowerInvariant();
         if (backdrop != null && backdrop.childCount == CaseCount && backdropRegion == region) return;
         if (backdrop != null) Destroy(backdrop.gameObject);
         backdropRegion = region;

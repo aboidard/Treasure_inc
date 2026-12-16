@@ -138,7 +138,7 @@ public class LootPanel : MonoBehaviour
         if (chest.map != null && chest.map.revealed != null && chest.map.revealed.Count > 0)
         {
             StoryMapAPI map = null;
-            yield return ReadMap(read => map = read);
+            yield return ReadMap(chest.map.region, read => map = read);
             if (map != null)
             {
                 // the panel is only made invisible: deactivating it would stop this coroutine, which runs on it
@@ -159,14 +159,16 @@ public class LootPanel : MonoBehaviour
         SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
     }
 
-    /// <summary>The map of the story as it is now; null when it cannot be read.</summary>
-    private IEnumerator ReadMap(System.Action<StoryMapAPI> onRead)
+    /// <summary>
+    /// The map of the story of the expedition as it is now; null when it cannot be read. Each location has its own
+    /// map, whose region is named after it.
+    /// </summary>
+    private IEnumerator ReadMap(string region, System.Action<StoryMapAPI> onRead)
     {
-        Location location = SendExpeditionPanel.instance != null ? SendExpeditionPanel.instance.location : null;
-        if (location == null) yield break;
+        if (string.IsNullOrEmpty(region)) yield break;
         long status = 0;
         string response = null;
-        string endPoint = string.Format(NetworkManager.storyMapEndPoint, "{0}", System.Uri.EscapeDataString(location.name));
+        string endPoint = string.Format(NetworkManager.storyMapEndPoint, "{0}", System.Uri.EscapeDataString(region));
         yield return NetworkManager.Instance.GetJson(endPoint, (code, text) =>
         {
             status = code;
