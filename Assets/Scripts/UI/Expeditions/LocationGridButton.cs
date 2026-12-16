@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 
 using UnityEngine;
@@ -5,6 +6,11 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using Newtonsoft.Json;
 
+/// <summary>
+/// A case of the map of the story (SendExpeditionPanel). Touching it only selects it, when it is revealed and no
+/// expedition explores it; the scout button of the panel then digs it (Scout), which tells its rarity, once per
+/// expedition. Under the fog of war a case is greyed and cannot be chosen.
+/// </summary>
 public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public int caseId;
@@ -13,7 +19,17 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
     public GameObject digCostText;
     public int digCost = 0;
     public float digTime = 0.2f;
+    /// <summary>Scouted: its rarity is known until an expedition is sent there.</summary>
     private bool isClicked = false;
+
+    /// <summary>What the map tells of the case; null until the map is read.</summary>
+    public StoryCaseAPI State { get; private set; }
+    public bool IsVillage { get; private set; }
+    public bool IsScouted => isClicked;
+    public bool CanBeSent => State != null && State.revealed && !State.exploring;
+
+    private Image fog;
+    private Text info;
 
     private void Awake()
     {
@@ -27,47 +43,90 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         if (digCostText != null) digCostText.SetActive(false);
     }
 
-    private void ShowDigCost()
+    /// <summary>Shows the case as the map tells it: its fog, its rarity once scouted, its passes and its loot.</summary>
+    public void ShowCase(StoryCaseAPI state, bool village)
     {
-        // positioned when shown, not in Awake: the grid has not been laid out yet at that time,
-        // so every label would sit at the same spot and pile up
-        digCostText.transform.position = this.transform.position + new Vector3(0, 40, 0);
-        digCostText.SetActive(true);
+        State = state;
+        IsVillage = village;
+        if (fog == null)
+        {
+            fog = UIBuilder.Image(UIBuilder.Child("Fog", transform, Vector2.zero, Vector2.one), null,
+                StoryMapStyle.Fog, false);
+            info = UIBuilder.Text(UIBuilder.Child("Info", transform, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.96f)),
+                UIBuilder.ModelText, "", 22, TextAnchor.MiddleCenter);
+            info.color = StoryMapStyle.Ink;
+            // the border of the selection stays above the fog and the texts
+            if (border != null) border.transform.SetAsLastSibling();
+        }
+        bool revealed = state != null && state.revealed;
+        fog.gameObject.SetActive(!revealed);
+
+        string text = "";
+        if (revealed)
+        {
+            if (village) text = L.T("story.village");
+            if (state.exploring) text = AddLine(text, L.T("story.exploring"));
+            else if (state.passes > 0) text = AddLine(text, L.F("story.loot", state.lootPercent));
+        }
+        info.text = text;
+
+        isClicked = revealed && state.rarity.HasValue;
+        Tint(isClicked ? state.rarity.Value : -1);
+    }
+
+    private static string AddLine(string text, string line)
+    {
+        return string.IsNullOrEmpty(text) ? line : text + "\n" + line;
     }
 
     public void ClickLocation()
     {
-        if (SendExpeditionPanel.instance.isDiging)
+        SendExpeditionPanel panel = SendExpeditionPanel.instance;
+        if (panel.isDiging) return;
+        if (State == null || !State.revealed)
         {
+            SoundManager.Play(Sfx.Error);
             return;
         }
-        // nothing to dig for while nobody can leave on an expedition
-        if (!this.isClicked && !SendExpeditionPanel.instance.CheckCharacterAvailable())
+        if (State.exploring)
         {
+            MessagePanel.instance.DisplayMessage(L.T("story.busy.title"), L.T("story.busy"));
             return;
         }
-
-        if (SendExpeditionPanel.instance.locationButtonSelected != null)
-        {
-            SendExpeditionPanel.instance.locationButtonSelected.border.GetComponent<Image>().color = Color.black;
-            SendExpeditionPanel.instance.locationButtonSelected.border.SetActive(false);
-        }
-        SendExpeditionPanel.instance.locationButtonSelected = this;
-        border.GetComponent<Image>().color = Color.red;
-
-        if (this.isClicked)
-        {
-            return;
-        }
-
-        //SendExpedition.instance.HideLocationButtons();
-        digCostText.SetActive(false);
-        //Pickaxe animation
-        StartCoroutine(Digging());
-
+        Select();
     }
 
-    private IEnumerator Digging()
+    public void Select()
+    {
+        SendExpeditionPanel panel = SendExpeditionPanel.instance;
+        if (panel.locationButtonSelected != null && panel.locationButtonSelected != this)
+        {
+            panel.locationButtonSelected.Unselect();
+        }
+        panel.locationButtonSelected = this;
+        border.SetActive(true);
+        border.GetComponent<Image>().color = Color.red;
+        panel.OnCaseSelected();
+    }
+
+    /// <summary>
+    /// Sends a scout to the case: the dig of before, at the same price, which tells its rarity. onDone gets whether
+    /// the scout came back with it.
+    /// </summary>
+    public void Scout(Action<bool> onDone)
+    {
+        if (SendExpeditionPanel.instance.isDiging || isClicked || !CanBeSent) return;
+        // nothing to scout for while nobody can leave on an expedition
+        if (!SendExpeditionPanel.instance.CheckCharacterAvailable())
+        {
+            onDone?.Invoke(false);
+            return;
+        }
+        digCostText.SetActive(false);
+        StartCoroutine(Digging(onDone));
+    }
+
+    private IEnumerator Digging(Action<bool> onDone)
     {
         SendExpeditionPanel.instance.isDiging = true;
         SoundManager.Play(Sfx.Dig);
@@ -97,47 +156,57 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             DigCaseResponse dug = JsonConvert.DeserializeObject<DigCaseResponse>(response);
             Inventory.Instance.CurrentMoney = dug.money;
             isClicked = true;
+            if (State != null) State.rarity = dug.rarity;
             // a case dug counts for the quests
             QuestManager.Instance.Refresh();
             //affichage du résultat
-            DisplayResultDigging((EventLocationType)dug.rarity);
+            Tint(dug.rarity);
             // the better the case, the higher the sound
             if (dug.rarity > 0) SoundManager.Play(Sfx.DigFound, 1f + 0.12f * (dug.rarity - 1));
             else SoundManager.Play(Sfx.DigNothing);
+            onDone?.Invoke(true);
+            yield break;
+        }
+
+        if (status == 402)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("error.no_money.title"), L.T("dig.error.money"));
+        }
+        else if (status == 409 && StoryErrors.IsCaseBusy(response))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.busy.title"), L.T("story.busy"));
+            SendExpeditionPanel.instance.LoadMap();
+        }
+        else if (status == 409)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.T("error.nobody"));
+            CharacterManager.Instance.Refresh(ok => { if (ok) ExpeditionManager.instance.RecoverLostExpeditions(); });
+        }
+        else if (status == 403)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.hidden.title"), L.T("story.hidden"));
+            SendExpeditionPanel.instance.LoadMap();
         }
         else
         {
-            Unselect();
-            if (status == 402)
-            {
-                MessagePanel.instance.DisplayMessage(L.T("error.no_money.title"), L.T("dig.error.money"));
-            }
-            else if (status == 409)
-            {
-                MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.T("error.nobody"));
-                CharacterManager.Instance.Refresh(ok => { if (ok) ExpeditionManager.instance.RecoverLostExpeditions(); });
-            }
-            else
-            {
-                MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("dig.error.failed") + "\n" + response);
-            }
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("dig.error.failed") + "\n" + response);
         }
+        onDone?.Invoke(false);
     }
 
-    private void Unselect()
+    public void Unselect()
     {
-        SendExpeditionPanel.instance.locationButtonSelected = null;
+        if (SendExpeditionPanel.instance.locationButtonSelected == this)
+        {
+            SendExpeditionPanel.instance.locationButtonSelected = null;
+        }
         border.GetComponent<Image>().color = Color.black;
         border.SetActive(false);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        border.SetActive(true);
-        if (!isClicked && !SendExpeditionPanel.instance.isDiging)
-        {
-            ShowDigCost();
-        }
+        if (State != null && State.revealed) border.SetActive(true);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -149,15 +218,16 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         digCostText.SetActive(false);
     }
 
-    private void DisplayResultDigging(EventLocationType rarity)
+    /// <summary>The case takes the color of the rarity its scout found; -1: none, the white of the map.</summary>
+    private void Tint(int rarity)
     {
         var image = GetComponent<Image>();
-        var tempColor = RarityColor(rarity, image.color);
-        tempColor.a = 0.2f;
-        image.color = tempColor;
+        Color color = rarity < 0 ? Color.white : RarityColor((EventLocationType)rarity, Color.white);
+        color.a = rarity < 0 ? 0f : 0.35f;
+        image.color = color;
     }
 
-    private static Color RarityColor(EventLocationType rarity, Color noRarity)
+    public static Color RarityColor(EventLocationType rarity, Color noRarity)
     {
         switch (rarity)
         {
@@ -167,5 +237,31 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             case EventLocationType.UpTofourBonus: return Color.red;
             default: return noRarity;
         }
+    }
+}
+
+/// <summary>The colors of the map of the story, white for now (the map will be drawn later).</summary>
+public static class StoryMapStyle
+{
+    public static readonly Color Paper = new Color(1f, 1f, 1f, 1f);
+    public static readonly Color Grid = new Color(0.75f, 0.75f, 0.75f, 1f);
+    public static readonly Color Fog = new Color(0.32f, 0.34f, 0.40f, 0.95f);
+    public static readonly Color Ink = new Color(0.15f, 0.12f, 0.10f, 1f);
+}
+
+/// <summary>
+/// The refusals of the story, told apart by the text of the API: it relays only the status and the message of the
+/// engine.
+/// </summary>
+public static class StoryErrors
+{
+    public static bool IsCaseBusy(string response) => Has(response, "exploring the case");
+    public static bool IsHidden(string response) => Has(response, "not revealed");
+    public static bool IsMapMissing(string response) => Has(response, "Treasure map not found");
+    public static bool NeedsCase(string response) => Has(response, "needs a case");
+
+    private static bool Has(string response, string text)
+    {
+        return response != null && response.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0;
     }
 }

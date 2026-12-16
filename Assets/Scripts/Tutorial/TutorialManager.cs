@@ -209,6 +209,25 @@ public class TutorialManager : MonoBehaviour
         send.ShowTutorialLocation();
         yield return Say(
             L.F("tuto.location", send.location.name),
+            L.T("tuto.map.1"),
+            L.T("tuto.map.2"));
+
+        // the map of the story: a case is chosen, then a scout tells what it hides
+        yield return Do(() =>
+        {
+            if (send.IsShown) return Guide(L.T("tuto.map.3"), send.VillageButton);
+            if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.15"), ExpeditionMenu.StoryButton);
+            return Guide(L.T("tuto.16"), ExpeditionButton());
+        }, () => send.IsShown && send.locationButtonSelected != null && send.locationButtonSelected.caseId == send.Village);
+        yield return Say(L.T("tuto.scout.1"));
+        yield return Do(() =>
+        {
+            if (send.IsShown) return Guide(L.T("tuto.scout.2"), send.ScoutButton);
+            if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.15"), ExpeditionMenu.StoryButton);
+            return Guide(L.T("tuto.16"), ExpeditionButton());
+        }, () => send.ScoutTried || (send.locationButtonSelected != null && send.locationButtonSelected.IsScouted));
+        yield return Say(
+            L.T("tuto.scout.3"),
             L.T("tuto.12"));
 
         yield return Do(() =>

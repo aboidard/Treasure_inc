@@ -191,6 +191,8 @@ public class ItemAPI
     public int price { get; set; }
     /// <summary>Stats of an equipable item, as sent by the server; null for any other item.</summary>
     public Dictionary<string, object> stats { get; set; }
+    /// <summary>In a chest: the bonus that brought the item (ItemOrigin); null for the loot of the case itself.</summary>
+    public string origin { get; set; }
 
     public ItemAPI()
     {

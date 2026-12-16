@@ -45,7 +45,7 @@ public class GameManager : MonoBehaviour
         {
             Location location = LocationsDatabase.instance.allLocations.Single(x => x.id == 1);
             GameCharacter character = CharacterManager.Instance.characters.FirstOrDefault(c => c.IsAvailable);
-            if (character != null) ExpeditionManager.instance.SendExpedition(location, 10, null, character);
+            if (character != null) ExpeditionManager.instance.SendExpedition(location, 10, SendExpeditionPanel.instance.Village, character);
         }
         if (Input.GetKeyDown(KeyCode.L))
         {

@@ -1,0 +1,269 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// The map of the story in the panel that sends the expeditions: a grid of cases under a fog of war (getMap), built
+/// by code over the grid of the scene. A case is chosen by touching it; the scout button above the map, at its top
+/// right, tells its rarity, and the treasure map button next to it gives one of the maps of the inventory to the
+/// expedition. The map is white for now: it will be drawn later.
+/// </summary>
+public partial class SendExpeditionPanel
+{
+    /// <summary>The map of the location, as the engine last told it; null until it is read.</summary>
+    public StoryMapAPI map;
+    private int columns = 6;
+    private int rows = 4;
+    private RectTransform backdrop;
+    private Button scoutButton;
+    private Button mapButton;
+    private Image mapIcon;
+    private Text mapLabel;
+    /// <summary>The treasure map given to the next expedition; null: none.</summary>
+    private Item treasureMap;
+    private int mapRequest;
+
+    /// <summary>Whether a scout was sent since the panel opened, whatever he found (for the tutorial).</summary>
+    public bool ScoutTried { get; private set; }
+
+    public int Village => map != null ? map.village : 8;
+    public int CaseCount => columns * rows;
+    public Item ChosenTreasureMap => treasureMap;
+    public RectTransform ScoutButton => scoutButton != null ? scoutButton.GetComponent<RectTransform>() : null;
+    public RectTransform VillageButton
+    {
+        get
+        {
+            LocationGridButton village = CaseButton(Village);
+            return village != null ? village.GetComponent<RectTransform>() : null;
+        }
+    }
+
+    public LocationGridButton CaseButton(int id)
+    {
+        return Cases().FirstOrDefault(b => b.caseId == id);
+    }
+
+    private IEnumerable<LocationGridButton> Cases()
+    {
+        return locationGridPanel.GetComponentsInChildren<LocationGridButton>(true);
+    }
+
+    /// <summary>The cases take their place on the grid of the map, row after row from the top left.</summary>
+    private void LayoutCases()
+    {
+        foreach (LayoutGroup group in locationGridPanel.GetComponents<LayoutGroup>()) group.enabled = false;
+        ContentSizeFitter fitter = locationGridPanel.GetComponent<ContentSizeFitter>();
+        if (fitter != null) fitter.enabled = false;
+        BuildBackdrop();
+        foreach (LocationGridButton button in Cases())
+        {
+            RectTransform rect = button.GetComponent<RectTransform>();
+            int column = button.caseId % columns;
+            int row = button.caseId / columns;
+            rect.anchorMin = new Vector2((float)column / columns, 1f - (float)(row + 1) / rows);
+            rect.anchorMax = new Vector2((float)(column + 1) / columns, 1f - (float)row / rows);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.offsetMin = new Vector2(1f, 1f);
+            rect.offsetMax = new Vector2(-1f, -1f);
+            button.ShowCase(map != null ? map.Case(button.caseId) : null, button.caseId == Village);
+        }
+    }
+
+    /// <summary>The white map under the cases, one white cell for each with a thin grey line between them.</summary>
+    private void BuildBackdrop()
+    {
+        if (backdrop != null && backdrop.childCount == CaseCount) return;
+        if (backdrop != null) Destroy(backdrop.gameObject);
+        backdrop = UIBuilder.Child("StoryMap", locationGridPanel.transform, Vector2.zero, Vector2.one);
+        backdrop.SetAsFirstSibling();
+        UIBuilder.Image(backdrop, null, StoryMapStyle.Grid, false);
+        for (int id = 0; id < CaseCount; id++)
+        {
+            int column = id % columns;
+            int row = id / columns;
+            RectTransform cell = UIBuilder.Child("Cell" + id, backdrop,
+                new Vector2((float)column / columns, 1f - (float)(row + 1) / rows),
+                new Vector2((float)(column + 1) / columns, 1f - (float)row / rows));
+            cell.offsetMin = new Vector2(1f, 1f);
+            cell.offsetMax = new Vector2(-1f, -1f);
+            UIBuilder.Image(cell, null, StoryMapStyle.Paper, false);
+        }
+        LayoutElement ignored = backdrop.gameObject.AddComponent<LayoutElement>();
+        ignored.ignoreLayout = true;
+    }
+
+    /// <summary>Reads the map of the location again, then shows it.</summary>
+    public void LoadMap()
+    {
+        // on the network manager, which is always active: this panel may be hidden meanwhile
+        NetworkManager.Instance.StartCoroutine(GetMap());
+    }
+
+    private IEnumerator GetMap()
+    {
+        int request = ++mapRequest;
+        Location asked = location;
+        long status = 0;
+        string response = null;
+        string endPoint = String.Format(NetworkManager.storyMapEndPoint, "{0}", Uri.EscapeDataString(asked.name));
+        yield return NetworkManager.Instance.GetJson(endPoint, (code, text) =>
+        {
+            status = code;
+            response = text;
+        });
+        // the location changed meanwhile, or the map was asked again
+        if (request != mapRequest || asked != location) yield break;
+        if (status != 200)
+        {
+            Debug.LogWarning("the map of " + asked.name + " could not be read: " + status + " " + response);
+            if (IsShown) MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("story.error.map"));
+            yield break;
+        }
+
+        map = JsonConvert.DeserializeObject<StoryMapAPI>(response);
+        if (map.columns > 0 && map.rows > 0 && (map.columns != columns || map.rows != rows))
+        {
+            columns = map.columns;
+            rows = map.rows;
+            BuildCases();
+        }
+        ShowMap();
+    }
+
+    private void ShowMap()
+    {
+        LayoutCases();
+        LocationGridButton selected = locationButtonSelected;
+        if (selected != null && !selected.CanBeSent) selected.Unselect();
+        RefreshControls();
+    }
+
+    /// <summary>The scout and treasure map buttons, above the top right corner of the map.</summary>
+    private void EnsureStoryControls()
+    {
+        if (scoutButton != null) return;
+        Canvas.ForceUpdateCanvases();
+        Rect grid = locationGridPanel.GetComponent<RectTransform>().rect;
+        float height = grid.height > 0 ? Mathf.Clamp(grid.height / rows * 0.7f, 36f, 70f) : 50f;
+        float width = grid.width > 0 ? Mathf.Clamp(grid.width * 0.42f, 160f, 320f) : 220f;
+
+        RectTransform scout = Control("ScoutButton", new Vector2(0f, 6f), new Vector2(width, height));
+        int cost = locationGridButtonPrefab.GetComponent<LocationGridButton>().digCost;
+        string label = L.T("story.scout") + (cost > 0 ? "  - " + UIBuilder.Number(cost) : "");
+        scoutButton = UIBuilder.Button(scout, label, 26, OnClickScout);
+        Text scoutText = scout.GetComponentInChildren<Text>();
+        scoutText.rectTransform.anchorMin = new Vector2(0.3f, 0.1f);
+        Sprite pickaxe = PickaxeSprite();
+        if (pickaxe != null)
+        {
+            Image icon = UIBuilder.Image(UIBuilder.Child("Pickaxe", scout, new Vector2(0.04f, 0.08f), new Vector2(0.26f, 0.92f)),
+                pickaxe, Color.white, false);
+            icon.preserveAspect = true;
+        }
+
+        RectTransform treasure = Control("TreasureMapButton", new Vector2(-(width + 8f), 6f), new Vector2(height * 2.2f, height));
+        mapButton = UIBuilder.Button(treasure, "", 24, OnClickTreasureMap);
+        mapLabel = treasure.GetComponentInChildren<Text>();
+        mapLabel.rectTransform.anchorMin = new Vector2(0.45f, 0.1f);
+        mapIcon = UIBuilder.Image(UIBuilder.Child("Map", treasure, new Vector2(0.04f, 0.08f), new Vector2(0.42f, 0.92f)),
+            TreasureMapArt.Sprites[0], Color.white, false);
+        mapIcon.preserveAspect = true;
+        RefreshControls();
+    }
+
+    private RectTransform Control(string name, Vector2 position, Vector2 size)
+    {
+        RectTransform rect = UIBuilder.Child(name, locationGridPanel.transform, new Vector2(1f, 1f), Vector2.zero, size);
+        rect.pivot = new Vector2(1f, 0f);
+        rect.anchoredPosition = position;
+        rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        return rect;
+    }
+
+    /// <summary>The icon of the dig of before, on its prefab: the scout uses it.</summary>
+    private Sprite PickaxeSprite()
+    {
+        GameObject prefab = locationGridButtonPrefab.GetComponent<LocationGridButton>().pickaxePrefab;
+        if (prefab == null) return null;
+        Image image = prefab.GetComponentInChildren<Image>(true);
+        if (image != null) return image.sprite;
+        SpriteRenderer sprite = prefab.GetComponentInChildren<SpriteRenderer>(true);
+        return sprite != null ? sprite.sprite : null;
+    }
+
+    /// <summary>What the buttons above the map show: whether the chosen case can be scouted, the chosen map.</summary>
+    public void RefreshControls()
+    {
+        if (scoutButton == null) return;
+        LocationGridButton selected = locationButtonSelected;
+        scoutButton.interactable = selected != null && selected.CanBeSent && !selected.IsScouted;
+
+        List<Item> maps = TreasureMap.InInventory();
+        if (treasureMap != null && !maps.Any(m => m.id == treasureMap.id)) treasureMap = null;
+        mapButton.gameObject.SetActive(maps.Count > 0);
+        if (treasureMap == null)
+        {
+            mapIcon.sprite = TreasureMapArt.Sprites[0];
+            mapIcon.color = new Color(1f, 1f, 1f, 0.35f);
+            mapLabel.text = L.T("story.map.none") + " (" + maps.Count + ")";
+        }
+        else
+        {
+            int index = Array.IndexOf(TreasureMap.Rarities, treasureMap.rarity);
+            mapIcon.sprite = TreasureMapArt.Sprites[Mathf.Max(0, index)];
+            mapIcon.color = Color.white;
+            int same = maps.Count(m => m.rarity == treasureMap.rarity);
+            mapLabel.text = "<color=" + Item.getRarityColorString(treasureMap.rarity) + ">" + L.T("story.map.given")
+                + "</color> (" + same + ")";
+        }
+    }
+
+    /// <summary>A case was touched: the scout button tells whether it can be scouted.</summary>
+    public void OnCaseSelected()
+    {
+        RefreshControls();
+    }
+
+    public void OnClickScout()
+    {
+        LocationGridButton selected = locationButtonSelected;
+        if (selected == null)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.choose.title"), L.T("story.choose"));
+            return;
+        }
+        selected.Scout(found =>
+        {
+            ScoutTried = true;
+            RefreshControls();
+        });
+    }
+
+    /// <summary>The treasure map button: no map, then one of each rarity of the inventory, the least rare first.</summary>
+    public void OnClickTreasureMap()
+    {
+        List<Item> maps = TreasureMap.InInventory();
+        List<Item> choices = new List<Item> { null };
+        foreach (Rarity rarity in TreasureMap.Rarities)
+        {
+            Item first = maps.FirstOrDefault(m => m.rarity == rarity);
+            if (first != null) choices.Add(first);
+        }
+        int current = treasureMap == null ? 0 : choices.FindIndex(m => m != null && m.rarity == treasureMap.rarity);
+        treasureMap = choices[(Math.Max(0, current) + 1) % choices.Count];
+        RefreshControls();
+    }
+
+    /// <summary>The map given to the expedition was used (or is gone): it leaves the inventory.</summary>
+    public void ForgetTreasureMap(int id)
+    {
+        if (Inventory.Instance != null && Inventory.Instance.Items != null) Inventory.Instance.Items.RemoveAll(i => i.id == id);
+        if (treasureMap != null && treasureMap.id == id) treasureMap = null;
+        RefreshControls();
+    }
+}

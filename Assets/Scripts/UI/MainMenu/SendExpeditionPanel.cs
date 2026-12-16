@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using System.Linq;
 using System;
 
-public class SendExpeditionPanel : Panel
+public partial class SendExpeditionPanel : Panel
 {
     public Location location;
     public Text locationText;
@@ -218,18 +218,27 @@ public class SendExpeditionPanel : Panel
             return;
         }
 
+        // an expedition of the story explores a case of the map, revealed and that no expedition explores
+        LocationGridButton chosen = locationButtonSelected;
+        if (chosen == null || !chosen.CanBeSent)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.choose.title"), L.T("story.choose"));
+            return;
+        }
+
         // the user chooses who leads the expedition, then it is sent
         CharacterChooser.Show(panel.transform, locationText, panel.GetComponent<Image>().sprite, character =>
         {
             if (isDiging || ExpeditionManager.instance.isSending) return;
 
-            int? caseId = locationButtonSelected != null ? locationButtonSelected.caseId : (int?)null;
+            int caseId = chosen.caseId;
+            int? given = ChosenTreasureMap != null ? ChosenTreasureMap.id : (int?)null;
             ExpeditionManager.instance.SendExpedition(location, floor, caseId, character, () =>
             {
                 //MessagePanel.instance.DisplayMessage("Equipe envoyée !", "l'éxpédition \"" + expedition.name + "\" à été envoyée en " + location.name + " pour une durée de " + time + " mois !");
                 DestroyGridLocation();
                 Close();
-            });
+            }, given);
         });
     }
 
@@ -237,15 +246,27 @@ public class SendExpeditionPanel : Panel
     {
         // a dig under way stops with its button
         isDiging = false;
-        for (int i = 0; i < locationGridPanel.transform.childCount; i++)
+        locationButtonSelected = null;
+        // only the cases: the white map and the buttons above it stay
+        foreach (LocationGridButton button in locationGridPanel.GetComponentsInChildren<LocationGridButton>(true))
         {
-            Destroy(locationGridPanel.transform.GetChild(i).gameObject);
+            button.transform.SetParent(null, false);
+            Destroy(button.gameObject);
         }
     }
+
+    /// <summary>The cases of the map of the location, under the fog until the map is read, then the map.</summary>
     public void CreateGridLocation()
     {
+        map = null;
+        BuildCases();
+        LoadMap();
+    }
+
+    private void BuildCases()
+    {
         DestroyGridLocation();
-        for (var i = 0; i < 18; i++)
+        for (var i = 0; i < CaseCount; i++)
         {
             GameObject button = Instantiate(locationGridButtonPrefab, locationGridPanel.transform);
             LocationGridButton buttonScript = button.GetComponent<LocationGridButton>();
@@ -254,6 +275,8 @@ public class SendExpeditionPanel : Panel
             button.GetComponent<Button>().onClick.AddListener(delegate { buttonScript.ClickLocation(); });
         }
         HideLocationButtons();
+        LayoutCases();
+        RefreshControls();
     }
 
     public void HideLocationButtons()
@@ -269,6 +292,7 @@ public class SendExpeditionPanel : Panel
 
     protected override void WillShow()
     {
+        EnsureStoryControls();
         CreateGridLocation();
         UIManager.instance.setCameraPosition(CameraMovement.POSITION_SEND);
     }
