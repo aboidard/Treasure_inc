@@ -250,7 +250,11 @@ tuto.scout.3,"The color of the case tells its rarity. Pretty, isn't it? And if y
 story.exploring,Exploring…,En exploration…
 story.vein,Vein left,Filon restant
 story.passes,Passes: {0},Passages : {0}
-story.rarity.unknown,Nobody knows what sleeps here… Send a scout!,Nul ne sait ce qui dort ici… Envoie un éclaireur !
+story.rarity.unknown.1,Nobody knows what sleeps here… Send a scout!,Nul ne sait ce qui dort ici… Envoie un éclaireur !
+story.rarity.unknown.2,"Here, the rock keeps its secrets. A scout could make it talk.","Ici, la roche garde ses secrets. Un éclaireur saurait la faire parler."
+story.rarity.unknown.3,Smells like treasure… or a dead rat. Only a scout can tell.,Ça sent le trésor… ou le rat crevé. Seul un éclaireur peut trancher.
+story.rarity.unknown.4,"Nobody has poked their nose in here yet. Or if they did, they never came back.","Personne n'a encore mis le nez ici. Ou alors, il n'est jamais revenu."
+story.rarity.unknown.5,Marius bets on a treasure. Marius always bets on a treasure.,Marius parie sur un trésor. Marius parie toujours sur un trésor.
 story.scout.saw,Your scout swears they saw something {0}!,Ton éclaireur jure avoir aperçu {0} !
 story.scout.seen.common,common,du commun
 story.scout.seen.uncommon,uncommon,du peu commun

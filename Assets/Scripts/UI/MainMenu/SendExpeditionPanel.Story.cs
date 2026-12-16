@@ -27,6 +27,10 @@ public partial class SendExpeditionPanel
     private Text veinPercent;
     private Text caseDetails;
     private Text casePrompt;
+    /// <summary>How many lines of story.rarity.unknown.N there are, for a case no scout went to.</summary>
+    private const int UnknownLines = 5;
+    // the line drawn for each case not scouted yet (by location and case): it stays the same while the game runs
+    private readonly Dictionary<string, int> unknownLines = new Dictionary<string, int>();
     /// <summary>The least share of its loot a case keeps (engine.story.min-loot-percent).</summary>
     private const int VeinFloor = 20;
 
@@ -260,10 +264,22 @@ public partial class SendExpeditionPanel
         }
         else
         {
-            details += L.T("story.rarity.unknown");
+            details += UnknownLine(selected.caseId);
         }
         if (state.exploring) details += "   " + L.T("story.exploring");
         caseDetails.text = details;
+    }
+
+    /// <summary>One of the lines for a case no scout went to yet, drawn at random the first time it is chosen.</summary>
+    private string UnknownLine(int caseId)
+    {
+        string key = location.name + "/" + caseId;
+        if (!unknownLines.TryGetValue(key, out int line))
+        {
+            line = UnityEngine.Random.Range(1, UnknownLines + 1);
+            unknownLines[key] = line;
+        }
+        return L.T("story.rarity.unknown." + line);
     }
 
     /// <summary>
