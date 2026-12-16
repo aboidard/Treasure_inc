@@ -182,6 +182,10 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.T("error.nobody"));
             CharacterManager.Instance.Refresh(ok => { if (ok) ExpeditionManager.instance.RecoverLostExpeditions(); });
         }
+        else if (status == 403 && StoryErrors.IsClosed(response))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.soon.title"), L.T("story.soon"));
+        }
         else if (status == 403)
         {
             MessagePanel.instance.DisplayMessage(L.T("story.hidden.title"), L.T("story.hidden"));
@@ -276,6 +280,8 @@ public static class StoryErrors
 {
     public static bool IsCaseBusy(string response) => Has(response, "exploring the case");
     public static bool IsHidden(string response) => Has(response, "not revealed");
+    /// <summary>The location comes in a future update (403, see SendExpeditionPanel.OpenLocations).</summary>
+    public static bool IsClosed(string response) => Has(response, "not available yet");
     public static bool IsMapMissing(string response) => Has(response, "Treasure map not found");
     public static bool NeedsCase(string response) => Has(response, "needs a case");
 

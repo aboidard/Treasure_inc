@@ -233,6 +233,11 @@ public class ExpeditionManager : MonoBehaviour
             SendExpeditionPanel.instance.LoadMap();
             yield break;
         }
+        if (status == 403 && StoryErrors.IsClosed(response))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.soon.title"), L.T("story.soon"));
+            yield break;
+        }
         if (status == 403 && StoryErrors.IsHidden(response))
         {
             MessagePanel.instance.DisplayMessage(L.T("story.hidden.title"), L.T("story.hidden"));
