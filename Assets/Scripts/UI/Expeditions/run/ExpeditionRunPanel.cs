@@ -81,6 +81,19 @@ public class ExpeditionRunPanel : MonoBehaviour
     private static readonly Color dyingColor = new Color(0.95f, 0.2f, 0.15f);
     // true while the character is stopped by a barricade or a fight
     private bool stopped;
+    // true while the character falls from the floor above, at the start of the floor
+    private bool landing;
+    // the fall from the floor above at the start, the jump into the hole at the end: well under a second each
+    private const float fallSeconds = 0.4f;
+    private const float squashSeconds = 0.12f;
+    private const float jumpSeconds = 0.3f;
+    private const float sinkSeconds = 0.25f;
+    // how long the chest stays open before the next floor: the fall that starts it is taken from it, so that a floor
+    // lasts as long as before
+    private const float chestSeconds = 1.5f;
+    private static readonly Color holeColor = new Color(0.05f, 0.03f, 0.02f, 1f);
+    private static readonly Color holeRimColor = new Color(0.35f, 0.22f, 0.12f, 1f);
+    private static readonly Color dustColor = new Color(0.85f, 0.78f, 0.65f, 0.9f);
 
     /// <summary>A character meets an obstacle (barricade, monster or guardian), before it is destroyed or fought.</summary>
     public static event System.Action<ExpeditionRunPanel, EncounterAPI> EncounterMet;
@@ -114,13 +127,14 @@ public class ExpeditionRunPanel : MonoBehaviour
         InitHealth();
         InitEncounters();
         updateUI();
+        StartCoroutine(Land());
     }
 
     private void Update()
     {
         if (endMiniGame) return;
         UpdateCrewPosition();
-        if (stopped) return;
+        if (stopped || landing) return;
 
         float walk = expedition != null ? Mathf.Max(0.1f, expedition.walkSeconds) : ExpeditionTimingAPI.DEFAULT_WALK_MS / 1000f;
         boost = Mathf.Max(1f, boost - boostDecay * Time.deltaTime);
@@ -185,9 +199,147 @@ public class ExpeditionRunPanel : MonoBehaviour
 
     private IEnumerator WaitForEnding()
     {
-        yield return new WaitForSeconds(1.5f);
-
+        // the chest opens, then a hole opens in front of the character, who jumps into it: the next floor starts
+        // with its fall from above
+        float exit = jumpSeconds + sinkSeconds + 0.15f;
+        yield return new WaitForSeconds(Mathf.Max(0.3f, chestSeconds - fallSeconds - exit));
+        yield return JumpIntoHole();
         expedition.floorOver = true;
+    }
+
+    // ---- from a floor to the next
+
+    /// <summary>
+    /// The start of a floor: the character falls from the floor above (from the top of the panel, faster and
+    /// faster), squashes as it lands in a little dust, then walks.
+    /// </summary>
+    private IEnumerator Land()
+    {
+        if (crewImage == null) yield break;
+        landing = true;
+        CanvasGroup group = CrewGroup();
+        RectTransform panel = (RectTransform)transform;
+        float height = Mathf.Max(200f, panel.rect.height * 0.5f - CrewPosition().y + crewImage.rect.height);
+        for (float time = 0f; time < fallSeconds; time += Time.deltaTime)
+        {
+            float t = time / fallSeconds;
+            // the gravity: the way left falls as the square of the time
+            crewImage.anchoredPosition = new Vector2(0f, height * (1f - t * t));
+            group.alpha = Mathf.Clamp01(t * 4f);
+            yield return null;
+        }
+        crewImage.anchoredPosition = Vector2.zero;
+        group.alpha = 1f;
+        SoundManager.Play(Sfx.Step, 1f, 0.5f);
+        Dust();
+        for (float time = 0f; time < squashSeconds; time += Time.deltaTime)
+        {
+            float t = Mathf.Sin(time / squashSeconds * Mathf.PI);
+            crewImage.localScale = new Vector3(1f + 0.18f * t, 1f - 0.18f * t, 1f);
+            yield return null;
+        }
+        crewImage.localScale = Vector3.one;
+        landing = false;
+    }
+
+    /// <summary>
+    /// The end of a floor: a hole opens in the ground in front of the character, who jumps into it and is gone,
+    /// then the hole closes.
+    /// </summary>
+    private IEnumerator JumpIntoHole()
+    {
+        if (crewImage == null) yield break;
+        CanvasGroup group = CrewGroup();
+        float size = crewImage.rect.height;
+        Vector2 hole = new Vector2(size * 0.55f, -size * 0.5f);
+        RectTransform rim = HoleImage("Hole", hole, new Vector2(size * 0.75f, size * 0.16f), holeRimColor);
+        RectTransform inside = HoleImage("HoleInside", hole + new Vector2(0f, -2f), new Vector2(size * 0.62f, size * 0.1f), holeColor);
+        for (float time = 0f; time < 0.15f; time += Time.deltaTime)
+        {
+            float open = time / 0.15f;
+            rim.localScale = inside.localScale = new Vector3(open, 1f, 1f);
+            yield return null;
+        }
+        rim.localScale = inside.localScale = Vector3.one;
+        // a short arc forward, up to the hole
+        for (float time = 0f; time < jumpSeconds; time += Time.deltaTime)
+        {
+            float t = time / jumpSeconds;
+            crewImage.anchoredPosition = new Vector2(hole.x * t, size * 0.35f * 4f * t * (1f - t));
+            yield return null;
+        }
+        // down the hole: it sinks, shrinks and fades under the ground
+        for (float time = 0f; time < sinkSeconds; time += Time.deltaTime)
+        {
+            float t = time / sinkSeconds;
+            crewImage.anchoredPosition = new Vector2(hole.x, -size * 0.6f * t * t);
+            crewImage.localScale = new Vector3(1f - 0.4f * t, 1f - 0.4f * t, 1f);
+            group.alpha = 1f - t;
+            yield return null;
+        }
+        group.alpha = 0f;
+        SoundManager.Play(Sfx.Step, 0.7f, 0.6f);
+        for (float time = 0f; time < 0.15f; time += Time.deltaTime)
+        {
+            rim.localScale = inside.localScale = new Vector3(1f - time / 0.15f, 1f, 1f);
+            yield return null;
+        }
+        Destroy(rim.gameObject);
+        Destroy(inside.gameObject);
+    }
+
+    /// <summary>The fade of the character, without touching the color of its image (grey when it dies).</summary>
+    private CanvasGroup CrewGroup()
+    {
+        CanvasGroup group = crewImage.GetComponent<CanvasGroup>();
+        if (group == null) group = crewImage.gameObject.AddComponent<CanvasGroup>();
+        group.blocksRaycasts = false;
+        return group;
+    }
+
+    /// <summary>A dark flat oval of the hole, on the ground next to the character, below it.</summary>
+    private RectTransform HoleImage(string name, Vector2 position, Vector2 size, Color color)
+    {
+        RectTransform rect = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(LayoutElement)).GetComponent<RectTransform>();
+        rect.SetParent(crewImage.parent, false);
+        rect.SetSiblingIndex(crewImage.GetSiblingIndex());
+        rect.GetComponent<LayoutElement>().ignoreLayout = true;
+        rect.anchorMin = rect.anchorMax = crewImage.anchorMin;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = crewImage.anchoredPosition + position;
+        rect.sizeDelta = size;
+        rect.localScale = new Vector3(0f, 1f, 1f);
+        Image image = rect.GetComponent<Image>();
+        image.color = color;
+        image.raycastTarget = false;
+        return rect;
+    }
+
+    /// <summary>A few pixels of dust thrown sideways when the character lands.</summary>
+    private void Dust()
+    {
+        float size = crewImage.rect.height;
+        for (int i = 0; i < 6; i++)
+        {
+            float side = i % 2 == 0 ? -1f : 1f;
+            RectTransform speck = HoleImage("Dust", new Vector2(side * size * 0.2f, -size * 0.45f), new Vector2(8f, 8f), dustColor);
+            speck.localScale = Vector3.one;
+            StartCoroutine(Fly(speck, new Vector2(side * Random.Range(30f, 70f), Random.Range(5f, 30f))));
+        }
+    }
+
+    private IEnumerator Fly(RectTransform speck, Vector2 way)
+    {
+        Vector2 from = speck.anchoredPosition;
+        Image image = speck.GetComponent<Image>();
+        for (float time = 0f; time < 0.35f; time += Time.deltaTime)
+        {
+            float t = time / 0.35f;
+            speck.anchoredPosition = from + way * Mathf.Sqrt(t);
+            image.color = new Color(dustColor.r, dustColor.g, dustColor.b, dustColor.a * (1f - t));
+            yield return null;
+        }
+        Destroy(speck.gameObject);
     }
 
 
@@ -205,7 +357,7 @@ public class ExpeditionRunPanel : MonoBehaviour
     public void Touch()
     {
         // touching does not hurry a barricade or a fight
-        if (endMiniGame || stopped) return;
+        if (endMiniGame || stopped || landing) return;
         SoundManager.Play(Sfx.Step, 1f, 0.7f);
         float max = expedition != null ? Mathf.Max(1f, expedition.maxBoost) : ExpeditionTimingAPI.DEFAULT_MAX_BOOST;
         boost = Mathf.Min(max, boost + boostPerTouch);
