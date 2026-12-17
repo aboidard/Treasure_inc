@@ -2,9 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The sprites of the treasure maps (TreasureMap), drawn by code and added after the skins of ItemArt in
-/// ItemManager.sprites: the uncommon map has the id TreasureMap.FirstId (325), then rare, epic and legendary. The same
-/// parchment for all, rolled up at both ends, with a red cross; its seal has the color of the rarity.
+/// The sprites of the treasure maps (TreasureMap), added after the skins of ItemArt in ItemManager.sprites: the
+/// uncommon map has the id TreasureMap.FirstId (325), then rare, epic and legendary. The same picture for all,
+/// Resources/Sprites/TreasureMap (16 x 16 pixel art); its rarity shows by the color of the frame of the item, as for
+/// the others. Without that picture, a parchment is drawn by code, its seal of the color of the rarity.
 /// </summary>
 public static class TreasureMapArt
 {
@@ -43,9 +44,19 @@ public static class TreasureMapArt
         }
     }
 
+    /// <summary>The picture of the treasure maps, in Resources.</summary>
+    private const string Picture = "Sprites/TreasureMap";
+
     private static List<Sprite> Build()
     {
         int count = TreasureMap.Rarities.Length;
+        Sprite picture = Resources.Load<Sprite>(Picture);
+        if (picture != null)
+        {
+            List<Sprite> same = new List<Sprite>();
+            for (int i = 0; i < count; i++) same.Add(picture);
+            return same;
+        }
         Texture2D texture = new Texture2D(count * size, size, TextureFormat.RGBA32, false);
         texture.filterMode = FilterMode.Point;
         texture.wrapMode = TextureWrapMode.Clamp;
