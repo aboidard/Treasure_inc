@@ -151,11 +151,12 @@ public class ExpeditionManager : MonoBehaviour
     /// Asks the API to send an expedition led by a character; it starts here, and onSuccess is called, once the API
     /// accepts it.
     /// </summary>
-    public void SendExpedition(Location location, int floor, int? caseId, GameCharacter character, Action onSuccess = null)
+    public void SendExpedition(Location location, int floor, int? caseId, GameCharacter character, Action onSuccess = null,
+        int? treasureMap = null)
     {
         if (!HasRoom(ExpeditionGridPanel.SIZE_S)) throw new TooMuchExpeditionsException();
 
-        StartCoroutine(PostExpedition(location, floor, caseId, character, onSuccess));
+        StartCoroutine(PostExpedition(location, floor, caseId, character, onSuccess, treasureMap));
     }
 
     /// <summary>
@@ -167,6 +168,18 @@ public class ExpeditionManager : MonoBehaviour
         if (ExpeditionGridPanel.instance == null) return expeditionList.Count < 5;
         if (size <= ExpeditionGridPanel.SIZE_S) return ExpeditionGridPanel.instance.isFreeSpot(ExpeditionGridPanel.SIZE_S);
         return ExpeditionGridPanel.instance.GetConsecutiveFreeSpots(size) != null;
+    }
+
+    /// <summary>
+    /// Whether the grid of the expeditions has room for one more (see HasRoom); if not, the player is told to wait for
+    /// an expedition to come back (a raid takes two places).
+    /// </summary>
+    public bool CheckRoom(int size)
+    {
+        if (HasRoom(size)) return true;
+        MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"),
+            L.T(size > ExpeditionGridPanel.SIZE_S ? "raid.error.room" : "expedition.error.too_many"));
+        return false;
     }
 
     /// <summary>
@@ -201,11 +214,15 @@ public class ExpeditionManager : MonoBehaviour
         }
     }
 
-    private IEnumerator PostExpedition(Location location, int floor, int? caseId, GameCharacter character, Action onSuccess)
+    private IEnumerator PostExpedition(Location location, int floor, int? caseId, GameCharacter character, Action onSuccess,
+        int? treasureMap)
     {
         isSending = true;
         Loader.instance.SetLoading(true);
-        SendExpeditionRequest body = new SendExpeditionRequest { location = location.name, difficulty = floor, caseId = caseId, character = character.num };
+        SendExpeditionRequest body = new SendExpeditionRequest
+        {
+            location = location.name, difficulty = floor, caseId = caseId, treasureMap = treasureMap, character = character.num
+        };
         long status = 0;
         string response = null;
         yield return NetworkManager.Instance.PostJson(NetworkManager.sendExpeditionEndPoint, body, (code, text) =>
@@ -221,6 +238,38 @@ public class ExpeditionManager : MonoBehaviour
             MessagePanel.instance.DisplayMessage(L.T("error.no_money.title"), L.T("expedition.error.money"));
             yield break;
         }
+        // the refusals of the map of the story, told apart by the message of the engine (StoryErrors)
+        if (status == 409 && StoryErrors.IsCaseBusy(response))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.busy.title"), L.T("story.busy"));
+            SendExpeditionPanel.instance.LoadMap();
+            yield break;
+        }
+        if (status == 403 && StoryErrors.IsClosed(response))
+        {
+            SendExpeditionPanel panel = SendExpeditionPanel.instance;
+            MessagePanel.instance.DisplayMessage(L.T("story.locked.title"),
+                panel != null ? panel.LockedText() : L.T("story.locked.short"));
+            if (panel != null) panel.LoadMap();
+            yield break;
+        }
+        if (status == 403 && StoryErrors.IsHidden(response))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.hidden.title"), L.T("story.hidden"));
+            SendExpeditionPanel.instance.LoadMap();
+            yield break;
+        }
+        if (status == 404 && StoryErrors.IsMapMissing(response))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.map.missing.title"), L.T("story.map.missing"));
+            if (treasureMap.HasValue) SendExpeditionPanel.instance.ForgetTreasureMap(treasureMap.Value);
+            yield break;
+        }
+        if (status == 400 && StoryErrors.NeedsCase(response))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("story.choose.title"), L.T("story.choose"));
+            yield break;
+        }
         if (status == 409)
         {
             MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.DisplayName));
@@ -233,6 +282,8 @@ public class ExpeditionManager : MonoBehaviour
             yield break;
         }
 
+        // the treasure map given to the expedition is spent
+        if (treasureMap.HasValue) SendExpeditionPanel.instance.ForgetTreasureMap(treasureMap.Value);
         SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
         Launch(sent, location, floor, StringGenerator.ExpeditionNameGenerator(), character);
         onSuccess?.Invoke();

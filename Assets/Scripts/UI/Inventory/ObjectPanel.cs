@@ -35,6 +35,47 @@ public class ObjectPanel : MonoBehaviour
         gearIcon.SetActive(equipable);
     }
 
+    /// <summary>The name of the small icon, top right of the picture, of an item a bonus brought (see ShowBonus).</summary>
+    public const string BonusIconName = "BonusIcon";
+    private Image bonusIcon;
+
+    /// <summary>
+    /// The small icon of the bonus that brought the item, in the top right corner of its picture: the pickaxe of the
+    /// scout, the treasure map, the portrait of the character; none when sprite is null. The icon is the object
+    /// BonusIcon of the prefab ObjectPanel (in the frame of the picture), built here if it is missing.
+    /// </summary>
+    public void ShowBonus(Sprite sprite)
+    {
+        if (bonusIcon == null)
+        {
+            Transform found = FindDeep(transform, BonusIconName);
+            if (found != null) bonusIcon = found.GetComponent<Image>();
+            if (bonusIcon == null)
+            {
+                if (sprite == null) return;
+                Transform frame = itemBorder != null ? itemBorder.transform : itemImage.transform;
+                RectTransform rect = UIBuilder.Child(BonusIconName, frame, new Vector2(0.64f, 0.64f), new Vector2(1.08f, 1.08f));
+                bonusIcon = UIBuilder.Image(rect, null, Color.white, false);
+                bonusIcon.preserveAspect = true;
+            }
+        }
+        bonusIcon.raycastTarget = false;
+        bonusIcon.sprite = sprite;
+        bonusIcon.gameObject.SetActive(sprite != null);
+        if (sprite != null) bonusIcon.transform.SetAsLastSibling();
+    }
+
+    private static Transform FindDeep(Transform parent, string name)
+    {
+        foreach (Transform child in parent)
+        {
+            if (child.name == name) return child;
+            Transform found = FindDeep(child, name);
+            if (found != null) return found;
+        }
+        return null;
+    }
+
     public void GetItem()
     {
         // Inventory inventory = Inventory.Instance;

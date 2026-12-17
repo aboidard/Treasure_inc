@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using Newtonsoft.Json;
@@ -12,6 +13,11 @@ public class LootPanel : MonoBehaviour
     public GameObject objectPanelPrefab;
     public static LootPanel instance;
     private List<Item> items;
+    /// <summary>For each item, the bonus that brought it (ItemOrigin), null for the loot of the case.</summary>
+    private List<string> origins = new List<string>();
+    // the small category of the bonus items, under the others
+    private Text bonusTitle;
+    private Transform bonusList;
     // the items then the experience, which scroll together when they are taller than the panel
     private RectTransform content;
     private readonly List<XpGainView> xpViews = new List<XpGainView>();
@@ -46,6 +52,7 @@ public class LootPanel : MonoBehaviour
         InitPanel();
         OpenPanel();
         this.items = received ?? new List<Item>();
+        this.origins = new List<string>();
         FillPanel();
         bool rare = this.items.Exists(item => item.rarity == Rarity.Epic || item.rarity == Rarity.Legendary);
         SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
@@ -91,15 +98,20 @@ public class LootPanel : MonoBehaviour
             ? new OpenChestResponse { items = JsonConvert.DeserializeObject<List<ItemAPI>>(response) }
             : JsonConvert.DeserializeObject<OpenChestResponse>(response);
         this.items = new List<Item>();
+        this.origins = new List<string>();
         foreach (ItemAPI it in chest.items ?? new List<ItemAPI>())
         {
             Item myItem = Item.CreateItemAPI(it);
             this.items.Add(myItem);
+            this.origins.Add(it.origin);
 
             //add the item to the inventory
             Inventory.Instance.AddItem(myItem);
         }
         bool raid = chest.xps != null && chest.xps.Count > 0;
+        // the portrait of the character who led the expedition marks the items its own bonus brought
+        GameCharacter leader = chest.xp != null ? CharacterManager.Instance.Get(chest.xp.character) : null;
+        leaderSprite = leader != null ? Bust(leader.graphics) : null;
         if (raid && chest.floors > 0 && chest.floorsCompleted < chest.floors)
         {
             // the boss won: the party comes back empty-handed, with what it learned
@@ -125,12 +137,48 @@ public class LootPanel : MonoBehaviour
             if (chest.money > 0) won.Add("+ " + L.Money(chest.money));
             lootTitle.text += "\n" + string.Join("   ", won);
         }
+        // an expedition of the story that revealed cases: the map first, its fog lifting, then the loot
+        if (chest.map != null && chest.map.revealed != null && chest.map.revealed.Count > 0)
+        {
+            StoryMapAPI map = null;
+            yield return ReadMap(chest.map.region, read => map = read);
+            if (map != null)
+            {
+                // the panel is only made invisible: deactivating it would stop this coroutine, which runs on it
+                CanvasGroup group = lootPanel.GetComponent<CanvasGroup>();
+                if (group == null) group = lootPanel.AddComponent<CanvasGroup>();
+                group.alpha = 0f;
+                group.blocksRaycasts = false;
+                yield return StoryRevealOverlay.Play(map, chest.map);
+                group.alpha = 1f;
+                group.blocksRaycasts = true;
+            }
+        }
         FillPanel();
         if (raid) chest.xps.ForEach(ShowXp);
         else ShowXp(chest.xp);
         if (TeamPanel.instance != null) TeamPanel.instance.RenderIfOpen();
         bool rare = this.items.Exists(item => item.rarity == Rarity.Epic || item.rarity == Rarity.Legendary);
         SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
+    }
+
+    /// <summary>
+    /// The map of the story of the expedition as it is now; null when it cannot be read. Each location has its own
+    /// map, whose region is named after it.
+    /// </summary>
+    private IEnumerator ReadMap(string region, System.Action<StoryMapAPI> onRead)
+    {
+        if (string.IsNullOrEmpty(region)) yield break;
+        long status = 0;
+        string response = null;
+        string endPoint = string.Format(NetworkManager.storyMapEndPoint, "{0}", System.Uri.EscapeDataString(region));
+        yield return NetworkManager.Instance.GetJson(endPoint, (code, text) =>
+        {
+            status = code;
+            response = text;
+        });
+        if (status == 200) onRead(JsonConvert.DeserializeObject<StoryMapAPI>(response));
+        else Debug.LogWarning("the map of the story could not be read: " + status + " " + response);
     }
 
     public void OpenPanel()
@@ -146,6 +194,12 @@ public class LootPanel : MonoBehaviour
         {
             Destroy(listObject.GetChild(i).gameObject);
         }
+        for (int i = 0; i < bonusList.childCount; i++)
+        {
+            Destroy(bonusList.GetChild(i).gameObject);
+        }
+        bonusTitle.gameObject.SetActive(false);
+        bonusList.gameObject.SetActive(false);
         foreach (XpGainView view in xpViews)
         {
             if (view != null) Destroy(view.gameObject);
@@ -183,6 +237,20 @@ public class LootPanel : MonoBehaviour
         content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         list.SetParent(content, false);
 
+        // the bonus items (scout, treasure map, item of the character) come in a small category of their own
+        RectTransform title = UIBuilder.Child("BonusTitle", content, Vector2.zero, Vector2.one);
+        bonusTitle = UIBuilder.Text(title, lootTitle, "", 34, TextAnchor.MiddleCenter);
+        LayoutElement titleSize = title.gameObject.AddComponent<LayoutElement>();
+        titleSize.minHeight = 48f;
+        titleSize.preferredHeight = 48f;
+        GameObject bonus = Instantiate(list.gameObject, content);
+        bonus.name = "BonusList";
+        bonusList = bonus.transform;
+        for (int i = 0; i < bonusList.childCount; i++)
+        {
+            Destroy(bonusList.GetChild(i).gameObject);
+        }
+
         ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
         scroll.content = content;
         scroll.viewport = viewport;
@@ -208,9 +276,12 @@ public class LootPanel : MonoBehaviour
     {
 
 
+        List<string> bonuses = new List<string>();
         for (int i = 0; i < this.items.Count; i++)
         {
-            GameObject panel = Instantiate(objectPanelPrefab, listObject);
+            string origin = i < origins.Count ? origins[i] : null;
+            if (origin != null && !bonuses.Contains(origin)) bonuses.Add(origin);
+            GameObject panel = Instantiate(objectPanelPrefab, origin != null && bonusList != null ? bonusList : listObject);
             ObjectPanel objectPanel = panel.GetComponent<ObjectPanel>();
             if (objectPanel == null)
             {
@@ -218,6 +289,49 @@ public class LootPanel : MonoBehaviour
                 return;
             }
             objectPanel.SetItem(this.items[i]);
+            objectPanel.ShowBonus(BonusSprite(origin));
+        }
+        if (bonusTitle != null)
+        {
+            bool any = bonuses.Count > 0;
+            bonusTitle.text = any ? L.T("loot.bonus") + " : " + string.Join(", ", bonuses.Select(o => L.T("loot.origin." + o))) : "";
+            bonusTitle.gameObject.SetActive(any);
+            bonusList.gameObject.SetActive(any);
+        }
+    }
+
+    private Sprite leaderSprite;
+    private static readonly Dictionary<Sprite, Sprite> busts = new Dictionary<Sprite, Sprite>();
+
+    /// <summary>The top of a portrait, its head and shoulders, in a square: the icon of the bonus of a character.</summary>
+    private static Sprite Bust(Sprite portrait)
+    {
+        if (portrait == null) return null;
+        if (busts.TryGetValue(portrait, out Sprite bust) && bust != null) return bust;
+        Rect r = portrait.textureRect;
+        float side = Mathf.Min(r.width, r.height * 0.5f);
+        Rect top = new Rect(r.x + (r.width - side) / 2f, r.yMax - side, side, side);
+        bust = Sprite.Create(portrait.texture, top, new Vector2(0.5f, 0.5f), portrait.pixelsPerUnit);
+        busts[portrait] = bust;
+        return bust;
+    }
+    private static Sprite treasureMapSprite;
+
+    /// <summary>The small icon of the bonus that brought an item: the pickaxe of the scout, the treasure map, the
+    /// portrait of the character of the expedition; null for the loot of the case.</summary>
+    private Sprite BonusSprite(string origin)
+    {
+        switch (origin)
+        {
+            case ItemOrigin.Scout:
+                return SendExpeditionPanel.instance != null ? SendExpeditionPanel.instance.PickaxeSprite() : null;
+            case ItemOrigin.TreasureMap:
+                if (treasureMapSprite == null) treasureMapSprite = Resources.Load<Sprite>("Sprites/TreasureMap");
+                return treasureMapSprite != null ? treasureMapSprite : TreasureMapArt.Sprites[0];
+            case ItemOrigin.Character:
+                return leaderSprite;
+            default:
+                return null;
         }
     }
 

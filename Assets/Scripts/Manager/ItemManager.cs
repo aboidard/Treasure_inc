@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// The sprites of the items, by the "graphics" number the server gives to each item: those of the sprite sheet,
-/// set in the scene, then the skins of equipment drawn by code (ItemArt).
+/// set in the scene, then the skins of equipment drawn by code (ItemArt), then the treasure maps (TreasureMapArt).
 /// </summary>
 public class ItemManager : MonoBehaviour
 {
@@ -14,6 +14,9 @@ public class ItemManager : MonoBehaviour
         if (sprites.Count == ItemArt.FirstId)
         {
             sprites.AddRange(ItemArt.Sprites);
+            if (sprites.Count == TreasureMap.FirstId) sprites.AddRange(TreasureMapArt.Sprites);
+            else Debug.LogError("ItemManager has " + sprites.Count + " sprites before the treasure maps instead of "
+                + TreasureMap.FirstId + ": they would not get the ids the server knows");
         }
         else
         {

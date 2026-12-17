@@ -241,6 +241,60 @@ tuto.51,"There, you know everything. Well, everything I remember.","Voilà, vous
 tuto.52,"Explore, sell, recruit, equip. And open chests carefully: look where it got your predecessor.","Explorez, revendez, recrutez, équipez. Et ouvrez les coffres avec prudence : regardez où ça a mené votre prédécesseur."
 tuto.53,I'm off for a nap in the office sarcophagus. If there's a problem… don't wake me.,"Moi, je vais faire la sieste dans le sarcophage du bureau. En cas de problème… ne me réveillez pas."
 tuto.location,"Here is {0}. Free, not very dangerous, and our insurance no longer covers it. Perfect to start.","Voici {0}. Gratuit, peu dangereux, et l'assurance ne nous y rembourse plus. Parfait pour débuter."
+tuto.map.1,This is the map of the region. The fog hides everything we have not explored yet: only the village is known.,Voici la carte de la région. Le brouillard cache tout ce que nous n'avons pas encore exploré : seul le village est connu.
+tuto.map.2,"Each case explored to the end reveals its neighbours. Each time you go back, there is a bit less to pick up.","Chaque case explorée jusqu'au bout révèle ses voisines. Chaque fois qu'on y retourne, il reste un peu moins à ramasser."
+tuto.map.3,Tap the village to choose it.,Touchez le village pour le choisir.
+tuto.scout.1,"Before sending anyone, a scout can tell you what a case hides. One per case and per expedition, at the price of a dig.","Avant d'envoyer qui que ce soit, un éclaireur peut vous dire ce que cache une case. Un par case et par expédition, au prix d'une fouille."
+tuto.scout.2,"Tap ""Send a scout"".",Touchez « Envoyer un éclaireur ».
+tuto.scout.3,"The color of the case tells its rarity. Pretty, isn't it? And if you find a treasure map, give it to the expedition: it brings back an item of its rarity.","La couleur de la case indique sa rareté. Joli, non ? Et si vous trouvez une carte au trésor, confiez-la à l'expédition : elle rapporte un objet de sa rareté."
+story.exploring,Exploring…,En exploration…
+story.vein,Dig progress,Avancée des fouilles
+story.passes,Passes: {0},Passages : {0}
+story.rarity.unknown.1,Nobody knows what sleeps here… Send a scout!,Nul ne sait ce qui dort ici… Envoie un éclaireur !
+story.rarity.unknown.2,"Here, the rock keeps its secrets. A scout could make it talk.","Ici, la roche garde ses secrets. Un éclaireur saurait la faire parler."
+story.rarity.unknown.3,Smells like treasure… or a dead rat. Only a scout can tell.,Ça sent le trésor… ou le rat crevé. Seul un éclaireur peut trancher.
+story.rarity.unknown.4,"Dig, dig, dig… but for what? A scout could tell you.","Ça creuse, ça creuse… mais ça trouve quoi ? Un éclaireur te le dirait."
+story.rarity.unknown.5,Marius bets on a treasure. Marius always bets on a treasure.,Marius parie sur un trésor. Marius parie toujours sur un trésor.
+story.rarity.unknown.6,The gossip goes quiet about this spot…,Les ragots se taisent sur ce coin…
+story.rarity.unknown.7,Not even the rats talk about it.,Même les rats n'en parlent pas.
+story.rarity.unknown.8,The vein keeps its secret.,Le filon garde son secret.
+story.scout.loot.0,Your scout reckons there's nothing but <c>pebbles</c>…,"D'après ton éclaireur, il ne reste que des <c>cailloux</c>…"
+story.scout.loot.1,Your scout reckons there's enough to fill <c>a purse</c>!,"D'après ton éclaireur, de quoi remplir <c>une bourse</c> !"
+story.scout.loot.2,Your scout reckons there's enough to fill <c>a satchel</c>!,"D'après ton éclaireur, de quoi remplir <c>une besace</c> !"
+story.scout.loot.3,Your scout reckons there's enough to fill <c>a full sack</c>!,"D'après ton éclaireur, de quoi remplir <c>un sac bien rempli</c> !"
+story.scout.loot.4,Your scout reckons there's enough to fill <c>a mine cart</c>!,"D'après ton éclaireur, de quoi remplir <c>un wagonnet</c> !"
+story.scout.loot.5,Your scout reckons there's <c>a mountain of gold</c>!,"D'après ton éclaireur, <c>une montagne d'or</c> t'attend !"
+story.choose.case,Choose a case,Choisissez une case
+story.scout,Send a scout,Envoyer un éclaireur
+story.map.none,No map,Sans carte
+story.map.given,Map,Carte
+story.choose.title,Choose a case,Choisissez une case
+story.choose,Choose a revealed case of the map before sending an expedition.,Choisissez une case révélée de la carte avant d'envoyer une expédition.
+story.busy.title,Case being explored,Case en exploration
+story.busy,An expedition is already exploring this case. Wait until its character is back.,Une expédition explore déjà cette case. Attendez le retour de son personnage.
+story.hidden.title,Case in the fog,Case dans le brouillard
+story.hidden,This case is not revealed yet: explore its neighbours to the end first.,Cette case n'est pas encore révélée : explorez d'abord ses voisines jusqu'au bout.
+story.map.missing.title,Treasure map lost,Carte au trésor perdue
+story.map.missing,This treasure map is not in your inventory any more.,Cette carte au trésor n'est plus dans votre inventaire.
+story.error.map,"Could not read the map, please try again later!","Impossible de lire la carte, veuillez réessayer ultérieurement !"
+story.reveal.title,New lands discovered!,Nouvelles terres découvertes !
+story.reveal.close,Tap to continue,Touchez pour continuer
+story.locked.label,LOCKED,VERROUILLÉ
+story.locked.title,Region locked,Région verrouillée
+story.locked,Complete {0} cases in {1} to unlock it ({2}/{0}).,Complète {0} cases à {1} pour la déverrouiller ({2}/{0}).
+story.locked.short,Complete more cases in the previous region to unlock it.,Complète plus de cases dans la région précédente pour la déverrouiller.
+loot.bonus,Bonus,Bonus
+loot.origin.scout,scout,éclaireur
+loot.origin.character,character,personnage
+loot.origin.treasure_map,treasure map,carte au trésor
+item.treasure_map.uncommon.name,Uncommon treasure map,Carte au trésor peu commune
+item.treasure_map.uncommon.desc,"Given to an expedition of the story, it brings back an uncommon item.","Confiée à une expédition de l'histoire, elle rapporte un objet peu commun."
+item.treasure_map.rare.name,Rare treasure map,Carte au trésor rare
+item.treasure_map.rare.desc,"Given to an expedition of the story, it brings back a rare item.","Confiée à une expédition de l'histoire, elle rapporte un objet rare."
+item.treasure_map.epic.name,Epic treasure map,Carte au trésor épique
+item.treasure_map.epic.desc,"Given to an expedition of the story, it brings back an epic item.","Confiée à une expédition de l'histoire, elle rapporte un objet épique."
+item.treasure_map.legendary.name,Legendary treasure map,Carte au trésor légendaire
+item.treasure_map.legendary.desc,"Given to an expedition of the story, it brings back a legendary item.","Confiée à une expédition de l'histoire, elle rapporte un objet légendaire."
 chooser.title,Who goes on the expedition?,Qui part en expédition ?
 filter.none,No character matches the filters.,Aucun personnage ne correspond aux filtres.
 events.title,Events,Évènements
@@ -376,6 +430,23 @@ scene.common,Common,Commun
 scene.rare,Rare,Rare
 scene.legendary,Legendary,Légendaire
 scene.user_id,Player ID:,Id utilisateur :
+boss.fulbubulg,Fulbubulg the Terrible,Fulbubulg le terrible
+raid.fight,Fight!,Au combat !
+raid.charge,He is charging a big blow...,Il prépare un gros coup...
+raid.smash,Crushing blow!,Coup écrasant !
+raid.rage,RAGE!,RAGE !
+raid.fetter,Fettered!,Entravé !
+raid.victory,Victory!,Victoire !
+raid.defeat,Defeat...,Défaite...
+raid.error.away,A character of the party is already away.,Un personnage du groupe est déjà parti.
+raid.error.party,The raid needs {0} different characters.,Le raid demande {0} personnages différents.
+raid.error.not_enough,This raid needs {0} available characters.,Ce raid demande {0} personnages disponibles.
+raid.error.room,A raid takes two places: wait for expeditions to come back.,Un raid prend deux emplacements : attendez le retour d'expéditions.
+chooser.party,Choose {0} characters,Choisissez {0} personnages
+chooser.send_party,Go! ({0}/{1}),Partir ! ({0}/{1})
+events.raid,Raid · {0} characters,Raid · {0} personnages
+events.reward_min,1 {0} item guaranteed,1 objet {0} garanti
+loot.raid_lost,"The boss was too strong: the party comes back empty-handed, but wiser.","Le boss était trop fort : le groupe revient les mains vides, mais plus expérimenté."
 item.name,{1} {0},{0} {1}
 noun.babiole,trinket,babiole
 noun.breloque,charm,breloque
@@ -667,20 +738,3 @@ expedition.adj.abundant.f,abundant,féconde
 expedition.adj.inexhaustible,inexhaustible,intarissable
 expedition.adj.generous,generous,généreux
 expedition.adj.generous.f,generous,généreuse
-boss.fulbubulg,Fulbubulg the Terrible,Fulbubulg le terrible
-raid.fight,Fight!,Au combat !
-raid.charge,He is charging a big blow...,Il prépare un gros coup...
-raid.smash,Crushing blow!,Coup écrasant !
-raid.rage,RAGE!,RAGE !
-raid.fetter,Fettered!,Entravé !
-raid.victory,Victory!,Victoire !
-raid.defeat,Defeat...,Défaite...
-raid.error.away,A character of the party is already away.,Un personnage du groupe est déjà parti.
-raid.error.party,The raid needs {0} different characters.,Le raid demande {0} personnages différents.
-raid.error.not_enough,This raid needs {0} available characters.,Ce raid demande {0} personnages disponibles.
-raid.error.room,A raid takes two places: wait for expeditions to come back.,Un raid prend deux emplacements : attendez le retour d'expéditions.
-chooser.party,Choose {0} characters,Choisissez {0} personnages
-chooser.send_party,Go! ({0}/{1}),Partir ! ({0}/{1})
-events.raid,Raid · {0} characters,Raid · {0} personnages
-events.reward_min,1 {0} item guaranteed,1 objet {0} garanti
-loot.raid_lost,"The boss was too strong: the party comes back empty-handed, but wiser.","Le boss était trop fort : le groupe revient les mains vides, mais plus expérimenté."

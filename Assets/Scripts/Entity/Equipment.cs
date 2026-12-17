@@ -91,6 +91,8 @@ public static class Equipment
     /// <summary>Whether the icon of this sprite id shows an equipment: only such an item can be forged.</summary>
     public static bool IsEquipmentIcon(int graphicsId)
     {
+        // the treasure maps come after the skins: they are no equipment
+        if (TreasureMap.IsMapSprite(graphicsId)) return false;
         if (graphicsId >= ItemArt.FirstId) return true;
         return forgeableIcons.Any(range => graphicsId >= range[0] && graphicsId <= range[1]);
     }

@@ -48,6 +48,8 @@ public class NetworkManager : MonoBehaviour
     /// <summary>{1}: the code of the event; the characters go in the body.</summary>
     public static string raidEndPoint = "/V1/user/{0}/events/{1}/raid";
     public static string digCaseEndPoint = "/V1/user/{0}/expedition/dig";
+    /// <summary>The map of the story of a location ({1}, escaped): its cases and their fog of war.</summary>
+    public static string storyMapEndPoint = "/V1/user/{0}/expedition/map?location={1}";
     public static string charactersEndPoint = "/V1/user/{0}/characters";
     // {1} is the number of the character
     public static string equipItemEndPoint = "/V1/user/{0}/characters/{1}/equip";

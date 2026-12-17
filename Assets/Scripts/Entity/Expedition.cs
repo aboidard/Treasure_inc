@@ -132,6 +132,8 @@ public class SendExpeditionRequest
     public string location { get; set; }
     public int difficulty { get; set; }
     public int? caseId { get; set; }
+    /// <summary>The id of a treasure map of the inventory given to the expedition; null: none.</summary>
+    public int? treasureMap { get; set; }
     /// <summary>Number of the character leading the expedition.</summary>
     public int character { get; set; }
 }
@@ -492,6 +494,8 @@ public class OpenChestRequest
 public class OpenChestResponse
 {
     public List<ItemAPI> items { get; set; }
+    /// <summary>An expedition of the story: what it did to its case of the map; null otherwise.</summary>
+    public StoryOutcomeAPI map { get; set; }
     public XpGainAPI xp { get; set; }
     /// <summary>How many floors the expedition had; 0 from a server older than the fights.</summary>
     public int floors { get; set; }
