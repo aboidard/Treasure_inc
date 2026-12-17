@@ -87,6 +87,17 @@ public static class UIBuilder
         return button;
     }
 
+    /// <summary>Gives a button the thin border of the send button of the expeditions, as it is in the scene.</summary>
+    public static void ThinBorder(Button button)
+    {
+        RectTransform send = SendExpeditionPanel.instance != null ? SendExpeditionPanel.instance.SendButton : null;
+        if (send == null) return;
+        Image model = send.GetComponent<Image>();
+        Image image = (Image)button.targetGraphic;
+        image.sprite = model.sprite;
+        image.type = model.type;
+    }
+
     /// <summary>A number with its thousands separated by a space, as the money is shown.</summary>
     public static string Number(int value)
     {
