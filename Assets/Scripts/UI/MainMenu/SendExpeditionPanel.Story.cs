@@ -7,10 +7,13 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The map of the story in the panel that sends the expeditions: a grid of cases under a fog of war (getMap), built
-/// by code over the grid of the scene. A case is chosen by touching it; the scout button above the map, at its top
-/// right, tells its rarity, and the treasure map button next to it gives one of the maps of the inventory to the
-/// expedition. The map is white for now: it will be drawn later.
+/// The map of the story in the panel that sends the expeditions: a grid of cases under a fog of war (getMap), over
+/// the drawing of the region. A case is chosen by touching it; the scout button above the map, at its top right,
+/// tells its rarity, and the treasure map button next to it gives one of the maps of the inventory to the
+/// expedition. The strip under the map tells what is left of the chosen case.
+/// The drawing, the buttons, the strip and the "SOON" veil live in the scene, under LocationGridPanel, where they are
+/// laid out in the editor (menu Treasure Inc > Mode histoire > Créer l'interface de la carte): the code only finds and
+/// fills them, without moving them. When the scene does not have them, they are built by code.
 /// </summary>
 public partial class SendExpeditionPanel
 {
@@ -84,7 +87,7 @@ public partial class SendExpeditionPanel
         foreach (LayoutGroup group in locationGridPanel.GetComponents<LayoutGroup>()) group.enabled = false;
         ContentSizeFitter fitter = locationGridPanel.GetComponent<ContentSizeFitter>();
         if (fitter != null) fitter.enabled = false;
-        BuildBackdrop();
+        UpdateBackdrop();
         foreach (LocationGridButton button in Cases())
         {
             RectTransform rect = button.GetComponent<RectTransform>();
@@ -99,21 +102,107 @@ public partial class SendExpeditionPanel
         }
     }
 
+    // ---- what the map is made of: in the scene, or built by code when the scene has not got it
+
     /// <summary>
-    /// The map under the cases: the drawing of the region when there is one, otherwise a white cell for each case with
-    /// a thin grey line between them.
+    /// Finds under LocationGridPanel what the map is made of (StoryMap, Soon, CaseInfo, ScoutButton,
+    /// TreasureMapButton), builds what is missing, then binds it. Also run in the editor by the menu that adds them to
+    /// the scene.
     /// </summary>
-    private void BuildBackdrop()
+    public void BuildStoryLayout()
+    {
+        Transform grid = locationGridPanel.transform;
+        backdrop = Found(grid, "StoryMap") ?? CreateBackdrop();
+        soon = Found(grid, "Soon") ?? CreateSoon();
+        caseInfo = Found(grid, "CaseInfo") ?? CreateCaseInfo();
+        RectTransform scout = Found(grid, "ScoutButton") ?? CreateScoutButton();
+        RectTransform treasure = Found(grid, "TreasureMapButton") ?? CreateTreasureMapButton();
+
+        Text soonText = Part<Text>(soon, "Text");
+        if (soonText != null) soonText.text = Say("story.soon.label");
+        Text soonInfo = Part<Text>(soon, "Info");
+        if (soonInfo != null) soonInfo.text = Say("story.soon");
+
+        Text label = Part<Text>(caseInfo, "Label");
+        if (label != null) label.text = Say("story.vein");
+        veinFill = Part<RectTransform>(caseInfo, "Bar/Fill");
+        veinColor = Part<Image>(caseInfo, "Bar/Fill");
+        veinPercent = Part<Text>(caseInfo, "Percent");
+        caseDetails = Part<Text>(caseInfo, "Details");
+        casePrompt = Part<Text>(caseInfo, "Prompt");
+        if (casePrompt != null) casePrompt.text = Say("story.choose.case");
+
+        scoutButton = scout.GetComponent<Button>();
+        int cost = locationGridButtonPrefab.GetComponent<LocationGridButton>().digCost;
+        Text scoutText = Part<Text>(scout, "Text");
+        if (scoutText != null) scoutText.text = Say("story.scout") + (cost > 0 ? "  - " + UIBuilder.Number(cost) : "");
+        Image pickaxe = Part<Image>(scout, "Pickaxe");
+        if (pickaxe != null && pickaxe.sprite == null) pickaxe.sprite = PickaxeSprite();
+
+        mapButton = treasure.GetComponent<Button>();
+        mapLabel = Part<Text>(treasure, "Text");
+        mapIcon = Part<Image>(treasure, "Map");
+        if (Application.isPlaying)
+        {
+            // the scene holds no listener: they are bound here
+            scoutButton.onClick.RemoveAllListeners();
+            scoutButton.onClick.AddListener(OnClickScout);
+            mapButton.onClick.RemoveAllListeners();
+            mapButton.onClick.AddListener(OnClickTreasureMap);
+        }
+    }
+
+    private static RectTransform Found(Transform parent, string name) => parent.Find(name) as RectTransform;
+
+    private static T Part<T>(Transform root, string path) where T : Component
+    {
+        Transform part = root.Find(path);
+        return part != null ? part.GetComponent<T>() : null;
+    }
+
+    /// <summary>A text of strings.csv; its key in the editor when the texts are not loaded.</summary>
+    private static string Say(string key)
+    {
+        try
+        {
+            return L.T(key);
+        }
+        catch (Exception)
+        {
+            return key;
+        }
+    }
+
+    /// <summary>The drawing of the region under the cases, filling the grid.</summary>
+    private RectTransform CreateBackdrop()
+    {
+        RectTransform rect = UIBuilder.Child("StoryMap", locationGridPanel.transform, Vector2.zero, Vector2.one);
+        rect.SetAsFirstSibling();
+        string region = location != null ? location.name.ToLowerInvariant() : "mordak";
+        Sprite art = StoryMapStyle.Background(region);
+        UIBuilder.Image(rect, art, art != null ? Color.white : StoryMapStyle.Grid, false);
+        rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        return rect;
+    }
+
+    /// <summary>
+    /// The drawing of the region when there is one, otherwise a white cell for each case with a thin grey line
+    /// between them. The rectangle of the drawing is that of the scene: only its picture and its cells change.
+    /// </summary>
+    private void UpdateBackdrop()
     {
         // each location has a map of its own, named after it (mordak, gardakan, ondrakar)
         string region = map != null && !string.IsNullOrEmpty(map.region) ? map.region : location.name.ToLowerInvariant();
-        if (backdrop != null && backdrop.childCount == CaseCount && backdropRegion == region) return;
-        if (backdrop != null) Destroy(backdrop.gameObject);
+        if (backdrop == null) BuildStoryLayout();
+        if (backdrop.childCount == CaseCount && backdropRegion == region) return;
         backdropRegion = region;
         Sprite art = StoryMapStyle.Background(region);
-        backdrop = UIBuilder.Child("StoryMap", locationGridPanel.transform, Vector2.zero, Vector2.one);
-        backdrop.SetAsFirstSibling();
-        UIBuilder.Image(backdrop, art, art != null ? Color.white : StoryMapStyle.Grid, false);
+        Image image = backdrop.GetComponent<Image>();
+        if (image == null) image = UIBuilder.Image(backdrop, null, Color.white, false);
+        image.sprite = art;
+        image.color = art != null ? Color.white : StoryMapStyle.Grid;
+        foreach (Transform cell in backdrop.Cast<Transform>().ToList()) Destroy(cell.gameObject);
+        backdrop.DetachChildren();
         for (int id = 0; id < CaseCount; id++)
         {
             int column = id % columns;
@@ -125,8 +214,6 @@ public partial class SendExpeditionPanel
             cell.offsetMax = new Vector2(-1f, -1f);
             UIBuilder.Image(cell, null, art != null ? StoryMapStyle.Clear : StoryMapStyle.Paper, false);
         }
-        LayoutElement ignored = backdrop.gameObject.AddComponent<LayoutElement>();
-        ignored.ignoreLayout = true;
     }
 
     /// <summary>Reads the map of the location again, then shows it.</summary>
@@ -178,18 +265,7 @@ public partial class SendExpeditionPanel
     /// <summary>The "SOON" veil over the map of a location of a future update; it takes the touches of its cases.</summary>
     private void ShowComingSoon()
     {
-        if (soon == null)
-        {
-            soon = UIBuilder.Child("Soon", locationGridPanel.transform, Vector2.zero, Vector2.one);
-            soon.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            UIBuilder.Image(soon, null, new Color(0.05f, 0.05f, 0.1f, 0.72f), true);
-            Text big = UIBuilder.Text(UIBuilder.Child("Text", soon, new Vector2(0.05f, 0.3f), new Vector2(0.95f, 0.85f)),
-                UIBuilder.ModelText, L.T("story.soon.label"), 120, TextAnchor.MiddleCenter);
-            big.color = new Color(1f, 0.85f, 0.3f, 1f);
-            Text small = UIBuilder.Text(UIBuilder.Child("Info", soon, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.3f)),
-                UIBuilder.ModelText, L.T("story.soon"), 36, TextAnchor.MiddleCenter);
-            small.color = Color.white;
-        }
+        if (soon == null) BuildStoryLayout();
         soon.gameObject.SetActive(ComingSoon);
         // above the cases, under the buttons of the map
         soon.SetAsLastSibling();
@@ -201,9 +277,25 @@ public partial class SendExpeditionPanel
     /// The strip under the map: for the chosen case, the vein left (a bar that empties at each pass, down to its
     /// floor), the passes done there, the rarity the scout found and whether it is being explored.
     /// </summary>
-    private void BuildCaseInfo()
+    private RectTransform CreateSoon()
     {
-        const float height = 64f;
+        RectTransform rect = UIBuilder.Child("Soon", locationGridPanel.transform, Vector2.zero, Vector2.one);
+        rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        UIBuilder.Image(rect, null, new Color(0.05f, 0.05f, 0.1f, 0.72f), true);
+        Text big = UIBuilder.Text(UIBuilder.Child("Text", rect, new Vector2(0.05f, 0.3f), new Vector2(0.95f, 0.85f)),
+            UIBuilder.ModelText, "", 120, TextAnchor.MiddleCenter);
+        big.color = new Color(1f, 0.85f, 0.3f, 1f);
+        Text small = UIBuilder.Text(UIBuilder.Child("Info", rect, new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.3f)),
+            UIBuilder.ModelText, "", 36, TextAnchor.MiddleCenter);
+        small.color = Color.white;
+        rect.gameObject.SetActive(false);
+        return rect;
+    }
+
+    private RectTransform CreateCaseInfo()
+    {
+        const float height = 76f;
+        RectTransform caseInfo;
         caseInfo = UIBuilder.Child("CaseInfo", locationGridPanel.transform, Vector2.zero, new Vector2(1f, 0f));
         caseInfo.pivot = new Vector2(0.5f, 1f);
         caseInfo.offsetMin = new Vector2(0f, -6f - height);
@@ -212,32 +304,34 @@ public partial class SendExpeditionPanel
         UIBuilder.Image(caseInfo, null, new Color(0f, 0f, 0f, 0.45f), false);
 
         Text label = UIBuilder.Text(UIBuilder.Child("Label", caseInfo, new Vector2(0.02f, 0.52f), new Vector2(0.3f, 0.98f)),
-            UIBuilder.ModelText, L.T("story.vein"), 26, TextAnchor.MiddleLeft);
+            UIBuilder.ModelText, "", 26, TextAnchor.MiddleLeft);
         label.color = Color.white;
         RectTransform bar = UIBuilder.Child("Bar", caseInfo, new Vector2(0.31f, 0.6f), new Vector2(0.84f, 0.9f));
         UIBuilder.Image(bar, null, new Color(0.15f, 0.12f, 0.1f, 1f), false);
-        veinFill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
-        veinColor = UIBuilder.Image(veinFill, null, Color.yellow, false);
+        RectTransform fill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
+        UIBuilder.Image(fill, null, new Color(1f, 0.82f, 0.2f), false);
         // the floor: a case never gives less than this
         RectTransform floor = UIBuilder.Child("Floor", bar, new Vector2(VeinFloor / 100f, 0f), new Vector2(VeinFloor / 100f, 1f));
         floor.offsetMin = new Vector2(-2f, -4f);
         floor.offsetMax = new Vector2(2f, 4f);
         UIBuilder.Image(floor, null, Color.white, false);
-        veinPercent = UIBuilder.Text(UIBuilder.Child("Percent", caseInfo, new Vector2(0.85f, 0.52f), new Vector2(0.98f, 0.98f)),
-            UIBuilder.ModelText, "", 26, TextAnchor.MiddleRight);
-        veinPercent.color = Color.white;
-        caseDetails = UIBuilder.Text(UIBuilder.Child("Details", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.5f)),
+        Text percent = UIBuilder.Text(UIBuilder.Child("Percent", caseInfo, new Vector2(0.85f, 0.52f), new Vector2(0.98f, 0.98f)),
+            UIBuilder.ModelText, "100 %", 26, TextAnchor.MiddleRight);
+        percent.color = Color.white;
+        Text details = UIBuilder.Text(UIBuilder.Child("Details", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.5f)),
             UIBuilder.ModelText, "", 24, TextAnchor.MiddleLeft);
-        caseDetails.color = Color.white;
-        casePrompt = UIBuilder.Text(UIBuilder.Child("Prompt", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.96f)),
-            UIBuilder.ModelText, L.T("story.choose.case"), 28, TextAnchor.MiddleCenter);
-        casePrompt.color = Color.white;
+        details.color = Color.white;
+        Text prompt = UIBuilder.Text(UIBuilder.Child("Prompt", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.96f)),
+            UIBuilder.ModelText, "", 28, TextAnchor.MiddleCenter);
+        prompt.color = Color.white;
+        return caseInfo;
     }
 
     private void ShowCaseInfo(LocationGridButton selected)
     {
-        if (caseInfo == null) BuildCaseInfo();
+        if (caseInfo == null) BuildStoryLayout();
         caseInfo.gameObject.SetActive(!ComingSoon);
+        if (casePrompt == null || veinFill == null || caseDetails == null) return;
         StoryCaseAPI state = selected != null ? selected.State : null;
         bool chosen = state != null && state.revealed;
         casePrompt.gameObject.SetActive(!chosen);
@@ -252,8 +346,8 @@ public partial class SendExpeditionPanel
         // gold when untouched, ochre then red as the vein runs out
         Color gold = new Color(1f, 0.82f, 0.2f), ochre = new Color(0.8f, 0.5f, 0.15f), red = new Color(0.75f, 0.2f, 0.12f);
         float t = Mathf.InverseLerp(100f, VeinFloor, percent);
-        veinColor.color = t < 0.5f ? Color.Lerp(gold, ochre, t * 2f) : Color.Lerp(ochre, red, (t - 0.5f) * 2f);
-        veinPercent.text = percent + " %";
+        if (veinColor != null) veinColor.color = t < 0.5f ? Color.Lerp(gold, ochre, t * 2f) : Color.Lerp(ochre, red, (t - 0.5f) * 2f);
+        if (veinPercent != null) veinPercent.text = percent + " %";
 
         string details = L.F("story.passes", state.passes) + "   ";
         if (state.rarity.HasValue)
@@ -299,37 +393,40 @@ public partial class SendExpeditionPanel
         return L.T("story.scout.seen." + keys[Mathf.Clamp(rarity, 0, keys.Length - 1)]);
     }
 
-    /// <summary>The scout and treasure map buttons, above the top right corner of the map.</summary>
-    private void EnsureStoryControls()
+    /// <summary>The scout and treasure map buttons, above the top right corner of the map, as built by code.</summary>
+    private Vector2 ControlSize()
     {
-        if (scoutButton != null) return;
         Canvas.ForceUpdateCanvases();
         Rect grid = locationGridPanel.GetComponent<RectTransform>().rect;
         float height = grid.height > 0 ? Mathf.Clamp(grid.height / rows * 0.7f, 36f, 70f) : 50f;
         float width = grid.width > 0 ? Mathf.Clamp(grid.width * 0.42f, 160f, 320f) : 220f;
+        return new Vector2(width, height);
+    }
 
-        RectTransform scout = Control("ScoutButton", new Vector2(0f, 6f), new Vector2(width, height));
-        int cost = locationGridButtonPrefab.GetComponent<LocationGridButton>().digCost;
-        string label = L.T("story.scout") + (cost > 0 ? "  - " + UIBuilder.Number(cost) : "");
-        scoutButton = UIBuilder.Button(scout, label, 26, OnClickScout);
+    private RectTransform CreateScoutButton()
+    {
+        Vector2 size = ControlSize();
+        RectTransform scout = Control("ScoutButton", new Vector2(0f, 6f), size);
+        UIBuilder.Button(scout, "", 26, OnClickScout);
         Text scoutText = scout.GetComponentInChildren<Text>();
         scoutText.rectTransform.anchorMin = new Vector2(0.3f, 0.1f);
-        Sprite pickaxe = PickaxeSprite();
-        if (pickaxe != null)
-        {
-            Image icon = UIBuilder.Image(UIBuilder.Child("Pickaxe", scout, new Vector2(0.04f, 0.08f), new Vector2(0.26f, 0.92f)),
-                pickaxe, Color.white, false);
-            icon.preserveAspect = true;
-        }
+        Image icon = UIBuilder.Image(UIBuilder.Child("Pickaxe", scout, new Vector2(0.04f, 0.08f), new Vector2(0.26f, 0.92f)),
+            PickaxeSprite(), Color.white, false);
+        icon.preserveAspect = true;
+        return scout;
+    }
 
-        RectTransform treasure = Control("TreasureMapButton", new Vector2(-(width + 8f), 6f), new Vector2(height * 2.2f, height));
-        mapButton = UIBuilder.Button(treasure, "", 24, OnClickTreasureMap);
-        mapLabel = treasure.GetComponentInChildren<Text>();
-        mapLabel.rectTransform.anchorMin = new Vector2(0.45f, 0.1f);
-        mapIcon = UIBuilder.Image(UIBuilder.Child("Map", treasure, new Vector2(0.04f, 0.08f), new Vector2(0.42f, 0.92f)),
-            TreasureMapArt.Sprites[0], Color.white, false);
-        mapIcon.preserveAspect = true;
-        RefreshControls();
+    private RectTransform CreateTreasureMapButton()
+    {
+        Vector2 size = ControlSize();
+        RectTransform treasure = Control("TreasureMapButton", new Vector2(-(size.x + 8f), 6f), new Vector2(size.y * 2.2f, size.y));
+        UIBuilder.Button(treasure, "", 24, OnClickTreasureMap);
+        treasure.GetComponentInChildren<Text>().rectTransform.anchorMin = new Vector2(0.45f, 0.1f);
+        // its picture follows the map chosen (RefreshControls)
+        Image icon = UIBuilder.Image(UIBuilder.Child("Map", treasure, new Vector2(0.04f, 0.08f), new Vector2(0.42f, 0.92f)),
+            null, Color.white, false);
+        icon.preserveAspect = true;
+        return treasure;
     }
 
     private RectTransform Control(string name, Vector2 position, Vector2 size)
@@ -363,6 +460,7 @@ public partial class SendExpeditionPanel
         if (treasureMap != null && !maps.Any(m => m.id == treasureMap.id)) treasureMap = null;
         mapButton.gameObject.SetActive(maps.Count > 0 && !ComingSoon);
         ShowCaseInfo(selected);
+        if (mapIcon == null || mapLabel == null) return;
         if (treasureMap == null)
         {
             mapIcon.sprite = TreasureMapArt.Sprites[0];

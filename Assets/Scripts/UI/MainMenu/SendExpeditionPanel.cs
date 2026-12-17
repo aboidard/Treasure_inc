@@ -301,7 +301,11 @@ public partial class SendExpeditionPanel : Panel
 
     protected override void WillShow()
     {
-        EnsureStoryControls();
+        if (scoutButton == null)
+        {
+            BuildStoryLayout();
+            RefreshControls();
+        }
         CreateGridLocation();
         UIManager.instance.setCameraPosition(CameraMovement.POSITION_SEND);
     }

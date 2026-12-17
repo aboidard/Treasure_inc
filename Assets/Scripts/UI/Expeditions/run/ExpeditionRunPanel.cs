@@ -116,6 +116,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         Background = Instantiate(BackgroundDatabase.instance.PickBackground(biome), this.transform);
         Background.transform.SetSiblingIndex(0);
         crewMember.transform.SetSiblingIndex(0);
+        ClipCrew();
         lootNumberText.text = "0";
 
         target = EventManager.instance.GenerateRandomEvent(targetAvailableList, targetViewport);
@@ -286,6 +287,33 @@ public class ExpeditionRunPanel : MonoBehaviour
         }
         Destroy(rim.gameObject);
         Destroy(inside.gameObject);
+    }
+
+    /// <summary>
+    /// The character, its hole and its dust are only seen inside the panel: when it falls from above or down the
+    /// hole, it does not show over the panels around. The rest of the panel (monsters, chest, texts) is not clipped.
+    /// </summary>
+    private void ClipCrew()
+    {
+        // the clip takes the place of crewViewport among its brothers (same order of drawing), over the whole panel
+        Transform parent = crewViewport.transform.parent;
+        RectTransform clip = UIBuilder.Child("CrewClip", parent, Vector2.zero, Vector2.one);
+        clip.SetSiblingIndex(crewViewport.transform.GetSiblingIndex());
+        clip.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        clip.gameObject.AddComponent<RectMask2D>();
+        if (parent != transform)
+        {
+            // the bounds of the panel, whatever the parent of crewViewport
+            RectTransform panel = (RectTransform)transform;
+            Vector3[] corners = new Vector3[4];
+            panel.GetWorldCorners(corners);
+            clip.anchorMin = clip.anchorMax = new Vector2(0.5f, 0.5f);
+            clip.position = (corners[0] + corners[2]) / 2f;
+            clip.sizeDelta = new Vector2(panel.rect.width * panel.lossyScale.x, panel.rect.height * panel.lossyScale.y)
+                / clip.lossyScale.x;
+        }
+        // the character keeps its place on the screen: it is still moved with crewViewport (PlaceCrew)
+        crewViewport.transform.SetParent(clip, true);
     }
 
     /// <summary>The fade of the character, without touching the color of its image (grey when it dies).</summary>
