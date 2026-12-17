@@ -1,12 +1,13 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Adds to the open scene what the map of the story is made of, under LocationGridPanel of the panel that sends the
 /// expeditions: the drawing of the region (StoryMap), the scout and treasure map buttons, the strip of the chosen case
-/// (CaseInfo) and the "SOON" veil. It also lays the block out: a bigger map, higher, with the strip and the price under
-/// it, above the send button. Then everything can be moved and resized in the editor: the game only finds and fills
+/// (CaseInfo) and the "SOON" veil. It also lays the block out: a bigger map, higher, with the strip under it, above the
+/// send button, and puts the price in the send button. Then everything can be moved and resized in the editor: the game only finds and fills
 /// these objects (SendExpeditionPanel.BuildStoryLayout). What already exists is kept as it is; delete an object to
 /// have it built again. Save the scene afterwards.
 /// </summary>
@@ -16,7 +17,6 @@ public static class StoryMapLayout
     private const float Buttons = 70f;
     private const float Gap = 6f;
     private const float Strip = 76f;
-    private const float Price = 70f;
 
     [MenuItem("Treasure Inc/Mode histoire/Créer l'interface de la carte")]
     public static void Create()
@@ -36,6 +36,7 @@ public static class StoryMapLayout
         try
         {
             Layout(panel);
+            MovePrice(panel);
             Canvas.ForceUpdateCanvases();
             panel.BuildStoryLayout();
         }
@@ -50,14 +51,67 @@ public static class StoryMapLayout
     }
 
     /// <summary>
+    /// Puts the price (MoneyCost: its text and its coin) in the send button, on the right of its label; the game goes on
+    /// filling it where it is. Nothing else is changed.
+    /// </summary>
+    [MenuItem("Treasure Inc/Mode histoire/Mettre le prix dans le bouton Envoyer")]
+    public static void MovePriceIntoSendButton()
+    {
+        SendExpeditionPanel panel = Object.FindObjectOfType<SendExpeditionPanel>(true);
+        if (panel == null || !MovePrice(panel))
+        {
+            EditorUtility.DisplayDialog("Mode histoire",
+                "Ouvrez MainScene : il faut le panneau d'envoi d'expédition, son prix (MoneyCost) et son bouton Envoyer.", "OK");
+            return;
+        }
+        EditorSceneManager.MarkSceneDirty(panel.gameObject.scene);
+        Selection.activeObject = panel.SendButton.gameObject;
+        Debug.Log("Mode histoire : le prix est dans le bouton Envoyer (SendButton/MoneyCost). Enregistrez la scène.");
+    }
+
+    /// <summary>The label of the send button on its left, the price on its right; false if one of them is missing.</summary>
+    private static bool MovePrice(SendExpeditionPanel panel)
+    {
+        RectTransform price = panel.costText != null ? panel.costText.transform.parent as RectTransform : null;
+        RectTransform send = panel.SendButton;
+        if (price == null || send == null) return false;
+        if (price.parent == send) return true;
+
+        Text label = send.GetComponentInChildren<Text>(true);
+        if (label != null)
+        {
+            Undo.RecordObject(label.rectTransform, "Mode histoire : bouton Envoyer");
+            Stretch(label.rectTransform, new Vector2(0.04f, 0.08f), new Vector2(0.56f, 0.92f));
+            label.alignment = TextAnchor.MiddleCenter;
+        }
+        Undo.SetTransformParent(price, send, "Mode histoire : prix dans le bouton Envoyer");
+        Undo.RecordObject(price, "Mode histoire : prix dans le bouton Envoyer");
+        Stretch(price, new Vector2(0.56f, 0.14f), new Vector2(0.96f, 0.86f));
+        // the price does not take the touches of the button
+        foreach (Graphic graphic in price.GetComponentsInChildren<Graphic>(true))
+        {
+            Undo.RecordObject(graphic, "Mode histoire : prix dans le bouton Envoyer");
+            graphic.raycastTarget = false;
+        }
+        return true;
+    }
+
+    private static void Stretch(RectTransform rect, Vector2 min, Vector2 max)
+    {
+        rect.anchorMin = min;
+        rect.anchorMax = max;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        rect.localScale = Vector3.one;
+    }
+
+    /// <summary>
     /// Between the name of the location and the send button: the buttons over the map, the map (bigger, with the
-    /// proportions it had), the strip of the case under it, then the price.
+    /// proportions it had), then the strip of the case under it.
     /// </summary>
     private static void Layout(SendExpeditionPanel panel)
     {
         RectTransform map = panel.locationGridPanel.transform.parent as RectTransform;
         RectTransform root = map != null ? map.parent as RectTransform : null;
-        RectTransform price = panel.costText != null ? panel.costText.transform.parent as RectTransform : null;
         RectTransform send = panel.SendButton;
         if (map == null || root == null || panel.locationText == null || send == null) return;
 
@@ -65,7 +119,7 @@ public static class StoryMapLayout
         float top = Bounds(root, panel.locationText.rectTransform).yMin - 10f;
         float bottom = Bounds(root, send).yMax + 10f;
         float ratio = map.rect.height > 0f ? map.rect.width / map.rect.height : 2f;
-        float height = top - bottom - (Buttons + Gap + Gap + Strip + Gap + Price);
+        float height = top - bottom - (Buttons + Gap + Gap + Strip);
         float width = height * ratio;
         float widest = root.rect.width * 0.92f;
         if (width > widest)
@@ -75,17 +129,11 @@ public static class StoryMapLayout
         }
         if (height < 100f) return;
         // what is left over goes evenly above and below the block
-        float block = Buttons + Gap + height + Gap + Strip + Gap + Price;
+        float block = Buttons + Gap + height + Gap + Strip;
         float mapTop = top - (top - bottom - block) / 2f - Buttons - Gap;
 
         Undo.RecordObject(map, "Mode histoire : carte");
         Place(root, map, mapTop - height / 2f, width, height);
-        if (price != null)
-        {
-            Undo.RecordObject(price, "Mode histoire : prix");
-            float priceTop = mapTop - height - Gap - Strip - Gap;
-            Place(root, price, priceTop - Price / 2f, price.rect.width, Price);
-        }
     }
 
     /// <summary>A rectangle anchored on the center of its parent, at a height of the parent (from its center).</summary>
