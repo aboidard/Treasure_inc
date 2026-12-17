@@ -171,6 +171,19 @@ public class ExpeditionManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Whether the grid of the expeditions has room for one more (see HasRoom); if not, the player is told to wait for
+    /// an expedition to come back (a raid takes two places).
+    /// </summary>
+    public bool CheckRoom(int size)
+    {
+        if (HasRoom(size)) return true;
+        SoundManager.Play(Sfx.Error);
+        MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"),
+            L.T(size > ExpeditionGridPanel.SIZE_S ? "raid.error.room" : "expedition.error.too_many"));
+        return false;
+    }
+
+    /// <summary>
     /// After a restart the expeditions under way are lost, but the server still keeps their character busy until
     /// their chest is opened. Such an expedition comes back when the server says it does by itself, as if the player
     /// had not touched the screen (the characters tell how long is left); at once when the server did not tell.

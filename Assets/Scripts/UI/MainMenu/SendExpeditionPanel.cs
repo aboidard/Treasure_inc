@@ -194,6 +194,8 @@ public partial class SendExpeditionPanel : Panel
     {
         if (isDiging || ExpeditionManager.instance.isSending) return;
         if (!CheckCharacterAvailable()) return;
+        // every place of the grid of the expeditions is taken: nothing leaves until one comes back
+        if (!ExpeditionManager.instance.CheckRoom(ExpeditionGridPanel.SIZE_S)) return;
 
         if (!CharacterManager.Instance.loaded)
         {
@@ -212,6 +214,7 @@ public partial class SendExpeditionPanel : Panel
             CharacterChooser.Show(panel.transform, locationText, panel.GetComponent<Image>().sprite, character =>
             {
                 if (isDiging || ExpeditionManager.instance.isSending) return;
+                if (!ExpeditionManager.instance.CheckRoom(ExpeditionGridPanel.SIZE_S)) return;
                 ExpeditionManager.instance.SendTutorialExpedition(character, location, () =>
                 {
                     DestroyGridLocation();
@@ -239,6 +242,8 @@ public partial class SendExpeditionPanel : Panel
         CharacterChooser.Show(panel.transform, locationText, panel.GetComponent<Image>().sprite, character =>
         {
             if (isDiging || ExpeditionManager.instance.isSending) return;
+            // an expedition may have left meanwhile
+            if (!ExpeditionManager.instance.CheckRoom(ExpeditionGridPanel.SIZE_S)) return;
 
             int caseId = chosen.caseId;
             int? given = ChosenTreasureMap != null ? ChosenTreasureMap.id : (int?)null;

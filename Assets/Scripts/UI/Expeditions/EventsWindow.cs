@@ -243,6 +243,7 @@ public class EventsWindow : MonoBehaviour
             return;
         }
         if (!SendExpeditionPanel.instance.CheckCharacterAvailable()) return;
+        if (!ExpeditionManager.instance.CheckRoom(ExpeditionGridPanel.SIZE_S)) return;
 
         CharacterChooser.Show(transform, UIBuilder.ModelText, background, character =>
         {
@@ -271,11 +272,7 @@ public class EventsWindow : MonoBehaviour
             MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.F("raid.error.not_enough", size));
             return;
         }
-        if (!ExpeditionManager.instance.HasRoom(ExpeditionGridPanel.SIZE_M))
-        {
-            MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"), L.T("raid.error.room"));
-            return;
-        }
+        if (!ExpeditionManager.instance.CheckRoom(ExpeditionGridPanel.SIZE_M)) return;
 
         CharacterChooser.ShowParty(transform, UIBuilder.ModelText, background, size, party =>
         {
