@@ -40,6 +40,8 @@ public static class StoryMapLayout
             Canvas.ForceUpdateCanvases();
             panel.BuildStoryLayout();
             UpdateStrip(panel);
+            Canvas.ForceUpdateCanvases();
+            Responsive(panel);
         }
         finally
         {
@@ -49,6 +51,78 @@ public static class StoryMapLayout
         Selection.activeObject = panel.locationGridPanel.transform.parent.gameObject;
         Debug.Log("Mode histoire : l'interface de la carte est dans la scène, sous LocationPanel/LocationGridPanel. "
             + "Enregistrez la scène.");
+    }
+
+    /// <summary>
+    /// Makes the map follow the size of the screen: the map, its buttons, the strip of its case and the price are
+    /// anchored on the share of their parent they cover now (nothing moves on the screen of the editor), and the grid
+    /// keeps its proportions inside the map, whatever the screen (AspectRatioFitter). Then, moving or resizing them in
+    /// the editor keeps them responsive.
+    /// </summary>
+    [MenuItem("Treasure Inc/Mode histoire/Rendre la carte responsive")]
+    public static void MakeResponsive()
+    {
+        SendExpeditionPanel panel = Object.FindObjectOfType<SendExpeditionPanel>(true);
+        if (panel == null || panel.locationGridPanel == null)
+        {
+            EditorUtility.DisplayDialog("Mode histoire", "Ouvrez MainScene : il faut le panneau d'envoi d'expédition.", "OK");
+            return;
+        }
+        Canvas.ForceUpdateCanvases();
+        Responsive(panel);
+        EditorSceneManager.MarkSceneDirty(panel.gameObject.scene);
+        Selection.activeObject = panel.locationGridPanel.transform.parent.gameObject;
+        Debug.Log("Mode histoire : la carte suit la taille de l'écran. Enregistrez la scène.");
+    }
+
+    private static void Responsive(SendExpeditionPanel panel)
+    {
+        RectTransform grid = (RectTransform)panel.locationGridPanel.transform;
+        RectTransform map = grid.parent as RectTransform;
+        // what is laid out against the grid first, while the grid still has its size of now
+        foreach (string name in new[] { "ScoutButton", "TreasureMapButton", "CaseInfo" })
+        {
+            RectTransform part = grid.Find(name) as RectTransform;
+            if (part != null) ToAnchors(part);
+        }
+        if (map != null) ToAnchors(map);
+        RectTransform price = panel.costText != null ? panel.costText.transform.parent as RectTransform : null;
+        if (price != null && price != panel.SendButton) ToAnchors(price);
+
+        // the layout of the grid of before is done by the game (SendExpeditionPanel.LayoutCases): it must not fight
+        // the proportions
+        foreach (Behaviour layout in grid.GetComponents<LayoutGroup>())
+        {
+            Undo.RecordObject(layout, "Mode histoire : carte responsive");
+            layout.enabled = false;
+        }
+        ContentSizeFitter fitter = grid.GetComponent<ContentSizeFitter>();
+        if (fitter != null)
+        {
+            Undo.RecordObject(fitter, "Mode histoire : carte responsive");
+            fitter.enabled = false;
+        }
+        AspectRatioFitter ratio = grid.GetComponent<AspectRatioFitter>();
+        if (ratio == null) ratio = Undo.AddComponent<AspectRatioFitter>(grid.gameObject);
+        else Undo.RecordObject(ratio, "Mode histoire : carte responsive");
+        ratio.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        if (grid.rect.height > 0f) ratio.aspectRatio = grid.rect.width / grid.rect.height;
+    }
+
+    /// <summary>A rectangle anchored on the share of its parent it covers now, without offsets: it does not move.</summary>
+    private static void ToAnchors(RectTransform rect)
+    {
+        RectTransform parent = rect.parent as RectTransform;
+        if (parent == null || parent.rect.width <= 0f || parent.rect.height <= 0f) return;
+        Vector3[] corners = new Vector3[4];
+        rect.GetWorldCorners(corners);
+        Vector2 min = parent.InverseTransformPoint(corners[0]);
+        Vector2 max = parent.InverseTransformPoint(corners[2]);
+        Rect area = parent.rect;
+        Undo.RecordObject(rect, "Mode histoire : carte responsive");
+        rect.anchorMin = new Vector2((min.x - area.xMin) / area.width, (min.y - area.yMin) / area.height);
+        rect.anchorMax = new Vector2((max.x - area.xMin) / area.width, (max.y - area.yMin) / area.height);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
     }
 
     /// <summary>
