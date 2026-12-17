@@ -42,7 +42,7 @@ public class ObjectPanel : MonoBehaviour
     /// <summary>
     /// The small icon of the bonus that brought the item, in the top right corner of its picture: the pickaxe of the
     /// scout, the treasure map, the portrait of the character; none when sprite is null. The icon is the object
-    /// BonusIcon of the prefab (Treasure Inc > Objets > Ajouter l'icône de bonus), built here if it is missing.
+    /// BonusIcon of the prefab ObjectPanel (in the frame of the picture), built here if it is missing.
     /// </summary>
     public void ShowBonus(Sprite sprite)
     {

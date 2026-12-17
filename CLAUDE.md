@@ -25,9 +25,11 @@ Les noms d'objets, descriptions, monstres et personnages du moteur y sont écrit
 - Interface : priorité au WYSIWYG. Les éléments d'UI d'une fonctionnalité vivent dans la scène ou un prefab, avec des
   RectTransform réglables dans l'éditeur ; le code les retrouve (références sérialisées ou recherche par nom) et les
   remplit, sans les recréer ni écraser leurs positions et tailles. Ne pas éditer le YAML des scènes/prefabs à la main :
-  passer par l'éditeur Unity ou un script d'éditeur (menu Treasure Inc, dans `Assets/Scripts/Editor`) qui crée la
-  hiérarchie, à lancer puis enregistrer ; garder un repli par code si les objets manquent. Ne créer par code que les
-  éléments dynamiques (listes, cases, objets instanciés). Exemple : `StoryMapLayout` (Treasure Inc > Mode histoire).
+  passer par l'éditeur Unity, ou par le serveur MCP Unity (unity-mcp) quand il est installé (outil local optionnel :
+  ne pas commiter son paquet dans `Packages/manifest.json`), puis enregistrer la scène/le prefab ; à défaut, un script
+  d'éditeur ponctuel (`Assets/Scripts/Editor`), supprimé une fois appliqué et commité. Garder un repli par code si les
+  objets manquent. Ne créer par code que les éléments dynamiques (listes, cases, objets instanciés). Exemple : la carte
+  du mode histoire, sous `LocationGridPanel` de `MainScene` (`SendExpeditionPanel.BuildStoryLayout`).
   Police : `UIBuilder.ModelText`, `Assets/Font/Jersey15-Regular.ttf`.
 - Numéros partagés avec le moteur (emplacements 1–9, `graphics` = rang dans `ItemManager.sprites`, skins `ItemArt`) :
   ne jamais réordonner ; n'ajouter qu'en accord avec le moteur.

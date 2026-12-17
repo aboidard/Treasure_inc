@@ -12,7 +12,7 @@ using UnityEngine.UI;
 /// tells its rarity, and the treasure map button next to it gives one of the maps of the inventory to the
 /// expedition. The strip under the map tells what is left of the chosen case.
 /// The drawing, the buttons, the strip and the "SOON" veil live in the scene, under LocationGridPanel, where they are
-/// laid out in the editor (menu Treasure Inc > Mode histoire > Créer l'interface de la carte): the code only finds and
+/// laid out in the editor: the code only finds and
 /// fills them, without moving them. When the scene does not have them, they are built by code.
 /// </summary>
 public partial class SendExpeditionPanel
