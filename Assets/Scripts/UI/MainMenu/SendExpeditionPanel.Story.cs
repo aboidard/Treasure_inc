@@ -306,18 +306,10 @@ public partial class SendExpeditionPanel
         Text label = UIBuilder.Text(UIBuilder.Child("Label", caseInfo, new Vector2(0.02f, 0.52f), new Vector2(0.3f, 0.98f)),
             UIBuilder.ModelText, "", 26, TextAnchor.MiddleLeft);
         label.color = Color.white;
-        RectTransform bar = UIBuilder.Child("Bar", caseInfo, new Vector2(0.31f, 0.6f), new Vector2(0.84f, 0.9f));
+        RectTransform bar = UIBuilder.Child("Bar", caseInfo, new Vector2(0.31f, 0.6f), new Vector2(0.97f, 0.9f));
         UIBuilder.Image(bar, null, new Color(0.15f, 0.12f, 0.1f, 1f), false);
         RectTransform fill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
         UIBuilder.Image(fill, null, new Color(1f, 0.82f, 0.2f), false);
-        // the floor: a case never gives less than this
-        RectTransform floor = UIBuilder.Child("Floor", bar, new Vector2(VeinFloor / 100f, 0f), new Vector2(VeinFloor / 100f, 1f));
-        floor.offsetMin = new Vector2(-2f, -4f);
-        floor.offsetMax = new Vector2(2f, 4f);
-        UIBuilder.Image(floor, null, Color.white, false);
-        Text percent = UIBuilder.Text(UIBuilder.Child("Percent", caseInfo, new Vector2(0.85f, 0.52f), new Vector2(0.98f, 0.98f)),
-            UIBuilder.ModelText, "100 %", 26, TextAnchor.MiddleRight);
-        percent.color = Color.white;
         Text details = UIBuilder.Text(UIBuilder.Child("Details", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.5f)),
             UIBuilder.ModelText, "", 24, TextAnchor.MiddleLeft);
         details.color = Color.white;
@@ -341,13 +333,17 @@ public partial class SendExpeditionPanel
         }
         if (!chosen) return;
 
+        // the bar fills as the case is worked, full when it gives no less any more (its floor)
         int percent = Mathf.Clamp(state.lootPercent, 0, 100);
-        veinFill.anchorMax = new Vector2(percent / 100f, 1f);
-        // gold when untouched, ochre then red as the vein runs out
-        Color gold = new Color(1f, 0.82f, 0.2f), ochre = new Color(0.8f, 0.5f, 0.15f), red = new Color(0.75f, 0.2f, 0.12f);
         float t = Mathf.InverseLerp(100f, VeinFloor, percent);
+        veinFill.anchorMax = new Vector2(t, 1f);
+        // the bar and its percent of before, if the scene still has them
+        if (veinPercent != null) veinPercent.gameObject.SetActive(false);
+        Transform floor = caseInfo.Find("Bar/Floor");
+        if (floor != null) floor.gameObject.SetActive(false);
+        // gold at first, ochre then red as the vein runs out
+        Color gold = new Color(1f, 0.82f, 0.2f), ochre = new Color(0.8f, 0.5f, 0.15f), red = new Color(0.75f, 0.2f, 0.12f);
         if (veinColor != null) veinColor.color = t < 0.5f ? Color.Lerp(gold, ochre, t * 2f) : Color.Lerp(ochre, red, (t - 0.5f) * 2f);
-        if (veinPercent != null) veinPercent.text = percent + " %";
 
         string details = L.F("story.passes", state.passes) + "   ";
         if (state.rarity.HasValue)
