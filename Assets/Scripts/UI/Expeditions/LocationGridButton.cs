@@ -83,7 +83,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
     {
         SendExpeditionPanel panel = SendExpeditionPanel.instance;
         if (panel.isDiging) return;
-        if (State == null || !State.revealed || panel.ComingSoon)
+        if (State == null || !State.revealed || panel.Locked)
         {
             SoundManager.Play(Sfx.Error);
             return;
@@ -184,7 +184,8 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         }
         else if (status == 403 && StoryErrors.IsClosed(response))
         {
-            MessagePanel.instance.DisplayMessage(L.T("story.soon.title"), L.T("story.soon"));
+            MessagePanel.instance.DisplayMessage(L.T("story.locked.title"), SendExpeditionPanel.instance.LockedText());
+            SendExpeditionPanel.instance.LoadMap();
         }
         else if (status == 403)
         {
@@ -280,7 +281,7 @@ public static class StoryErrors
 {
     public static bool IsCaseBusy(string response) => Has(response, "exploring the case");
     public static bool IsHidden(string response) => Has(response, "not revealed");
-    /// <summary>The location comes in a future update (403, see SendExpeditionPanel.OpenLocations).</summary>
+    /// <summary>The location is still locked (403, see SendExpeditionPanel.Locked).</summary>
     public static bool IsClosed(string response) => Has(response, "not available yet");
     public static bool IsMapMissing(string response) => Has(response, "Treasure map not found");
     public static bool NeedsCase(string response) => Has(response, "needs a case");

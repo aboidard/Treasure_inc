@@ -221,9 +221,9 @@ public partial class SendExpeditionPanel : Panel
             return;
         }
 
-        if (ComingSoon)
+        if (Locked)
         {
-            MessagePanel.instance.DisplayMessage(L.T("story.soon.title"), L.T("story.soon"));
+            MessagePanel.instance.DisplayMessage(L.T("story.locked.title"), LockedText());
             return;
         }
 
@@ -269,8 +269,7 @@ public partial class SendExpeditionPanel : Panel
     {
         map = null;
         BuildCases();
-        // a location of a future update has no map to read yet
-        if (!ComingSoon) LoadMap();
+        LoadMap();
     }
 
     private void BuildCases()
@@ -286,7 +285,7 @@ public partial class SendExpeditionPanel : Panel
         }
         HideLocationButtons();
         LayoutCases();
-        ShowComingSoon();
+        ShowLocked();
         RefreshControls();
     }
 

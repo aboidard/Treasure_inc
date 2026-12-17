@@ -235,7 +235,10 @@ public class ExpeditionManager : MonoBehaviour
         }
         if (status == 403 && StoryErrors.IsClosed(response))
         {
-            MessagePanel.instance.DisplayMessage(L.T("story.soon.title"), L.T("story.soon"));
+            SendExpeditionPanel panel = SendExpeditionPanel.instance;
+            MessagePanel.instance.DisplayMessage(L.T("story.locked.title"),
+                panel != null ? panel.LockedText() : L.T("story.locked.short"));
+            if (panel != null) panel.LoadMap();
             yield break;
         }
         if (status == 403 && StoryErrors.IsHidden(response))

@@ -279,9 +279,10 @@ story.map.missing,This treasure map is not in your inventory any more.,Cette car
 story.error.map,"Could not read the map, please try again later!","Impossible de lire la carte, veuillez réessayer ultérieurement !"
 story.reveal.title,New lands discovered!,Nouvelles terres découvertes !
 story.reveal.close,Tap to continue,Touchez pour continuer
-story.soon.label,SOON,SOON
-story.soon.title,Coming soon,Bientôt disponible
-story.soon,This region opens in a future update.,Cette région ouvrira dans une prochaine mise à jour.
+story.locked.label,LOCKED,VERROUILLÉ
+story.locked.title,Region locked,Région verrouillée
+story.locked,Complete {0} cases in {1} to unlock it ({2}/{0}).,Complète {0} cases à {1} pour la déverrouiller ({2}/{0}).
+story.locked.short,Complete more cases in the previous region to unlock it.,Complète plus de cases dans la région précédente pour la déverrouiller.
 loot.bonus,Bonus,Bonus
 loot.origin.scout,scout,éclaireur
 loot.origin.character,character,personnage

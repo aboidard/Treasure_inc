@@ -41,13 +41,26 @@ public partial class SendExpeditionPanel
     private const int VeinFloor = 20;
 
     /// <summary>
-    /// The locations open in the story: the others show their map under a "SOON" veil, and nothing can be sent
-    /// there, until a future update adds them here.
+    /// Whether the location shown is still locked, as its map tells: the server unlocks a region once enough cases of
+    /// the one before are completed (20). Its map shows under the veil, and nothing can be scouted nor sent there.
     /// </summary>
-    public static readonly string[] OpenLocations = { "mordak" };
+    public bool Locked => map != null && !map.unlocked;
 
-    /// <summary>Whether the location shown comes in a future update (see OpenLocations).</summary>
-    public bool ComingSoon => location != null && Array.IndexOf(OpenLocations, location.name.ToLowerInvariant()) < 0;
+    /// <summary>What unlocks the location shown: "Complete 20 cases in Mordak (12/20)".</summary>
+    public string LockedText()
+    {
+        if (map == null || string.IsNullOrEmpty(map.unlockAfter)) return L.T("story.locked.short");
+        return L.F("story.locked", map.unlockCompleted, RegionName(map.unlockAfter),
+            Mathf.Min(map.unlockProgress, map.unlockCompleted));
+    }
+
+    /// <summary>The name of the location of a region (one region per location), as the game shows it.</summary>
+    private static string RegionName(string region)
+    {
+        Location found = LocationsDatabase.instance != null
+            ? LocationsDatabase.instance.allLocations.FirstOrDefault(l => l.name.ToLowerInvariant() == region) : null;
+        return found != null ? found.name : char.ToUpper(region[0]) + region.Substring(1);
+    }
     private string backdropRegion;
     private Button scoutButton;
     private Button mapButton;
@@ -123,9 +136,7 @@ public partial class SendExpeditionPanel
         progress = Found(panel.transform, "LocationProgress") ?? CreateProgress();
 
         Text soonText = Part<Text>(soon, "Text");
-        if (soonText != null) soonText.text = Say("story.soon.label");
-        Text soonInfo = Part<Text>(soon, "Info");
-        if (soonInfo != null) soonInfo.text = Say("story.soon");
+        if (soonText != null) soonText.text = Say("story.locked.label");
 
         Text label = Part<Text>(caseInfo, "Label");
         if (label != null) label.text = Say("story.vein");
@@ -263,14 +274,20 @@ public partial class SendExpeditionPanel
         LayoutCases();
         LocationGridButton selected = locationButtonSelected;
         if (selected != null && !selected.CanBeSent) selected.Unselect();
+        ShowLocked();
         RefreshControls();
     }
 
-    /// <summary>The "SOON" veil over the map of a location of a future update; it takes the touches of its cases.</summary>
-    private void ShowComingSoon()
+    /// <summary>
+    /// The veil over the map of a locked location (the object "Soon" of the scene), with what unlocks it; it takes the
+    /// touches of its cases.
+    /// </summary>
+    private void ShowLocked()
     {
         if (soon == null) BuildStoryLayout();
-        soon.gameObject.SetActive(ComingSoon);
+        soon.gameObject.SetActive(Locked);
+        Text info = Part<Text>(soon, "Info");
+        if (info != null) info.text = LockedText();
         // above the cases, under the buttons of the map
         soon.SetAsLastSibling();
         if (scoutButton != null) scoutButton.transform.SetAsLastSibling();
@@ -340,7 +357,7 @@ public partial class SendExpeditionPanel
     private void ShowProgress()
     {
         if (progress == null) return;
-        progress.gameObject.SetActive(!ComingSoon);
+        progress.gameObject.SetActive(!Locked);
         int done = map != null && map.cases != null ? map.cases.Count(c => c.completed) : 0;
         RectTransform fill = Part<RectTransform>(progress, "Fill");
         if (fill != null) fill.anchorMax = new Vector2(Mathf.Clamp01((float)done / CaseCount), 1f);
@@ -351,7 +368,7 @@ public partial class SendExpeditionPanel
     private void ShowCaseInfo(LocationGridButton selected)
     {
         if (caseInfo == null) BuildStoryLayout();
-        caseInfo.gameObject.SetActive(!ComingSoon);
+        caseInfo.gameObject.SetActive(!Locked);
         if (casePrompt == null || veinFill == null || caseDetails == null) return;
         StoryCaseAPI state = selected != null ? selected.State : null;
         bool chosen = state != null && state.revealed;
@@ -480,11 +497,11 @@ public partial class SendExpeditionPanel
     {
         if (scoutButton == null) return;
         LocationGridButton selected = locationButtonSelected;
-        scoutButton.interactable = !ComingSoon && selected != null && selected.CanBeSent && !selected.IsScouted;
+        scoutButton.interactable = !Locked && selected != null && selected.CanBeSent && !selected.IsScouted;
 
         List<Item> maps = TreasureMap.InInventory();
         if (treasureMap != null && !maps.Any(m => m.id == treasureMap.id)) treasureMap = null;
-        mapButton.gameObject.SetActive(maps.Count > 0 && !ComingSoon);
+        mapButton.gameObject.SetActive(maps.Count > 0 && !Locked);
         ShowCaseInfo(selected);
         ShowProgress();
         if (mapIcon == null || mapLabel == null) return;
