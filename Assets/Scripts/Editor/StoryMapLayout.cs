@@ -88,7 +88,39 @@ public static class StoryMapLayout
         if (percent != null) Undo.DestroyObjectImmediate(percent.gameObject);
         Transform floor = bar != null ? bar.Find("Floor") : null;
         if (floor != null) Undo.DestroyObjectImmediate(floor.gameObject);
+
+        // what the editor shows, as in the game for a case dug twice (the game writes over it)
+        Sample(strip, "Label", "Avancée des fouilles");
+        Sample(strip, "Details", "Passages : 2   Ça sent le trésor… ou le rat crevé. Seul un éclaireur peut trancher.");
+        Sample(strip, "Prompt", "Choisissez une case");
+        Transform prompt = strip.Find("Prompt");
+        if (prompt != null)
+        {
+            Undo.RecordObject(prompt.gameObject, "Mode histoire : bandeau de la case");
+            prompt.gameObject.SetActive(false);
+        }
+        RectTransform fill = bar != null ? bar.Find("Fill") as RectTransform : null;
+        if (fill != null)
+        {
+            Undo.RecordObject(fill, "Mode histoire : bandeau de la case");
+            fill.anchorMax = new Vector2(0.5f, fill.anchorMax.y);
+            Image image = fill.GetComponent<Image>();
+            if (image != null)
+            {
+                Undo.RecordObject(image, "Mode histoire : bandeau de la case");
+                image.color = new Color(0.8f, 0.5f, 0.15f);
+            }
+        }
         return true;
+    }
+
+    private static void Sample(Transform strip, string name, string content)
+    {
+        Transform part = strip.Find(name);
+        Text text = part != null ? part.GetComponent<Text>() : null;
+        if (text == null) return;
+        Undo.RecordObject(text, "Mode histoire : bandeau de la case");
+        text.text = content;
     }
 
     /// <summary>
