@@ -55,6 +55,9 @@ public partial class SendExpeditionPanel : Panel
     /// <summary>The difficulty of the location as stars, under its name.</summary>
     private RectTransform CreateDifficultyStars()
     {
+        // the row laid out in the scene; built by code under the name when the scene has not got it
+        RectTransform placed = locationText.transform.parent.Find("DifficultyStars") as RectTransform;
+        if (placed != null) return placed;
         RectTransform nameRect = locationText.rectTransform;
         float width = nameRect.anchorMax.x - nameRect.anchorMin.x;
         float height = nameRect.anchorMax.y - nameRect.anchorMin.y;
