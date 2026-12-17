@@ -30,6 +30,8 @@ public partial class SendExpeditionPanel
     private Text veinPercent;
     private Text caseDetails;
     private Text casePrompt;
+    // under the name of the location: how many of its cases are done to their end
+    private RectTransform progress;
     /// <summary>How many lines of story.rarity.unknown.N there are, for a case no scout went to.</summary>
     private const int UnknownLines = 8;
     // the line drawn when the case was chosen, and the case it was drawn for
@@ -117,6 +119,8 @@ public partial class SendExpeditionPanel
         caseInfo = Found(grid, "CaseInfo") ?? CreateCaseInfo();
         RectTransform scout = Found(grid, "ScoutButton") ?? CreateScoutButton();
         RectTransform treasure = Found(grid, "TreasureMapButton") ?? CreateTreasureMapButton();
+
+        progress = Found(panel.transform, "LocationProgress") ?? CreateProgress();
 
         Text soonText = Part<Text>(soon, "Text");
         if (soonText != null) soonText.text = Say("story.soon.label");
@@ -319,6 +323,31 @@ public partial class SendExpeditionPanel
         return caseInfo;
     }
 
+    private RectTransform CreateProgress()
+    {
+        RectTransform rect = UIBuilder.Child("LocationProgress", panel.transform, new Vector2(0.5f, 0f),
+            new Vector2(0f, 994f), new Vector2(600f, 36f));
+        UIBuilder.Image(rect, null, new Color(0.15f, 0.12f, 0.1f, 1f), false);
+        RectTransform fill = UIBuilder.Child("Fill", rect, Vector2.zero, new Vector2(0f, 1f));
+        UIBuilder.Image(fill, null, new Color(1f, 0.82f, 0.2f), false);
+        Text count = UIBuilder.Text(UIBuilder.Child("Text", rect, Vector2.zero, Vector2.one),
+            UIBuilder.ModelText, "", 28, TextAnchor.MiddleCenter);
+        count.color = Color.white;
+        return rect;
+    }
+
+    /// <summary>The share of the cases of the location done to their end; full when the whole map is.</summary>
+    private void ShowProgress()
+    {
+        if (progress == null) return;
+        progress.gameObject.SetActive(!ComingSoon);
+        int done = map != null && map.cases != null ? map.cases.Count(c => c.completed) : 0;
+        RectTransform fill = Part<RectTransform>(progress, "Fill");
+        if (fill != null) fill.anchorMax = new Vector2(Mathf.Clamp01((float)done / CaseCount), 1f);
+        Text count = Part<Text>(progress, "Text");
+        if (count != null) count.text = done + " / " + CaseCount;
+    }
+
     private void ShowCaseInfo(LocationGridButton selected)
     {
         if (caseInfo == null) BuildStoryLayout();
@@ -457,6 +486,7 @@ public partial class SendExpeditionPanel
         if (treasureMap != null && !maps.Any(m => m.id == treasureMap.id)) treasureMap = null;
         mapButton.gameObject.SetActive(maps.Count > 0 && !ComingSoon);
         ShowCaseInfo(selected);
+        ShowProgress();
         if (mapIcon == null || mapLabel == null) return;
         if (treasureMap == null)
         {
