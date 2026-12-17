@@ -39,6 +39,7 @@ public static class StoryMapLayout
             MovePrice(panel);
             Canvas.ForceUpdateCanvases();
             panel.BuildStoryLayout();
+            UpdateStrip(panel);
         }
         finally
         {
@@ -48,6 +49,46 @@ public static class StoryMapLayout
         Selection.activeObject = panel.locationGridPanel.transform.parent.gameObject;
         Debug.Log("Mode histoire : l'interface de la carte est dans la scène, sous LocationPanel/LocationGridPanel. "
             + "Enregistrez la scène.");
+    }
+
+    /// <summary>
+    /// Brings the strip of the case (CaseInfo) of the scene up to date: the bar of the dig progress takes the width the
+    /// percent had, and the percent and the mark of the floor of before are removed. Nothing else is changed.
+    /// </summary>
+    [MenuItem("Treasure Inc/Mode histoire/Mettre à jour le bandeau de la case")]
+    public static void UpdateCaseStrip()
+    {
+        SendExpeditionPanel panel = Object.FindObjectOfType<SendExpeditionPanel>(true);
+        if (panel == null || !UpdateStrip(panel))
+        {
+            EditorUtility.DisplayDialog("Mode histoire",
+                "Ouvrez MainScene : il faut le bandeau de la case (LocationGridPanel/CaseInfo). "
+                + "Lancez d'abord « Créer l'interface de la carte ».", "OK");
+            return;
+        }
+        EditorSceneManager.MarkSceneDirty(panel.gameObject.scene);
+        Selection.activeObject = panel.locationGridPanel.transform.Find("CaseInfo").gameObject;
+        Debug.Log("Mode histoire : le bandeau de la case est à jour. Enregistrez la scène.");
+    }
+
+    private static bool UpdateStrip(SendExpeditionPanel panel)
+    {
+        Transform strip = panel.locationGridPanel != null ? panel.locationGridPanel.transform.Find("CaseInfo") : null;
+        if (strip == null) return false;
+        Transform percent = strip.Find("Percent");
+        RectTransform bar = strip.Find("Bar") as RectTransform;
+        if (bar != null && percent != null)
+        {
+            // the bar goes on up to where the percent ended
+            RectTransform end = (RectTransform)percent;
+            Undo.RecordObject(bar, "Mode histoire : bandeau de la case");
+            bar.anchorMax = new Vector2(end.anchorMax.x, bar.anchorMax.y);
+            bar.offsetMax = new Vector2(end.offsetMax.x, bar.offsetMax.y);
+        }
+        if (percent != null) Undo.DestroyObjectImmediate(percent.gameObject);
+        Transform floor = bar != null ? bar.Find("Floor") : null;
+        if (floor != null) Undo.DestroyObjectImmediate(floor.gameObject);
+        return true;
     }
 
     /// <summary>
