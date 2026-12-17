@@ -253,17 +253,17 @@ story.passes,Passes: {0},Passages : {0}
 story.rarity.unknown.1,Nobody knows what sleeps here… Send a scout!,Nul ne sait ce qui dort ici… Envoie un éclaireur !
 story.rarity.unknown.2,"Here, the rock keeps its secrets. A scout could make it talk.","Ici, la roche garde ses secrets. Un éclaireur saurait la faire parler."
 story.rarity.unknown.3,Smells like treasure… or a dead rat. Only a scout can tell.,Ça sent le trésor… ou le rat crevé. Seul un éclaireur peut trancher.
-story.rarity.unknown.4,"Nobody has poked their nose in here yet. Or if they did, they never came back.","Personne n'a encore mis le nez ici. Ou alors, il n'est jamais revenu."
+story.rarity.unknown.4,"Dig, dig, dig… but for what? A scout could tell you.","Ça creuse, ça creuse… mais ça trouve quoi ? Un éclaireur te le dirait."
 story.rarity.unknown.5,Marius bets on a treasure. Marius always bets on a treasure.,Marius parie sur un trésor. Marius parie toujours sur un trésor.
 story.rarity.unknown.6,The gossip goes quiet about this spot…,Les ragots se taisent sur ce coin…
 story.rarity.unknown.7,Not even the rats talk about it.,Même les rats n'en parlent pas.
 story.rarity.unknown.8,The vein keeps its secret.,Le filon garde son secret.
-story.scout.saw,Your scout swears they saw something {0}!,Ton éclaireur jure avoir aperçu {0} !
-story.scout.seen.common,common,du commun
-story.scout.seen.uncommon,uncommon,du peu commun
-story.scout.seen.rare,rare,du rare
-story.scout.seen.epic,epic,de l'épique
-story.scout.seen.legendary,legendary,du légendaire
+story.scout.loot.0,Your scout reckons there's nothing but <c>pebbles</c>…,"D'après ton éclaireur, il ne reste que des <c>cailloux</c>…"
+story.scout.loot.1,Your scout reckons there's enough to fill <c>a purse</c>!,"D'après ton éclaireur, de quoi remplir <c>une bourse</c> !"
+story.scout.loot.2,Your scout reckons there's enough to fill <c>a satchel</c>!,"D'après ton éclaireur, de quoi remplir <c>une besace</c> !"
+story.scout.loot.3,Your scout reckons there's enough to fill <c>a full sack</c>!,"D'après ton éclaireur, de quoi remplir <c>un sac bien rempli</c> !"
+story.scout.loot.4,Your scout reckons there's enough to fill <c>a mine cart</c>!,"D'après ton éclaireur, de quoi remplir <c>un wagonnet</c> !"
+story.scout.loot.5,Your scout reckons there's <c>a mountain of gold</c>!,"D'après ton éclaireur, <c>une montagne d'or</c> t'attend !"
 story.choose.case,Choose a case,Choisissez une case
 story.scout,Send a scout,Envoyer un éclaireur
 story.map.none,No map,Sans carte

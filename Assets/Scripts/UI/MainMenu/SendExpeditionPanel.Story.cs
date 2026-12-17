@@ -354,8 +354,7 @@ public partial class SendExpeditionPanel
         {
             Color color = state.rarity.Value > 0
                 ? LocationGridButton.RarityColor((EventLocationType)state.rarity.Value, Color.white) : Color.white;
-            details += L.F("story.scout.saw", "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">"
-                + RarityName(state.rarity.Value) + "</color>");
+            details += ScoutSays(state.rarity.Value, color);
         }
         else
         {
@@ -384,13 +383,15 @@ public partial class SendExpeditionPanel
     }
 
     /// <summary>
-    /// The rarity the scout found, by its number (0: common to 4: legendary), as said in "story.scout.saw" (in French
-    /// with its article: "du rare", "de l'épique").
+    /// What the scout found, told as how much there is to bring back (story.scout.loot.N): from "nothing but pebbles"
+    /// (nothing found) through a purse (0: common) up to a mountain of gold (4: legendary). The words between <c> and
+    /// </c> take the color of the rarity.
     /// </summary>
-    private static string RarityName(int rarity)
+    private static string ScoutSays(int rarity, Color color)
     {
-        string[] keys = { "common", "uncommon", "rare", "epic", "legendary" };
-        return L.T("story.scout.seen." + keys[Mathf.Clamp(rarity, 0, keys.Length - 1)]);
+        int line = rarity < 0 ? 0 : Mathf.Min(rarity, 4) + 1;
+        return L.T("story.scout.loot." + line)
+            .Replace("<c>", "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">").Replace("</c>", "</color>");
     }
 
     /// <summary>The scout and treasure map buttons, above the top right corner of the map, as built by code.</summary>
