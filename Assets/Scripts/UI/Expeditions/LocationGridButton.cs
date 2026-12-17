@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 
 using UnityEngine;
 using UnityEngine.UI;
@@ -60,7 +61,15 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             if (border != null) border.transform.SetAsLastSibling();
         }
         bool revealed = state != null && state.revealed;
-        fog.gameObject.SetActive(!revealed);
+        // a case seen under its fog, revealed since (the map was read again): its fog lifts, as on the reveal screen
+        bool lifting = revealed && fog.gameObject.activeSelf && hiddenBefore && isActiveAndEnabled;
+        hiddenBefore = !revealed && state != null;
+        if (lifting) StartCoroutine(LiftFog());
+        else if (!(liftRoutine && revealed))
+        {
+            if (liftRoutine) StopAllFog();
+            fog.gameObject.SetActive(!revealed);
+        }
 
         string text = "";
         if (revealed)
@@ -72,6 +81,32 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
 
         isClicked = revealed && state.rarity.HasValue;
         Tint(isClicked ? state.rarity.Value : -1);
+    }
+
+    private bool hiddenBefore;
+    private bool liftRoutine;
+
+    private IEnumerator LiftFog()
+    {
+        liftRoutine = true;
+        List<Image> fogs = new List<Image> { fog };
+        float elapsed = 0f;
+        while (elapsed < StoryRevealOverlay.FogTime && liftRoutine)
+        {
+            elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30f);
+            StoryRevealOverlay.Lift(fogs, Mathf.Clamp01(elapsed / StoryRevealOverlay.FogTime));
+            yield return null;
+        }
+        if (liftRoutine) StopAllFog();
+    }
+
+    /// <summary>The fog back as it was, hidden: it is shown again by ShowCase when needed.</summary>
+    private void StopAllFog()
+    {
+        liftRoutine = false;
+        fog.color = StoryMapStyle.Fog;
+        fog.rectTransform.localScale = Vector3.one;
+        fog.gameObject.SetActive(false);
     }
 
     private static string AddLine(string text, string line)

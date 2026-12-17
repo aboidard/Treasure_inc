@@ -11,6 +11,8 @@ using UnityEngine.UI;
 public class StoryRevealOverlay : MonoBehaviour
 {
     public const float FogTime = 2f;
+    /// <summary>How long the new cases stay under their fog before it lifts: time to see where they are.</summary>
+    public const float HoldTime = 0.8f;
 
     private bool closable;
     private bool closed;
@@ -43,19 +45,21 @@ public class StoryRevealOverlay : MonoBehaviour
 
     private IEnumerator Animate(List<Image> fogs)
     {
-        SoundManager.Play(Sfx.EventReach);
-        float start = Time.unscaledTime;
-        while (Time.unscaledTime - start < FogTime)
+        // the time is counted frame by frame, each frame at most 1/30 s: the first ones, slowed by the loading of the
+        // map (its picture, the overlay), would otherwise eat the whole animation, and the map would show unveiled
+        yield return null;
+        float elapsed = 0f;
+        while (elapsed < HoldTime)
         {
-            float t = (Time.unscaledTime - start) / FogTime;
-            foreach (Image fog in fogs)
-            {
-                Color color = fog.color;
-                color.a = StoryMapStyle.Fog.a * (1f - t);
-                fog.color = color;
-                // the fog lifts a little as it goes
-                fog.rectTransform.localScale = Vector3.one * (1f + 0.25f * t);
-            }
+            elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30f);
+            yield return null;
+        }
+        SoundManager.Play(Sfx.EventReach);
+        elapsed = 0f;
+        while (elapsed < FogTime)
+        {
+            elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30f);
+            Lift(fogs, Mathf.Clamp01(elapsed / FogTime));
             yield return null;
         }
         foreach (Image fog in fogs) fog.gameObject.SetActive(false);
@@ -63,6 +67,19 @@ public class StoryRevealOverlay : MonoBehaviour
         hint.gameObject.SetActive(true);
         while (!closed) yield return null;
         Destroy(gameObject);
+    }
+
+    /// <summary>The fog of the new cases at t (0 to 1) of its lifting: it fades and swells a little.</summary>
+    public static void Lift(List<Image> fogs, float t)
+    {
+        float eased = t * t * (3f - 2f * t);
+        foreach (Image fog in fogs)
+        {
+            Color color = fog.color;
+            color.a = StoryMapStyle.Fog.a * (1f - eased);
+            fog.color = color;
+            fog.rectTransform.localScale = Vector3.one * (1f + 0.25f * eased);
+        }
     }
 
     private Text hint;
