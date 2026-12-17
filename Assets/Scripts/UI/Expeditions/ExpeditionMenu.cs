@@ -62,10 +62,10 @@ public class ExpeditionMenu : MonoBehaviour
         Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
         frame.type = UIBuilder.ModelPanel.type;
 
-        UIBuilder.ThinBorder(UIBuilder.Button(UIBuilder.Child("Story", box, new Vector2(0.08f, 0.54f), new Vector2(0.92f, 0.9f)),
-            L.T("expedition.story"), 52, () => Choose(onStory)));
-        UIBuilder.ThinBorder(UIBuilder.Button(UIBuilder.Child("Events", box, new Vector2(0.08f, 0.1f), new Vector2(0.92f, 0.46f)),
-            L.T("events.title"), 52, () => Choose(onEvents)));
+        UIBuilder.Button(UIBuilder.Child("Story", box, new Vector2(0.08f, 0.54f), new Vector2(0.92f, 0.9f)),
+            L.T("expedition.story"), 52, () => Choose(onStory));
+        UIBuilder.Button(UIBuilder.Child("Events", box, new Vector2(0.08f, 0.1f), new Vector2(0.92f, 0.46f)),
+            L.T("events.title"), 52, () => Choose(onEvents));
     }
 
     /// <summary>Just above the button, without leaving the screen.</summary>

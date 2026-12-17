@@ -275,7 +275,7 @@ public partial class SendExpeditionPanel
 
     /// <summary>
     /// The strip under the map: for the chosen case, the vein left (a bar that empties at each pass, down to its
-    /// floor), the passes done there, the rarity the scout found and whether it is being explored.
+    /// floor), the rarity the scout found and whether it is being explored.
     /// </summary>
     private RectTransform CreateSoon()
     {
@@ -345,7 +345,7 @@ public partial class SendExpeditionPanel
         Color gold = new Color(1f, 0.82f, 0.2f), ochre = new Color(0.8f, 0.5f, 0.15f), red = new Color(0.75f, 0.2f, 0.12f);
         if (veinColor != null) veinColor.color = t < 0.5f ? Color.Lerp(gold, ochre, t * 2f) : Color.Lerp(ochre, red, (t - 0.5f) * 2f);
 
-        string details = L.F("story.passes", state.passes) + "   ";
+        string details = "";
         if (state.rarity.HasValue)
         {
             Color color = state.rarity.Value > 0

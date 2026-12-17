@@ -5330,8 +5330,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Passages : 2   \xC7a sent le tr\xE9sor\u2026 ou le rat crev\xE9. Seul
-    un \xE9claireur peut trancher."
+  m_Text: "\xC7a sent le tr\xE9sor\u2026 ou le rat crev\xE9. Seul un \xE9claireur
+    peut trancher."
 --- !u!222 &568886376
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -18133,7 +18133,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1231c6d2ac54b2045a7b260cbcfe8bca, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3f85b543a8bee224889f4bbfd99413e0, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

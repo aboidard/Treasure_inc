@@ -165,7 +165,7 @@ public static class StoryMapLayout
 
         // what the editor shows, as in the game for a case dug twice (the game writes over it)
         Sample(strip, "Label", "Avancée des fouilles");
-        Sample(strip, "Details", "Passages : 2   Ça sent le trésor… ou le rat crevé. Seul un éclaireur peut trancher.");
+        Sample(strip, "Details", "Ça sent le trésor… ou le rat crevé. Seul un éclaireur peut trancher.");
         Sample(strip, "Prompt", "Choisissez une case");
         Transform prompt = strip.Find("Prompt");
         if (prompt != null)
