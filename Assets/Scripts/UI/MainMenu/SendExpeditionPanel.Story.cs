@@ -482,7 +482,7 @@ public partial class SendExpeditionPanel
     }
 
     /// <summary>The icon of the dig of before, on its prefab: the scout uses it.</summary>
-    private Sprite PickaxeSprite()
+    public Sprite PickaxeSprite()
     {
         GameObject prefab = locationGridButtonPrefab.GetComponent<LocationGridButton>().pickaxePrefab;
         if (prefab == null) return null;

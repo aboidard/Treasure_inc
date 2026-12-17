@@ -109,6 +109,9 @@ public class LootPanel : MonoBehaviour
             Inventory.Instance.AddItem(myItem);
         }
         bool raid = chest.xps != null && chest.xps.Count > 0;
+        // the portrait of the character who led the expedition marks the items its own bonus brought
+        GameCharacter leader = chest.xp != null ? CharacterManager.Instance.Get(chest.xp.character) : null;
+        leaderSprite = leader != null ? leader.graphics : null;
         if (raid && chest.floors > 0 && chest.floorsCompleted < chest.floors)
         {
             // the boss won: the party comes back empty-handed, with what it learned
@@ -286,6 +289,7 @@ public class LootPanel : MonoBehaviour
                 return;
             }
             objectPanel.SetItem(this.items[i]);
+            objectPanel.ShowBonus(BonusSprite(origin));
         }
         if (bonusTitle != null)
         {
@@ -293,6 +297,27 @@ public class LootPanel : MonoBehaviour
             bonusTitle.text = any ? L.T("loot.bonus") + " : " + string.Join(", ", bonuses.Select(o => L.T("loot.origin." + o))) : "";
             bonusTitle.gameObject.SetActive(any);
             bonusList.gameObject.SetActive(any);
+        }
+    }
+
+    private Sprite leaderSprite;
+    private static Sprite treasureMapSprite;
+
+    /// <summary>The small icon of the bonus that brought an item: the pickaxe of the scout, the treasure map, the
+    /// portrait of the character of the expedition; null for the loot of the case.</summary>
+    private Sprite BonusSprite(string origin)
+    {
+        switch (origin)
+        {
+            case ItemOrigin.Scout:
+                return SendExpeditionPanel.instance != null ? SendExpeditionPanel.instance.PickaxeSprite() : null;
+            case ItemOrigin.TreasureMap:
+                if (treasureMapSprite == null) treasureMapSprite = Resources.Load<Sprite>("Sprites/TreasureMap");
+                return treasureMapSprite != null ? treasureMapSprite : TreasureMapArt.Sprites[0];
+            case ItemOrigin.Character:
+                return leaderSprite;
+            default:
+                return null;
         }
     }
 
