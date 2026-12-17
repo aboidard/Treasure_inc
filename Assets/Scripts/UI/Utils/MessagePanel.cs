@@ -28,6 +28,15 @@ public class MessagePanel : MonoBehaviour
         SoundManager.Play(sound);
         this.messagePanel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
         this.messagePanel.SetActive(true);
+        // above every window, the events one included, that may have been opened after it
+        Canvas canvas = this.messagePanel.GetComponent<Canvas>();
+        if (canvas == null)
+        {
+            canvas = this.messagePanel.AddComponent<Canvas>();
+            this.messagePanel.AddComponent<GraphicRaycaster>();
+        }
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = 700;
         this.messageTitle.text = title;
         this.messageText.text = text;
     }

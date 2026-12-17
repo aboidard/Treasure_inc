@@ -486,8 +486,11 @@ public partial class SendExpeditionPanel
     {
         GameObject prefab = locationGridButtonPrefab.GetComponent<LocationGridButton>().pickaxePrefab;
         if (prefab == null) return null;
-        Image image = prefab.GetComponentInChildren<Image>(true);
-        if (image != null) return image.sprite;
+        // the prefab has a transparent background first: the pickaxe is the image that shows
+        foreach (Image image in prefab.GetComponentsInChildren<Image>(true))
+        {
+            if (image.sprite != null && image.color.a > 0f) return image.sprite;
+        }
         SpriteRenderer sprite = prefab.GetComponentInChildren<SpriteRenderer>(true);
         return sprite != null ? sprite.sprite : null;
     }

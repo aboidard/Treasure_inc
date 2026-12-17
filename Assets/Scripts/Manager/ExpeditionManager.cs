@@ -177,7 +177,6 @@ public class ExpeditionManager : MonoBehaviour
     public bool CheckRoom(int size)
     {
         if (HasRoom(size)) return true;
-        SoundManager.Play(Sfx.Error);
         MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"),
             L.T(size > ExpeditionGridPanel.SIZE_S ? "raid.error.room" : "expedition.error.too_many"));
         return false;
