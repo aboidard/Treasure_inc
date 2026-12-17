@@ -248,7 +248,7 @@ tuto.scout.1,"Before sending anyone, a scout can tell you what a case hides. One
 tuto.scout.2,"Tap ""Send a scout"".",Touchez « Envoyer un éclaireur ».
 tuto.scout.3,"The color of the case tells its rarity. Pretty, isn't it? And if you find a treasure map, give it to the expedition: it brings back an item of its rarity.","La couleur de la case indique sa rareté. Joli, non ? Et si vous trouvez une carte au trésor, confiez-la à l'expédition : elle rapporte un objet de sa rareté."
 story.exploring,Exploring…,En exploration…
-story.vein,Vein depleted,Filon épuisé
+story.vein,Dig progress,Avancée des fouilles
 story.passes,Passes: {0},Passages : {0}
 story.rarity.unknown.1,Nobody knows what sleeps here… Send a scout!,Nul ne sait ce qui dort ici… Envoie un éclaireur !
 story.rarity.unknown.2,"Here, the rock keeps its secrets. A scout could make it talk.","Ici, la roche garde ses secrets. Un éclaireur saurait la faire parler."
