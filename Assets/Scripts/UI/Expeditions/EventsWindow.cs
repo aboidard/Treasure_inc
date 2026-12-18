@@ -10,30 +10,43 @@ using UnityEngine.UI;
 /// The events open now, read from the server each time the window opens: expeditions limited in time or special,
 /// changed from Maestro. Each one shows its picture, its name, its difficulty in stars, its floors, its rewards and
 /// what the player may still do there today; "Partir" asks which character goes, and sends it for free.
-/// Built by code, like CharacterChooser.
+/// The window ("EventsWindow", under the canvas of MainScene) and the entry of an event (Assets/Prefabs/UI/EventEntry)
+/// are laid out in the editor; the code fills them. It builds them itself when they are missing.
 /// A raid shows its boss when it has no picture; "Partir" asks for its whole party, different characters.
 /// </summary>
 public class EventsWindow : MonoBehaviour
 {
     private static EventsWindow instance;
-    private static readonly Vector2 windowSize = new Vector2(1100f, 1300f);
+    private static readonly Vector2 windowSize = new Vector2(973f, 1392f);
     private const float entryHeight = 330f;
     /// <summary>The pictures of the events, by their image (sprite name or URL), once found.</summary>
     private static readonly Dictionary<string, Sprite> pictures = new Dictionary<string, Sprite>();
 
-    private RectTransform list;
-    private Text status;
+    [SerializeField] private RectTransform list;
+    [SerializeField] private Text status;
+    /// <summary>One event of the list: Picture, Name, DifficultyStars, Difficulty, Description, Rewards, Go, Left.</summary>
+    [SerializeField] private GameObject entryPrefab;
     private Sprite background;
 
     public static void Show()
     {
+        Sprite frame = SendExpeditionPanel.instance.panel.GetComponent<Image>().sprite;
+        if (instance == null) instance = FindObjectOfType<EventsWindow>(true);
         if (instance == null)
         {
+            // not in the scene: built by code
             Transform owner = SendExpeditionPanel.instance.transform;
             Canvas canvas = owner.GetComponentInParent<Canvas>().rootCanvas;
             RectTransform root = UIBuilder.Child("EventsWindow", canvas.transform, Vector2.zero, Vector2.one);
             instance = root.gameObject.AddComponent<EventsWindow>();
-            instance.Build(SendExpeditionPanel.instance.panel.GetComponent<Image>().sprite);
+            instance.Build(frame);
+        }
+        else if (instance.background == null)
+        {
+            instance.background = frame;
+            // the blocker behind the window closes it
+            Button close = instance.GetComponent<Button>();
+            if (close != null) close.onClick.AddListener(instance.Close);
         }
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
@@ -135,6 +148,49 @@ public class EventsWindow : MonoBehaviour
     }
 
     private void Add(GameEventAPI ev)
+    {
+        if (entryPrefab != null) AddFromPrefab(ev);
+        else AddByCode(ev);
+    }
+
+    private static T Part<T>(Transform entry, string name) where T : Component
+    {
+        Transform part = entry.Find(name);
+        return part != null ? part.GetComponent<T>() : null;
+    }
+
+    private void AddFromPrefab(GameEventAPI ev)
+    {
+        Transform entry = Instantiate(entryPrefab, list).transform;
+        entry.name = "Event_" + ev.code;
+
+        Image picture = Part<Image>(entry, "Picture");
+        picture.sprite = ev.IsRaid && string.IsNullOrEmpty(ev.image) ? BossArt.Portrait(ev.boss) : FallbackPicture();
+        picture.preserveAspect = true;
+        StartCoroutine(LoadPicture(ev.image, picture));
+
+        Text name = Part<Text>(entry, "Name");
+        name.text = ev.DisplayName;
+        UIBuilder.FitOneLine(name);
+        RectTransform stars = (RectTransform)entry.Find("DifficultyStars");
+        for (int i = 0; i < stars.childCount; i++) stars.GetChild(i).GetComponent<Image>().sprite = CharacterFilterBar.Star;
+        DifficultyStars.Show(stars, ev.level);
+        Part<Text>(entry, "Difficulty").text = DifficultyStars.Label(ev.level) + " · " + (ev.IsRaid ? L.F("events.raid", Mathf.Max(1, ev.partySize))
+            : L.N("count.floor", ev.floors));
+        Text description = Part<Text>(entry, "Description");
+        description.text = ev.DisplayDescription ?? "";
+        description.gameObject.SetActive(!string.IsNullOrEmpty(ev.DisplayDescription));
+        Part<Text>(entry, "Rewards").text = Rewards(ev.rewards);
+
+        bool done = ev.remainingToday.HasValue && ev.remainingToday.Value <= 0;
+        Button go = Part<Button>(entry, "Go");
+        Part<Text>(go.transform, "Text").text = done ? L.T("events.tomorrow") : L.T("events.go");
+        go.onClick.AddListener(() => Go(ev));
+        go.interactable = !done;
+        Part<Text>(entry, "Left").text = Remaining(ev);
+    }
+
+    private void AddByCode(GameEventAPI ev)
     {
         RectTransform entry = UIBuilder.Child("Event_" + ev.code, list, new Vector2(0f, 1f), new Vector2(1f, 1f));
         entry.sizeDelta = new Vector2(0f, entryHeight);

@@ -426,10 +426,8 @@ public class QuestPanel : Panel
             SoundManager.Play(Sfx.Coins);
             int money = claimed.reward != null ? claimed.reward.money : 0;
             int gems = claimed.reward != null ? claimed.reward.gems : 0;
-            string gains = (money > 0 ? "  +" + L.Money(money) : "")
-                + (gems > 0 ? "  +" + Gems.Amount(gems) : "");
             string title = quest.id == Quest.BonusId ? L.T("quest.bonus.done") : L.T("quest.done");
-            LootPanel.instance.ShowItems(title + gains, items);
+            LootPanel.instance.ShowItems(title, items, gems, money);
         });
     }
 
