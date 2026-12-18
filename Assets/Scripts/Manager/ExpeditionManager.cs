@@ -26,7 +26,12 @@ public class ExpeditionManager : MonoBehaviour
         instance = this;
     }
 
-    /// <summary>The expeditions recovered after a restart that are not back yet: they come back at their time.</summary>
+    /// <summary>The expeditions under way as the server told them at the last login (see MainMenu).</summary>
+    public static List<UnderWayAPI> underWay = new List<UnderWayAPI>();
+
+    /// <summary>
+    /// The expeditions recovered after a restart that are not back yet and cannot be shown: they come back at their time.
+    /// </summary>
     private readonly List<Expedition> waiting = new List<Expedition>();
 
     void Start()
@@ -114,6 +119,7 @@ public class ExpeditionManager : MonoBehaviour
         runPanel.expedition = expedition;
         expedition.floorOver = false;
         runPanel.updateUI();
+        ExpeditionProgress.Save(expedition, DateTime.UtcNow);
         return false;
     }
 
@@ -183,13 +189,17 @@ public class ExpeditionManager : MonoBehaviour
     }
 
     /// <summary>
-    /// After a restart the expeditions under way are lost, but the server still keeps their character busy until
-    /// their chest is opened. Such an expedition comes back when the server says it does by itself, as if the player
-    /// had not touched the screen (the characters tell how long is left); at once when the server did not tell.
+    /// After a restart the expeditions under way are not on the screen any more, but the server still keeps their
+    /// character busy until their chest is opened. Such an expedition goes on from the floor it had reached (see
+    /// Resume). When the server did not tell what happens on its way, it only comes back when the server says it does
+    /// by itself (the characters tell how long is left); at once when the server did not tell.
     /// </summary>
     public void RecoverLostExpeditions()
     {
-        foreach (GameCharacter character in CharacterManager.Instance.characters)
+        List<GameCharacter> crew = CharacterManager.Instance.characters;
+        ExpeditionProgress.KeepOnly(crew.Where(c => !c.IsAvailable).Select(c => c.expeditionId).ToList());
+        // the raids first: they need two places of the grid, one above the other
+        foreach (GameCharacter character in crew.OrderBy(c => UnderWay(c.expeditionId)?.raid != null ? 0 : 1).ToList())
         {
             if (character.IsAvailable || expeditionList.Any(e => e.expeditionId == character.expeditionId)) continue;
             if (LootPanelGrid.GetComponentsInChildren<LootButton>().Any(b => b.ex != null && b.ex.expeditionId == character.expeditionId)) continue;
@@ -199,6 +209,9 @@ public class ExpeditionManager : MonoBehaviour
                 known.readyAt = character.expeditionReadyAt;
                 continue;
             }
+
+            UnderWayAPI left = UnderWay(character.expeditionId);
+            if (left != null && Resume(left, character)) continue;
 
             Expedition lost = new Expedition();
             lost.expeditionId = character.expeditionId;
@@ -212,6 +225,112 @@ public class ExpeditionManager : MonoBehaviour
             if (ServerTime.SecondsUntil(lost.readyAt) > 0f) waiting.Add(lost);
             else ExpeditionReturn(lost);
         }
+    }
+
+    private static UnderWayAPI UnderWay(string expeditionId)
+    {
+        return string.IsNullOrEmpty(expeditionId) ? null : underWay.FirstOrDefault(e => e.expeditionId == expeditionId);
+    }
+
+    /// <summary>
+    /// Shows an expedition again after a restart, at the start of the floor it is on: the one kept on the device
+    /// (ExpeditionProgress), so what the player gained by touching the screen is not lost, plus the floors done since
+    /// at the pace of a character nobody hurries. Over meanwhile, its chest is there at once. False when it cannot be
+    /// shown: nothing to play, or no room.
+    /// </summary>
+    private bool Resume(UnderWayAPI left, GameCharacter character)
+    {
+        bool isRaid = left.raid != null;
+        if (!isRaid && (left.run == null || left.run.floors == null || left.run.floors.Count == 0)) return false;
+        int floors = isRaid ? 1 : left.run.floors.Count;
+        if (left.floorsMs == null || left.floorsMs.Count != floors) return false;
+        DateTime? readyAt = ServerTime.Parse(left.readyAt);
+        if (readyAt == null) return false;
+
+        ExpeditionProgress.Entry saved = ExpeditionProgress.Get(left.expeditionId);
+        DateTime now = DateTime.UtcNow;
+        int floor = 1;
+        DateTime startedAt = readyAt.Value.AddMilliseconds(-left.floorsMs.Sum());
+        if (!isRaid && saved != null && saved.floor >= 1 && saved.floor <= floors)
+        {
+            floor = saved.floor;
+            startedAt = new DateTime(saved.startedAt, DateTimeKind.Utc);
+        }
+        // a clock set back meanwhile
+        if (startedAt > now) startedAt = now;
+        while (floor <= floors && startedAt.AddMilliseconds(left.floorsMs[floor - 1]) <= now)
+        {
+            startedAt = startedAt.AddMilliseconds(left.floorsMs[floor - 1]);
+            floor++;
+        }
+        bool back = floor > floors || ServerTime.SecondsUntil(readyAt) <= 0f;
+
+        Expedition expedition = new Expedition();
+        expedition.expeditionId = left.expeditionId;
+        expedition.itemCount = left.itemCount;
+        expedition.expeditionName = saved != null && !string.IsNullOrEmpty(saved.name) ? saved.name
+            : L.F("expedition.of", character.DisplayName);
+        expedition.location = LocationOf(left, saved);
+        expedition.nbTtotalFloor = Mathf.Max(1, left.floors);
+        expedition.character = character;
+        expedition.readyAt = readyAt;
+        if (isRaid)
+        {
+            expedition.raid = left.raid;
+            expedition.party = (left.characters ?? new List<int>()).Select(num => CharacterManager.Instance.Get(num))
+                .Where(member => member != null).ToList();
+            expedition.character = expedition.party.FirstOrDefault() ?? character;
+            if (left.timing != null && left.timing.introMs > 0) expedition.raidIntroSeconds = left.timing.introMs / 1000f;
+            if (left.timing != null && left.timing.endMs > 0) expedition.raidEndSeconds = left.timing.endMs / 1000f;
+            expedition.raidElapsedSeconds = (float)(now - startedAt).TotalSeconds;
+        }
+        else
+        {
+            expedition.run = left.run;
+            expedition.maxHp = left.run.maxHp;
+            if (left.timing != null && left.timing.walkMs > 0)
+            {
+                expedition.walkSeconds = left.timing.walkMs / 1000f;
+                expedition.maxBoost = Mathf.Max(1f, left.timing.maxBoost);
+            }
+        }
+
+        if (back)
+        {
+            expedition.over = true;
+            expedition.failed = isRaid ? !left.raid.win : left.run.dead;
+            expedition.floorsCompleted = isRaid ? (left.raid.win ? 1 : 0) : left.run.floorsCompleted;
+            ExpeditionReturn(expedition);
+            return true;
+        }
+        if (!HasRoom(isRaid ? ExpeditionGridPanel.SIZE_M : ExpeditionGridPanel.SIZE_S)) return false;
+        if (isRaid)
+        {
+            ShowRaid(expedition);
+        }
+        else
+        {
+            expedition.currentFloor = floor;
+            expedition.floorsCompleted = floor - 1;
+            // the life the character had when it left the floor before
+            expedition.hp = floor > 1 ? left.run.floors[floor - 2].hpEnd : left.run.maxHp;
+            ShowRun(expedition, startedAt);
+        }
+        Debug.Log("Expedition resumed at floor " + floor + " : " + expedition);
+        return true;
+    }
+
+    /// <summary>The place of an expedition left under way: one of the story, or that of an event.</summary>
+    private static Location LocationOf(UnderWayAPI left, ExpeditionProgress.Entry saved)
+    {
+        Location known = LocationsDatabase.instance.allLocations.FirstOrDefault(l =>
+            string.Equals(l.name, left.location, StringComparison.OrdinalIgnoreCase));
+        if (known != null) return known;
+        Location location = ScriptableObject.CreateInstance<Location>();
+        location.name = saved != null && saved.location != null ? saved.location : left.location;
+        location.level = left.level ?? (saved != null ? saved.level : 1);
+        location.biome = saved != null ? saved.biome : null;
+        return location;
     }
 
     private IEnumerator PostExpedition(Location location, int floor, int? caseId, GameCharacter character, Action onSuccess,
@@ -489,15 +608,33 @@ public class ExpeditionManager : MonoBehaviour
         {
             CharacterManager.Instance.MarkBusy(member.num, sent.expeditionId, expedition.readyAt);
         }
+        ShowRaid(expedition);
+        SoundManager.Play(Sfx.ExpeditionSend);
+
+        Debug.Log("Raid send " + expedition);
+        return expedition;
+    }
+
+    /// <summary>Puts a raid on two places of the grid; its name and place are kept for a restart.</summary>
+    private void ShowRaid(Expedition expedition)
+    {
         List<GameObject> places = ExpeditionGridPanel.instance.GetConsecutiveFreeSpots(ExpeditionGridPanel.SIZE_M);
         if (places == null) throw new TooMuchExpeditionsException();
         expedition.positionInGrid = places[0];
         expedition.panelRun = RaidPanel.Create(expedition, places[0], places[1]).gameObject;
         expeditionList.Add(expedition);
-        SoundManager.Play(Sfx.ExpeditionSend);
+        ExpeditionProgress.Save(expedition, DateTime.UtcNow);
+    }
 
-        Debug.Log("Raid send " + expedition);
-        return expedition;
+    /// <summary>Puts an expedition on a place of the grid, at its current floor, which started at this time.</summary>
+    private void ShowRun(Expedition expedition, DateTime startedAt)
+    {
+        expedition.positionInGrid = ExpeditionGridPanel.instance.GetFreeSpot(ExpeditionGridPanel.SIZE_S);
+        expedition.panelRun = Instantiate(expeditionPanelPrefab, expedition.positionInGrid.transform);
+        expedition.panelRun.GetComponent<ExpeditionRunPanel>().SetExpedition(expedition);
+        expedition.Init();
+        expeditionList.Add(expedition);
+        ExpeditionProgress.Save(expedition, startedAt);
     }
 
     /// <summary>The expedition the API accepted starts its way here.</summary>
@@ -526,11 +663,7 @@ public class ExpeditionManager : MonoBehaviour
         }
         expedition.readyAt = ServerTime.Parse(sent.readyAt);
         CharacterManager.Instance.MarkBusy(character.num, sent.expeditionId, expedition.readyAt);
-        expedition.positionInGrid = ExpeditionGridPanel.instance.GetFreeSpot(ExpeditionGridPanel.SIZE_S);
-        expedition.panelRun = Instantiate(expeditionPanelPrefab, expedition.positionInGrid.transform);
-        expedition.panelRun.GetComponent<ExpeditionRunPanel>().SetExpedition(expedition);
-        expedition.Init();
-        expeditionList.Add(expedition);
+        ShowRun(expedition, DateTime.UtcNow);
         SoundManager.Play(Sfx.ExpeditionSend);
 
         Debug.Log("Expedition send " + expedition);

@@ -21,6 +21,8 @@ public class LootPanel : MonoBehaviour
     // the items then the experience, which scroll together when they are taller than the panel
     private RectTransform content;
     private readonly List<XpGainView> xpViews = new List<XpGainView>();
+    // the gems and the money won, above the items
+    private RectTransform gainsRow;
 
     void Awake()
     {
@@ -46,11 +48,12 @@ public class LootPanel : MonoBehaviour
     }
 
     /// <summary>Shows items the user just received otherwise than from a chest: the reward of a quest.</summary>
-    public void ShowItems(string title, List<Item> received)
+    public void ShowItems(string title, List<Item> received, int gems = 0, int money = 0)
     {
         lootTitle.text = title;
         InitPanel();
         OpenPanel();
+        ShowGains(gems, money);
         this.items = received ?? new List<Item>();
         this.origins = new List<string>();
         FillPanel();
@@ -130,13 +133,7 @@ public class LootPanel : MonoBehaviour
             Inventory.Instance.CurrentMoney = chest.balance.money;
             Inventory.Instance.CurrentGems = chest.balance.gems;
         }
-        if (chest.gems > 0 || chest.money > 0)
-        {
-            List<string> won = new List<string>();
-            if (chest.gems > 0) won.Add("<color=#" + ColorUtility.ToHtmlStringRGB(Gems.TextColor) + ">+ " + Gems.Amount(chest.gems) + "</color>");
-            if (chest.money > 0) won.Add("+ " + L.Money(chest.money));
-            lootTitle.text += "\n" + string.Join("   ", won);
-        }
+        ShowGains(chest.gems, chest.money);
         // an expedition of the story that revealed cases: the map first, its fog lifting, then the loot
         if (chest.map != null && chest.map.revealed != null && chest.map.revealed.Count > 0)
         {
@@ -181,6 +178,49 @@ public class LootPanel : MonoBehaviour
         else Debug.LogWarning("the map of the story could not be read: " + status + " " + response);
     }
 
+    /// <summary>
+    /// The gems (with their icon, not their name) and the money won, in a row above the items; nothing when there are
+    /// none.
+    /// </summary>
+    private void ShowGains(int gems, int money)
+    {
+        if (gainsRow != null) Destroy(gainsRow.gameObject);
+        gainsRow = null;
+        if (gems <= 0 && money <= 0) return;
+
+        gainsRow = UIBuilder.Child("Gains", content, new Vector2(0f, 1f), new Vector2(1f, 1f));
+        gainsRow.SetAsFirstSibling();
+        LayoutElement size = gainsRow.gameObject.AddComponent<LayoutElement>();
+        size.minHeight = 90f;
+        size.preferredHeight = 90f;
+        HorizontalLayoutGroup row = gainsRow.gameObject.AddComponent<HorizontalLayoutGroup>();
+        row.childAlignment = TextAnchor.MiddleCenter;
+        row.spacing = 30f;
+        row.childControlWidth = true;
+        row.childControlHeight = true;
+        row.childForceExpandWidth = false;
+        row.childForceExpandHeight = false;
+        if (gems > 0)
+        {
+            Text amount = UIBuilder.Text(UIBuilder.Child("GemsAmount", gainsRow, Vector2.zero, Vector2.one), lootTitle,
+                "+ " + UIBuilder.Number(gems), 60, TextAnchor.MiddleRight);
+            amount.color = Gems.TextColor;
+            amount.resizeTextForBestFit = false;
+            Image icon = Gems.AddIcon(gainsRow, Vector2.zero, Vector2.one);
+            LayoutElement iconSize = icon.gameObject.AddComponent<LayoutElement>();
+            iconSize.minWidth = 80f;
+            iconSize.minHeight = 80f;
+            iconSize.preferredWidth = 80f;
+            iconSize.preferredHeight = 80f;
+        }
+        if (money > 0)
+        {
+            Text coins = UIBuilder.Text(UIBuilder.Child("MoneyAmount", gainsRow, Vector2.zero, Vector2.one), lootTitle,
+                "+ " + L.Money(money), 60, TextAnchor.MiddleLeft);
+            coins.resizeTextForBestFit = false;
+        }
+    }
+
     public void OpenPanel()
     {
         lootPanel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
@@ -206,6 +246,8 @@ public class LootPanel : MonoBehaviour
         }
         xpViews.Clear();
         content.anchoredPosition = Vector2.zero;
+        if (gainsRow != null) Destroy(gainsRow.gameObject);
+        gainsRow = null;
     }
 
     /// <summary>

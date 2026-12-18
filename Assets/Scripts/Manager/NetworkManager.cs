@@ -63,6 +63,8 @@ public class NetworkManager : MonoBehaviour
     public static string forgeEndPoint = "/V1/forge";
     // {1} is the id of the item
     public static string forgeItemEndPoint = "/V1/user/{0}/items/{1}/forge";
+    public static string shopEndPoint = "/V1/user/{0}/shop";
+    public static string shopBuyEndPoint = "/V1/user/{0}/shop/buy";
     public static string giftsEndPoint = "/V1/user/{0}/gifts";
     // {1} is the id of the gift
     public static string claimGiftEndPoint = "/V1/user/{0}/gifts/{1}/claim";

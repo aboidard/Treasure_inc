@@ -3,14 +3,14 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The small menu opened by the "équipe" button of the main menu: the crew (TeamPanel), the recruitment
-/// (RecruitPanel) or the forge (ForgePanel). It is built by code above the button, on top of the canvas; a click
-/// anywhere else closes it.
+/// (RecruitPanel), the forge (ForgePanel) or the shop (ShopPanel). It is built by code above the button, on top of
+/// the canvas; a click anywhere else closes it.
 /// </summary>
 public class CrewMenu : MonoBehaviour
 {
     private static CrewMenu instance;
 
-    private static readonly Vector2 boxSize = new Vector2(460f, 420f);
+    private static readonly Vector2 boxSize = new Vector2(460f, 550f);
     private const float margin = 16f;
 
     private RectTransform box;
@@ -58,23 +58,29 @@ public class CrewMenu : MonoBehaviour
         Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
         frame.type = UIBuilder.ModelPanel.type;
 
-        UIBuilder.Button(UIBuilder.Child("Team", box, new Vector2(0.08f, 0.69f), new Vector2(0.92f, 0.93f)),
+        UIBuilder.Button(UIBuilder.Child("Team", box, new Vector2(0.08f, 0.765f), new Vector2(0.92f, 0.95f)),
             L.T("menu.team"), 52, () =>
             {
                 Close();
                 TeamPanel.instance.OpenTeam();
             });
-        UIBuilder.Button(UIBuilder.Child("Recruit", box, new Vector2(0.08f, 0.38f), new Vector2(0.92f, 0.62f)),
+        UIBuilder.Button(UIBuilder.Child("Recruit", box, new Vector2(0.08f, 0.527f), new Vector2(0.92f, 0.712f)),
             L.T("menu.recruit"), 52, () =>
             {
                 Close();
                 RecruitPanel.instance.OpenRecruit();
             });
-        UIBuilder.Button(UIBuilder.Child("Forge", box, new Vector2(0.08f, 0.07f), new Vector2(0.92f, 0.31f)),
+        UIBuilder.Button(UIBuilder.Child("Forge", box, new Vector2(0.08f, 0.288f), new Vector2(0.92f, 0.473f)),
             L.T("menu.forge"), 52, () =>
             {
                 Close();
                 ForgePanel.instance.OpenForge();
+            });
+        UIBuilder.Button(UIBuilder.Child("Shop", box, new Vector2(0.08f, 0.05f), new Vector2(0.92f, 0.235f)),
+            L.T("menu.shop"), 52, () =>
+            {
+                Close();
+                ShopPanel.instance.OpenShop();
             });
     }
 

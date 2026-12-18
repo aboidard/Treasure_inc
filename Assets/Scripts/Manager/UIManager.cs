@@ -24,6 +24,8 @@ public class UIManager : MonoBehaviour
         {
             panel.Close();
         }
+        // the report of an expedition is not a Panel: it goes away when another menu opens
+        if (LootPanel.instance != null) LootPanel.instance.ClosePanel();
     }
 
     public void setCameraPosition(int position)

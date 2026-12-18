@@ -274,7 +274,9 @@ public class RaidPanel : MonoBehaviour
     private IEnumerator Play()
     {
         float intro = expedition.raidIntroSeconds;
-        yield return Intro(intro);
+        // shown again after a restart: the fight goes on where it would be
+        float start = raid != null ? Mathf.Max(0f, expedition.raidElapsedSeconds - intro) : 0f;
+        if (start <= 0f) yield return Intro(intro);
         if (raid == null)
         {
             // nothing to show (an older server): the party comes back
@@ -285,7 +287,12 @@ public class RaidPanel : MonoBehaviour
         List<RaidEventAPI> events = raid.events ?? new List<RaidEventAPI>();
         int next = 0;
         float duration = raid.duration / 1000f;
-        for (float time = 0f; time < duration || next < events.Count; time += Time.deltaTime)
+        while (next < events.Count && events[next].t < start * 1000f)
+        {
+            Skip(events[next]);
+            next++;
+        }
+        for (float time = start; time < duration || next < events.Count; time += Time.deltaTime)
         {
             while (next < events.Count && events[next].t <= time * 1000f)
             {
@@ -324,6 +331,26 @@ public class RaidPanel : MonoBehaviour
         bossGroup.alpha = 1f;
         Float(new Vector2(0f, 20f), L.T("raid.fight"), criticalColor, 56);
         SoundManager.Play(Sfx.EventReach, 0.8f, 0.8f);
+    }
+
+    /// <summary>An event that happened while the game was closed: only what is left of it shows.</summary>
+    private void Skip(RaidEventAPI e)
+    {
+        Hero hero = e.hero.HasValue && e.hero.Value >= 0 && e.hero.Value < heroes.Count ? heroes[e.hero.Value] : null;
+        if (hero != null && e.hp.HasValue) SetHp(hero, e.hp.Value);
+        if (hero != null && e.type == RaidEventAPI.DOWN)
+        {
+            hero.down = true;
+            SetHp(hero, 0);
+            hero.body.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            hero.image.color = downColor;
+        }
+        if (e.type == RaidEventAPI.RAGE)
+        {
+            raging = true;
+            bossImage.color = rageColor;
+        }
+        SetBossHp(e.bossHp);
     }
 
     private void Show(RaidEventAPI e)

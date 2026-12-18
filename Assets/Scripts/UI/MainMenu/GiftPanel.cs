@@ -222,9 +222,7 @@ public class GiftPanel : Panel
             SoundManager.Play(Sfx.Coins);
             int money = claimed.reward != null ? claimed.reward.money : 0;
             int gems = claimed.reward != null ? claimed.reward.gems : 0;
-            string gains = (gems > 0 ? "  +" + Gems.Amount(gems) : "")
-                + (money > 0 ? "  +" + L.Money(money) : "");
-            LootPanel.instance.ShowItems(L.T("gift.claimed") + gains, items);
+            LootPanel.instance.ShowItems(L.T("gift.claimed"), items, gems, money);
         });
     }
 }

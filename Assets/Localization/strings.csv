@@ -2,6 +2,7 @@ key,en,fr
 menu.team,Team,Équipe
 menu.recruit,Recruit,Recrutement
 menu.forge,Forge,Forge
+menu.shop,Shop,Boutique
 inventory.title,Inventory,Inventaire
 inventory.sell,Sell,Vendre
 inventory.choose,{0}: choose,{0} : choisir
@@ -351,6 +352,27 @@ forge.confirm,Forge this item for <b>{0}</b>?,Forger cet objet pour <b>{0}</b> ?
 forge.confirm_hint,"It becomes {0} equipment shaped like its icon, with random stats.","Il deviendra un équipement {0} de la forme de son icône, aux caractéristiques tirées au hasard."
 forge.heating,The forge is heating up...,La forge chauffe...
 forge.done,Forging done!,Forge réussie !
+shop.mystery,Mystery chests,Coffres mystère
+shop.mystery_hint,A surprise piece of equipment of the rarity of the chest.,Un équipement surprise de la rareté du coffre.
+shop.daily,Today's finds,Trouvailles du jour
+shop.renewed_in,Renewed in {0},Renouvelées dans {0}
+shop.renewing,New finds are coming...,De nouvelles trouvailles arrivent...
+shop.maps,Treasure maps,Cartes au trésor
+shop.owned,Owned: {0},Possédées : {0}
+shop.sold,SOLD,VENDU
+shop.tomorrow,Back tomorrow,Demain
+shop.buy,Buy,Acheter
+shop.chest,Mystery chest: {0},Coffre mystère : {0}
+shop.chest_hint,"What is inside? You will only know once it is open!","Que contient-il ? Vous ne le saurez qu'en l'ouvrant !"
+shop.confirm,Buy it for <b>{0}</b>?,L'acheter pour <b>{0}</b> ?
+shop.poor,"It costs {0}, you only have {1}.","Cela coûte {0}, vous n'en avez que {1}."
+shop.opening,The chest is opening...,Le coffre s'ouvre...
+shop.bought,It's yours!,C'est à vous !
+shop.closed,"The shop is closed for now, try again later.","La boutique est fermée pour le moment, réessayez plus tard."
+shop.error.poor,You cannot afford it.,Vous n'avez pas de quoi l'acheter.
+shop.error.renewed,The shop has just been renewed: here are the finds of the day!,La boutique vient d'être renouvelée : voici les trouvailles du jour !
+shop.error.sold_out,"Already bought, come back tomorrow!","Déjà acheté, revenez demain !"
+shop.error.failed,"The shopkeeper does not answer, please try again later!","Le marchand ne répond pas, veuillez réessayer ultérieurement !"
 gift.title,Gifts,Cadeaux
 gift.subtitle,"Rewards, events, surprises from the team: it all lands here!","Récompenses, événements, surprises de l'équipe : tout arrive ici !"
 gift.waiting.none,No gift waiting,Aucun cadeau en attente
