@@ -19,7 +19,8 @@ public class Expedition
     public bool floorOver = false;
     /// <summary>
     /// What happens to the character on the way, as decided by the server when the expedition was sent: the
-    /// obstacles of each floor and its fights. Null for an expedition recovered after a restart.
+    /// obstacles of each floor and its fights. Null for an expedition recovered after a restart from a server that
+    /// does not tell it again at login.
     /// </summary>
     public ExpeditionRunAPI run;
     /// <summary>The life of the character, kept from a floor to the next.</summary>
@@ -46,6 +47,8 @@ public class Expedition
     /// <summary>How long the party of a raid takes to arrive, then to celebrate its victory.</summary>
     public float raidIntroSeconds = RaidTimingAPI.DEFAULT_INTRO_MS / 1000f;
     public float raidEndSeconds = RaidTimingAPI.DEFAULT_END_MS / 1000f;
+    /// <summary>How long ago the raid started, when it is shown again after a restart; 0 for one that just left.</summary>
+    public float raidElapsedSeconds;
 
     public bool IsRaid => raid != null;
 
@@ -158,6 +161,39 @@ public class SendExpeditionResponse
     public ExpeditionTimingAPI timing { get; set; }
     /// <summary>Where the expedition of the tutorial goes, chosen by the server; null otherwise.</summary>
     public string location { get; set; }
+}
+
+/// <summary>
+/// An expedition whose chest is not opened yet, as the server tells it at login: what it answered when it left (the run
+/// of an expedition or the fight of a raid), so that it is shown again after a restart.
+/// </summary>
+[System.Serializable]
+public class UnderWayAPI
+{
+    public string expeditionId { get; set; }
+    public int? character { get; set; }
+    public List<int> characters { get; set; }
+    public int itemCount { get; set; }
+    public int floors { get; set; }
+    public string readyAt { get; set; }
+    public string location { get; set; }
+    /// <summary>The level of an event; null for a location of the story, which has its own.</summary>
+    public int? level { get; set; }
+    public ExpeditionRunAPI run { get; set; }
+    public RaidAPI raid { get; set; }
+    public UnderWayTimingAPI timing { get; set; }
+    /// <summary>How long each floor lasts without touching the screen, in milliseconds (a raid has one).</summary>
+    public List<long> floorsMs { get; set; }
+}
+
+/// <summary>The times of an expedition (ExpeditionTimingAPI) or those of a raid (RaidTimingAPI).</summary>
+[System.Serializable]
+public class UnderWayTimingAPI
+{
+    public int walkMs { get; set; }
+    public float maxBoost { get; set; }
+    public int introMs { get; set; }
+    public int endMs { get; set; }
 }
 
 /// <summary>How the character of an expedition walks to the chest of each floor, as the server decides it.</summary>

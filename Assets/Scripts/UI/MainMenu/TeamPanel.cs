@@ -172,12 +172,35 @@ public class TeamPanel : Panel
         GiftPanel.Create(panel);
 
         CharacterManager.Instance.SetPortraits(portraits);
+        LoadCrew(LOAD_ATTEMPTS);
+    }
+
+    // the expeditions under way only come back once the characters are read: a failure is tried again
+    private const int LOAD_ATTEMPTS = 5;
+    private const float LOAD_RETRY_SECONDS = 4f;
+
+    private void LoadCrew(int attempts)
+    {
         CharacterManager.Instance.Refresh(ok =>
         {
-            if (!ok) return;
-            ExpeditionManager.instance.RecoverLostExpeditions();
-            if (IsOpen()) Render();
+            // the scene may have been left meanwhile
+            if (this == null) return;
+            if (ok)
+            {
+                ExpeditionManager.instance.RecoverLostExpeditions();
+                if (IsOpen()) Render();
+            }
+            else if (attempts > 1)
+            {
+                CharacterManager.Instance.StartCoroutine(LoadCrewLater(attempts - 1));
+            }
         });
+    }
+
+    private System.Collections.IEnumerator LoadCrewLater(int attempts)
+    {
+        yield return new WaitForSecondsRealtime(LOAD_RETRY_SECONDS);
+        if (this != null) LoadCrew(attempts);
     }
 
     /// <summary>The characters stay on one row, which scrolls sideways once it is wider than the panel.</summary>
