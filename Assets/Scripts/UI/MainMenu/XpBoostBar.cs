@@ -7,7 +7,8 @@ using UnityEngine.UI;
 /// <para>
 /// The bar is laid out in the scene: an object "XpBoostBar" (its frame) with the children "Fill" (an Image whose
 /// right anchor follows the time left, from its left anchor to the end of the bar) and "Icon" (an Image on its left:
-/// "XP" under an arrow, drawn by the code when it has no sprite). The code only fills them; without them (a scene that
+/// "XP" under an arrow, drawn by the code when it has no sprite) and "Timer" (a Text in its middle: the time left).
+/// The code only fills them; without them (a scene that
 /// does not have the bar yet), it builds them under the HUD, where they should be.
 /// </para>
 /// </summary>
@@ -22,6 +23,9 @@ public class XpBoostBar : MonoBehaviour
 
     public RectTransform fill;
     public Image icon;
+    public Text timer;
+    /// <summary>The seconds written on the timer, so that it is only written when they change.</summary>
+    private int shownSeconds = -1;
     /// <summary>What is hidden without a bonus: the frame and its children.</summary>
     private Graphic[] graphics;
     private bool shown = true;
@@ -39,7 +43,7 @@ public class XpBoostBar : MonoBehaviour
     }
 
     /// <summary>
-    /// The bar with its fill and its icon, under the HUD of the scene (the buttons of the quests and of the gift
+    /// The bar with its fill, its icon and its timer, under the HUD of the scene (the buttons of the quests and of the gift
     /// box), above the expeditions; at the top of the screen without the HUD.
     /// </summary>
     public static RectTransform Build(Canvas canvas)
@@ -71,6 +75,21 @@ public class XpBoostBar : MonoBehaviour
         iconRect.pivot = new Vector2(0f, 0.5f);
         iconRect.anchoredPosition = Vector2.zero;
         UIBuilder.Image(iconRect, IconSprite, iconColor, false).preserveAspect = true;
+
+        RectTransform timerRect = UIBuilder.Child("Timer", rect, new Vector2(0.5f, 0.5f), Vector2.zero,
+            new Vector2(300f, 56f));
+        Text text = timerRect.gameObject.AddComponent<Text>();
+        Text model = Object.FindObjectOfType<InventoryPanel>(true)?.title;
+        if (model != null) text.font = model.font;
+        text.fontSize = 36;
+        text.color = Color.white;
+        text.alignment = TextAnchor.MiddleCenter;
+        // never hidden for lack of room
+        text.horizontalOverflow = HorizontalWrapMode.Overflow;
+        text.verticalOverflow = VerticalWrapMode.Overflow;
+        text.raycastTarget = false;
+        // readable on the gold of the bar as on the dark frame
+        timerRect.gameObject.AddComponent<Outline>().effectColor = Color.black;
         return rect;
     }
 
@@ -100,12 +119,13 @@ public class XpBoostBar : MonoBehaviour
         }
     }
 
-    /// <summary>Finds the fill and the icon among the children, if they were not set in the inspector.</summary>
+    /// <summary>Finds the fill, the icon and the timer among the children, if they were not set in the inspector.</summary>
     private void Bind()
     {
         if (fill == null) fill = transform.Find("Fill") as RectTransform;
         if (icon == null) icon = transform.Find("Icon")?.GetComponent<Image>();
         if (icon != null && icon.sprite == null) icon.sprite = IconSprite;
+        if (timer == null) timer = transform.Find("Timer")?.GetComponent<Text>();
         graphics = GetComponentsInChildren<Graphic>(true);
         XpBoost.Changed -= Render;
         XpBoost.Changed += Render;
@@ -138,6 +158,20 @@ public class XpBoostBar : MonoBehaviour
             max.x = Mathf.Lerp(fill.anchorMin.x, 1f, XpBoost.Fraction);
             fill.anchorMax = max;
         }
+        int seconds = Mathf.CeilToInt(XpBoost.SecondsLeft);
+        if (timer != null && seconds != shownSeconds)
+        {
+            shownSeconds = seconds;
+            timer.text = Clock(seconds);
+        }
+    }
+
+    /// <summary>mm:ss, or h:mm:ss from an hour on.</summary>
+    private static string Clock(int seconds)
+    {
+        return seconds >= 3600
+            ? string.Format("{0}:{1:00}:{2:00}", seconds / 3600, seconds / 60 % 60, seconds % 60)
+            : string.Format("{0:00}:{1:00}", seconds / 60, seconds % 60);
     }
 
     private static Transform FindDeep(Transform root, string childName)
