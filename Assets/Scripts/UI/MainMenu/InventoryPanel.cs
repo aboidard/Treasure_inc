@@ -15,6 +15,8 @@ public class InventoryPanel : Panel
     public GameObject sellYesButton;
     public GameObject sellNoButton;
     public GameObject autoSelectButton;
+    /// <summary>"Meilleur choix", shown while a slot is being filled: equips the item with the best score (see Equipment.Score).</summary>
+    public GameObject bestChoiceButton;
     /// <summary>The tabs of the categories (object "CategoryTabs" of the panel); without them, every item is listed.</summary>
     public InventoryTabs tabs;
     /// <summary>What goes up to the top of the tabs while they are hidden: the list and its scrollbar.</summary>
@@ -233,11 +235,13 @@ public class InventoryPanel : Panel
                 objectPanel.itemName.resizeTextForBestFit = true;
                 objectPanel.itemName.resizeTextMinSize = 10;
                 objectPanel.itemName.resizeTextMaxSize = Mathf.Max(objectPanel.itemName.fontSize, 10);
+                objectPanel.ShowComparison(Equipment.Verdict(equipCharacter.Equipped(equipSlot)?.stats, item.stats));
             }
         }
         UpdateTitle();
         UpdateTabs();
         UpdateUnequipButton();
+        UpdateBestChoiceButton();
         UpdateCancelButton();
         float width = listObject.GetComponent<RectTransform>().rect.width;
         Vector2 newSize = new Vector2(width / 3, width / 3);
@@ -246,6 +250,52 @@ public class InventoryPanel : Panel
 
         // the choice of an equipment is a step of the crew screen: the camera stays on the crew
         if (!IsEquipMode) UIManager.instance.setCameraPosition(CameraMovement.POSITION_INVENTORY);
+    }
+
+    /// <summary>The listed item that beats the one worn the most; null when none beats it (or the list is empty).</summary>
+    private Item BestItem()
+    {
+        if (!IsEquipMode || listObjectPanel == null) return null;
+        Item worn = equipCharacter.Equipped(equipSlot);
+        int wornScore = Equipment.Score(worn?.stats);
+        Item best = null;
+        int bestScore = wornScore;
+        foreach (ObjectPanel line in listObjectPanel)
+        {
+            if (line == null || line.item == null) continue;
+            int score = Equipment.Score(line.item.stats);
+            // on a tie the rarer item wins
+            if (score > bestScore || (best != null && score == bestScore && line.item.rarity > best.rarity))
+            {
+                best = line.item;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>"Meilleur choix": equips the best item of the list at once.</summary>
+    public void EquipBest()
+    {
+        Item best = BestItem();
+        if (best != null) EquipItem(best);
+    }
+
+    /// <summary>The button "Meilleur choix" (object of the scene) is shown while a slot is filled and some item beats the one worn.</summary>
+    private void UpdateBestChoiceButton()
+    {
+        if (bestChoiceButton == null) return;
+        bool needed = BestItem() != null;
+        if (needed)
+        {
+            Button button = bestChoiceButton.GetComponent<Button>();
+            button.onClick.RemoveListener(EquipBest);
+            button.onClick.AddListener(EquipBest);
+            Text[] texts = bestChoiceButton.GetComponentsInChildren<Text>(true);
+            if (texts.Length > 0) texts[0].text = L.T("inventory.best1");
+            if (texts.Length > 1) texts[1].text = L.T("inventory.best2");
+        }
+        bestChoiceButton.SetActive(needed);
     }
 
     private void UpdateTitle()

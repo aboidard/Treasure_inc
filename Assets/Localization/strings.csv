@@ -12,6 +12,8 @@ inventory.choose,{0}: choose,{0} : choisir
 inventory.none,{0}: no item,{0} : aucun objet
 inventory.remove1,Remove,Retirer
 inventory.remove2,item,l'objet
+inventory.best1,Best,Meilleur
+inventory.best2,choice,choix
 inventory.sold.title,Sold!,Vendu !
 inventory.sold.body,{0} items sold for {1},{0} objets ont été vendu pour {1}
 item.price,Price: {0},Prix : {0}

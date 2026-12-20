@@ -217,6 +217,27 @@ public static class Equipment
         return power;
     }
 
+    /// <summary>What a skill level is worth in the score of an item, as many points as stats (see Score).</summary>
+    public const int SKILL_WEIGHT = 3;
+
+    /// <summary>
+    /// How good the stats of an item are, to tell which of two is better: the sum of its stats, plus SKILL_WEIGHT
+    /// per level of each skill (a stat point and a point of the character's power are the same thing, see Power).
+    /// </summary>
+    public static int Score(Dictionary<string, object> stats)
+    {
+        int score = 0;
+        foreach (string stat in statIds) score += Number(stats, stat);
+        foreach (string skill in Skills(stats)) score += SKILL_WEIGHT * SkillLevel(skill);
+        return score;
+    }
+
+    /// <summary>1 when "next" is better than "current" (null: empty slot), -1 when it is worse, 0 when they are worth the same.</summary>
+    public static int Verdict(Dictionary<string, object> current, Dictionary<string, object> next)
+    {
+        return System.Math.Sign(Score(next) - Score(current));
+    }
+
     public enum ChangeKind { StatUp, StatDown, SkillGained, SkillLost }
 
     /// <summary>One difference between two items of the same slot, e.g. StatUp "Force +3".</summary>
