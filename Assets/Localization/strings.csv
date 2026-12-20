@@ -297,7 +297,7 @@ item.treasure_map.epic.desc,"Given to an expedition of the story, it brings back
 item.treasure_map.legendary.name,Legendary treasure map,Carte au trésor légendaire
 item.treasure_map.legendary.desc,"Given to an expedition of the story, it brings back a legendary item.","Confiée à une expédition de l'histoire, elle rapporte un objet légendaire."
 item.xp_potion.name,XP potion,Potion d'XP
-item.xp_potion.desc,Drink it from its description: your characters earn 1.5 times more experience for 30 minutes. Another potion adds 30 minutes.,"À boire depuis sa description : vos personnages gagnent 1,5 fois plus d'expérience pendant 30 minutes. Une autre potion ajoute 30 minutes."
+item.xp_potion.desc,Your characters earn more experience for a while.,Vos personnages gagnent plus d'expérience pendant un moment.
 shop.potions,Potions,Potions
 item.use,Use,Utiliser
 item.use.error.not_usable,This item cannot be used.,Cet objet ne peut pas être utilisé.
@@ -373,7 +373,7 @@ shop.sold,SOLD,VENDU
 shop.tomorrow,Back tomorrow,Demain
 shop.buy,Buy,Acheter
 shop.chest,Mystery chest: {0},Coffre mystère : {0}
-shop.chest_hint,"What is inside? You will only know once it is open!","Que contient-il ? Vous ne le saurez qu'en l'ouvrant !"
+shop.chest_hint,What is inside? You will only know once it is open!,Que contient-il ? Vous ne le saurez qu'en l'ouvrant !
 shop.confirm,Buy it for <b>{0}</b>?,L'acheter pour <b>{0}</b> ?
 shop.poor,"It costs {0}, you only have {1}.","Cela coûte {0}, vous n'en avez que {1}."
 shop.opening,The chest is opening...,Le coffre s'ouvre...
