@@ -3189,6 +3189,42 @@ MonoBehaviour:
       !"
     m_Metadata:
       m_Items: []
+  - m_Id: 4321382712668160
+    m_Localized: Potion d'XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222592
+    m_Localized: "Vos personnages gagnent plus d'exp\xE9rience pendant un moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222593
+    m_Localized: Utiliser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222594
+    m_Localized: "Cet objet ne peut pas \xEAtre utilis\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222595
+    m_Localized: "L'objet n'a pas pu \xEAtre utilis\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222597
+    m_Localized: Bonus XP {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222598
+    m_Localized: Bonus d'XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222599
+    m_Localized: "Vos personnages gagnent {0} d'exp\xE9rience. Bonus restant : {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4346386963689472
+    m_Localized: Potions
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

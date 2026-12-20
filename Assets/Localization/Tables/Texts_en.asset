@@ -3125,6 +3125,42 @@ MonoBehaviour:
     m_Localized: The shopkeeper does not answer, please try again later!
     m_Metadata:
       m_Items: []
+  - m_Id: 4321382712668160
+    m_Localized: XP potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222592
+    m_Localized: Your characters earn more experience for a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222593
+    m_Localized: Use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222594
+    m_Localized: This item cannot be used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222595
+    m_Localized: The item could not be used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222597
+    m_Localized: XP bonus {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222598
+    m_Localized: XP bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222599
+    m_Localized: 'Your characters earn {0} experience. Bonus left: {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4346386963689472
+    m_Localized: Potions
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1203,6 +1203,42 @@ MonoBehaviour:
     m_Key: item.treasure_map.legendary.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 4321382712668160
+    m_Key: item.xp_potion.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222592
+    m_Key: item.xp_potion.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4346386963689472
+    m_Key: shop.potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222593
+    m_Key: item.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222594
+    m_Key: item.use.error.not_usable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222595
+    m_Key: item.use.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222597
+    m_Key: xp_boost.reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222598
+    m_Key: xp_boost.used.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222599
+    m_Key: xp_boost.used.body
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039423
     m_Key: chooser.title
     m_Metadata:
