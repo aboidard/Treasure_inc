@@ -27,6 +27,10 @@ MonoBehaviour:
     m_Key: menu.forge
     m_Metadata:
       m_Items: []
+  - m_Id: 3663423154352128
+    m_Key: menu.shop
+    m_Metadata:
+      m_Items: []
   - m_Id: 1556205569
     m_Key: inventory.title
     m_Metadata:
@@ -119,196 +123,256 @@ MonoBehaviour:
     m_Key: stat.luk
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205592
-    m_Key: skill.breakable.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205593
-    m_Key: skill.breakable.effect
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205594
     m_Key: skill.luck_charm.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205595
-    m_Key: skill.luck_charm.effect
+  - m_Id: 2550965262020608
+    m_Key: skill.luck_charm_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205596
     m_Key: skill.finish_him.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205597
-    m_Key: skill.finish_him.effect
+  - m_Id: 2550965291380736
+    m_Key: skill.finish_him_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380737
+    m_Key: skill.finish_him_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205598
     m_Key: skill.engagement.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205599
-    m_Key: skill.engagement.effect
+  - m_Id: 2550965291380738
+    m_Key: skill.engagement_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380739
+    m_Key: skill.engagement_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205600
     m_Key: skill.second_wind.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205601
-    m_Key: skill.second_wind.effect
+  - m_Id: 2550965291380740
+    m_Key: skill.second_wind_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380741
+    m_Key: skill.second_wind_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205602
     m_Key: skill.berserk.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205603
-    m_Key: skill.berserk.effect
+  - m_Id: 2550965291380742
+    m_Key: skill.berserk_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380743
+    m_Key: skill.berserk_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205604
     m_Key: skill.riposte.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205605
-    m_Key: skill.riposte.effect
+  - m_Id: 2550965291380744
+    m_Key: skill.riposte_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380745
+    m_Key: skill.riposte_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205606
     m_Key: skill.shield_bash.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205607
-    m_Key: skill.shield_bash.effect
+  - m_Id: 2550965291380746
+    m_Key: skill.shield_bash_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205608
     m_Key: skill.double_strike.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205609
-    m_Key: skill.double_strike.effect
+  - m_Id: 2550965291380747
+    m_Key: skill.double_strike_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380748
+    m_Key: skill.double_strike_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205610
     m_Key: skill.ambush.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205611
-    m_Key: skill.ambush.effect
+  - m_Id: 2550965291380749
+    m_Key: skill.ambush_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205612
     m_Key: skill.poison.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205613
-    m_Key: skill.poison.effect
+  - m_Id: 2550965291380750
+    m_Key: skill.poison_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205614
     m_Key: skill.last_stand.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205615
-    m_Key: skill.last_stand.effect
+  - m_Id: 2550965291380751
+    m_Key: skill.last_stand_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205616
     m_Key: skill.war_cry.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205617
-    m_Key: skill.war_cry.effect
+  - m_Id: 2550965291380752
+    m_Key: skill.war_cry_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205618
     m_Key: skill.drain.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205619
-    m_Key: skill.drain.effect
+  - m_Id: 2550965291380753
+    m_Key: skill.drain_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380754
+    m_Key: skill.healing_aura.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380755
+    m_Key: skill.healing_aura_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205620
     m_Key: skill.tough.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205621
-    m_Key: skill.tough.effect
+  - m_Id: 2550965291380756
+    m_Key: skill.tough_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380757
+    m_Key: skill.tough_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205622
     m_Key: skill.sharp.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205623
-    m_Key: skill.sharp.effect
+  - m_Id: 2550965291380758
+    m_Key: skill.sharp_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380759
+    m_Key: skill.sharp_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205624
     m_Key: skill.swift.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205625
-    m_Key: skill.swift.effect
+  - m_Id: 2550965291380760
+    m_Key: skill.swift_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380761
+    m_Key: skill.swift_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205626
     m_Key: skill.thick_skin.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205627
-    m_Key: skill.thick_skin.effect
+  - m_Id: 2550965291380762
+    m_Key: skill.thick_skin_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380763
+    m_Key: skill.thick_skin_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205628
     m_Key: skill.keen_eye.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205629
-    m_Key: skill.keen_eye.effect
+  - m_Id: 2550965291380764
+    m_Key: skill.keen_eye_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380765
+    m_Key: skill.keen_eye_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205630
     m_Key: skill.demolisher.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205631
-    m_Key: skill.demolisher.effect
+  - m_Id: 2550965291380766
+    m_Key: skill.demolisher_1.effect
     m_Metadata:
       m_Items: []
   - m_Id: 1556205632
     m_Key: skill.regeneration.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205633
-    m_Key: skill.regeneration.effect
+  - m_Id: 2550965291380767
+    m_Key: skill.regeneration_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380768
+    m_Key: skill.regeneration_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205634
     m_Key: skill.thorns.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205635
-    m_Key: skill.thorns.effect
+  - m_Id: 2550965291380769
+    m_Key: skill.thorns_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380770
+    m_Key: skill.thorns_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205636
     m_Key: skill.looter.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205637
-    m_Key: skill.looter.effect
+  - m_Id: 2550965291380771
+    m_Key: skill.looter_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380772
+    m_Key: skill.looter_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205638
     m_Key: skill.dodge.name
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205639
-    m_Key: skill.dodge.effect
+  - m_Id: 2550965291380773
+    m_Key: skill.dodge_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380774
+    m_Key: skill.dodge_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 1556205640
@@ -811,6 +875,10 @@ MonoBehaviour:
     m_Key: tuto.26
     m_Metadata:
       m_Items: []
+  - m_Id: 4368384683077632
+    m_Key: tuto.drawer
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039395
     m_Key: tuto.27
     m_Metadata:
@@ -921,6 +989,262 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039422
     m_Key: tuto.location
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457467129856
+    m_Key: tuto.map.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684288
+    m_Key: tuto.map.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684289
+    m_Key: tuto.map.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684290
+    m_Key: tuto.scout.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684291
+    m_Key: tuto.scout.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684292
+    m_Key: tuto.scout.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684294
+    m_Key: story.exploring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436238233600
+    m_Key: story.vein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593728
+    m_Key: story.passes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593729
+    m_Key: story.rarity.unknown.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593730
+    m_Key: story.rarity.unknown.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593731
+    m_Key: story.rarity.unknown.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593732
+    m_Key: story.rarity.unknown.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593733
+    m_Key: story.rarity.unknown.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593734
+    m_Key: story.rarity.unknown.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593735
+    m_Key: story.rarity.unknown.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593736
+    m_Key: story.rarity.unknown.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461275574272
+    m_Key: story.scout.loot.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711616
+    m_Key: story.scout.loot.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711617
+    m_Key: story.scout.loot.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711618
+    m_Key: story.scout.loot.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711619
+    m_Key: story.scout.loot.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711620
+    m_Key: story.scout.loot.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593743
+    m_Key: story.choose.case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684296
+    m_Key: story.scout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684297
+    m_Key: story.map.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684298
+    m_Key: story.map.given
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684299
+    m_Key: story.choose.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684300
+    m_Key: story.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684301
+    m_Key: story.busy.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684302
+    m_Key: story.busy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684303
+    m_Key: story.hidden.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684304
+    m_Key: story.hidden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684305
+    m_Key: story.map.missing.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684306
+    m_Key: story.map.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684307
+    m_Key: story.error.map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684308
+    m_Key: story.reveal.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684309
+    m_Key: story.reveal.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031031533568
+    m_Key: story.locked.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282304
+    m_Key: story.locked.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282305
+    m_Key: story.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282306
+    m_Key: story.locked.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4367481758478336
+    m_Key: loot.drawer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684310
+    m_Key: loot.bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684311
+    m_Key: loot.origin.scout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684312
+    m_Key: loot.origin.character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684313
+    m_Key: loot.origin.treasure_map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684314
+    m_Key: item.treasure_map.uncommon.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684315
+    m_Key: item.treasure_map.uncommon.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684316
+    m_Key: item.treasure_map.rare.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684317
+    m_Key: item.treasure_map.rare.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684318
+    m_Key: item.treasure_map.epic.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684319
+    m_Key: item.treasure_map.epic.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684320
+    m_Key: item.treasure_map.legendary.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684321
+    m_Key: item.treasure_map.legendary.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382712668160
+    m_Key: item.xp_potion.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222592
+    m_Key: item.xp_potion.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4346386963689472
+    m_Key: shop.potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222593
+    m_Key: item.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222594
+    m_Key: item.use.error.not_usable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222595
+    m_Key: item.use.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222597
+    m_Key: xp_boost.reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222598
+    m_Key: xp_boost.used.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222599
+    m_Key: xp_boost.used.body
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039423
@@ -1145,6 +1469,90 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039478
     m_Key: forge.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906560
+    m_Key: shop.mystery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906561
+    m_Key: shop.mystery_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906562
+    m_Key: shop.daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906563
+    m_Key: shop.renewed_in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906564
+    m_Key: shop.renewing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906565
+    m_Key: shop.maps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906566
+    m_Key: shop.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906567
+    m_Key: shop.sold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906568
+    m_Key: shop.tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906569
+    m_Key: shop.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906570
+    m_Key: shop.chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906571
+    m_Key: shop.chest_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906572
+    m_Key: shop.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906573
+    m_Key: shop.poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906574
+    m_Key: shop.opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906575
+    m_Key: shop.bought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906576
+    m_Key: shop.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906577
+    m_Key: shop.error.poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906578
+    m_Key: shop.error.renewed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906579
+    m_Key: shop.error.sold_out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906580
+    m_Key: shop.error.failed
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039479
@@ -1461,6 +1869,74 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 24795047645184
     m_Key: scene.user_id
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575040
+    m_Key: boss.fulbubulg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575041
+    m_Key: raid.fight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575042
+    m_Key: raid.charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575043
+    m_Key: raid.smash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575044
+    m_Key: raid.rage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575045
+    m_Key: raid.fetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575046
+    m_Key: raid.victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575047
+    m_Key: raid.defeat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575048
+    m_Key: raid.error.away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575049
+    m_Key: raid.error.party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575050
+    m_Key: raid.error.not_enough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575051
+    m_Key: raid.error.room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575052
+    m_Key: chooser.party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575053
+    m_Key: chooser.send_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575054
+    m_Key: events.raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575055
+    m_Key: events.reward_min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575056
+    m_Key: loot.raid_lost
     m_Metadata:
       m_Items: []
   - m_Id: 109603723530240

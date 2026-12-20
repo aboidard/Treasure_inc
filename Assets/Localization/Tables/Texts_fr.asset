@@ -122,200 +122,96 @@ MonoBehaviour:
     m_Localized: Chance
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205592
-    m_Localized: Fragile
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205593
-    m_Localized: cet objet peut casser
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205594
     m_Localized: Porte-bonheur
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205595
-    m_Localized: "25% de chance de rapporter un objet de plus \xE0 la fin de l'exp\xE9dition"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205596
     m_Localized: Finish him
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205597
-    m_Localized: "si l'ennemi a moins de 10% de ses PV, attaque critique \xE0 2x
-      d\xE9g\xE2ts"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205598
     m_Localized: Engagement
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205599
-    m_Localized: "au d\xE9but du combat, d\xE9fense +50% pendant 5 s"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205600
     m_Localized: Second souffle
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205601
-    m_Localized: "sous 30% de PV, r\xE9cup\xE8re 25% des PV (1 fois par combat)"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205602
     m_Localized: Rage
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205603
-    m_Localized: sous 50% de PV, attaque 50% plus vite pendant 6 s (1 fois par combat)
     m_Metadata:
       m_Items: []
   - m_Id: 1556205604
     m_Localized: Riposte
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205605
-    m_Localized: "25% de chance de rendre aussit\xF4t chaque coup re\xE7u"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205606
     m_Localized: Coup de bouclier
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205607
-    m_Localized: "\xE9tourdit l'ennemi 1,5 s, toutes les 8 s"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205608
     m_Localized: Double frappe
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205609
-    m_Localized: une attaque sur quatre frappe deux fois
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205610
     m_Localized: Embuscade
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205611
-    m_Localized: "ouvre le combat par une attaque \xE0 150% de d\xE9g\xE2ts"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205612
     m_Localized: "Lame empoisonn\xE9e"
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205613
-    m_Localized: empoisonne l'ennemi 5 s (30% de l'attaque par seconde), toutes les
-      10 s
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205614
     m_Localized: Dernier rempart
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205615
-    m_Localized: "survit au premier coup fatal de l'exp\xE9dition, puis intouchable
-      2 s"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205616
     m_Localized: Cri de guerre
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205617
-    m_Localized: "au d\xE9but du combat, attaque de l'ennemi -25% pendant 6 s"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205618
     m_Localized: Drain de vie
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205619
-    m_Localized: "bless\xE9, une attaque rend en PV les d\xE9g\xE2ts inflig\xE9s,
-      toutes les 6 s"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205620
     m_Localized: Robuste
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205621
-    m_Localized: PV +20%
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205622
     m_Localized: "Aff\xFBt\xE9"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205623
-    m_Localized: attaque +15%
     m_Metadata:
       m_Items: []
   - m_Id: 1556205624
     m_Localized: Vif
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205625
-    m_Localized: vitesse d'attaque +20%
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205626
     m_Localized: "Cuir \xE9pais"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205627
-    m_Localized: "d\xE9fense +25%"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205628
     m_Localized: "\u0152il de lynx"
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205629
-    m_Localized: chance de critique +15%
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205630
     m_Localized: "D\xE9molisseur"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205631
-    m_Localized: "d\xE9truit les barricades 2x plus vite"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205632
     m_Localized: "R\xE9g\xE9n\xE9ration"
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205633
-    m_Localized: "r\xE9cup\xE8re 10% des PV \xE0 la fin de chaque \xE9tage"
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205634
     m_Localized: "\xC9pines"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205635
-    m_Localized: "renvoie 20% des d\xE9g\xE2ts re\xE7us"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205636
     m_Localized: Pillard
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205637
-    m_Localized: chaque monstre vaincu a 20% de chance de rapporter un objet de plus
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205638
     m_Localized: Esquive
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205639
-    m_Localized: 15% de chance d'esquiver une attaque
     m_Metadata:
       m_Items: []
   - m_Id: 1556205640
@@ -897,8 +793,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039395
-    m_Localized: "Il est revenu ! Et en un seul morceau, en plus. Ouvrez le coffre,
-      je tr\xE9pigne !"
+    m_Localized: "Le voil\xE0 ! Ouvrez le coffre"
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039396
@@ -2717,6 +2612,625 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 109603761279154
     m_Localized: "g\xE9n\xE9reuse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965262020608
+    m_Localized: "<y>25%</y> de chance de rapporter un objet de plus \xE0 la fin
+      de l'exp\xE9dition"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380736
+    m_Localized: "si l'ennemi a moins de <y>20%</y> de ses PV, attaque critique \xE0
+      <y>2x</y> d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380737
+    m_Localized: "si l'ennemi a moins de <y>10%</y> de ses PV, attaque critique \xE0
+      <y>1,5x</y> d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380738
+    m_Localized: "au d\xE9but du combat, d\xE9fense <y>+10%</y> pendant <y>5 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380739
+    m_Localized: "au d\xE9but du combat, d\xE9fense <y>+5%</y> pendant <y>5 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380740
+    m_Localized: "sous <y>30%</y> de PV, r\xE9cup\xE8re <y>25%</y> des PV (1 fois
+      par combat)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380741
+    m_Localized: "sous <y>30%</y> de PV, r\xE9cup\xE8re <y>10%</y> des PV (1 fois
+      par combat)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380742
+    m_Localized: sous <y>50%</y> de PV, attaque <y>30%</y> plus vite pendant <y>6
+      s</y> (1 fois par combat)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380743
+    m_Localized: sous <y>50%</y> de PV, attaque <y>10%</y> plus vite pendant <y>6
+      s</y> (1 fois par combat)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380744
+    m_Localized: "<y>10%</y> de chance de rendre aussit\xF4t chaque coup re\xE7u,
+      \xE0 <y>50%</y> des d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380745
+    m_Localized: "<y>10%</y> de chance de rendre aussit\xF4t chaque coup re\xE7u,
+      \xE0 <y>20%</y> des d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380746
+    m_Localized: "chaque attaque a <y>25%</y> de chance d'\xE9tourdir l'ennemi <y>1,5
+      s</y>, pas deux fois en moins de <y>8 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380747
+    m_Localized: une attaque sur <y>4</y> frappe deux fois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380748
+    m_Localized: une attaque sur <y>10</y> frappe deux fois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380749
+    m_Localized: "ouvre le combat par une attaque \xE0 <y>150%</y> de d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380750
+    m_Localized: empoisonne l'ennemi <y>5 s</y> (<y>30%</y> de l'attaque par seconde),
+      toutes les <y>10 s</y> ; le personnage seul le fait aussi sur <y>25%</y> de
+      ses attaques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380751
+    m_Localized: "survit au premier coup fatal de l'exp\xE9dition, puis intouchable
+      <y>6 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380752
+    m_Localized: "au d\xE9but du combat, attaque de l'ennemi <y>-10%</y> pendant
+      <y>6 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380753
+    m_Localized: "bless\xE9, une attaque rend en PV <y>2 %</y> des d\xE9g\xE2ts inflig\xE9s,
+      toutes les <y>6 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380754
+    m_Localized: Aura de soin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380755
+    m_Localized: toutes les <y>15 s</y>, soigne le groupe de <y>3 %</y> des PV max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380756
+    m_Localized: PV <y>+2%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380757
+    m_Localized: PV <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380758
+    m_Localized: attaque <y>+2%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380759
+    m_Localized: attaque <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380760
+    m_Localized: vitesse d'attaque <y>+2%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380761
+    m_Localized: vitesse d'attaque <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380762
+    m_Localized: "d\xE9fense <y>+2%</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380763
+    m_Localized: "d\xE9fense <y>+1%</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380764
+    m_Localized: chance de critique <y>+5%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380765
+    m_Localized: chance de critique <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380766
+    m_Localized: "d\xE9truit les barricades <y>2x</y> plus vite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380767
+    m_Localized: "r\xE9cup\xE8re <y>10%</y> des PV \xE0 la fin de chaque \xE9tage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380768
+    m_Localized: "r\xE9cup\xE8re <y>2%</y> des PV \xE0 la fin de chaque \xE9tage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380769
+    m_Localized: "renvoie <y>5%</y> des d\xE9g\xE2ts re\xE7us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380770
+    m_Localized: "renvoie <y>2%</y> des d\xE9g\xE2ts re\xE7us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380771
+    m_Localized: chaque monstre vaincu a <y>20%</y> de chance de rapporter un objet
+      de plus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380772
+    m_Localized: chaque monstre vaincu a <y>5%</y> de chance de rapporter un objet
+      de plus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380773
+    m_Localized: <y>10%</y> de chance d'esquiver une attaque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380774
+    m_Localized: <y>2%</y> de chance d'esquiver une attaque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575040
+    m_Localized: Fulbubulg le terrible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575041
+    m_Localized: Au combat !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575042
+    m_Localized: "Il pr\xE9pare un gros coup..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575043
+    m_Localized: "Coup \xE9crasant !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575044
+    m_Localized: RAGE !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575045
+    m_Localized: "Entrav\xE9 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575046
+    m_Localized: Victoire !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575047
+    m_Localized: "D\xE9faite..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575048
+    m_Localized: "Un personnage du groupe est d\xE9j\xE0 parti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575049
+    m_Localized: "Le raid demande {0} personnages diff\xE9rents."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575050
+    m_Localized: Ce raid demande {0} personnages disponibles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575051
+    m_Localized: "Un raid prend deux emplacements : attendez le retour d'exp\xE9ditions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575052
+    m_Localized: Choisissez {0} personnages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575053
+    m_Localized: Partir ! ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575054
+    m_Localized: "Raid \xB7 {0} personnages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575055
+    m_Localized: 1 objet {0} garanti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575056
+    m_Localized: "Le boss \xE9tait trop fort : le groupe revient les mains vides,
+      mais plus exp\xE9riment\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457467129856
+    m_Localized: "Voici la carte de la r\xE9gion. Le brouillard cache tout ce que
+      nous n'avons pas encore explor\xE9 : seul le village est connu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684288
+    m_Localized: "Chaque case explor\xE9e jusqu'au bout r\xE9v\xE8le ses voisines.
+      Chaque fois qu'on y retourne, il reste un peu moins \xE0 ramasser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684289
+    m_Localized: Touchez le village pour le choisir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684290
+    m_Localized: "Avant d'envoyer qui que ce soit, un \xE9claireur peut vous dire
+      ce que cache une case. Un par case et par exp\xE9dition, au prix d'une fouille."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684291
+    m_Localized: "Touchez \xAB Envoyer un \xE9claireur \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684292
+    m_Localized: "La couleur de la case indique sa raret\xE9. Joli, non ? Et si vous
+      trouvez une carte au tr\xE9sor, confiez-la \xE0 l'exp\xE9dition : elle rapporte
+      un objet de sa raret\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684294
+    m_Localized: "En exploration\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684296
+    m_Localized: "Envoyer un \xE9claireur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684297
+    m_Localized: Sans carte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684298
+    m_Localized: Carte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684299
+    m_Localized: Choisissez une case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684300
+    m_Localized: "Choisissez une case r\xE9v\xE9l\xE9e de la carte avant d'envoyer
+      une exp\xE9dition."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684301
+    m_Localized: Case en exploration
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684302
+    m_Localized: "Une exp\xE9dition explore d\xE9j\xE0 cette case. Attendez le retour
+      de son personnage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684303
+    m_Localized: Case dans le brouillard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684304
+    m_Localized: "Cette case n'est pas encore r\xE9v\xE9l\xE9e : explorez d'abord
+      ses voisines jusqu'au bout."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684305
+    m_Localized: "Carte au tr\xE9sor perdue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684306
+    m_Localized: "Cette carte au tr\xE9sor n'est plus dans votre inventaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684307
+    m_Localized: "Impossible de lire la carte, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684308
+    m_Localized: "Nouvelles terres d\xE9couvertes !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684309
+    m_Localized: Touchez pour continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684310
+    m_Localized: Bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684311
+    m_Localized: "\xE9claireur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684312
+    m_Localized: personnage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684313
+    m_Localized: "carte au tr\xE9sor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684314
+    m_Localized: "Carte au tr\xE9sor peu commune"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684315
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
+      un objet peu commun."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684316
+    m_Localized: "Carte au tr\xE9sor rare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684317
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
+      un objet rare."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684318
+    m_Localized: "Carte au tr\xE9sor \xE9pique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684319
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
+      un objet \xE9pique."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684320
+    m_Localized: "Carte au tr\xE9sor l\xE9gendaire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684321
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
+      un objet l\xE9gendaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436238233600
+    m_Localized: "Avanc\xE9e des fouilles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593728
+    m_Localized: 'Passages : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593729
+    m_Localized: "Nul ne sait ce qui dort ici\u2026 Envoie un \xE9claireur !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593730
+    m_Localized: "Ici, la roche garde ses secrets. Un \xE9claireur saurait la faire
+      parler."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593731
+    m_Localized: "\xC7a sent le tr\xE9sor\u2026 ou le rat crev\xE9. Seul un \xE9claireur
+      peut trancher."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593732
+    m_Localized: "\xC7a creuse, \xE7a creuse\u2026 mais \xE7a trouve quoi ? Un \xE9claireur
+      te le dirait."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593733
+    m_Localized: "Marius parie sur un tr\xE9sor. Marius parie toujours sur un tr\xE9sor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593734
+    m_Localized: "Les ragots se taisent sur ce coin\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593735
+    m_Localized: "M\xEAme les rats n'en parlent pas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593736
+    m_Localized: Le filon garde son secret.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593743
+    m_Localized: Choisissez une case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461275574272
+    m_Localized: "D'apr\xE8s ton \xE9claireur, il ne reste que des <c>cailloux</c>\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711616
+    m_Localized: "D'apr\xE8s ton \xE9claireur, de quoi remplir <c>une bourse</c>
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711617
+    m_Localized: "D'apr\xE8s ton \xE9claireur, de quoi remplir <c>une besace</c>
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711618
+    m_Localized: "D'apr\xE8s ton \xE9claireur, de quoi remplir <c>un sac bien rempli</c>
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711619
+    m_Localized: "D'apr\xE8s ton \xE9claireur, de quoi remplir <c>un wagonnet</c>
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711620
+    m_Localized: "D'apr\xE8s ton \xE9claireur, <c>une montagne d'or</c> t'attend
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031031533568
+    m_Localized: "VERROUILL\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282304
+    m_Localized: "R\xE9gion verrouill\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282305
+    m_Localized: "Compl\xE8te {0} cases \xE0 {1} pour la d\xE9verrouiller ({2}/{0})."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282306
+    m_Localized: "Compl\xE8te plus de cases dans la r\xE9gion pr\xE9c\xE9dente pour
+      la d\xE9verrouiller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423154352128
+    m_Localized: Boutique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906560
+    m_Localized: "Coffres myst\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906561
+    m_Localized: "Un \xE9quipement surprise de la raret\xE9 du coffre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906562
+    m_Localized: Trouvailles du jour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906563
+    m_Localized: "Renouvel\xE9es dans {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906564
+    m_Localized: De nouvelles trouvailles arrivent...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906565
+    m_Localized: "Cartes au tr\xE9sor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906566
+    m_Localized: "Poss\xE9d\xE9es : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906567
+    m_Localized: VENDU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906568
+    m_Localized: Demain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906569
+    m_Localized: Acheter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906570
+    m_Localized: "Coffre myst\xE8re : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906571
+    m_Localized: Que contient-il ? Vous ne le saurez qu'en l'ouvrant !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906572
+    m_Localized: L'acheter pour <b>{0}</b> ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906573
+    m_Localized: "Cela co\xFBte {0}, vous n'en avez que {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906574
+    m_Localized: Le coffre s'ouvre...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906575
+    m_Localized: "C'est \xE0 vous !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906576
+    m_Localized: "La boutique est ferm\xE9e pour le moment, r\xE9essayez plus tard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906577
+    m_Localized: Vous n'avez pas de quoi l'acheter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906578
+    m_Localized: "La boutique vient d'\xEAtre renouvel\xE9e : voici les trouvailles
+      du jour !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906579
+    m_Localized: "D\xE9j\xE0 achet\xE9, revenez demain !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906580
+    m_Localized: "Le marchand ne r\xE9pond pas, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382712668160
+    m_Localized: Potion d'XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222592
+    m_Localized: "Vos personnages gagnent plus d'exp\xE9rience pendant un moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222593
+    m_Localized: Utiliser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222594
+    m_Localized: "Cet objet ne peut pas \xEAtre utilis\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222595
+    m_Localized: "L'objet n'a pas pu \xEAtre utilis\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222597
+    m_Localized: Bonus XP {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222598
+    m_Localized: Bonus d'XP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222599
+    m_Localized: "Vos personnages gagnent {0} d'exp\xE9rience. Bonus restant : {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4346386963689472
+    m_Localized: Potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4367481758478336
+    m_Localized: Butin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4368384683077632
+    m_Localized: "Il est revenu ! Et en un seul morceau, en plus. Son coffre est
+      dans le tiroir : touchez l'onglet \xE0 droite."
     m_Metadata:
       m_Items: []
   references:

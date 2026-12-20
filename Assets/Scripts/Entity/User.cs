@@ -17,5 +17,9 @@ public class User
     public int money { get; set; }
     /// <summary>The premium currency: it pays the summons.</summary>
     public int gems { get; set; }
+    /// <summary>The expeditions left under way; null from an older server, or for a new player.</summary>
+    public System.Collections.Generic.List<UnderWayAPI> expeditions { get; set; }
+    /// <summary>The experience bonus under way at login; null without one.</summary>
+    public XpBoostAPI xpBoost { get; set; }
 
 }

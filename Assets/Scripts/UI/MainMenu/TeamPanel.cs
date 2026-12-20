@@ -17,10 +17,10 @@ using UnityEngine.UI;
 /// Built by code: the row of sorts and filters above the list (CharacterFilterBar), the star of the portrait,
 /// which makes the selected character a favorite, and the "Stats" button of the description, which opens the
 /// stats and the skills of the selected character in their own screen (CharacterDetails).
-/// The "équipe" button of the main menu opens a menu (CrewMenu) leading here, to the recruitment (RecruitPanel) or to
-/// the forge (ForgePanel).
+/// The "équipe" button of the main menu opens a menu (CrewMenu) leading here, to the recruitment (RecruitPanel), to
+/// the forge (ForgePanel) or to the shop (ShopPanel).
 /// The panels built by code with the frame of this one are created here: RecruitPanel, ForgePanel, QuestPanel and
-/// GiftPanel.
+/// GiftPanel; so is the shop, from its prefab.
 /// </summary>
 public class TeamPanel : Panel
 {
@@ -167,16 +167,40 @@ public class TeamPanel : Panel
         HookMenuButton();
         RecruitPanel.Create(panel);
         ForgePanel.Create(panel);
+        ShopPanel.Create(panel);
         QuestPanel.Create(panel);
         GiftPanel.Create(panel);
 
         CharacterManager.Instance.SetPortraits(portraits);
+        LoadCrew(LOAD_ATTEMPTS);
+    }
+
+    // the expeditions under way only come back once the characters are read: a failure is tried again
+    private const int LOAD_ATTEMPTS = 5;
+    private const float LOAD_RETRY_SECONDS = 4f;
+
+    private void LoadCrew(int attempts)
+    {
         CharacterManager.Instance.Refresh(ok =>
         {
-            if (!ok) return;
-            ExpeditionManager.instance.RecoverLostExpeditions();
-            if (IsOpen()) Render();
+            // the scene may have been left meanwhile
+            if (this == null) return;
+            if (ok)
+            {
+                ExpeditionManager.instance.RecoverLostExpeditions();
+                if (IsOpen()) Render();
+            }
+            else if (attempts > 1)
+            {
+                CharacterManager.Instance.StartCoroutine(LoadCrewLater(attempts - 1));
+            }
         });
+    }
+
+    private System.Collections.IEnumerator LoadCrewLater(int attempts)
+    {
+        yield return new WaitForSecondsRealtime(LOAD_RETRY_SECONDS);
+        if (this != null) LoadCrew(attempts);
     }
 
     /// <summary>The characters stay on one row, which scrolls sideways once it is wider than the panel.</summary>

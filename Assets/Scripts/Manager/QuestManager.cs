@@ -135,6 +135,8 @@ public class QuestManager : MonoBehaviour
             Inventory.Instance.AddItem(item);
         }
         if (claimed.quests != null) Apply(claimed.quests);
+        // the bonus of the quest is used at once: the bar shows it
+        XpBoost.Apply(claimed.xpBoost);
         onDone?.Invoke(claimed, given);
     }
 

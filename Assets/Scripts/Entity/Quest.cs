@@ -52,6 +52,8 @@ public class QuestRewardAPI
     /// <summary>How many items the quest gives.</summary>
     public int items { get; set; }
     public int gems { get; set; }
+    /// <summary>The minutes of experience bonus the quest gives, used as soon as it is claimed; 0 for none.</summary>
+    public int xpBoostMinutes { get; set; }
 }
 
 /// <summary>The answer to a claimed quest: what it gave, and the state of the user afterwards.</summary>
@@ -64,6 +66,8 @@ public class QuestClaimResponse
     public int gems { get; set; }
     public QuestClaimRewardAPI reward { get; set; }
     public QuestsAPI quests { get; set; }
+    /// <summary>The experience bonus of the user afterwards; null without one.</summary>
+    public XpBoostAPI xpBoost { get; set; }
 }
 
 [System.Serializable]
@@ -72,6 +76,7 @@ public class QuestClaimRewardAPI
     public int money { get; set; }
     public int gems { get; set; }
     public List<ItemAPI> items { get; set; }
+    public int xpBoostMinutes { get; set; }
 }
 
 public static class Quest
@@ -107,7 +112,14 @@ public static class Quest
         if (reward.money > 0) parts.Add(L.Money(reward.money));
         if (reward.gems > 0) parts.Add(Gems.Amount(reward.gems));
         if (reward.items > 0) parts.Add(L.N("count.item", reward.items));
+        if (reward.xpBoostMinutes > 0) parts.Add(XpBoostReward(reward.xpBoostMinutes));
         return string.Join(" + ", parts);
+    }
+
+    /// <summary>"Bonus XP x1,5 (30 min)": the experience bonus a quest gives.</summary>
+    public static string XpBoostReward(int minutes)
+    {
+        return L.F("xp_boost.reward", XpBoost.FactorText, Duration(minutes * 60f));
     }
 
     /// <summary>"3 j 4 h", "5 h 12 min", "12 min" or "45 s".</summary>

@@ -71,6 +71,9 @@ public class ExpeditionRunPanel : MonoBehaviour
     private EncounterAPI guardian;
     private EncounterView guardianView;
     private CanvasGroup chestGroup;
+    // a floor whose chest holds nothing shows an empty chest one time in four; otherwise no chest is shown at all
+    private const float emptyChestShown = 0.25f;
+    private bool noChest;
     private RectTransform crewImage;
     private Slider healthBar;
     private Text healthText;
@@ -126,6 +129,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         startX = CrewX();
         endX = PanelPosition(targetViewport.transform).x - chestGap;
         InitHealth();
+        InitNoChest();
         InitEncounters();
         updateUI();
         StartCoroutine(Land());
@@ -176,10 +180,36 @@ public class ExpeditionRunPanel : MonoBehaviour
         UpdateCrewPosition();
     }
 
+    /// <summary>Hides the chest of a floor whose chest is empty, three times out of four.</summary>
+    private void InitNoChest()
+    {
+        ExpeditionFloorAPI floor = expedition != null ? expedition.CurrentFloor : null;
+        noChest = target is Chest && floor != null && string.IsNullOrEmpty(floor.chest) && Random.value >= emptyChestShown;
+        if (!noChest) return;
+        chestGroup = target.gameObject.GetComponent<CanvasGroup>();
+        if (chestGroup == null) chestGroup = target.gameObject.AddComponent<CanvasGroup>();
+        chestGroup.alpha = 0f;
+    }
+
     /// <summary>The end of the floor: the chest opens, then the next floor starts.</summary>
     private void ReachChest()
     {
         Stop();
+        if (noChest)
+        {
+            // nothing to open: the next floor starts at once
+            expedition.floorsCompleted++;
+            endMiniGame = true;
+            ExpeditionFloorAPI last = expedition.CurrentFloor;
+            if (last != null)
+            {
+                if (last.healed > 0) Float(CrewPosition() + new Vector2(0f, 60f), L.F("run.healed", last.healed), healColor, 34);
+                SetHealth(last.hpEnd);
+            }
+            updateUI();
+            StartCoroutine(WaitForEnding());
+            return;
+        }
         // the server tells what the chest of the floor holds: the best rarity of its items, or nothing
         if (target is Chest chest && expedition.CurrentFloor != null) chest.SetContent(expedition.CurrentFloor.chest);
         target.Reach();
@@ -203,7 +233,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         // the chest opens, then a hole opens in front of the character, who jumps into it: the next floor starts
         // with its fall from above
         float exit = jumpSeconds + sinkSeconds + 0.15f;
-        yield return new WaitForSeconds(Mathf.Max(0.3f, chestSeconds - fallSeconds - exit));
+        if (!noChest) yield return new WaitForSeconds(Mathf.Max(0.3f, chestSeconds - fallSeconds - exit));
         yield return JumpIntoHole();
         expedition.floorOver = true;
     }
@@ -499,13 +529,13 @@ public class ExpeditionRunPanel : MonoBehaviour
         }
         if (keepsChest)
         {
-            // the guardian is dead: its chest appears
-            for (float time = 0f; time < 0.3f; time += Time.deltaTime)
+            // the guardian is dead: its chest appears, unless it holds nothing and is not shown
+            for (float time = 0f; !noChest && time < 0.3f; time += Time.deltaTime)
             {
                 if (chestGroup != null) chestGroup.alpha = time / 0.3f;
                 yield return null;
             }
-            if (chestGroup != null) chestGroup.alpha = 1f;
+            if (chestGroup != null && !noChest) chestGroup.alpha = 1f;
             stopped = false;
             ReachChest();
             yield break;

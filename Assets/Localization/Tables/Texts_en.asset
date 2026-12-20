@@ -122,198 +122,96 @@ MonoBehaviour:
     m_Localized: Luck
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205592
-    m_Localized: Fragile
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205593
-    m_Localized: this item can break
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205594
     m_Localized: Lucky charm
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205595
-    m_Localized: 25% chance to bring back one more item at the end of the expedition
     m_Metadata:
       m_Items: []
   - m_Id: 1556205596
     m_Localized: Finish him
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205597
-    m_Localized: when the enemy is below 10% HP, critical hit for 2x damage
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205598
     m_Localized: Engagement
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205599
-    m_Localized: at the start of a fight, defense +50% for 5 s
     m_Metadata:
       m_Items: []
   - m_Id: 1556205600
     m_Localized: Second wind
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205601
-    m_Localized: below 30% HP, recovers 25% HP (once per fight)
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205602
     m_Localized: Rage
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205603
-    m_Localized: below 50% HP, attacks 50% faster for 6 s (once per fight)
     m_Metadata:
       m_Items: []
   - m_Id: 1556205604
     m_Localized: Riposte
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205605
-    m_Localized: 25% chance to strike back at once on every hit taken
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205606
     m_Localized: Shield bash
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205607
-    m_Localized: stuns the enemy for 1.5 s, every 8 s
     m_Metadata:
       m_Items: []
   - m_Id: 1556205608
     m_Localized: Double strike
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205609
-    m_Localized: one attack in four hits twice
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205610
     m_Localized: Ambush
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205611
-    m_Localized: opens the fight with an attack at 150% damage
     m_Metadata:
       m_Items: []
   - m_Id: 1556205612
     m_Localized: Poisoned blade
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205613
-    m_Localized: poisons the enemy for 5 s (30% of attack per second), every 10 s
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205614
     m_Localized: Last stand
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205615
-    m_Localized: survives the first fatal blow of the expedition, then untouchable
-      for 2 s
     m_Metadata:
       m_Items: []
   - m_Id: 1556205616
     m_Localized: War cry
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205617
-    m_Localized: at the start of a fight, enemy attack -25% for 6 s
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205618
     m_Localized: Life drain
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205619
-    m_Localized: when wounded, an attack restores the damage dealt as HP, every 6
-      s
     m_Metadata:
       m_Items: []
   - m_Id: 1556205620
     m_Localized: Tough
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205621
-    m_Localized: HP +20%
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205622
     m_Localized: Sharp
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205623
-    m_Localized: attack +15%
     m_Metadata:
       m_Items: []
   - m_Id: 1556205624
     m_Localized: Swift
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205625
-    m_Localized: attack speed +20%
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205626
     m_Localized: Thick skin
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205627
-    m_Localized: defense +25%
     m_Metadata:
       m_Items: []
   - m_Id: 1556205628
     m_Localized: Keen eye
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205629
-    m_Localized: critical chance +15%
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205630
     m_Localized: Demolisher
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205631
-    m_Localized: breaks barricades 2x faster
     m_Metadata:
       m_Items: []
   - m_Id: 1556205632
     m_Localized: Regeneration
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205633
-    m_Localized: recovers 10% HP at the end of each floor
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205634
     m_Localized: Thorns
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205635
-    m_Localized: returns 20% of the damage taken
     m_Metadata:
       m_Items: []
   - m_Id: 1556205636
     m_Localized: Looter
     m_Metadata:
       m_Items: []
-  - m_Id: 1556205637
-    m_Localized: every defeated monster has a 20% chance to drop one more item
-    m_Metadata:
-      m_Items: []
   - m_Id: 1556205638
     m_Localized: Dodge
-    m_Metadata:
-      m_Items: []
-  - m_Id: 1556205639
-    m_Localized: 15% chance to dodge an attack
     m_Metadata:
       m_Items: []
   - m_Id: 1556205640
@@ -877,7 +775,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039395
-    m_Localized: He's back! And in one piece, too. Open the chest, I can't wait!
+    m_Localized: There it is! Open the chest, I can't wait!
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039396
@@ -2671,6 +2569,605 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 109603761279154
     m_Localized: generous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965262020608
+    m_Localized: <y>25%</y> chance to bring back one more item at the end of the
+      expedition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380736
+    m_Localized: when the enemy is below <y>20%</y> HP, critical hit for <y>2x</y>
+      damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380737
+    m_Localized: when the enemy is below <y>10%</y> HP, critical hit for <y>1.5x</y>
+      damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380738
+    m_Localized: at the start of a fight, defense <y>+10%</y> for <y>5 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380739
+    m_Localized: at the start of a fight, defense <y>+5%</y> for <y>5 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380740
+    m_Localized: below <y>30%</y> HP, recovers <y>25%</y> HP (once per fight)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380741
+    m_Localized: below <y>30%</y> HP, recovers <y>10%</y> HP (once per fight)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380742
+    m_Localized: below <y>50%</y> HP, attacks <y>30%</y> faster for <y>6 s</y> (once
+      per fight)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380743
+    m_Localized: below <y>50%</y> HP, attacks <y>10%</y> faster for <y>6 s</y> (once
+      per fight)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380744
+    m_Localized: <y>10%</y> chance to strike back at once on every hit taken, for
+      <y>50%</y> of the damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380745
+    m_Localized: <y>10%</y> chance to strike back at once on every hit taken, for
+      <y>20%</y> of the damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380746
+    m_Localized: each attack has <y>25%</y> chance to stun the enemy for <y>1.5 s</y>,
+      not again within <y>8 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380747
+    m_Localized: one attack in <y>4</y> hits twice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380748
+    m_Localized: one attack in <y>10</y> hits twice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380749
+    m_Localized: opens the fight with an attack at <y>150%</y> damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380750
+    m_Localized: poisons the enemy for <y>5 s</y> (<y>30%</y> of attack per second),
+      every <y>10 s</y>; the character itself also does it on <y>25%</y> of its attacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380751
+    m_Localized: survives the first fatal blow of the expedition, then untouchable
+      for <y>6 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380752
+    m_Localized: at the start of a fight, enemy attack <y>-10%</y> for <y>6 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380753
+    m_Localized: when wounded, an attack restores <y>2%</y> of the damage dealt as
+      HP, every <y>6 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380754
+    m_Localized: Healing aura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380755
+    m_Localized: every <y>15 s</y>, heals the party by <y>3%</y> of max HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380756
+    m_Localized: HP <y>+2%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380757
+    m_Localized: HP <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380758
+    m_Localized: attack <y>+2%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380759
+    m_Localized: attack <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380760
+    m_Localized: attack speed <y>+2%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380761
+    m_Localized: attack speed <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380762
+    m_Localized: defense <y>+2%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380763
+    m_Localized: defense <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380764
+    m_Localized: critical chance <y>+5%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380765
+    m_Localized: critical chance <y>+1%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380766
+    m_Localized: breaks barricades <y>2x</y> faster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380767
+    m_Localized: recovers <y>10%</y> HP at the end of each floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380768
+    m_Localized: recovers <y>2%</y> HP at the end of each floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380769
+    m_Localized: returns <y>5%</y> of the damage taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380770
+    m_Localized: returns <y>2%</y> of the damage taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380771
+    m_Localized: every defeated monster has a <y>20%</y> chance to drop one more
+      item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380772
+    m_Localized: every defeated monster has a <y>5%</y> chance to drop one more item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380773
+    m_Localized: <y>10%</y> chance to dodge an attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965291380774
+    m_Localized: <y>2%</y> chance to dodge an attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575040
+    m_Localized: Fulbubulg the Terrible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575041
+    m_Localized: Fight!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575042
+    m_Localized: He is charging a big blow...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575043
+    m_Localized: Crushing blow!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575044
+    m_Localized: RAGE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575045
+    m_Localized: Fettered!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575046
+    m_Localized: Victory!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575047
+    m_Localized: Defeat...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575048
+    m_Localized: A character of the party is already away.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575049
+    m_Localized: The raid needs {0} different characters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575050
+    m_Localized: This raid needs {0} available characters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575051
+    m_Localized: 'A raid takes two places: wait for expeditions to come back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575052
+    m_Localized: Choose {0} characters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575053
+    m_Localized: Go! ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575054
+    m_Localized: "Raid \xB7 {0} characters"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575055
+    m_Localized: 1 {0} item guaranteed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2550965295575056
+    m_Localized: 'The boss was too strong: the party comes back empty-handed, but
+      wiser.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457467129856
+    m_Localized: 'This is the map of the region. The fog hides everything we have
+      not explored yet: only the village is known.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684288
+    m_Localized: Each case explored to the end reveals its neighbours. Each time
+      you go back, there is a bit less to pick up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684289
+    m_Localized: Tap the village to choose it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684290
+    m_Localized: Before sending anyone, a scout can tell you what a case hides. One
+      per case and per expedition, at the price of a dig.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684291
+    m_Localized: Tap "Send a scout".
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684292
+    m_Localized: 'The color of the case tells its rarity. Pretty, isn''t it? And
+      if you find a treasure map, give it to the expedition: it brings back an item
+      of its rarity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684294
+    m_Localized: "Exploring\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684296
+    m_Localized: Send a scout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684297
+    m_Localized: No map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684298
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684299
+    m_Localized: Choose a case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684300
+    m_Localized: Choose a revealed case of the map before sending an expedition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684301
+    m_Localized: Case being explored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684302
+    m_Localized: An expedition is already exploring this case. Wait until its character
+      is back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684303
+    m_Localized: Case in the fog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684304
+    m_Localized: 'This case is not revealed yet: explore its neighbours to the end
+      first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684305
+    m_Localized: Treasure map lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684306
+    m_Localized: This treasure map is not in your inventory any more.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684307
+    m_Localized: Could not read the map, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684308
+    m_Localized: New lands discovered!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684309
+    m_Localized: Tap to continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684310
+    m_Localized: Bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684311
+    m_Localized: scout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684312
+    m_Localized: character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684313
+    m_Localized: treasure map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684314
+    m_Localized: Uncommon treasure map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684315
+    m_Localized: Given to an expedition of the story, it brings back an uncommon
+      item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684316
+    m_Localized: Rare treasure map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684317
+    m_Localized: Given to an expedition of the story, it brings back a rare item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684318
+    m_Localized: Epic treasure map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684319
+    m_Localized: Given to an expedition of the story, it brings back an epic item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684320
+    m_Localized: Legendary treasure map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2888457500684321
+    m_Localized: Given to an expedition of the story, it brings back a legendary
+      item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436238233600
+    m_Localized: Dig progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593728
+    m_Localized: 'Passes: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593729
+    m_Localized: "Nobody knows what sleeps here\u2026 Send a scout!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593730
+    m_Localized: Here, the rock keeps its secrets. A scout could make it talk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593731
+    m_Localized: "Smells like treasure\u2026 or a dead rat. Only a scout can tell."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593732
+    m_Localized: "Dig, dig, dig\u2026 but for what? A scout could tell you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593733
+    m_Localized: Marius bets on a treasure. Marius always bets on a treasure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593734
+    m_Localized: "The gossip goes quiet about this spot\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593735
+    m_Localized: Not even the rats talk about it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593736
+    m_Localized: The vein keeps its secret.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3196436267593743
+    m_Localized: Choose a case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461275574272
+    m_Localized: "Your scout reckons there's nothing but <c>pebbles</c>\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711616
+    m_Localized: Your scout reckons there's enough to fill <c>a purse</c>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711617
+    m_Localized: Your scout reckons there's enough to fill <c>a satchel</c>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711618
+    m_Localized: Your scout reckons there's enough to fill <c>a full sack</c>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711619
+    m_Localized: Your scout reckons there's enough to fill <c>a mine cart</c>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3204461321711620
+    m_Localized: Your scout reckons there's <c>a mountain of gold</c>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031031533568
+    m_Localized: LOCKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282304
+    m_Localized: Region locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282305
+    m_Localized: Complete {0} cases in {1} to unlock it ({2}/{0}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3301031069282306
+    m_Localized: Complete more cases in the previous region to unlock it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423154352128
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906560
+    m_Localized: Mystery chests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906561
+    m_Localized: A surprise piece of equipment of the rarity of the chest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906562
+    m_Localized: Today's finds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906563
+    m_Localized: Renewed in {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906564
+    m_Localized: New finds are coming...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906565
+    m_Localized: Treasure maps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906566
+    m_Localized: 'Owned: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906567
+    m_Localized: SOLD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906568
+    m_Localized: Back tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906569
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906570
+    m_Localized: 'Mystery chest: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906571
+    m_Localized: What is inside? You will only know once it is open!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906572
+    m_Localized: Buy it for <b>{0}</b>?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906573
+    m_Localized: It costs {0}, you only have {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906574
+    m_Localized: The chest is opening...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906575
+    m_Localized: It's yours!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906576
+    m_Localized: The shop is closed for now, try again later.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906577
+    m_Localized: You cannot afford it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906578
+    m_Localized: 'The shop has just been renewed: here are the finds of the day!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906579
+    m_Localized: Already bought, come back tomorrow!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3663423187906580
+    m_Localized: The shopkeeper does not answer, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382712668160
+    m_Localized: XP potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222592
+    m_Localized: Your characters earn more experience for a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222593
+    m_Localized: Use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222594
+    m_Localized: This item cannot be used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222595
+    m_Localized: The item could not be used.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222597
+    m_Localized: XP bonus {0} ({1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222598
+    m_Localized: XP bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4321382746222599
+    m_Localized: 'Your characters earn {0} experience. Bonus left: {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4346386963689472
+    m_Localized: Potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4367481758478336
+    m_Localized: Loot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4368384683077632
+    m_Localized: 'He''s back! And in one piece, too. His chest is in the drawer:
+      tap the tab on the right.'
     m_Metadata:
       m_Items: []
   references:
