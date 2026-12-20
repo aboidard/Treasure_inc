@@ -6,7 +6,8 @@ using UnityEngine.UI;
 /// expeditions: it is full when the bonus is given or made longer, and empties until its end, when it hides.
 /// <para>
 /// The bar is laid out in the scene: an object "XpBoostBar" (its frame) with the children "Fill" (an Image whose
-/// right anchor follows the time left) and "Label" (a Text). The code only fills them; without them (a scene that
+/// right anchor follows the time left, from its left anchor to the end of the bar) and "Icon" (an Image on its left:
+/// "XP" under an arrow, drawn by the code when it has no sprite). The code only fills them; without them (a scene that
 /// does not have the bar yet), it builds them under the HUD, where they should be.
 /// </para>
 /// </summary>
@@ -15,10 +16,12 @@ public class XpBoostBar : MonoBehaviour
     public const string ObjectName = "XpBoostBar";
     private static readonly Color frameColor = new Color(0f, 0f, 0f, 0.55f);
     private static readonly Color fillColor = new Color(0.98f, 0.78f, 0.18f);
-    private static readonly Color labelColor = Color.white;
+    private static readonly Color iconColor = Color.white;
+    private const float iconSize = 64f;
+    private static Sprite iconSprite;
 
     public RectTransform fill;
-    public Text label;
+    public Image icon;
     /// <summary>What is hidden without a bonus: the frame and its children.</summary>
     private Graphic[] graphics;
     private bool shown = true;
@@ -36,9 +39,8 @@ public class XpBoostBar : MonoBehaviour
     }
 
     /// <summary>
-    /// The bar with its fill and its label, under the HUD of the scene (the buttons of the quests and of the gift
-    /// box), above the expeditions; at the top of the screen without the HUD. Also used by the editor to put the bar
-    /// in the scene once (Treasure Inc > Ajouter l'UI de la potion d'XP).
+    /// The bar with its fill and its icon, under the HUD of the scene (the buttons of the quests and of the gift
+    /// box), above the expeditions; at the top of the screen without the HUD.
     /// </summary>
     public static RectTransform Build(Canvas canvas)
     {
@@ -57,36 +59,53 @@ public class XpBoostBar : MonoBehaviour
         }
         UIBuilder.Image(rect, null, frameColor, false);
 
-        RectTransform fillRect = UIBuilder.Child("Fill", rect, Vector2.zero, Vector2.one);
-        fillRect.offsetMin = new Vector2(4f, 4f);
+        // the icon on the left, the fill in the rest of the bar
+        RectTransform fillRect = UIBuilder.Child("Fill", rect, new Vector2((iconSize + 6f) / rect.sizeDelta.x, 0f),
+            Vector2.one);
+        fillRect.offsetMin = new Vector2(0f, 4f);
         fillRect.offsetMax = new Vector2(-4f, -4f);
         UIBuilder.Image(fillRect, null, fillColor, false);
 
-        RectTransform labelRect = UIBuilder.Child("Label", rect, new Vector2(0.02f, 0.05f), new Vector2(0.98f, 0.95f));
-        Text text = labelRect.gameObject.AddComponent<Text>();
-        Text model = Object.FindObjectOfType<InventoryPanel>(true)?.title;
-        if (model != null)
-        {
-            text.font = model.font;
-            text.fontStyle = model.fontStyle;
-        }
-        text.color = labelColor;
-        text.alignment = TextAnchor.MiddleCenter;
-        text.raycastTarget = false;
-        text.resizeTextForBestFit = true;
-        text.resizeTextMinSize = 10;
-        text.resizeTextMaxSize = 40;
-        text.fontSize = 40;
-        // readable on the gold of the bar as on the dark frame
-        labelRect.gameObject.AddComponent<Outline>().effectColor = Color.black;
+        RectTransform iconRect = UIBuilder.Child("Icon", rect, new Vector2(0f, 0.5f), Vector2.zero,
+            new Vector2(iconSize, iconSize));
+        iconRect.pivot = new Vector2(0f, 0.5f);
+        iconRect.anchoredPosition = Vector2.zero;
+        UIBuilder.Image(iconRect, IconSprite, iconColor, false).preserveAspect = true;
         return rect;
     }
 
-    /// <summary>Finds the fill and the label among the children, if they were not set in the inspector.</summary>
+    /// <summary>"XP" under an arrow pointing up.</summary>
+    private static Sprite IconSprite
+    {
+        get
+        {
+            if (iconSprite == null)
+            {
+                iconSprite = UIBuilder.PixelSprite(
+                    "......#......",
+                    ".....###.....",
+                    "....#####....",
+                    "...#######...",
+                    ".....###.....",
+                    ".....###.....",
+                    ".............",
+                    ".#...#.####..",
+                    "..#.#..#...#.",
+                    "...#...####..",
+                    "..#.#..#.....",
+                    ".#...#.#.....",
+                    ".............");
+            }
+            return iconSprite;
+        }
+    }
+
+    /// <summary>Finds the fill and the icon among the children, if they were not set in the inspector.</summary>
     private void Bind()
     {
         if (fill == null) fill = transform.Find("Fill") as RectTransform;
-        if (label == null) label = transform.Find("Label")?.GetComponent<Text>();
+        if (icon == null) icon = transform.Find("Icon")?.GetComponent<Image>();
+        if (icon != null && icon.sprite == null) icon.sprite = IconSprite;
         graphics = GetComponentsInChildren<Graphic>(true);
         XpBoost.Changed -= Render;
         XpBoost.Changed += Render;
@@ -116,12 +135,8 @@ public class XpBoostBar : MonoBehaviour
         if (fill != null)
         {
             Vector2 max = fill.anchorMax;
-            max.x = XpBoost.Fraction;
+            max.x = Mathf.Lerp(fill.anchorMin.x, 1f, XpBoost.Fraction);
             fill.anchorMax = max;
-        }
-        if (label != null)
-        {
-            label.text = L.F("xp_boost.bar", XpBoost.FactorText, Quest.Duration(XpBoost.SecondsLeft));
         }
     }
 

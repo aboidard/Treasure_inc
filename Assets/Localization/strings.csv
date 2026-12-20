@@ -302,7 +302,6 @@ shop.potions,Potions,Potions
 item.use,Use,Utiliser
 item.use.error.not_usable,This item cannot be used.,Cet objet ne peut pas être utilisé.
 item.use.error.failed,The item could not be used.,L'objet n'a pas pu être utilisé.
-xp_boost.bar,XP {0} · {1},XP {0} · {1}
 xp_boost.reward,XP bonus {0} ({1}),Bonus XP {0} ({1})
 xp_boost.used.title,XP bonus,Bonus d'XP
 xp_boost.used.body,Your characters earn {0} experience. Bonus left: {1}.,Vos personnages gagnent {0} d'expérience. Bonus restant : {1}.
