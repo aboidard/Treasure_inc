@@ -185,7 +185,6 @@ public class ShopPanel : Panel
             card.Fill(picture, name, Rarity.Rare, potion.price, potion.currency,
                 () => Ask(new ShopOrder { shelf = ShopManager.Potion }, picture, name, L.T("item.xp_potion.desc"),
                     Rarity.Rare, potion.price, potion.currency));
-            card.detail.text = L.T("xp_boost.used.title");
         }
 
         Clear(mysteryShelf, chestModel);
