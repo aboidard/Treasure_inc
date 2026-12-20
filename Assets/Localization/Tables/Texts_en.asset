@@ -3170,6 +3170,22 @@ MonoBehaviour:
       tap the tab on the right.'
     m_Metadata:
       m_Items: []
+  - m_Id: 4427877454376960
+    m_Localized: Consumables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931392
+    m_Localized: Equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931393
+    m_Localized: Treasures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877492125696
+    m_Localized: Open the "Treasures" tab.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

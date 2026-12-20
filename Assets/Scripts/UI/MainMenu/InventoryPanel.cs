@@ -15,6 +15,11 @@ public class InventoryPanel : Panel
     public GameObject sellYesButton;
     public GameObject sellNoButton;
     public GameObject autoSelectButton;
+    /// <summary>The tabs of the categories (object "CategoryTabs" of the panel); without them, every item is listed.</summary>
+    public InventoryTabs tabs;
+    /// <summary>What goes up to the top of the tabs while they are hidden: the list and its scrollbar.</summary>
+    public RectTransform[] belowTabs;
+    private float[] belowTabsTop;
     // set while the panel lists the items that fit a slot of a character (see ShowForEquip)
     private GameCharacter equipCharacter;
     private int equipSlot;
@@ -55,6 +60,61 @@ public class InventoryPanel : Panel
             return;
         }
         instance = this;
+        if (tabs != null) tabs.Selected += category => ChangeCategory();
+    }
+
+    /// <summary>The tab of a category; null when the panel has no tabs.</summary>
+    public RectTransform TabOf(ItemCategory category) => tabs != null ? tabs.ButtonOf(category) : null;
+
+    /// <summary>Whether the items of a category are listed: those of the open tab.</summary>
+    public bool IsListed(ItemCategory category) => tabs == null || IsEquipMode || tabs.Current == category;
+
+    /// <summary>Another tab: only its items stay in the list, and those checked for the sale in the last one are not.</summary>
+    private void ChangeCategory()
+    {
+        foreach (ObjectPanel line in listObjectPanel) line.deleteToggle.isOn = false;
+        FilterList();
+    }
+
+    /// <summary>Shows the items of the open tab, from the first one.</summary>
+    private void FilterList()
+    {
+        if (tabs == null) return;
+        foreach (ObjectPanel line in listObjectPanel)
+        {
+            line.gameObject.SetActive(IsListed(ItemCategories.Of(line.item)));
+        }
+        LayoutRebuilder.ForceRebuildLayoutImmediate(listObject.GetComponent<RectTransform>());
+        ScrollRect scroll = listObject.GetComponentInParent<ScrollRect>();
+        if (scroll != null)
+        {
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    /// <summary>
+    /// The number of items of each tab. The choice of an equipment lists only those of a slot: the tabs are hidden,
+    /// and the list takes their place.
+    /// </summary>
+    private void UpdateTabs()
+    {
+        if (tabs == null) return;
+        if (belowTabsTop == null) belowTabsTop = System.Array.ConvertAll(belowTabs, rect => rect.offsetMax.y);
+        RectTransform tabsRect = tabs.GetComponent<RectTransform>();
+        for (int i = 0; i < belowTabs.Length; i++)
+        {
+            RectTransform rect = belowTabs[i];
+            rect.offsetMax = new Vector2(rect.offsetMax.x, belowTabsTop[i]);
+            if (!IsEquipMode) continue;
+            float gap = tabsRect.localPosition.y + tabsRect.rect.yMax - rect.localPosition.y - rect.rect.yMax;
+            rect.offsetMax += new Vector2(0f, gap);
+        }
+        tabs.gameObject.SetActive(!IsEquipMode);
+        foreach (ItemCategory category in System.Enum.GetValues(typeof(ItemCategory)))
+        {
+            tabs.SetCount(category, Inventory.Instance.Items.FindAll(item => ItemCategories.Of(item) == category).Count);
+        }
     }
     /// <summary>
     /// Opens the inventory on the items that fit a slot of a character: a click on one of them shows what it
@@ -176,11 +236,13 @@ public class InventoryPanel : Panel
             }
         }
         UpdateTitle();
+        UpdateTabs();
         UpdateUnequipButton();
         UpdateCancelButton();
         float width = listObject.GetComponent<RectTransform>().rect.width;
         Vector2 newSize = new Vector2(width / 3, width / 3);
         listObject.GetComponent<GridLayoutGroup>().cellSize = newSize;
+        FilterList();
 
         // the choice of an equipment is a step of the crew screen: the camera stays on the crew
         if (!IsEquipMode) UIManager.instance.setCameraPosition(CameraMovement.POSITION_INVENTORY);
@@ -329,13 +391,14 @@ public class InventoryPanel : Panel
     {
         autoSelectPanel.ShowAutoSelect();
     }
+    /// <summary>Selects the items of these rarities; only those of the open tab.</summary>
     /// <param name="includeEquipable">when false, the items that can be equipped are never selected</param>
     public void AutoSelect(List<Rarity> listRarityAutoSelect, bool includeEquipable = true)
     {
         for (int i = 0; i < listObject.transform.childCount; i++)
         {
             ObjectPanel objectPanel = listObject.transform.GetChild(i).GetComponent<ObjectPanel>();
-            if (listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
+            if (IsListed(ItemCategories.Of(objectPanel.item)) && listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
             {
                 objectPanel.deleteToggle.isOn = true;
             }

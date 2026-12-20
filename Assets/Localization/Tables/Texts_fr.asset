@@ -3233,6 +3233,22 @@ MonoBehaviour:
       dans le tiroir : touchez l'onglet \xE0 droite."
     m_Metadata:
       m_Items: []
+  - m_Id: 4427877454376960
+    m_Localized: Consommables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931392
+    m_Localized: "\xC9quipements"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931393
+    m_Localized: "Tr\xE9sors"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877492125696
+    m_Localized: "Ouvrez l'onglet \xAB Tr\xE9sors \xBB."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

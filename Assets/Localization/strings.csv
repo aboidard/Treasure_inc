@@ -5,6 +5,9 @@ menu.forge,Forge,Forge
 menu.shop,Shop,Boutique
 inventory.title,Inventory,Inventaire
 inventory.sell,Sell,Vendre
+inventory.tab.consumable,Consumables,Consommables
+inventory.tab.equipment,Equipment,Équipements
+inventory.tab.treasure,Treasures,Trésors
 inventory.choose,{0}: choose,{0} : choisir
 inventory.none,{0}: no item,{0} : aucun objet
 inventory.remove1,Remove,Retirer
@@ -226,6 +229,7 @@ tuto.34,"""Team"".",« Équipe ».
 tuto.35,Tap the team button.,Touchez le bouton de l'équipe.
 tuto.36,"Superb! With this, he cuts butter with rare conviction. His stats go up, and he hits harder.","Superbe ! Avec ça, il coupe le beurre avec une conviction rare. Ses caractéristiques montent, et il frappe plus fort."
 tuto.37,"Now, the trinkets. A treasure is useless in a cupboard: it belongs in a bank account.","Maintenant, les babioles. Un trésor ne sert à rien dans un placard : il sert sur un compte en banque."
+tuto.treasure_tab,"Open the ""Treasures"" tab.",Ouvrez l'onglet « Trésors ».
 tuto.38,"Tap ""Sell"".",Touchez « Vendre ».
 tuto.39,Tick the four trinkets. All of them. Even Gérard.,Cochez les quatre babioles. Toutes. Même Gérard.
 tuto.40,"Tap ""Yes"". Farewell, Gérard.","Touchez « Oui ». Adieu, Gérard."

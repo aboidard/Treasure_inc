@@ -320,6 +320,8 @@ public class TutorialManager : MonoBehaviour
         {
             if (inventory.IsShown && !inventory.IsEquipMode)
             {
+                if (!inventory.IsListed(ItemCategory.Treasure))
+                    return Guide(L.T("tuto.treasure_tab"), inventory.TabOf(ItemCategory.Treasure));
                 if (!inventory.sellMode) return Guide(L.T("tuto.38"), inventory.sellModeButton.GetComponent<RectTransform>());
                 Item toCheck = Trinkets().FirstOrDefault(item => !inventory.IsChecked(item));
                 if (toCheck != null) return Guide(L.T("tuto.39"), inventory.ToggleOf(toCheck));

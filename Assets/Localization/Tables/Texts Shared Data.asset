@@ -39,6 +39,18 @@ MonoBehaviour:
     m_Key: inventory.sell
     m_Metadata:
       m_Items: []
+  - m_Id: 4427877454376960
+    m_Key: inventory.tab.consumable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931392
+    m_Key: inventory.tab.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931393
+    m_Key: inventory.tab.treasure
+    m_Metadata:
+      m_Items: []
   - m_Id: 1556205571
     m_Key: inventory.choose
     m_Metadata:
@@ -921,6 +933,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039405
     m_Key: tuto.37
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877492125696
+    m_Key: tuto.treasure_tab
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039406
