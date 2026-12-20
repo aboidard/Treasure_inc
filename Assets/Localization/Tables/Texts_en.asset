@@ -3186,6 +3186,14 @@ MonoBehaviour:
     m_Localized: Open the "Treasures" tab.
     m_Metadata:
       m_Items: []
+  - m_Id: 4449668642041856
+    m_Localized: Best
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668671401984
+    m_Localized: choice
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

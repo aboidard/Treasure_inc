@@ -3249,6 +3249,14 @@ MonoBehaviour:
     m_Localized: "Ouvrez l'onglet \xAB Tr\xE9sors \xBB."
     m_Metadata:
       m_Items: []
+  - m_Id: 4449668642041856
+    m_Localized: Meilleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668671401984
+    m_Localized: choix
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

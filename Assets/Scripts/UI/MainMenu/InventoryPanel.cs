@@ -292,8 +292,18 @@ public class InventoryPanel : Panel
             button.onClick.RemoveListener(EquipBest);
             button.onClick.AddListener(EquipBest);
             Text[] texts = bestChoiceButton.GetComponentsInChildren<Text>(true);
-            if (texts.Length > 0) texts[0].text = L.T("inventory.best1");
+            // the copy of the "auto select" button has its two lines in one text
+            if (texts.Length == 1) texts[0].text = L.T("inventory.best1") + "\n" + L.T("inventory.best2");
+            else if (texts.Length > 0) texts[0].text = L.T("inventory.best1");
             if (texts.Length > 1) texts[1].text = L.T("inventory.best2");
+            // the texts were sized for "Auto" and "Selection": a longer word was cut
+            foreach (Text text in texts)
+            {
+                RectTransform textRect = text.rectTransform;
+                textRect.sizeDelta = new Vector2(Mathf.Max(textRect.sizeDelta.x, ((RectTransform)bestChoiceButton.transform).rect.width * 0.9f), textRect.sizeDelta.y);
+                if (texts.Length > 1) UIBuilder.FitOneLine(text);
+                else { text.resizeTextForBestFit = true; text.resizeTextMinSize = 8; text.resizeTextMaxSize = Mathf.Max(text.fontSize, 8); }
+            }
         }
         bestChoiceButton.SetActive(needed);
     }

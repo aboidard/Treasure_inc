@@ -67,6 +67,14 @@ MonoBehaviour:
     m_Key: inventory.remove2
     m_Metadata:
       m_Items: []
+  - m_Id: 4449668642041856
+    m_Key: inventory.best1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668671401984
+    m_Key: inventory.best2
+    m_Metadata:
+      m_Items: []
   - m_Id: 1556205575
     m_Key: inventory.sold.title
     m_Metadata:
