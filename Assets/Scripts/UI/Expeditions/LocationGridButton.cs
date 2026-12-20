@@ -71,13 +71,12 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             fog.gameObject.SetActive(!revealed);
         }
 
-        string text = "";
-        if (revealed)
-        {
-            // what is left of the case is told under the map, when it is chosen (SendExpeditionPanel.ShowCaseInfo)
-            if (state.exploring) text = AddLine(text, L.T("story.exploring"));
-        }
-        info.text = text;
+        // an expedition under way there: the icon of the expeditions, set in the prefab (the text without it);
+        // what is left of the case is told under the map, when it is chosen (SendExpeditionPanel.ShowCaseInfo)
+        bool exploring = revealed && state.exploring;
+        Transform icon = transform.Find("ExploringIcon");
+        if (icon != null) icon.gameObject.SetActive(exploring);
+        info.text = exploring && icon == null ? L.T("story.exploring") : "";
 
         isClicked = revealed && state.rarity.HasValue;
         Tint(isClicked ? state.rarity.Value : -1);
@@ -107,11 +106,6 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         fog.color = StoryMapStyle.Fog;
         fog.rectTransform.localScale = Vector3.one;
         fog.gameObject.SetActive(false);
-    }
-
-    private static string AddLine(string text, string line)
-    {
-        return string.IsNullOrEmpty(text) ? line : text + "\n" + line;
     }
 
     public void ClickLocation()
