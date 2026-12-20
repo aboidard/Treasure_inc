@@ -190,6 +190,7 @@ public class MainMenu : MonoBehaviour
                     }
                     Inventory.Instance.CurrentMoney = user.money;
                     Inventory.Instance.CurrentGems = user.gems;
+                    XpBoost.Apply(user.xpBoost);
                     NetworkManager.logedIn = true;
                 }
             }

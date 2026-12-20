@@ -89,6 +89,8 @@ public class QuestPanel : Panel
         UIManager.instance.panels = panels.ToArray();
 
         QuestButton.Create(crewPanel.GetComponentInParent<Canvas>().rootCanvas);
+        // the bar of the experience bonus, under the buttons of the quests and of the gift box
+        XpBoostBar.Ensure(crewPanel.GetComponentInParent<Canvas>().rootCanvas);
         return quests;
     }
 
@@ -426,8 +428,10 @@ public class QuestPanel : Panel
             SoundManager.Play(Sfx.Coins);
             int money = claimed.reward != null ? claimed.reward.money : 0;
             int gems = claimed.reward != null ? claimed.reward.gems : 0;
+            int boost = claimed.reward != null ? claimed.reward.xpBoostMinutes : 0;
             string gains = (money > 0 ? "  +" + L.Money(money) : "")
-                + (gems > 0 ? "  +" + Gems.Amount(gems) : "");
+                + (gems > 0 ? "  +" + Gems.Amount(gems) : "")
+                + (boost > 0 ? "  +" + Quest.XpBoostReward(boost) : "");
             string title = quest.id == Quest.BonusId ? L.T("quest.bonus.done") : L.T("quest.done");
             LootPanel.instance.ShowItems(title + gains, items);
         });

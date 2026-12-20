@@ -17,5 +17,7 @@ public class User
     public int money { get; set; }
     /// <summary>The premium currency: it pays the summons.</summary>
     public int gems { get; set; }
+    /// <summary>The experience bonus under way at login; null without one.</summary>
+    public XpBoostAPI xpBoost { get; set; }
 
 }

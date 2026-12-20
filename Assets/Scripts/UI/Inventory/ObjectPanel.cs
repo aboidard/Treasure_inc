@@ -112,6 +112,6 @@ public class ObjectPanel : MonoBehaviour
             InventoryPanel.instance.SelectForEquip(this);
             return;
         }
-        ItemInfoPanel.instance.ShowItemInfo(item);
+        ItemInfoPanel.instance.ShowItemInfo(item, true);
     }
 }

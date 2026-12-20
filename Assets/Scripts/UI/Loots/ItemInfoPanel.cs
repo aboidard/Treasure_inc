@@ -8,7 +8,19 @@ public class ItemInfoPanel : MonoBehaviour
     public Text properties;
     public Text description;
     public Image image;
+    /// <summary>
+    /// "Utiliser", under the card, for an item of the inventory that can be used (a potion of experience). Laid out
+    /// in the scene ("UseButton" under the card); built there by code when the scene has none.
+    /// </summary>
+    public Button useButton;
     public static ItemInfoPanel instance;
+
+    public const string UseButtonName = "UseButton";
+
+    /// <summary>The item shown, and whether it was opened from the inventory (only there can it be used).</summary>
+    private Item shown;
+    private bool fromInventory;
+    private bool useBound;
 
     /// <summary>What scrolls under the name: the properties beside the picture, then the description.</summary>
     private ScrollRect scroll;
@@ -29,8 +41,12 @@ public class ItemInfoPanel : MonoBehaviour
         ClosePanel();
     }
 
-    public void ShowItemInfo(Item item)
+    /// <param name="inInventory">true when opened from the inventory: an item that can be used shows "Utiliser"</param>
+    public void ShowItemInfo(Item item, bool inInventory = false)
     {
+        shown = item;
+        fromInventory = inInventory;
+        BindUseButton();
         BuildScroll();
         name.text = item.GetColoredName();
         // the stats of an equipment are shown with the price, above the description
@@ -42,6 +58,7 @@ public class ItemInfoPanel : MonoBehaviour
         description.text = item.DisplayDescription;
         description.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(item.description));
         image.sprite = item.graphics;
+        if (useButton != null) useButton.gameObject.SetActive(fromInventory && ItemUseManager.CanUse(item));
 
         OpenPanel();
         // each item is read from its top
@@ -120,6 +137,68 @@ public class ItemInfoPanel : MonoBehaviour
         Button close = card.gameObject.AddComponent<Button>();
         close.transition = Selectable.Transition.None;
         close.onClick.AddListener(ClosePanel);
+    }
+
+    /// <summary>The button of the scene, found by its name, or built under the card when the scene has none.</summary>
+    private void BindUseButton()
+    {
+        if (useBound) return;
+        useBound = true;
+        if (useButton == null)
+        {
+            Transform found = FindDeep(itemInfoPanel.transform, UseButtonName);
+            useButton = found != null ? found.GetComponent<Button>() : null;
+        }
+        if (useButton == null)
+        {
+            // the card, before BuildScroll moves the properties into its list
+            RectTransform card = scroll != null ? (RectTransform)scroll.transform.parent
+                : (RectTransform)properties.transform.parent;
+            useButton = BuildUseButton(card).GetComponent<Button>();
+        }
+        useButton.onClick.AddListener(UseShownItem);
+        Text label = useButton.GetComponentInChildren<Text>(true);
+        if (label != null) label.text = L.T("item.use");
+    }
+
+    /// <summary>
+    /// The button "Utiliser" centered under the card. Also used by the editor to put it in the scene once
+    /// (Treasure Inc > Ajouter l'UI de la potion d'XP).
+    /// </summary>
+    public static RectTransform BuildUseButton(RectTransform card)
+    {
+        RectTransform rect = UIBuilder.Child(UseButtonName, card, new Vector2(0.5f, 0f), new Vector2(0f, -80f),
+            new Vector2(380f, 110f));
+        UIBuilder.Button(rect, L.T("item.use"), 48, () => { });
+        rect.gameObject.SetActive(false);
+        return rect;
+    }
+
+    /// <summary>Uses the item shown: a potion gives its bonus, then leaves the inventory.</summary>
+    private void UseShownItem()
+    {
+        Item item = shown;
+        if (item == null || !ItemUseManager.CanUse(item) || ItemUseManager.Instance.isBusy) return;
+        ItemUseManager.Instance.Use(item, ok =>
+        {
+            if (!ok) return;
+            ClosePanel();
+            // the potion is no longer in the list
+            if (InventoryPanel.instance != null && InventoryPanel.instance.IsShown) InventoryPanel.instance.Show();
+            MessagePanel.instance.DisplayMessage(L.T("xp_boost.used.title"),
+                L.F("xp_boost.used.body", XpBoost.FactorText, Quest.Duration(XpBoost.SecondsLeft)), Sfx.RareItem);
+        });
+    }
+
+    private static Transform FindDeep(Transform root, string childName)
+    {
+        foreach (Transform child in root)
+        {
+            if (child.name == childName) return child;
+            Transform found = FindDeep(child, childName);
+            if (found != null) return found;
+        }
+        return null;
     }
 
     /// <summary>The rectangle of a child of the card, in the coordinates of the card.</summary>

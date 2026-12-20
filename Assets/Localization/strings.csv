@@ -295,6 +295,15 @@ item.treasure_map.epic.name,Epic treasure map,Carte au trésor épique
 item.treasure_map.epic.desc,"Given to an expedition of the story, it brings back an epic item.","Confiée à une expédition de l'histoire, elle rapporte un objet épique."
 item.treasure_map.legendary.name,Legendary treasure map,Carte au trésor légendaire
 item.treasure_map.legendary.desc,"Given to an expedition of the story, it brings back a legendary item.","Confiée à une expédition de l'histoire, elle rapporte un objet légendaire."
+item.xp_potion.name,XP potion,Potion d'XP
+item.xp_potion.desc,Drink it from its description: your characters earn 1.5 times more experience for 30 minutes. Another potion adds 30 minutes.,"À boire depuis sa description : vos personnages gagnent 1,5 fois plus d'expérience pendant 30 minutes. Une autre potion ajoute 30 minutes."
+item.use,Use,Utiliser
+item.use.error.not_usable,This item cannot be used.,Cet objet ne peut pas être utilisé.
+item.use.error.failed,The item could not be used.,L'objet n'a pas pu être utilisé.
+xp_boost.bar,XP {0} · {1},XP {0} · {1}
+xp_boost.reward,XP bonus {0} ({1}),Bonus XP {0} ({1})
+xp_boost.used.title,XP bonus,Bonus d'XP
+xp_boost.used.body,Your characters earn {0} experience. Bonus left: {1}.,Vos personnages gagnent {0} d'expérience. Bonus restant : {1}.
 chooser.title,Who goes on the expedition?,Qui part en expédition ?
 filter.none,No character matches the filters.,Aucun personnage ne correspond aux filtres.
 events.title,Events,Évènements
