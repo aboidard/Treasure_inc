@@ -430,7 +430,7 @@ public class QuestPanel : Panel
             int gems = claimed.reward != null ? claimed.reward.gems : 0;
             string title = quest.id == Quest.BonusId ? L.T("quest.bonus.done") : L.T("quest.done");
             int boost = claimed.reward != null ? claimed.reward.xpBoostMinutes : 0;
-            if (boost > 0) title += "  +" + Quest.XpBoostReward(boost);
+            if (boost > 0) title += "  " + Quest.XpBoostReward(boost);
             LootPanel.instance.ShowItems(title, items, gems, money);
         });
     }
