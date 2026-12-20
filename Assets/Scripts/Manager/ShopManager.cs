@@ -10,6 +10,7 @@ using UnityEngine;
 /// </summary>
 public class ShopManager : MonoBehaviour
 {
+    public const string Potion = "potion";
     public const string Mystery = "mystery";
     public const string Daily = "daily";
     public const string Map = "map";
@@ -133,7 +134,7 @@ public class ShopManager : MonoBehaviour
     }
 }
 
-/// <summary>A purchase, as the API wants it: a rarity (mystery, map), or a slot and its day (daily).</summary>
+/// <summary>A purchase, as the API wants it: the shelf alone (potion), a rarity (mystery, map), or a slot and its day (daily).</summary>
 [Serializable]
 public class ShopOrder
 {
@@ -152,6 +153,16 @@ public class ShopAPI
     public List<ShopChestAPI> mystery { get; set; }
     public List<ShopOfferAPI> daily { get; set; }
     public List<ShopMapAPI> maps { get; set; }
+    /// <summary>The potions of experience on sale; null from an older server.</summary>
+    public List<ShopPotionAPI> potions { get; set; }
+}
+
+[Serializable]
+public class ShopPotionAPI
+{
+    public int graphics { get; set; }
+    public int price { get; set; }
+    public string currency { get; set; }
 }
 
 [Serializable]

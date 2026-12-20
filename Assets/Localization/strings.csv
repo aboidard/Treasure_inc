@@ -298,6 +298,7 @@ item.treasure_map.legendary.name,Legendary treasure map,Carte au trésor légend
 item.treasure_map.legendary.desc,"Given to an expedition of the story, it brings back a legendary item.","Confiée à une expédition de l'histoire, elle rapporte un objet légendaire."
 item.xp_potion.name,XP potion,Potion d'XP
 item.xp_potion.desc,Drink it from its description: your characters earn 1.5 times more experience for 30 minutes. Another potion adds 30 minutes.,"À boire depuis sa description : vos personnages gagnent 1,5 fois plus d'expérience pendant 30 minutes. Une autre potion ajoute 30 minutes."
+shop.potions,Potions,Potions
 item.use,Use,Utiliser
 item.use.error.not_usable,This item cannot be used.,Cet objet ne peut pas être utilisé.
 item.use.error.failed,The item could not be used.,L'objet n'a pas pu être utilisé.

@@ -5,7 +5,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The shop, opened from the menu of the crew (CrewMenu). One page that scrolls, with three shelves:
+/// The shop, opened from the menu of the crew (CrewMenu). One page that scrolls, with four shelves:
+///   - the potion of experience, as many as wanted, kept in the inventory until it is used;
 ///   - the mystery chests: an equipment of a known rarity, unknown until the chest opens, as many as wanted;
 ///   - the equipments of the day: six windows, each sold once, replaced at midnight (a countdown tells when);
 ///   - the treasure maps: each rarity once a day.
@@ -25,6 +26,7 @@ public class ShopPanel : Panel
     [Header("Texts")]
     public Text title;
     public Text balance;
+    public Text potionsTitle;
     public Text mysteryTitle;
     public Text mysteryHint;
     public Text dailyTitle;
@@ -34,6 +36,8 @@ public class ShopPanel : Panel
 
     [Header("Shelves, and the model of their cards")]
     public ScrollRect page;
+    public Transform potionsShelf;
+    public ShopCard potionModel;
     public Transform mysteryShelf;
     public ShopCard chestModel;
     public Transform dailyShelf;
@@ -94,6 +98,7 @@ public class ShopPanel : Panel
     protected override void WillStart()
     {
         title.text = L.T("menu.shop");
+        potionsTitle.text = L.T("shop.potions");
         mysteryTitle.text = L.T("shop.mystery");
         mysteryHint.text = L.T("shop.mystery_hint");
         dailyTitle.text = L.T("shop.daily");
@@ -103,6 +108,7 @@ public class ShopPanel : Panel
         buyButton.onClick.AddListener(Confirm);
         cancelButton.onClick.AddListener(CloseOverlay);
         if (overlayGlow.sprite == null) overlayGlow.sprite = FxSprites.Soft;
+        potionModel.gameObject.SetActive(false);
         chestModel.gameObject.SetActive(false);
         offerModel.gameObject.SetActive(false);
         mapModel.gameObject.SetActive(false);
@@ -165,6 +171,22 @@ public class ShopPanel : Panel
         status.text = shop == null ? L.T("common.loading") : "";
         page.gameObject.SetActive(shop != null);
         if (shop == null) return;
+
+        Clear(potionsShelf, potionModel);
+        // an older server sells no potion
+        bool potions = shop.potions != null && shop.potions.Count > 0;
+        potionsTitle.gameObject.SetActive(potions);
+        potionsShelf.gameObject.SetActive(potions);
+        foreach (ShopPotionAPI potion in shop.potions ?? new List<ShopPotionAPI>())
+        {
+            Sprite picture = ItemManager.instance.PickSprite(potion.graphics);
+            string name = L.T("item.xp_potion.name");
+            ShopCard card = Copy(potionModel, potionsShelf);
+            card.Fill(picture, name, Rarity.Rare, potion.price, potion.currency,
+                () => Ask(new ShopOrder { shelf = ShopManager.Potion }, picture, name, L.T("item.xp_potion.desc"),
+                    Rarity.Rare, potion.price, potion.currency));
+            card.detail.text = L.T("xp_boost.used.title");
+        }
 
         Clear(mysteryShelf, chestModel);
         foreach (ShopChestAPI chest in shop.mystery)
