@@ -284,6 +284,7 @@ story.locked.label,LOCKED,VERROUILLÉ
 story.locked.title,Region locked,Région verrouillée
 story.locked,Complete {0} cases in {1} to unlock it ({2}/{0}).,Complète {0} cases à {1} pour la déverrouiller ({2}/{0}).
 story.locked.short,Complete more cases in the previous region to unlock it.,Complète plus de cases dans la région précédente pour la déverrouiller.
+loot.drawer,Loot,Butin
 loot.bonus,Bonus,Bonus
 loot.origin.scout,scout,éclaireur
 loot.origin.character,character,personnage

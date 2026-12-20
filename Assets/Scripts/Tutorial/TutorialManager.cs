@@ -273,10 +273,10 @@ public class TutorialManager : MonoBehaviour
         else if (resumed)
         {
             yield return Say(L.T("tuto.25"));
-            yield return Do(() => Guide(L.T("tuto.26"), ChestButton()), () => ChestButton() != null);
+            yield return Do(() => Guide(L.T("tuto.26"), ChestTarget()), () => ChestButton() != null);
         }
 
-        yield return Do(() => Guide(L.T("tuto.27"), ChestButton()),
+        yield return Do(() => Guide(L.T("tuto.27"), ChestTarget()),
             () => LootOpened());
         yield return Say(
             L.T("tuto.28"),
@@ -425,6 +425,13 @@ public class TutorialManager : MonoBehaviour
         LootButton chest = ExpeditionManager.instance.LootPanelGrid.GetComponentsInChildren<LootButton>()
             .FirstOrDefault(b => b.ex != null && b.ex.character != null && b.ex.character.num == KENTUCKY);
         return chest != null ? chest.GetComponent<RectTransform>() : null;
+    }
+
+    /// <summary>What to point at to open that chest: the tab of the drawer first, while it is closed.</summary>
+    private static RectTransform ChestTarget()
+    {
+        RectTransform chest = ChestButton();
+        return chest != null ? ChestDrawer.PointAt(chest) : null;
     }
 
     private static bool LootOpened()

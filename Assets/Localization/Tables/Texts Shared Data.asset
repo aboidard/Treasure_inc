@@ -1155,6 +1155,10 @@ MonoBehaviour:
     m_Key: story.locked.short
     m_Metadata:
       m_Items: []
+  - m_Id: 4367481758478336
+    m_Key: loot.drawer
+    m_Metadata:
+      m_Items: []
   - m_Id: 2888457500684310
     m_Key: loot.bonus
     m_Metadata:

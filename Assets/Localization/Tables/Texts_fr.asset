@@ -3225,6 +3225,10 @@ MonoBehaviour:
     m_Localized: Potions
     m_Metadata:
       m_Items: []
+  - m_Id: 4367481758478336
+    m_Localized: Butin
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
