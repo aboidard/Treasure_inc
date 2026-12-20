@@ -775,7 +775,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039395
-    m_Localized: He's back! And in one piece, too. Open the chest, I can't wait!
+    m_Localized: There it is! Open the chest, I can't wait!
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039396
@@ -3163,6 +3163,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4367481758478336
     m_Localized: Loot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4368384683077632
+    m_Localized: 'He''s back! And in one piece, too. His chest is in the drawer:
+      tap the tab on the right.'
     m_Metadata:
       m_Items: []
   references:

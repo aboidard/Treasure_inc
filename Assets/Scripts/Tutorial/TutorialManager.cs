@@ -273,15 +273,17 @@ public class TutorialManager : MonoBehaviour
         else if (resumed)
         {
             yield return Say(L.T("tuto.25"));
-            yield return Do(() => Guide(L.T("tuto.26"), ChestTarget()), () => ChestButton() != null);
+            yield return Do(() => Guide(L.T("tuto.26"), ChestButton()), () => ChestButton() != null);
         }
 
-        yield return Do(() => Guide(L.T("tuto.27"), ChestTarget()),
+        yield return Do(ChestGuide,
             () => LootOpened());
         yield return Say(
             L.T("tuto.28"),
             L.T("tuto.29"));
         LootPanel.instance.ClosePanel();
+        // other chests may be left: the next steps need the screen without the drawer
+        if (ChestDrawer.instance != null) ChestDrawer.instance.Close();
     }
 
     private IEnumerator Equip()
@@ -427,11 +429,12 @@ public class TutorialManager : MonoBehaviour
         return chest != null ? chest.GetComponent<RectTransform>() : null;
     }
 
-    /// <summary>What to point at to open that chest: the tab of the drawer first, while it is closed.</summary>
-    private static RectTransform ChestTarget()
+    /// <summary>The chest is in the drawer: its tab is pointed at first, then the chest once the drawer is open.</summary>
+    private static KeyValuePair<string, RectTransform> ChestGuide()
     {
         RectTransform chest = ChestButton();
-        return chest != null ? ChestDrawer.PointAt(chest) : null;
+        RectTransform target = chest != null ? ChestDrawer.PointAt(chest) : null;
+        return Guide(L.T(target == chest ? "tuto.27" : "tuto.drawer"), target);
     }
 
     private static bool LootOpened()

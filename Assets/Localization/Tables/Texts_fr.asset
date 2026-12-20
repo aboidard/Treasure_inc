@@ -793,8 +793,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039395
-    m_Localized: "Il est revenu ! Et en un seul morceau, en plus. Ouvrez le coffre,
-      je tr\xE9pigne !"
+    m_Localized: "Le voil\xE0 ! Ouvrez le coffre"
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039396
@@ -3227,6 +3226,11 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4367481758478336
     m_Localized: Butin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4368384683077632
+    m_Localized: "Il est revenu ! Et en un seul morceau, en plus. Son coffre est
+      dans le tiroir : touchez l'onglet \xE0 droite."
     m_Metadata:
       m_Items: []
   references:

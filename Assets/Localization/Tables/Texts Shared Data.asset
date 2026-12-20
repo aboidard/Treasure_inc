@@ -875,6 +875,10 @@ MonoBehaviour:
     m_Key: tuto.26
     m_Metadata:
       m_Items: []
+  - m_Id: 4368384683077632
+    m_Key: tuto.drawer
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039395
     m_Key: tuto.27
     m_Metadata:
