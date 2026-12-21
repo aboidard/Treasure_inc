@@ -1,0 +1,770 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+/// <summary>
+/// Prototype of the match 3 expedition: a panel over the interface (the expeditions go on behind it) where Kentucky
+/// walks for ever at the top of the screen while the player swaps bricks in a 6 x 6 board below (rules: Match3Board).
+/// Plants and ore are collected; from time to time the walk stops at a monster (beaten by lines of swords) or a chest
+/// (opened by lines of keys). The life bar of the character goes down all the time and with each blow of a monster;
+/// the game ends when it is empty, or when the player heads home. Nothing is asked of the server nor brought back yet.
+///
+/// The whole layout is the prefab Resources/Prefabs/Match3Panel (places, sizes and colors are set in the editor, the
+/// code finds its parts through the fields below). Without the prefab the same layout is built by code, which is
+/// how the prefab is made the first time (see BuildFallback). The bricks themselves are dynamic: the code creates them.
+/// </summary>
+public class Match3Panel : MonoBehaviour
+{
+    private const string Prefab = "Prefabs/Match3Panel";
+    private const string ButtonName = "Match3Button";
+    /// <summary>Kentucky Johanes, the character of the prototype (TutorialManager.KENTUCKY).</summary>
+    private const int Character = 1;
+
+    // The look of the game, to be tuned: nothing here is known to the server yet
+    private const float wearPerSecond = 1.5f;
+    private const float firstEncounterSeconds = 4f;
+    private const float encounterEverySeconds = 5f;
+    private const float scrollSpeed = 120f;
+    private const float swordDamage = 10f;
+    private const float swordDamageFromAttack = 0.4f;
+    private const float monsterInterval = 2.5f;
+    private const int keysPerChest = 2;
+    private const int defaultHp = 100;
+    private const int defaultAttack = 10;
+    private static readonly string[] monsters = { "rat", "bat", "goblin", "spider", "slime", "skeleton" };
+
+    private enum Meeting { None, Monster, Chest }
+
+    public static Match3Panel instance;
+
+    [Header("Walk")]
+    public RectTransform walkZone;
+    public RectTransform character;
+    public Image characterImage;
+    public Text statsText;
+    public Button leaveButton;
+    public Text leaveText;
+
+    [Header("Life of the character")]
+    public RectTransform hpFill;
+    public Text hpText;
+
+    [Header("Monster or chest on the way")]
+    public GameObject encounterBox;
+    public Image encounterImage;
+    public RectTransform encounterFill;
+    public Text encounterText;
+
+    [Header("Board: the bricks are created here")]
+    public RectTransform boardRoot;
+    [Tooltip("Plant, ore, key, sword: leave empty for the pixel icons drawn by code")]
+    public Sprite[] brickSprites;
+    public Sprite chestSprite;
+
+    [Header("End of the game")]
+    public GameObject recap;
+    public Text recapTitle;
+    public Text recapText;
+    public Button recapButton;
+    public Text recapButtonText;
+
+    private static readonly Color[] brickColors =
+    {
+        new Color(0.45f, 0.85f, 0.35f),
+        new Color(0.55f, 0.75f, 0.95f),
+        new Color(1f, 0.82f, 0.25f),
+        new Color(0.88f, 0.9f, 0.95f),
+    };
+    private static Sprite[] pixelBricks;
+    private static Sprite pixelChest;
+
+    private Match3Board board;
+    private Image[,] views = new Image[Match3Board.Size, Match3Board.Size];
+    private float cell;
+    private bool running;
+    private bool busy;
+    private bool wired;
+
+    // the character
+    private float maxHp;
+    private float hp;
+    private float attack;
+    private float defense;
+    private float walked;
+
+    // the way
+    private Meeting meeting;
+    private int meetings;
+    private float nextMeetingIn;
+    private string monsterKind;
+    private float monsterHp;
+    private float monsterMaxHp;
+    private float monsterAttack;
+    private float monsterTimer;
+    private int chestKeys;
+
+    // what was collected
+    private int plants;
+    private int ore;
+    private int kills;
+    private int chests;
+
+    private readonly List<RectTransform> backgrounds = new List<RectTransform>();
+    private float backgroundWidth;
+
+    private Match3Cell? pressed;
+    private Vector2 pressedAt;
+
+    private class Slide
+    {
+        public RectTransform rect;
+        public Vector2 from;
+        public Vector2 to;
+    }
+
+    // ---------------------------------------------------------------- creation
+
+    /// <summary>
+    /// Puts the panel (from the prefab, or built by code) in the root canvas, hidden, and wires the big button of the
+    /// HUD (the object "Match3Button" of the scene when there is one, otherwise a button built next to the gift box).
+    /// </summary>
+    public static Match3Panel Create(GameObject crewPanel)
+    {
+        if (instance != null) return instance;
+        Canvas canvas = crewPanel.GetComponentInParent<Canvas>().rootCanvas;
+        Match3Panel model = Resources.Load<Match3Panel>(Prefab);
+        Match3Panel panel;
+        if (model != null)
+        {
+            panel = Instantiate(model, canvas.transform, false);
+            panel.name = "Match3Panel";
+        }
+        else
+        {
+            Debug.LogWarning("Resources/" + Prefab + " not found : the panel of the match 3 is built by code");
+            RectTransform root = UIBuilder.Child("Match3Panel", canvas.transform, Vector2.zero, Vector2.one);
+            panel = root.gameObject.AddComponent<Match3Panel>();
+            panel.BuildFallback(root);
+        }
+        instance = panel;
+        panel.Wire();
+        panel.gameObject.SetActive(false);
+        CreateButton(canvas);
+        return panel;
+    }
+
+    private static void CreateButton(Canvas canvas)
+    {
+        Transform hud = canvas.transform.Find("HUDPanel");
+        Transform parent = hud != null ? hud : canvas.transform;
+        Transform existing = parent.Find(ButtonName);
+        Button button = existing != null ? existing.GetComponent<Button>() : null;
+        if (button == null)
+        {
+            // the quests, then the gift box (see GiftButton), then this one, bigger: a quick way to start the game
+            const float size = 176f;
+            const float giftRight = 64f + 144f + 64f;
+            const float gap = 16f;
+            RectTransform rect = hud != null
+                ? UIBuilder.Child(ButtonName, hud, new Vector2(0f, 0.5f), new Vector2(giftRight + gap + size / 2f, 0f), new Vector2(size, size))
+                : UIBuilder.Child(ButtonName, canvas.transform, new Vector2(0f, 1f), new Vector2(giftRight + gap + size / 2f, -113f), new Vector2(size, size));
+            button = UIBuilder.Button(rect, L.T("match3.button"), 40, () => { });
+        }
+        Text label = button.GetComponentInChildren<Text>();
+        if (label != null) label.text = L.T("match3.button");
+        button.onClick.RemoveAllListeners();
+        button.onClick.AddListener(() => instance.Open());
+    }
+
+    private void Awake()
+    {
+        if (instance == null) instance = this;
+    }
+
+    /// <summary>Finds the parts the prefab leaves to the code: listeners of the buttons, the touch of the board.</summary>
+    private void Wire()
+    {
+        if (wired) return;
+        wired = true;
+        leaveButton.onClick.AddListener(() => End(false));
+        recapButton.onClick.AddListener(Close);
+        leaveText.text = L.T("match3.leave");
+        recapButtonText.text = L.T("match3.close");
+        // the touch: a swipe on a brick moves it
+        if (boardRoot.GetComponent<Graphic>() == null)
+        {
+            UIBuilder.Image(boardRoot, null, new Color(0f, 0f, 0f, 0f), true);
+        }
+        if (boardRoot.GetComponent<RectMask2D>() == null) boardRoot.gameObject.AddComponent<RectMask2D>();
+        Match3Touch touch = boardRoot.GetComponent<Match3Touch>();
+        if (touch == null) touch = boardRoot.gameObject.AddComponent<Match3Touch>();
+        touch.panel = this;
+        if (walkZone.GetComponent<RectMask2D>() == null) walkZone.gameObject.AddComponent<RectMask2D>();
+    }
+
+    // ---------------------------------------------------------------- the game
+
+    public void Open()
+    {
+        transform.SetAsLastSibling();
+        gameObject.SetActive(true);
+        SoundManager.Play(Sfx.PanelOpen);
+        Canvas.ForceUpdateCanvases();
+        StartGame();
+    }
+
+    public void Close()
+    {
+        running = false;
+        StopAllCoroutines();
+        gameObject.SetActive(false);
+    }
+
+    private void StartGame()
+    {
+        StopAllCoroutines();
+        busy = false;
+        pressed = null;
+        recap.SetActive(false);
+        GameCharacter kentucky = CharacterManager.Instance.Get(Character);
+        CombatStatsAPI stats = kentucky != null ? kentucky.combat : null;
+        maxHp = stats != null && stats.hp > 0 ? stats.hp : defaultHp;
+        attack = stats != null && stats.attack > 0 ? stats.attack : defaultAttack;
+        defense = stats != null ? stats.defense : 0;
+        hp = maxHp;
+        if (kentucky != null && kentucky.graphics != null)
+        {
+            characterImage.sprite = kentucky.graphics;
+            characterImage.preserveAspect = true;
+        }
+        walked = 0f;
+        meeting = Meeting.None;
+        meetings = 0;
+        nextMeetingIn = firstEncounterSeconds;
+        plants = 0;
+        ore = 0;
+        kills = 0;
+        chests = 0;
+        encounterBox.SetActive(false);
+        SetupBackground();
+        board = new Match3Board(Random.Range(0, int.MaxValue));
+        BuildViews();
+        running = true;
+        Refresh();
+    }
+
+    private void Update()
+    {
+        if (!running) return;
+        float dt = Time.deltaTime;
+        hp -= wearPerSecond * dt;
+        if (meeting == Meeting.None)
+        {
+            Walk(dt);
+            nextMeetingIn -= dt;
+            if (nextMeetingIn <= 0f) Meet();
+        }
+        else if (meeting == Meeting.Monster)
+        {
+            monsterTimer -= dt;
+            if (monsterTimer <= 0f)
+            {
+                monsterTimer += monsterInterval;
+                Hurt(Mathf.Max(1, Mathf.RoundToInt(monsterAttack * 100f / (100f + 3f * defense))));
+            }
+        }
+        if (hp <= 0f)
+        {
+            hp = 0f;
+            End(true);
+        }
+        Refresh();
+    }
+
+    private void Walk(float dt)
+    {
+        walked += scrollSpeed * dt;
+        // the character hops at each step
+        Vector2 position = character.anchoredPosition;
+        position.y = Mathf.Abs(Mathf.Sin(walked * 0.06f)) * 14f;
+        character.anchoredPosition = position;
+        if (backgrounds.Count > 0 && backgroundWidth > 0f)
+        {
+            float shift = -Mathf.Repeat(walked, backgroundWidth);
+            for (int i = 0; i < backgrounds.Count; i++)
+            {
+                backgrounds[i].anchoredPosition = new Vector2(shift + backgroundWidth * (i + 0.5f), 0f);
+            }
+        }
+    }
+
+    private void Meet()
+    {
+        meetings++;
+        // a chest every third meeting, or by chance
+        bool chest = meetings % 3 == 0 || Random.value < 0.25f;
+        encounterBox.SetActive(true);
+        if (chest)
+        {
+            meeting = Meeting.Chest;
+            chestKeys = 0;
+            encounterImage.sprite = ChestSprite();
+            encounterImage.color = new Color(0.85f, 0.6f, 0.3f);
+            encounterImage.rectTransform.localScale = Vector3.one;
+        }
+        else
+        {
+            meeting = Meeting.Monster;
+            monsterKind = monsters[Random.Range(0, monsters.Length)];
+            monsterMaxHp = 30f + 10f * (meetings - 1);
+            monsterHp = monsterMaxHp;
+            monsterAttack = 4f + 0.8f * (meetings - 1);
+            monsterTimer = monsterInterval;
+            encounterImage.sprite = MonsterArt.Sprite(monsterKind);
+            encounterImage.color = Color.white;
+            float scale = MonsterArt.Scale(monsterKind);
+            encounterImage.rectTransform.localScale = new Vector3(scale, scale, 1f);
+        }
+        encounterImage.preserveAspect = true;
+    }
+
+    private void EndMeeting()
+    {
+        meeting = Meeting.None;
+        encounterBox.SetActive(false);
+        nextMeetingIn = encounterEverySeconds;
+    }
+
+    private void Hurt(int damage)
+    {
+        hp -= damage;
+        FloatOver(character, "-" + damage, new Color(1f, 0.35f, 0.3f));
+        StartCoroutine(Flash(characterImage, new Color(1f, 0.4f, 0.4f)));
+    }
+
+    private IEnumerator Flash(Image image, Color color)
+    {
+        image.color = color;
+        yield return new WaitForSeconds(0.15f);
+        image.color = Color.white;
+    }
+
+    private void FloatOver(RectTransform target, string content, Color color)
+    {
+        Vector2 local = walkZone.InverseTransformPoint(target.position);
+        EncounterView.FloatText(walkZone, local + new Vector2(0f, target.rect.height * 0.7f), UIBuilder.ModelText, content, color, 44);
+    }
+
+    /// <summary>What a line of bricks does: gives matter, hurts the monster, opens the chest.</summary>
+    private void Apply(Match3Run run)
+    {
+        int units = run.Units;
+        switch (run.brick)
+        {
+            case Match3Brick.Plant:
+                plants += units;
+                FloatOver(character, "+" + units, brickColors[0]);
+                break;
+            case Match3Brick.Ore:
+                ore += units;
+                FloatOver(character, "+" + units, brickColors[1]);
+                break;
+            case Match3Brick.Sword:
+                // a sword without a monster is lost
+                if (meeting != Meeting.Monster) break;
+                float multiplier = run.length >= 5 ? 2f : run.length == 4 ? 1.5f : 1f;
+                int damage = Mathf.RoundToInt((swordDamage + attack * swordDamageFromAttack) * multiplier);
+                monsterHp -= damage;
+                FloatOver(encounterImage.rectTransform, "-" + damage, Color.white);
+                StartCoroutine(EncounterView.Punch(character, new Vector2(18f, 0f), 0.15f));
+                if (monsterHp <= 0f)
+                {
+                    kills++;
+                    EndMeeting();
+                }
+                break;
+            case Match3Brick.Key:
+                // a key without a chest is lost
+                if (meeting != Meeting.Chest) break;
+                chestKeys += units;
+                if (chestKeys >= keysPerChest)
+                {
+                    chests++;
+                    EndMeeting();
+                }
+                break;
+        }
+    }
+
+    private void End(bool dead)
+    {
+        if (!running) return;
+        running = false;
+        recapTitle.text = L.T(dead ? "match3.title.dead" : "match3.title.home");
+        recapText.text = L.T("match3.plants") + L.Colon + plants + "\n"
+            + L.T("match3.ore") + L.Colon + ore + "\n"
+            + L.T("match3.kills") + L.Colon + kills + "\n"
+            + L.T("match3.chests") + L.Colon + chests + "\n\n"
+            + L.T("match3.prototype");
+        recap.SetActive(true);
+        recap.transform.SetAsLastSibling();
+    }
+
+    private void Refresh()
+    {
+        SetBar(hpFill, hp / maxHp);
+        hpText.text = Mathf.CeilToInt(hp) + " / " + Mathf.CeilToInt(maxHp);
+        statsText.text = L.T("match3.plants") + " " + plants + "   " + L.T("match3.ore") + " " + ore
+            + "   " + L.T("match3.kills") + " " + kills + "   " + L.T("match3.chests") + " " + chests;
+        if (meeting == Meeting.Monster)
+        {
+            SetBar(encounterFill, monsterHp / monsterMaxHp);
+            encounterText.text = Mathf.Max(0, Mathf.CeilToInt(monsterHp)) + " / " + Mathf.CeilToInt(monsterMaxHp);
+        }
+        else if (meeting == Meeting.Chest)
+        {
+            SetBar(encounterFill, (float)chestKeys / keysPerChest);
+            encounterText.text = chestKeys + " / " + keysPerChest;
+        }
+    }
+
+    private static void SetBar(RectTransform fill, float ratio)
+    {
+        fill.anchorMin = Vector2.zero;
+        fill.anchorMax = new Vector2(Mathf.Clamp01(ratio), 1f);
+        fill.offsetMin = Vector2.zero;
+        fill.offsetMax = Vector2.zero;
+    }
+
+    // ---------------------------------------------------------------- the background
+
+    /// <summary>The background of the level, twice side by side so that it can run past for ever.</summary>
+    private void SetupBackground()
+    {
+        foreach (RectTransform old in backgrounds)
+        {
+            if (old != null) Destroy(old.gameObject);
+        }
+        backgrounds.Clear();
+        backgroundWidth = 0f;
+        if (BackgroundDatabase.instance == null) return;
+        GameObject model = BackgroundDatabase.instance.PickBackground(Biome.MINE);
+        if (model == null) return;
+        for (int i = 0; i < 2; i++)
+        {
+            GameObject copy = Instantiate(model, walkZone, false);
+            copy.transform.SetSiblingIndex(i);
+            RectTransform rect = (RectTransform)copy.transform;
+            float scale = walkZone.rect.height / Mathf.Max(1f, rect.sizeDelta.y);
+            rect.anchorMin = new Vector2(0f, 0.5f);
+            rect.anchorMax = new Vector2(0f, 0.5f);
+            rect.localScale = new Vector3(scale, scale, 1f);
+            backgroundWidth = rect.sizeDelta.x * scale;
+            backgrounds.Add(rect);
+        }
+        Walk(0f);
+    }
+
+    // ---------------------------------------------------------------- the board
+
+    private Vector2 Position(int row, int col)
+    {
+        return new Vector2((col - (Match3Board.Size - 1) / 2f) * cell, ((Match3Board.Size - 1) / 2f - row) * cell);
+    }
+
+    private void BuildViews()
+    {
+        for (int row = 0; row < Match3Board.Size; row++)
+        {
+            for (int col = 0; col < Match3Board.Size; col++)
+            {
+                if (views[row, col] != null) Destroy(views[row, col].gameObject);
+                views[row, col] = null;
+            }
+        }
+        cell = Mathf.Min(boardRoot.rect.width, boardRoot.rect.height) / Match3Board.Size;
+        for (int row = 0; row < Match3Board.Size; row++)
+        {
+            for (int col = 0; col < Match3Board.Size; col++)
+            {
+                views[row, col] = CreateBrick(board.Get(row, col), Position(row, col));
+            }
+        }
+    }
+
+    private Image CreateBrick(Match3Brick brick, Vector2 position)
+    {
+        RectTransform rect = UIBuilder.Child("Brick", boardRoot, new Vector2(0.5f, 0.5f), position, new Vector2(cell * 0.92f, cell * 0.92f));
+        Color color = brickColors[(int)brick];
+        Image tile = UIBuilder.Image(rect, null, new Color(color.r * 0.3f, color.g * 0.3f, color.b * 0.3f, 0.9f), false);
+        RectTransform iconRect = UIBuilder.Child("Icon", rect, new Vector2(0.14f, 0.14f), new Vector2(0.86f, 0.86f));
+        Image icon = UIBuilder.Image(iconRect, BrickSprite(brick), brickSprites != null && brickSprites.Length == 4 ? Color.white : color, false);
+        icon.preserveAspect = true;
+        return tile;
+    }
+
+    private Sprite BrickSprite(Match3Brick brick)
+    {
+        if (brickSprites != null && brickSprites.Length == 4 && brickSprites[(int)brick] != null) return brickSprites[(int)brick];
+        if (pixelBricks == null)
+        {
+            pixelBricks = new[]
+            {
+                UIBuilder.PixelSprite(
+                    "##....##",
+                    "###..###",
+                    ".######.",
+                    "..####..",
+                    "...##...",
+                    "...##...",
+                    "...##...",
+                    "...##..."),
+                UIBuilder.PixelSprite(
+                    "..####..",
+                    ".######.",
+                    "########",
+                    "##.##.##",
+                    "########",
+                    "########",
+                    ".######.",
+                    "..####.."),
+                UIBuilder.PixelSprite(
+                    ".####...",
+                    "##..##..",
+                    "##..##..",
+                    ".####...",
+                    "..##....",
+                    "..###...",
+                    "..##....",
+                    "..###..."),
+                UIBuilder.PixelSprite(
+                    "......##",
+                    ".....###",
+                    "....###.",
+                    "...###..",
+                    "#.###...",
+                    ".###....",
+                    ".##.....",
+                    "#..#...."),
+            };
+        }
+        return pixelBricks[(int)brick];
+    }
+
+    private Sprite ChestSprite()
+    {
+        if (chestSprite != null) return chestSprite;
+        if (pixelChest == null)
+        {
+            pixelChest = UIBuilder.PixelSprite(
+                ".##########.",
+                "############",
+                "############",
+                "############",
+                "############",
+                "#####..#####",
+                "#####..#####",
+                "############",
+                "############",
+                "############");
+        }
+        return pixelChest;
+    }
+
+    // ---------------------------------------------------------------- touch
+
+    private bool CanPlay => running && !busy;
+
+    private Match3Cell? CellAt(PointerEventData data)
+    {
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(boardRoot, data.position, data.pressEventCamera, out Vector2 local)) return null;
+        Vector2 centered = local - boardRoot.rect.center;
+        int col = Mathf.FloorToInt(centered.x / cell + Match3Board.Size / 2f);
+        int row = Mathf.FloorToInt(Match3Board.Size / 2f - centered.y / cell);
+        Match3Cell found = new Match3Cell(row, col);
+        return Match3Board.IsInside(found) ? found : (Match3Cell?)null;
+    }
+
+    public void Pressed(PointerEventData data)
+    {
+        pressed = CanPlay ? CellAt(data) : null;
+        pressedAt = data.position;
+    }
+
+    public void Released(PointerEventData data)
+    {
+        if (!pressed.HasValue || !CanPlay)
+        {
+            pressed = null;
+            return;
+        }
+        Vector2 delta = data.position - pressedAt;
+        Match3Cell from = pressed.Value;
+        pressed = null;
+        // a short touch is not a swipe
+        float threshold = cell * boardRoot.lossyScale.x * 0.3f;
+        if (delta.magnitude < threshold) return;
+        Match3Cell to = Mathf.Abs(delta.x) > Mathf.Abs(delta.y)
+            ? new Match3Cell(from.row, from.col + (delta.x > 0f ? 1 : -1))
+            : new Match3Cell(from.row + (delta.y > 0f ? -1 : 1), from.col);
+        if (!Match3Board.IsInside(to)) return;
+        StartCoroutine(DoSwap(from, to));
+    }
+
+    private IEnumerator DoSwap(Match3Cell a, Match3Cell b)
+    {
+        busy = true;
+        Image viewA = views[a.row, a.col];
+        Image viewB = views[b.row, b.col];
+        bool done = board.TrySwap(a, b, out List<Match3Step> steps);
+        Vector2 positionA = Position(a.row, a.col);
+        Vector2 positionB = Position(b.row, b.col);
+        yield return Move(new List<Slide>
+        {
+            new Slide { rect = viewA.rectTransform, from = positionA, to = positionB },
+            new Slide { rect = viewB.rectTransform, from = positionB, to = positionA },
+        }, 0.12f);
+        if (!done)
+        {
+            // no line: the bricks go back
+            yield return Move(new List<Slide>
+            {
+                new Slide { rect = viewA.rectTransform, from = positionB, to = positionA },
+                new Slide { rect = viewB.rectTransform, from = positionA, to = positionB },
+            }, 0.12f);
+            busy = false;
+            yield break;
+        }
+        views[a.row, a.col] = viewB;
+        views[b.row, b.col] = viewA;
+        foreach (Match3Step step in steps)
+        {
+            yield return PlayStep(step);
+        }
+        if (board.Reshuffled) BuildViews();
+        busy = false;
+    }
+
+    private IEnumerator PlayStep(Match3Step step)
+    {
+        foreach (Match3Run run in step.runs) Apply(run);
+        foreach (Match3Cell cleared in step.cleared)
+        {
+            Image view = views[cleared.row, cleared.col];
+            views[cleared.row, cleared.col] = null;
+            if (view != null) StartCoroutine(Pop(view));
+        }
+        yield return new WaitForSeconds(0.14f);
+        List<Slide> slides = new List<Slide>();
+        foreach (Match3Move move in step.moves)
+        {
+            Image view = views[move.fromRow, move.col];
+            views[move.fromRow, move.col] = null;
+            views[move.toRow, move.col] = view;
+            if (view != null)
+            {
+                slides.Add(new Slide { rect = view.rectTransform, from = Position(move.fromRow, move.col), to = Position(move.toRow, move.col) });
+            }
+        }
+        foreach (Match3Spawn spawn in step.spawns)
+        {
+            Vector2 start = Position(spawn.fromRow, spawn.col);
+            Image view = CreateBrick(spawn.brick, start);
+            views[spawn.row, spawn.col] = view;
+            slides.Add(new Slide { rect = view.rectTransform, from = start, to = Position(spawn.row, spawn.col) });
+        }
+        yield return Move(slides, 0.2f);
+    }
+
+    private IEnumerator Pop(Image view)
+    {
+        RectTransform rect = view.rectTransform;
+        for (float t = 0f; t < 0.12f; t += Time.deltaTime)
+        {
+            if (rect == null) yield break;
+            float scale = 1f - t / 0.12f;
+            rect.localScale = new Vector3(scale, scale, 1f);
+            yield return null;
+        }
+        if (view != null) Destroy(view.gameObject);
+    }
+
+    private IEnumerator Move(List<Slide> slides, float duration)
+    {
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t / duration);
+            foreach (Slide slide in slides)
+            {
+                if (slide.rect != null) slide.rect.anchoredPosition = Vector2.Lerp(slide.from, slide.to, k);
+            }
+            yield return null;
+        }
+        foreach (Slide slide in slides)
+        {
+            if (slide.rect != null) slide.rect.anchoredPosition = slide.to;
+        }
+    }
+
+    // ---------------------------------------------------------------- the layout built by code
+
+    /// <summary>
+    /// The layout when the prefab is missing, with the same parts as the fields above. It is the starting point of the
+    /// prefab: once saved as Resources/Prefabs/Match3Panel, the layout is the editor's and this code is no longer used.
+    /// </summary>
+    private void BuildFallback(RectTransform root)
+    {
+        Text model = UIBuilder.ModelText;
+        UIBuilder.Image(root, null, new Color(0.02f, 0.02f, 0.05f, 0.92f), true);
+
+        walkZone = UIBuilder.Child("WalkZone", root, new Vector2(0.03f, 0.58f), new Vector2(0.97f, 0.935f));
+        UIBuilder.Image(walkZone, null, new Color(0.12f, 0.12f, 0.16f), false);
+
+        RectTransform characterRect = UIBuilder.Child("Character", walkZone, new Vector2(0.26f, 0.1f), Vector2.zero, new Vector2(240f, 240f));
+        characterRect.pivot = new Vector2(0.5f, 0f);
+        character = characterRect;
+        characterImage = UIBuilder.Image(characterRect, null, Color.white, false);
+        characterImage.preserveAspect = true;
+
+        encounterBox = UIBuilder.Child("Encounter", walkZone, new Vector2(0.74f, 0.1f), Vector2.zero, new Vector2(240f, 330f)).gameObject;
+        RectTransform box = (RectTransform)encounterBox.transform;
+        box.pivot = new Vector2(0.5f, 0f);
+        RectTransform imageRect = UIBuilder.Child("Image", box, new Vector2(0f, 0.2f), new Vector2(1f, 1f));
+        encounterImage = UIBuilder.Image(imageRect, null, Color.white, false);
+        encounterImage.preserveAspect = true;
+        RectTransform barRect = UIBuilder.Child("Bar", box, new Vector2(0f, 0f), new Vector2(1f, 0.14f));
+        UIBuilder.Image(barRect, null, new Color(0f, 0f, 0f, 0.7f), false);
+        encounterFill = UIBuilder.Child("Fill", barRect, Vector2.zero, Vector2.one);
+        UIBuilder.Image(encounterFill, null, new Color(0.85f, 0.25f, 0.2f), false);
+        encounterText = UIBuilder.Text(UIBuilder.Child("Text", barRect, Vector2.zero, Vector2.one), model, "", 36, TextAnchor.MiddleCenter);
+        encounterBox.SetActive(false);
+
+        statsText = UIBuilder.Text(UIBuilder.Child("Stats", root, new Vector2(0.03f, 0.94f), new Vector2(0.7f, 0.995f)), model, "", 40, TextAnchor.MiddleLeft);
+        RectTransform leaveRect = UIBuilder.Child("LeaveButton", root, new Vector2(0.72f, 0.94f), new Vector2(0.97f, 0.995f));
+        leaveButton = UIBuilder.Button(leaveRect, "", 40, () => { });
+        leaveText = leaveRect.GetComponentInChildren<Text>();
+
+        RectTransform hpRect = UIBuilder.Child("HpBar", root, new Vector2(0.03f, 0.535f), new Vector2(0.97f, 0.575f));
+        UIBuilder.Image(hpRect, null, new Color(0f, 0f, 0f, 0.7f), false);
+        hpFill = UIBuilder.Child("Fill", hpRect, Vector2.zero, Vector2.one);
+        UIBuilder.Image(hpFill, null, new Color(0.25f, 0.75f, 0.3f), false);
+        hpText = UIBuilder.Text(UIBuilder.Child("Text", hpRect, Vector2.zero, Vector2.one), model, "", 36, TextAnchor.MiddleCenter);
+
+        boardRoot = UIBuilder.Child("Board", root, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.52f));
+        UIBuilder.Image(boardRoot, null, new Color(0f, 0f, 0f, 0.45f), true);
+
+        RectTransform recapRect = UIBuilder.Child("Recap", root, new Vector2(0.1f, 0.25f), new Vector2(0.9f, 0.75f));
+        recap = recapRect.gameObject;
+        Image frame = UIBuilder.ModelPanel;
+        Image recapFrame = UIBuilder.Image(recapRect, frame.sprite, frame.color, true);
+        recapFrame.type = frame.type;
+        recapTitle = UIBuilder.Text(UIBuilder.Child("Title", recapRect, new Vector2(0.08f, 0.8f), new Vector2(0.92f, 0.95f)), model, "", 64, TextAnchor.MiddleCenter);
+        recapText = UIBuilder.Text(UIBuilder.Child("Text", recapRect, new Vector2(0.08f, 0.25f), new Vector2(0.92f, 0.78f)), model, "", 48, TextAnchor.UpperLeft);
+        RectTransform closeRect = UIBuilder.Child("CloseButton", recapRect, new Vector2(0.25f, 0.05f), new Vector2(0.75f, 0.2f));
+        recapButton = UIBuilder.Button(closeRect, "", 48, () => { });
+        recapButtonText = closeRect.GetComponentInChildren<Text>();
+        recap.SetActive(false);
+    }
+}

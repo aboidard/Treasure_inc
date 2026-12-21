@@ -3257,6 +3257,46 @@ MonoBehaviour:
     m_Localized: choix
     m_Metadata:
       m_Items: []
+  - m_Id: 4684723016626176
+    m_Localized: Mini-jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986304
+    m_Localized: Rentrer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986305
+    m_Localized: Fermer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986306
+    m_Localized: "\xC0 bout de forces !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986307
+    m_Localized: De retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986308
+    m_Localized: Plantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986309
+    m_Localized: Minerai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986310
+    m_Localized: Monstres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986311
+    m_Localized: Coffres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986312
+    m_Localized: "Prototype : rien n'est rapport\xE9 pour l'instant."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -170,6 +170,7 @@ public class TeamPanel : Panel
         ShopPanel.Create(panel);
         QuestPanel.Create(panel);
         GiftPanel.Create(panel);
+        Match3Panel.Create(panel);
 
         CharacterManager.Instance.SetPortraits(portraits);
         LoadCrew(LOAD_ATTEMPTS);

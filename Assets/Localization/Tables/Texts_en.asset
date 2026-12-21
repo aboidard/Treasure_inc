@@ -3194,6 +3194,46 @@ MonoBehaviour:
     m_Localized: choice
     m_Metadata:
       m_Items: []
+  - m_Id: 4684723016626176
+    m_Localized: Mini-game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986304
+    m_Localized: Head home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986305
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986306
+    m_Localized: Out of strength!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986307
+    m_Localized: Back home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986308
+    m_Localized: Plants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986309
+    m_Localized: Ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986310
+    m_Localized: Monsters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986311
+    m_Localized: Chests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986312
+    m_Localized: 'Prototype: nothing is brought back yet.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

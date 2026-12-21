@@ -777,3 +777,13 @@ expedition.adj.abundant.f,abundant,féconde
 expedition.adj.inexhaustible,inexhaustible,intarissable
 expedition.adj.generous,generous,généreux
 expedition.adj.generous.f,generous,généreuse
+match3.button,Mini-game,Mini-jeu
+match3.leave,Head home,Rentrer
+match3.close,Close,Fermer
+match3.title.dead,Out of strength!,À bout de forces !
+match3.title.home,Back home,De retour
+match3.plants,Plants,Plantes
+match3.ore,Ore,Minerai
+match3.kills,Monsters,Monstres
+match3.chests,Chests,Coffres
+match3.prototype,Prototype: nothing is brought back yet.,Prototype : rien n'est rapporté pour l'instant.
