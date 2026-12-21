@@ -24,9 +24,11 @@ public class Match3Panel : MonoBehaviour
 
     // The look of the game, to be tuned: nothing here is known to the server yet
     private const float wearPerSecond = 1.5f;
-    private const float firstEncounterSeconds = 4f;
-    private const float encounterEverySeconds = 5f;
-    private const float scrollSpeed = 120f;
+    private const float firstEncounterSeconds = 2f;
+    private const float encounterEverySeconds = 3f;
+    private const float scrollSpeed = 300f;
+    /// <summary>Distance kept between the hero and the monster or chest that has come to him (pixels).</summary>
+    private const float meetingGap = 280f;
     private const float swordDamage = 10f;
     private const float swordDamageFromAttack = 0.4f;
     private const float monsterInterval = 2.5f;
@@ -36,6 +38,10 @@ public class Match3Panel : MonoBehaviour
     private static readonly string[] monsters = { "rat", "bat", "goblin", "spider", "slime", "skeleton" };
 
     private enum Meeting { None, Monster, Chest }
+
+    /// <summary>False while the monster or chest comes in from the right: it can not be hit yet and does not hit.</summary>
+    private bool arrived;
+    private float encounterRestX;
 
     public static Match3Panel instance;
 
@@ -188,6 +194,7 @@ public class Match3Panel : MonoBehaviour
     {
         if (wired) return;
         wired = true;
+        encounterRestX = ((RectTransform)encounterBox.transform).anchoredPosition.x;
         leaveButton.onClick.AddListener(() => End(false));
         recapButton.onClick.AddListener(Close);
         leaveText.text = L.T("match3.leave");
@@ -248,6 +255,8 @@ public class Match3Panel : MonoBehaviour
         kills = 0;
         chests = 0;
         encounterBox.SetActive(false);
+        arrived = true;
+        ResetEncounterX();
         SetupBackground();
         board = new Match3Board(Random.Range(0, int.MaxValue));
         BuildViews();
@@ -265,6 +274,21 @@ public class Match3Panel : MonoBehaviour
             Walk(dt);
             nextMeetingIn -= dt;
             if (nextMeetingIn <= 0f) Meet();
+        }
+        else if (!arrived)
+        {
+            // the hero keeps walking while the meeting comes in from the right, at the speed of the scenery
+            Walk(dt);
+            RectTransform box = (RectTransform)encounterBox.transform;
+            float width = walkZone.rect.width;
+            float stopX = character.anchorMin.x * width + meetingGap - box.anchorMin.x * width;
+            float x = Mathf.Max(stopX, box.anchoredPosition.x - scrollSpeed * dt);
+            box.anchoredPosition = new Vector2(x, box.anchoredPosition.y);
+            if (x <= stopX)
+            {
+                arrived = true;
+                monsterTimer = monsterInterval;
+            }
         }
         else if (meeting == Meeting.Monster)
         {
@@ -288,7 +312,7 @@ public class Match3Panel : MonoBehaviour
         walked += scrollSpeed * dt;
         // the character hops at each step
         Vector2 position = character.anchoredPosition;
-        position.y = Mathf.Abs(Mathf.Sin(walked * 0.06f)) * 14f;
+        position.y = Mathf.Abs(Mathf.Sin(walked * 0.024f)) * 14f;
         character.anchoredPosition = position;
         if (backgrounds.Count > 0 && backgroundWidth > 0f)
         {
@@ -306,6 +330,10 @@ public class Match3Panel : MonoBehaviour
         // a chest every third meeting, or by chance
         bool chest = meetings % 3 == 0 || Random.value < 0.25f;
         encounterBox.SetActive(true);
+        // it is born beyond the right edge of the walk zone
+        arrived = false;
+        RectTransform encounterRect = (RectTransform)encounterBox.transform;
+        encounterRect.anchoredPosition = new Vector2(walkZone.rect.width - encounterRect.anchorMin.x * walkZone.rect.width + 150f, encounterRect.anchoredPosition.y);
         if (chest)
         {
             meeting = Meeting.Chest;
@@ -330,10 +358,19 @@ public class Match3Panel : MonoBehaviour
         encounterImage.preserveAspect = true;
     }
 
+    /// <summary>Back to the place set in the prefab.</summary>
+    private void ResetEncounterX()
+    {
+        RectTransform box = (RectTransform)encounterBox.transform;
+        box.anchoredPosition = new Vector2(encounterRestX, box.anchoredPosition.y);
+    }
+
     private void EndMeeting()
     {
         meeting = Meeting.None;
+        arrived = true;
         encounterBox.SetActive(false);
+        ResetEncounterX();
         nextMeetingIn = encounterEverySeconds;
     }
 
@@ -373,7 +410,7 @@ public class Match3Panel : MonoBehaviour
                 break;
             case Match3Brick.Sword:
                 // a sword without a monster is lost
-                if (meeting != Meeting.Monster) break;
+                if (meeting != Meeting.Monster || !arrived) break;
                 float multiplier = run.length >= 5 ? 2f : run.length == 4 ? 1.5f : 1f;
                 int damage = Mathf.RoundToInt((swordDamage + attack * swordDamageFromAttack) * multiplier);
                 monsterHp -= damage;
@@ -387,7 +424,7 @@ public class Match3Panel : MonoBehaviour
                 break;
             case Match3Brick.Key:
                 // a key without a chest is lost
-                if (meeting != Meeting.Chest) break;
+                if (meeting != Meeting.Chest || !arrived) break;
                 chestKeys += units;
                 if (chestKeys >= keysPerChest)
                 {
