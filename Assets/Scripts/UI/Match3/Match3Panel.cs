@@ -26,6 +26,11 @@ public class Match3Panel : MonoBehaviour
     private const float wearPerSecond = 1.5f;
     private const float firstEncounterSeconds = 2f;
     private const float encounterEverySeconds = 3f;
+    /// <summary>Life given by a unit of potions, in percent of the maximum (3 bricks = 1 unit = 5 %, 4 = 10 %, 5 or more = 15 %).</summary>
+    private const float healPercentPerUnit = 5f;
+    /// <summary>What a link of a chain adds to the gains (x1.25 at the second step...), up to maxCombo.</summary>
+    private const float comboStep = 0.25f;
+    private const float maxCombo = 2f;
     private const float scrollSpeed = 300f;
     /// <summary>Distance kept between the hero and the monster or chest that has come to him (pixels).</summary>
     private const float meetingGap = 280f;
@@ -41,6 +46,8 @@ public class Match3Panel : MonoBehaviour
 
     /// <summary>False while the monster or chest comes in from the right: it can not be hit yet and does not hit.</summary>
     private bool arrived;
+    private float comboMultiplier = 1f;
+    private int potions;
     private float encounterRestX;
 
     public static Match3Panel instance;
@@ -65,7 +72,7 @@ public class Match3Panel : MonoBehaviour
 
     [Header("Board: the bricks are created here")]
     public RectTransform boardRoot;
-    [Tooltip("Plant, ore, key, sword: leave empty for the pixel icons drawn by code")]
+    [Tooltip("Plant, ore, key, sword, potion: leave empty for the pixel icons drawn by code")]
     public Sprite[] brickSprites;
     public Sprite chestSprite;
 
@@ -82,6 +89,7 @@ public class Match3Panel : MonoBehaviour
         new Color(0.55f, 0.75f, 0.95f),
         new Color(1f, 0.82f, 0.25f),
         new Color(0.88f, 0.9f, 0.95f),
+        new Color(0.9f, 0.3f, 0.4f),
     };
     private static Sprite[] pixelBricks;
     private static Sprite pixelChest;
@@ -251,6 +259,7 @@ public class Match3Panel : MonoBehaviour
         meetings = 0;
         nextMeetingIn = firstEncounterSeconds;
         plants = 0;
+        potions = 0;
         ore = 0;
         kills = 0;
         chests = 0;
@@ -397,7 +406,8 @@ public class Match3Panel : MonoBehaviour
     /// <summary>What a line of bricks does: gives matter, hurts the monster, opens the chest.</summary>
     private void Apply(Match3Run run)
     {
-        int units = run.Units;
+        // the later links of a chain give more
+        int units = Mathf.Max(run.Units, Mathf.RoundToInt(run.Units * comboMultiplier));
         switch (run.brick)
         {
             case Match3Brick.Plant:
@@ -408,11 +418,22 @@ public class Match3Panel : MonoBehaviour
                 ore += units;
                 FloatOver(character, "+" + units, brickColors[1]);
                 break;
+            case Match3Brick.Potion:
+                // life comes back at any time
+                int heal = Mathf.Max(1, Mathf.RoundToInt(maxHp * healPercentPerUnit / 100f * run.Units * comboMultiplier));
+                heal = Mathf.Min(heal, Mathf.CeilToInt(maxHp - hp));
+                potions += run.Units;
+                if (heal > 0)
+                {
+                    hp = Mathf.Min(maxHp, hp + heal);
+                    FloatOver(character, "+" + heal, new Color(0.35f, 0.9f, 0.4f));
+                }
+                break;
             case Match3Brick.Sword:
                 // a sword without a monster is lost
                 if (meeting != Meeting.Monster || !arrived) break;
                 float multiplier = run.length >= 5 ? 2f : run.length == 4 ? 1.5f : 1f;
-                int damage = Mathf.RoundToInt((swordDamage + attack * swordDamageFromAttack) * multiplier);
+                int damage = Mathf.RoundToInt((swordDamage + attack * swordDamageFromAttack) * multiplier * comboMultiplier);
                 monsterHp -= damage;
                 FloatOver(encounterImage.rectTransform, "-" + damage, Color.white);
                 StartCoroutine(EncounterView.Punch(character, new Vector2(18f, 0f), 0.15f));
@@ -443,7 +464,8 @@ public class Match3Panel : MonoBehaviour
         recapText.text = L.T("match3.plants") + L.Colon + plants + "\n"
             + L.T("match3.ore") + L.Colon + ore + "\n"
             + L.T("match3.kills") + L.Colon + kills + "\n"
-            + L.T("match3.chests") + L.Colon + chests + "\n\n"
+            + L.T("match3.chests") + L.Colon + chests + "\n"
+            + L.T("match3.potions") + L.Colon + potions + "\n\n"
             + L.T("match3.prototype");
         recap.SetActive(true);
         recap.transform.SetAsLastSibling();
@@ -537,14 +559,14 @@ public class Match3Panel : MonoBehaviour
         Color color = brickColors[(int)brick];
         Image tile = UIBuilder.Image(rect, null, new Color(color.r * 0.3f, color.g * 0.3f, color.b * 0.3f, 0.9f), false);
         RectTransform iconRect = UIBuilder.Child("Icon", rect, new Vector2(0.14f, 0.14f), new Vector2(0.86f, 0.86f));
-        Image icon = UIBuilder.Image(iconRect, BrickSprite(brick), brickSprites != null && brickSprites.Length == 4 ? Color.white : color, false);
+        Image icon = UIBuilder.Image(iconRect, BrickSprite(brick), brickSprites != null && brickSprites.Length == 5 && brickSprites[(int)brick] != null ? Color.white : color, false);
         icon.preserveAspect = true;
         return tile;
     }
 
     private Sprite BrickSprite(Match3Brick brick)
     {
-        if (brickSprites != null && brickSprites.Length == 4 && brickSprites[(int)brick] != null) return brickSprites[(int)brick];
+        if (brickSprites != null && brickSprites.Length == 5 && brickSprites[(int)brick] != null) return brickSprites[(int)brick];
         if (pixelBricks == null)
         {
             pixelBricks = new[]
@@ -585,6 +607,15 @@ public class Match3Panel : MonoBehaviour
                     ".###....",
                     ".##.....",
                     "#..#...."),
+                UIBuilder.PixelSprite(
+                    "..####..",
+                    "...##...",
+                    "..####..",
+                    ".######.",
+                    "########",
+                    "########",
+                    ".######.",
+                    "..####.."),
             };
         }
         return pixelBricks[(int)brick];
@@ -757,19 +788,21 @@ public class Match3Panel : MonoBehaviour
             foreach (Match3Step step in steps)
             {
                 chain++;
-                if (chain > 1) ShowCombo(chain);
+                comboMultiplier = Mathf.Min(maxCombo, 1f + comboStep * (chain - 1));
+                if (chain > 1) ShowCombo(chain, comboMultiplier);
                 yield return PlayStep(step);
             }
+            comboMultiplier = 1f;
             if (board.Reshuffled) BuildViews();
         }
         busy = false;
     }
 
     /// <summary>"Combo x2 !", "Combo x3 !"... when the fall of the bricks makes new lines (for the moment only to look at).</summary>
-    private void ShowCombo(int count)
+    private void ShowCombo(int count, float multiplier)
     {
         Color color = Color.Lerp(new Color(1f, 0.85f, 0.2f), new Color(1f, 0.3f, 0.2f), Mathf.Clamp01((count - 2) / 4f));
-        EncounterView.FloatText(boardRoot, Vector2.zero, UIBuilder.ModelText, string.Format(L.T("match3.combo"), count), color, 60 + 8 * Mathf.Min(count, 6));
+        EncounterView.FloatText(boardRoot, Vector2.zero, UIBuilder.ModelText, string.Format(L.T("match3.combo"), count) + "\nx" + multiplier.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture), color, 60 + 8 * Mathf.Min(count, 6));
         SoundManager.Play(Sfx.RareItem, 1f + 0.1f * Mathf.Min(count - 2, 6));
     }
 

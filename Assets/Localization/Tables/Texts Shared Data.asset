@@ -3171,6 +3171,10 @@ MonoBehaviour:
     m_Key: match3.combo
     m_Metadata:
       m_Items: []
+  - m_Id: 4710775814287360
+    m_Key: match3.potions
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

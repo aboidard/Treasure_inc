@@ -3301,6 +3301,10 @@ MonoBehaviour:
     m_Localized: Combo x{0} !
     m_Metadata:
       m_Items: []
+  - m_Id: 4710775814287360
+    m_Localized: Potions
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

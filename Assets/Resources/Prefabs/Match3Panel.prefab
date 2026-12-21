@@ -1514,7 +1514,12 @@ MonoBehaviour:
   encounterFill: {fileID: 989718329540282781}
   encounterText: {fileID: 9202807938731737433}
   boardRoot: {fileID: 6575525772846065163}
-  brickSprites: []
+  brickSprites:
+  - {fileID: 21300000, guid: 1be4ab4a3f4654f4ba2046b362a3f92c, type: 3}
+  - {fileID: 21300000, guid: 64f11eb8bdf494f4d83e1fe54d96c6bf, type: 3}
+  - {fileID: 21300000, guid: de44acc5e2d76554685bed819c60bc41, type: 3}
+  - {fileID: 21300000, guid: 47ff937d5a46f04458afaad8d28ed57e, type: 3}
+  - {fileID: 21300000, guid: 83996978f54cf3d4abbe2f780dd7a1da, type: 3}
   chestSprite: {fileID: 0}
   recap: {fileID: 9107795428740304075}
   recapTitle: {fileID: 4123543049719474715}

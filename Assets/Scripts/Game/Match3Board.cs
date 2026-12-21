@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 
-/// <summary>The four kinds of brick of the match 3.</summary>
+/// <summary>The five kinds of brick of the match 3.</summary>
 public enum Match3Brick
 {
     Plant = 0,
     Ore = 1,
     Key = 2,
     Sword = 3,
+    Potion = 4,
 }
 
 /// <summary>A place of the board: row 0 is the top row, column 0 the left one.</summary>
@@ -66,7 +67,7 @@ public class Match3Step
 public class Match3Board
 {
     public const int Size = 6;
-    private const int brickKinds = 4;
+    private const int brickKinds = 5;
 
     private readonly Match3Brick[,] cells = new Match3Brick[Size, Size];
     private readonly System.Random random;
