@@ -14,6 +14,8 @@ using Newtonsoft.Json;
 /// </summary>
 public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    /// <summary>The least share of its loot a case keeps (engine.story.min-loot-percent): its vein is then worked out.</summary>
+    public const int VeinFloor = 20;
     public int caseId;
     public GameObject pickaxePrefab;
     public GameObject border;
@@ -78,9 +80,10 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         if (icon != null) icon.gameObject.SetActive(exploring);
         info.text = exploring && icon == null ? L.T("story.exploring") : "";
 
-        // a case done to its end: the green check of its bottom right corner, set in the prefab
+        // a case worked out, its vein run down to the floor (the bar of the strip under the map is full): the green
+        // check of its bottom right corner, set in the prefab
         Transform done = transform.Find("CompletedMark");
-        if (done != null) done.gameObject.SetActive(revealed && state.completed);
+        if (done != null) done.gameObject.SetActive(revealed && state.completed && state.lootPercent <= VeinFloor);
 
         isClicked = revealed && state.rarity.HasValue;
         Tint(isClicked ? state.rarity.Value : -1);

@@ -37,8 +37,7 @@ public partial class SendExpeditionPanel
     // the line drawn when the case was chosen, and the case it was drawn for
     private int unknownLine;
     private LocationGridButton unknownLineCase;
-    /// <summary>The least share of its loot a case keeps (engine.story.min-loot-percent).</summary>
-    private const int VeinFloor = 20;
+    private const int VeinFloor = LocationGridButton.VeinFloor;
 
     /// <summary>
     /// Whether the location shown is still locked, as its map tells: the server unlocks a region once enough cases of
