@@ -3167,6 +3167,10 @@ MonoBehaviour:
     m_Key: match3.prototype
     m_Metadata:
       m_Items: []
+  - m_Id: 4709704370941952
+    m_Key: match3.combo
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -58,9 +58,10 @@ public class Match3Step
 }
 
 /// <summary>
-/// The rules of the match 3, with no Unity in it: a square board of Size x Size bricks, where swapping two neighbours is
-/// allowed when it makes a line of three or more; the lines disappear, the bricks above fall, new ones come in, and the
-/// chain goes on while new lines appear. The board is shuffled when no swap is possible any more.
+/// The rules of the match 3, with no Unity in it: a square board of Size x Size bricks. A move shifts a whole row (or a
+/// whole column) by one place, the brick that leaves one end coming back at the other end; it is allowed when it makes
+/// at least one line of three or more (several lines may come at once). The lines disappear, the bricks above fall, new
+/// ones come in, and the chain goes on while new lines appear. The board is shuffled when no move is possible any more.
 /// </summary>
 public class Match3Board
 {
@@ -99,18 +100,19 @@ public class Match3Board
     }
 
     /// <summary>
-    /// Swaps two neighbours. Without a line the swap is undone and false comes back; otherwise the whole chain is
-    /// played and the steps tell what happened, one by one.
+    /// Shifts a row (or a column) by "offset" places, 1 to 5 either way (to the right or down when positive); the
+    /// bricks that leave one end come back at the other. Without a line the shift is undone and false comes back;
+    /// otherwise the whole chain is played and the steps tell what happened, one by one.
     /// </summary>
-    public bool TrySwap(Match3Cell a, Match3Cell b, out List<Match3Step> steps)
+    public bool TryShift(bool isRow, int index, int offset, out List<Match3Step> steps)
     {
         steps = new List<Match3Step>();
         Reshuffled = false;
-        if (!IsInside(a) || !IsInside(b) || !IsNeighbour(a, b)) return false;
-        Swap(a, b);
+        if (index < 0 || index >= Size || offset == 0 || System.Math.Abs(offset) >= Size) return false;
+        Shift(isRow, index, offset);
         if (!HasRun())
         {
-            Swap(a, b);
+            Shift(isRow, index, -offset);
             return false;
         }
         while (true)
@@ -130,27 +132,38 @@ public class Match3Board
         return true;
     }
 
-    /// <summary>Whether some swap of two neighbours makes a line.</summary>
+    /// <summary>Whether some shift of a row or a column makes a line.</summary>
     public bool HasMove()
     {
-        for (int row = 0; row < Size; row++)
+        for (int index = 0; index < Size; index++)
         {
-            for (int col = 0; col < Size; col++)
+            for (int offset = 1; offset < Size; offset++)
             {
-                Match3Cell here = new Match3Cell(row, col);
-                if (col + 1 < Size && Makes(here, new Match3Cell(row, col + 1))) return true;
-                if (row + 1 < Size && Makes(here, new Match3Cell(row + 1, col))) return true;
+                if (Makes(true, index, offset) || Makes(false, index, offset)) return true;
             }
         }
         return false;
     }
 
-    private bool Makes(Match3Cell a, Match3Cell b)
+    private bool Makes(bool row, int index, int offset)
     {
-        Swap(a, b);
+        Shift(row, index, offset);
         bool found = HasRun();
-        Swap(a, b);
+        Shift(row, index, -offset);
         return found;
+    }
+
+    /// <summary>Moves every brick of a row (or column) by "offset" places, the ones that leave an end coming back at the other.</summary>
+    private void Shift(bool row, int index, int offset)
+    {
+        Match3Brick[] line = new Match3Brick[Size];
+        for (int i = 0; i < Size; i++) line[i] = row ? cells[index, i] : cells[i, index];
+        for (int i = 0; i < Size; i++)
+        {
+            Match3Brick brick = line[((i - offset) % Size + Size) % Size];
+            if (row) cells[index, i] = brick;
+            else cells[i, index] = brick;
+        }
     }
 
     private void Swap(Match3Cell a, Match3Cell b)

@@ -614,6 +614,14 @@ public class Match3Panel : MonoBehaviour
 
     private bool CanPlay => running && !busy;
 
+    // the row or column that follows the finger
+    private enum Axis { None, Row, Column }
+    private Axis dragAxis;
+    private int dragIndex;
+    private float dragOffset;
+    private Image[] dragLine;
+    private Image[] dragGhosts;
+
     private Match3Cell? CellAt(PointerEventData data)
     {
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(boardRoot, data.position, data.pressEventCamera, out Vector2 local)) return null;
@@ -628,60 +636,141 @@ public class Match3Panel : MonoBehaviour
     {
         pressed = CanPlay ? CellAt(data) : null;
         pressedAt = data.position;
+        dragAxis = Axis.None;
+    }
+
+    /// <summary>The finger moves: the axis is chosen at the first real movement, then the row or column follows it.</summary>
+    public void Dragged(PointerEventData data)
+    {
+        if (!pressed.HasValue || !CanPlay) return;
+        Vector2 delta = (data.position - pressedAt) / boardRoot.lossyScale.x;
+        if (dragAxis == Axis.None)
+        {
+            if (delta.magnitude < cell * 0.15f) return;
+            bool row = Mathf.Abs(delta.x) > Mathf.Abs(delta.y);
+            dragAxis = row ? Axis.Row : Axis.Column;
+            dragIndex = row ? pressed.Value.row : pressed.Value.col;
+            StartDrag();
+        }
+        // along the row to the right, along the column downward
+        dragOffset = dragAxis == Axis.Row ? delta.x : -delta.y;
+        RenderLine(dragOffset);
     }
 
     public void Released(PointerEventData data)
     {
-        if (!pressed.HasValue || !CanPlay)
-        {
-            pressed = null;
-            return;
-        }
-        Vector2 delta = data.position - pressedAt;
-        Match3Cell from = pressed.Value;
         pressed = null;
-        // a short touch is not a swipe
-        float threshold = cell * boardRoot.lossyScale.x * 0.3f;
-        if (delta.magnitude < threshold) return;
-        Match3Cell to = Mathf.Abs(delta.x) > Mathf.Abs(delta.y)
-            ? new Match3Cell(from.row, from.col + (delta.x > 0f ? 1 : -1))
-            : new Match3Cell(from.row + (delta.y > 0f ? -1 : 1), from.col);
-        if (!Match3Board.IsInside(to)) return;
-        StartCoroutine(DoSwap(from, to));
+        if (dragAxis == Axis.None) return;
+        StartCoroutine(DropLine());
     }
 
-    private IEnumerator DoSwap(Match3Cell a, Match3Cell b)
+    private bool IsRow => dragAxis == Axis.Row;
+
+    /// <summary>Position along the line of the place i, from the center of the board (to the right, or downward).</summary>
+    private float Along(int i)
+    {
+        return (i - (Match3Board.Size - 1) / 2f) * cell;
+    }
+
+    private void StartDrag()
+    {
+        int size = Match3Board.Size;
+        dragLine = new Image[size];
+        dragGhosts = new Image[size];
+        for (int i = 0; i < size; i++)
+        {
+            dragLine[i] = IsRow ? views[dragIndex, i] : views[i, dragIndex];
+            dragGhosts[i] = CreateBrick(IsRow ? board.Get(dragIndex, i) : board.Get(i, dragIndex), Vector2.zero);
+            dragLine[i].transform.SetAsLastSibling();
+        }
+        RenderLine(0f);
+    }
+
+    /// <summary>
+    /// Puts the bricks of the line shifted by "offset" (pixels of the board): a brick that leaves one side comes back by
+    /// the other, and a copy shows the part that is already in (the board hides what is outside of it).
+    /// </summary>
+    private void RenderLine(float offset)
+    {
+        int size = Match3Board.Size;
+        float period = size * cell;
+        for (int i = 0; i < size; i++)
+        {
+            float along = Mathf.Repeat(Along(i) + offset + period / 2f, period) - period / 2f;
+            float other = along > 0f ? along - period : along + period;
+            dragLine[i].rectTransform.anchoredPosition = OnLine(along);
+            dragGhosts[i].rectTransform.anchoredPosition = OnLine(other);
+        }
+    }
+
+    private Vector2 OnLine(float along)
+    {
+        return IsRow ? new Vector2(along, Position(dragIndex, 0).y) : new Vector2(Position(0, dragIndex).x, -along);
+    }
+
+    /// <summary>The finger is up: the line settles on the nearest place, if the move makes a line, otherwise it goes back.</summary>
+    private IEnumerator DropLine()
     {
         busy = true;
-        Image viewA = views[a.row, a.col];
-        Image viewB = views[b.row, b.col];
-        bool done = board.TrySwap(a, b, out List<Match3Step> steps);
-        Vector2 positionA = Position(a.row, a.col);
-        Vector2 positionB = Position(b.row, b.col);
-        yield return Move(new List<Slide>
+        int size = Match3Board.Size;
+        int places = Mathf.RoundToInt(dragOffset / cell);
+        int offset = ((places % size) + size) % size;
+        if (offset > size / 2) offset -= size;
+        List<Match3Step> steps = null;
+        bool done = offset != 0 && board.TryShift(IsRow, dragIndex, offset, out steps);
+        float from = dragOffset;
+        float to = done ? places * cell : 0f;
+        if (!done && offset == 0) to = places * cell;
+        for (float time = 0f; time < 0.12f; time += Time.deltaTime)
         {
-            new Slide { rect = viewA.rectTransform, from = positionA, to = positionB },
-            new Slide { rect = viewB.rectTransform, from = positionB, to = positionA },
-        }, 0.12f);
+            RenderLine(Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, time / 0.12f)));
+            yield return null;
+        }
+        RenderLine(to);
+        Image[] moved = new Image[size];
+        for (int i = 0; i < size; i++)
+        {
+            Destroy(dragGhosts[i].gameObject);
+            moved[((i + places) % size + size) % size] = dragLine[i];
+        }
         if (!done)
         {
-            // no line: the bricks go back
-            yield return Move(new List<Slide>
-            {
-                new Slide { rect = viewA.rectTransform, from = positionB, to = positionA },
-                new Slide { rect = viewB.rectTransform, from = positionA, to = positionB },
-            }, 0.12f);
-            busy = false;
-            yield break;
+            // everything is back where it was (or went round the whole board)
+            for (int i = 0; i < size; i++) moved[i] = dragLine[i];
+            for (int i = 0; i < size; i++) dragLine[i].rectTransform.anchoredPosition = IsRow ? Position(dragIndex, i) : Position(i, dragIndex);
         }
-        views[a.row, a.col] = viewB;
-        views[b.row, b.col] = viewA;
-        foreach (Match3Step step in steps)
+        else
         {
-            yield return PlayStep(step);
+            for (int i = 0; i < size; i++)
+            {
+                if (IsRow) views[dragIndex, i] = moved[i];
+                else views[i, dragIndex] = moved[i];
+                moved[i].rectTransform.anchoredPosition = IsRow ? Position(dragIndex, i) : Position(i, dragIndex);
+            }
         }
-        if (board.Reshuffled) BuildViews();
+        dragAxis = Axis.None;
+        dragLine = null;
+        dragGhosts = null;
+        if (done)
+        {
+            int chain = 0;
+            foreach (Match3Step step in steps)
+            {
+                chain++;
+                if (chain > 1) ShowCombo(chain);
+                yield return PlayStep(step);
+            }
+            if (board.Reshuffled) BuildViews();
+        }
         busy = false;
+    }
+
+    /// <summary>"Combo x2 !", "Combo x3 !"... when the fall of the bricks makes new lines (for the moment only to look at).</summary>
+    private void ShowCombo(int count)
+    {
+        Color color = Color.Lerp(new Color(1f, 0.85f, 0.2f), new Color(1f, 0.3f, 0.2f), Mathf.Clamp01((count - 2) / 4f));
+        EncounterView.FloatText(boardRoot, Vector2.zero, UIBuilder.ModelText, string.Format(L.T("match3.combo"), count), color, 60 + 8 * Mathf.Min(count, 6));
+        SoundManager.Play(Sfx.RareItem, 1f + 0.1f * Mathf.Min(count - 2, 6));
     }
 
     private IEnumerator PlayStep(Match3Step step)

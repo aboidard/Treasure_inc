@@ -3297,6 +3297,10 @@ MonoBehaviour:
     m_Localized: "Prototype : rien n'est rapport\xE9 pour l'instant."
     m_Metadata:
       m_Items: []
+  - m_Id: 4709704370941952
+    m_Localized: Combo x{0} !
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

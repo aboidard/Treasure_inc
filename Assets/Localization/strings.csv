@@ -787,3 +787,4 @@ match3.ore,Ore,Minerai
 match3.kills,Monsters,Monstres
 match3.chests,Chests,Coffres
 match3.prototype,Prototype: nothing is brought back yet.,Prototype : rien n'est rapporté pour l'instant.
+match3.combo,Combo x{0}!,Combo x{0} !
