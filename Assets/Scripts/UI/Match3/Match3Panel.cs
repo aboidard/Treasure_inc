@@ -47,6 +47,7 @@ public class Match3Panel : MonoBehaviour
     /// <summary>False while the monster or chest comes in from the right: it can not be hit yet and does not hit.</summary>
     private bool arrived;
     private float comboMultiplier = 1f;
+    private RectTransform recapRow;
     private int potions;
     private float encounterRestX;
 
@@ -56,7 +57,15 @@ public class Match3Panel : MonoBehaviour
     public RectTransform walkZone;
     public RectTransform character;
     public Image characterImage;
-    public Text statsText;
+    [Tooltip("The row of counters (icon + number); the numbers are the five texts below")]
+    public RectTransform statsRow;
+    public Text plantsCount;
+    public Text oreCount;
+    public Text potionsCount;
+    public Text killsCount;
+    public Text chestsCount;
+    [Tooltip("The icon of the chests: left without sprite, it gets the chest drawn by code")]
+    public Image chestsIcon;
     public Button leaveButton;
     public Text leaveText;
 
@@ -202,6 +211,11 @@ public class Match3Panel : MonoBehaviour
     {
         if (wired) return;
         wired = true;
+        if (chestsIcon != null && chestsIcon.sprite == null)
+        {
+            chestsIcon.sprite = ChestSprite();
+            chestsIcon.color = new Color(0.85f, 0.6f, 0.3f);
+        }
         encounterRestX = ((RectTransform)encounterBox.transform).anchoredPosition.x;
         leaveButton.onClick.AddListener(() => End(false));
         recapButton.onClick.AddListener(Close);
@@ -243,6 +257,7 @@ public class Match3Panel : MonoBehaviour
         busy = false;
         pressed = null;
         recap.SetActive(false);
+        if (recapRow != null) Destroy(recapRow.gameObject);
         GameCharacter kentucky = CharacterManager.Instance.Get(Character);
         CombatStatsAPI stats = kentucky != null ? kentucky.combat : null;
         maxHp = stats != null && stats.hp > 0 ? stats.hp : defaultHp;
@@ -456,17 +471,29 @@ public class Match3Panel : MonoBehaviour
         }
     }
 
+    /// <summary>The totals of the game, as the counters of the top of the screen (a copy of that row) above the text.</summary>
+    private void ShowRecapCounters()
+    {
+        if (recapRow != null) Destroy(recapRow.gameObject);
+        recapRow = null;
+        if (statsRow == null) return;
+        recapRow = Instantiate(statsRow, recap.transform, false);
+        recapRow.name = "RecapCounters";
+        recapRow.anchorMin = new Vector2(0.08f, 0.6f);
+        recapRow.anchorMax = new Vector2(0.92f, 0.78f);
+        recapRow.offsetMin = Vector2.zero;
+        recapRow.offsetMax = Vector2.zero;
+        Text[] counts = recapRow.GetComponentsInChildren<Text>();
+        if (counts.Length >= 5) SetCounts(counts[0], counts[1], counts[2], counts[3], counts[4], plants, ore, potions, kills, chests);
+    }
+
     private void End(bool dead)
     {
         if (!running) return;
         running = false;
         recapTitle.text = L.T(dead ? "match3.title.dead" : "match3.title.home");
-        recapText.text = L.T("match3.plants") + L.Colon + plants + "\n"
-            + L.T("match3.ore") + L.Colon + ore + "\n"
-            + L.T("match3.kills") + L.Colon + kills + "\n"
-            + L.T("match3.chests") + L.Colon + chests + "\n"
-            + L.T("match3.potions") + L.Colon + potions + "\n\n"
-            + L.T("match3.prototype");
+        ShowRecapCounters();
+        recapText.text = L.T("match3.prototype");
         recap.SetActive(true);
         recap.transform.SetAsLastSibling();
     }
@@ -475,8 +502,7 @@ public class Match3Panel : MonoBehaviour
     {
         SetBar(hpFill, hp / maxHp);
         hpText.text = Mathf.CeilToInt(hp) + " / " + Mathf.CeilToInt(maxHp);
-        statsText.text = L.T("match3.plants") + " " + plants + "   " + L.T("match3.ore") + " " + ore
-            + "   " + L.T("match3.kills") + " " + kills + "   " + L.T("match3.chests") + " " + chests;
+        SetCounts(plantsCount, oreCount, potionsCount, killsCount, chestsCount, plants, ore, potions, kills, chests);
         if (meeting == Meeting.Monster)
         {
             SetBar(encounterFill, monsterHp / monsterMaxHp);
@@ -487,6 +513,16 @@ public class Match3Panel : MonoBehaviour
             SetBar(encounterFill, (float)chestKeys / keysPerChest);
             encounterText.text = chestKeys + " / " + keysPerChest;
         }
+    }
+
+    private static void SetCounts(Text plantsText, Text oreText, Text potionsText, Text killsText, Text chestsText,
+        int plantsValue, int oreValue, int potionsValue, int killsValue, int chestsValue)
+    {
+        if (plantsText != null) plantsText.text = plantsValue.ToString();
+        if (oreText != null) oreText.text = oreValue.ToString();
+        if (potionsText != null) potionsText.text = potionsValue.ToString();
+        if (killsText != null) killsText.text = killsValue.ToString();
+        if (chestsText != null) chestsText.text = chestsValue.ToString();
     }
 
     private static void SetBar(RectTransform fill, float ratio)
@@ -900,7 +936,23 @@ public class Match3Panel : MonoBehaviour
         encounterText = UIBuilder.Text(UIBuilder.Child("Text", barRect, Vector2.zero, Vector2.one), model, "", 36, TextAnchor.MiddleCenter);
         encounterBox.SetActive(false);
 
-        statsText = UIBuilder.Text(UIBuilder.Child("Stats", root, new Vector2(0.03f, 0.94f), new Vector2(0.7f, 0.995f)), model, "", 40, TextAnchor.MiddleLeft);
+        statsRow = UIBuilder.Child("StatsRow", root, new Vector2(0.03f, 0.94f), new Vector2(0.7f, 0.995f));
+        Match3Brick[] kinds = { Match3Brick.Plant, Match3Brick.Ore, Match3Brick.Potion, Match3Brick.Sword, Match3Brick.Key };
+        Text[] counts = new Text[kinds.Length];
+        for (int i = 0; i < kinds.Length; i++)
+        {
+            RectTransform statBox = UIBuilder.Child("Stat" + i, statsRow, new Vector2(i / 5f, 0f), new Vector2((i + 1) / 5f, 1f));
+            RectTransform iconRect = UIBuilder.Child("Icon", statBox, new Vector2(0f, 0f), new Vector2(0.4f, 1f));
+            Image icon = UIBuilder.Image(iconRect, i == 4 ? ChestSprite() : BrickSprite(kinds[i]), i == 4 ? new Color(0.85f, 0.6f, 0.3f) : Color.white, false);
+            icon.preserveAspect = true;
+            if (i == 4) chestsIcon = icon;
+            counts[i] = UIBuilder.Text(UIBuilder.Child("Count", statBox, new Vector2(0.45f, 0f), Vector2.one), model, "0", 40, TextAnchor.MiddleLeft);
+        }
+        plantsCount = counts[0];
+        oreCount = counts[1];
+        potionsCount = counts[2];
+        killsCount = counts[3];
+        chestsCount = counts[4];
         RectTransform leaveRect = UIBuilder.Child("LeaveButton", root, new Vector2(0.72f, 0.94f), new Vector2(0.97f, 0.995f));
         leaveButton = UIBuilder.Button(leaveRect, "", 40, () => { });
         leaveText = leaveRect.GetComponentInChildren<Text>();
