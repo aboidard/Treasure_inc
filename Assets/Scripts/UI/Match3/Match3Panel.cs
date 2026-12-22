@@ -19,8 +19,8 @@ public class Match3Panel : MonoBehaviour
 {
     private const string Prefab = "Prefabs/Match3Panel";
     private const string ButtonName = "Match3Button";
-    /// <summary>Kentucky Johanes, the character of the prototype (TutorialManager.KENTUCKY).</summary>
-    private const int Character = 1;
+    /// <summary>Kentucky Johanes (TutorialManager.KENTUCKY): the character when none can be chosen.</summary>
+    private const int FallbackCharacter = 1;
 
     // The look of the game, to be tuned: nothing here is known to the server yet
     private const float wearPerSecond = 1.5f;
@@ -48,6 +48,7 @@ public class Match3Panel : MonoBehaviour
     private bool arrived;
     private float comboMultiplier = 1f;
     private RectTransform recapRow;
+    private GameCharacter hero;
     private int chestIndex = -1;
     /// <summary>The chests that have been opened and go away with the scenery, to the left.</summary>
     private readonly List<RectTransform> leavingChests = new List<RectTransform>();
@@ -204,7 +205,7 @@ public class Match3Panel : MonoBehaviour
         Text label = button.GetComponentInChildren<Text>();
         if (label != null) label.text = L.T("match3.button");
         button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => instance.Open());
+        button.onClick.AddListener(() => instance.Choose());
     }
 
     private void Awake()
@@ -241,8 +242,31 @@ public class Match3Panel : MonoBehaviour
 
     // ---------------------------------------------------------------- the game
 
+    /// <summary>
+    /// The button of the HUD: the window of the expeditions asks which character goes (only the characters that are
+    /// not away can be chosen; nothing is sent to the server), then the game starts with that character.
+    /// </summary>
+    public void Choose()
+    {
+        if (CharacterManager.Instance == null || CharacterManager.Instance.characters.Count == 0)
+        {
+            Open();
+            return;
+        }
+        Transform send = transform.parent.Find("SendExpeditionPanel");
+        Image background = send != null ? send.GetComponent<Image>() : null;
+        CharacterChooser.Show(transform.parent, UIBuilder.ModelText, background != null ? background.sprite : null,
+            character => Open(character), null, "match3.choose");
+    }
+
     public void Open()
     {
+        Open(CharacterManager.Instance != null ? CharacterManager.Instance.Get(FallbackCharacter) : null);
+    }
+
+    public void Open(GameCharacter chosen)
+    {
+        hero = chosen;
         transform.SetAsLastSibling();
         gameObject.SetActive(true);
         SoundManager.Play(Sfx.PanelOpen);
@@ -265,7 +289,7 @@ public class Match3Panel : MonoBehaviour
         recap.SetActive(false);
         ClearLeavingChests();
         if (recapRow != null) Destroy(recapRow.gameObject);
-        GameCharacter kentucky = CharacterManager.Instance.Get(Character);
+        GameCharacter kentucky = hero;
         CombatStatsAPI stats = kentucky != null ? kentucky.combat : null;
         maxHp = stats != null && stats.hp > 0 ? stats.hp : defaultHp;
         attack = stats != null && stats.attack > 0 ? stats.attack : defaultAttack;

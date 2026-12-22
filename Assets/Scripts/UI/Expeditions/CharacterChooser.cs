@@ -39,6 +39,8 @@ public class CharacterChooser : MonoBehaviour
     /// <summary>The only characters shown, when set (the tutorial: Kentucky Johanes alone).</summary>
     private Func<GameCharacter, bool> only;
     private Text title;
+    /// <summary>The key of the title when it is not the one of the expeditions (the match 3 asks for a character too).</summary>
+    private string titleKey;
     /// <summary>How many characters a party has; 0 when one character is chosen.</summary>
     private int partySize;
     private readonly List<GameCharacter> picked = new List<GameCharacter>();
@@ -62,7 +64,7 @@ public class CharacterChooser : MonoBehaviour
     /// <param name="background">sprite of the window, e.g. the one of a panel</param>
     /// <param name="only">when set, the only characters shown</param>
     public static void Show(Transform owner, Text model, Sprite background, Action<GameCharacter> onChosen,
-        Func<GameCharacter, bool> only = null)
+        Func<GameCharacter, bool> only = null, string titleKey = null)
     {
         if (instance == null)
         {
@@ -73,6 +75,7 @@ public class CharacterChooser : MonoBehaviour
         }
         instance.onChosen = onChosen;
         instance.only = only;
+        instance.titleKey = titleKey;
         instance.partySize = 0;
         instance.onParty = null;
         instance.picked.Clear();
@@ -136,7 +139,7 @@ public class CharacterChooser : MonoBehaviour
             Destroy(list.GetChild(i).gameObject);
         }
         bool party = partySize > 0;
-        title.text = party ? L.F("chooser.party", partySize) : L.T("chooser.title");
+        title.text = party ? L.F("chooser.party", partySize) : L.T(titleKey ?? "chooser.title");
         partyButton.gameObject.SetActive(party);
         // room for the button below the characters
         list.offsetMin = new Vector2(0f, party ? partyButtonHeight : 0f);

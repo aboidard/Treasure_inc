@@ -3305,6 +3305,10 @@ MonoBehaviour:
     m_Localized: Potions
     m_Metadata:
       m_Items: []
+  - m_Id: 5009311361593344
+    m_Localized: Qui part dans la mine ?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
