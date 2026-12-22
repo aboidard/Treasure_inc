@@ -48,6 +48,9 @@ public class Match3Panel : MonoBehaviour
     private bool arrived;
     private float comboMultiplier = 1f;
     private RectTransform recapRow;
+    private int chestIndex = -1;
+    /// <summary>The chests that have been opened and go away with the scenery, to the left.</summary>
+    private readonly List<RectTransform> leavingChests = new List<RectTransform>();
     private int potions;
     private float encounterRestX;
 
@@ -84,6 +87,9 @@ public class Match3Panel : MonoBehaviour
     [Tooltip("Plant, ore, key, sword, potion: leave empty for the pixel icons drawn by code")]
     public Sprite[] brickSprites;
     public Sprite chestSprite;
+    [Tooltip("The chests of the way: a closed one is drawn at random, the open one of the same index replaces it when the keys are in")]
+    public Sprite[] closedChests;
+    public Sprite[] openChests;
 
     [Header("End of the game")]
     public GameObject recap;
@@ -257,6 +263,7 @@ public class Match3Panel : MonoBehaviour
         busy = false;
         pressed = null;
         recap.SetActive(false);
+        ClearLeavingChests();
         if (recapRow != null) Destroy(recapRow.gameObject);
         GameCharacter kentucky = CharacterManager.Instance.Get(Character);
         CombatStatsAPI stats = kentucky != null ? kentucky.combat : null;
@@ -331,9 +338,73 @@ public class Match3Panel : MonoBehaviour
         Refresh();
     }
 
+    private bool HasChestArt => closedChests != null && openChests != null && closedChests.Length > 0 && openChests.Length >= closedChests.Length;
+
+    /// <summary>The opened chests stay where they are in the scenery: they go left with it and are gone when out of the zone.</summary>
+    private void MoveLeavingChests(float distance)
+    {
+        for (int i = leavingChests.Count - 1; i >= 0; i--)
+        {
+            RectTransform chest = leavingChests[i];
+            if (chest == null)
+            {
+                leavingChests.RemoveAt(i);
+                continue;
+            }
+            chest.anchoredPosition -= new Vector2(distance, 0f);
+            float right = chest.anchorMin.x * walkZone.rect.width + chest.anchoredPosition.x + chest.rect.width * (1f - chest.pivot.x);
+            if (right < 0f)
+            {
+                Destroy(chest.gameObject);
+                leavingChests.RemoveAt(i);
+            }
+        }
+    }
+
+    private void ClearLeavingChests()
+    {
+        foreach (RectTransform chest in leavingChests)
+        {
+            if (chest != null) Destroy(chest.gameObject);
+        }
+        leavingChests.Clear();
+    }
+
+    /// <summary>The chest opens, stays on its place as a copy that goes away with the scenery, and the encounter is over.</summary>
+    private void OpenChest()
+    {
+        chests++;
+        SoundManager.Play(Sfx.ChestOpen);
+        if (HasChestArt && chestIndex >= 0 && chestIndex < openChests.Length && openChests[chestIndex] != null)
+        {
+            encounterImage.sprite = openChests[chestIndex];
+        }
+        RectTransform original = (RectTransform)encounterBox.transform;
+        RectTransform copy = Instantiate(original, walkZone, false);
+        copy.name = "OpenedChest";
+        Transform bar = copy.Find("Bar");
+        if (bar != null) Destroy(bar.gameObject);
+        leavingChests.Add(copy);
+        StartCoroutine(OpenPulse(copy));
+        EndMeeting();
+    }
+
+    private IEnumerator OpenPulse(RectTransform chest)
+    {
+        for (float t = 0f; t < 0.3f; t += Time.deltaTime)
+        {
+            if (chest == null) yield break;
+            float scale = 1f + 0.2f * Mathf.Sin(t / 0.3f * Mathf.PI);
+            chest.localScale = new Vector3(scale, scale, 1f);
+            yield return null;
+        }
+        if (chest != null) chest.localScale = Vector3.one;
+    }
+
     private void Walk(float dt)
     {
         walked += scrollSpeed * dt;
+        MoveLeavingChests(scrollSpeed * dt);
         // the character hops at each step
         Vector2 position = character.anchoredPosition;
         position.y = Mathf.Abs(Mathf.Sin(walked * 0.024f)) * 14f;
@@ -362,8 +433,18 @@ public class Match3Panel : MonoBehaviour
         {
             meeting = Meeting.Chest;
             chestKeys = 0;
-            encounterImage.sprite = ChestSprite();
-            encounterImage.color = new Color(0.85f, 0.6f, 0.3f);
+            if (HasChestArt)
+            {
+                chestIndex = Random.Range(0, closedChests.Length);
+                encounterImage.sprite = closedChests[chestIndex];
+                encounterImage.color = Color.white;
+            }
+            else
+            {
+                chestIndex = -1;
+                encounterImage.sprite = ChestSprite();
+                encounterImage.color = new Color(0.85f, 0.6f, 0.3f);
+            }
             encounterImage.rectTransform.localScale = Vector3.one;
         }
         else
@@ -462,11 +543,7 @@ public class Match3Panel : MonoBehaviour
                 // a key without a chest is lost
                 if (meeting != Meeting.Chest || !arrived) break;
                 chestKeys += units;
-                if (chestKeys >= keysPerChest)
-                {
-                    chests++;
-                    EndMeeting();
-                }
+                if (chestKeys >= keysPerChest) OpenChest();
                 break;
         }
     }

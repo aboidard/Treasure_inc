@@ -704,14 +704,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.85, g: 0.6, b: 0.3, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 3289908710736577741, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2815,6 +2815,16 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 47ff937d5a46f04458afaad8d28ed57e, type: 3}
   - {fileID: 21300000, guid: 83996978f54cf3d4abbe2f780dd7a1da, type: 3}
   chestSprite: {fileID: 0}
+  closedChests:
+  - {fileID: 3289908710736577741, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -6425050361014583785, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -5145650843268952243, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: 8801775197443397028, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  openChests:
+  - {fileID: -3303642154825268698, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: 8753040662310885024, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: 1386071440946363253, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
+  - {fileID: -2527548221793222536, guid: 71ddb30b758dfe443b47169dc449939a, type: 3}
   recap: {fileID: 9107795428740304075}
   recapTitle: {fileID: 4123543049719474715}
   recapText: {fileID: 103047515280931428}
