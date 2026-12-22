@@ -33,7 +33,7 @@ public class Match3Panel : MonoBehaviour
     private const float maxCombo = 2f;
     private const float scrollSpeed = 300f;
     /// <summary>Distance kept between the hero and the monster or chest that has come to him (pixels).</summary>
-    private const float meetingGap = 280f;
+    private const float meetingGap = 250f;
     private const float swordDamage = 10f;
     private const float swordDamageFromAttack = 0.4f;
     private const float monsterInterval = 2.5f;
@@ -110,7 +110,7 @@ public class Match3Panel : MonoBehaviour
     private static Sprite pixelChest;
 
     private Match3Board board;
-    private Image[,] views = new Image[Match3Board.Size, Match3Board.Size];
+    private Image[,] views = new Image[Match3Board.Rows, Match3Board.Cols];
     private float cell;
     private bool running;
     private bool busy;
@@ -624,7 +624,11 @@ public class Match3Panel : MonoBehaviour
         if (BackgroundDatabase.instance == null) return;
         GameObject model = BackgroundDatabase.instance.PickBackground(Biome.MINE);
         if (model == null) return;
-        for (int i = 0; i < 2; i++)
+        // enough copies to cover the zone, then one more for the scroll
+        RectTransform modelRect = (RectTransform)model.transform;
+        float modelWidth = modelRect.sizeDelta.x * walkZone.rect.height / Mathf.Max(1f, modelRect.sizeDelta.y);
+        int copies = modelWidth > 1f ? Mathf.CeilToInt(walkZone.rect.width / modelWidth) + 1 : 2;
+        for (int i = 0; i < copies; i++)
         {
             GameObject copy = Instantiate(model, walkZone, false);
             copy.transform.SetSiblingIndex(i);
@@ -643,23 +647,23 @@ public class Match3Panel : MonoBehaviour
 
     private Vector2 Position(int row, int col)
     {
-        return new Vector2((col - (Match3Board.Size - 1) / 2f) * cell, ((Match3Board.Size - 1) / 2f - row) * cell);
+        return new Vector2((col - (Match3Board.Cols - 1) / 2f) * cell, ((Match3Board.Rows - 1) / 2f - row) * cell);
     }
 
     private void BuildViews()
     {
-        for (int row = 0; row < Match3Board.Size; row++)
+        for (int row = 0; row < Match3Board.Rows; row++)
         {
-            for (int col = 0; col < Match3Board.Size; col++)
+            for (int col = 0; col < Match3Board.Cols; col++)
             {
                 if (views[row, col] != null) Destroy(views[row, col].gameObject);
                 views[row, col] = null;
             }
         }
-        cell = Mathf.Min(boardRoot.rect.width, boardRoot.rect.height) / Match3Board.Size;
-        for (int row = 0; row < Match3Board.Size; row++)
+        cell = Mathf.Min(boardRoot.rect.width / Match3Board.Cols, boardRoot.rect.height / Match3Board.Rows);
+        for (int row = 0; row < Match3Board.Rows; row++)
         {
-            for (int col = 0; col < Match3Board.Size; col++)
+            for (int col = 0; col < Match3Board.Cols; col++)
             {
                 views[row, col] = CreateBrick(board.Get(row, col), Position(row, col));
             }
@@ -770,8 +774,8 @@ public class Match3Panel : MonoBehaviour
     {
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(boardRoot, data.position, data.pressEventCamera, out Vector2 local)) return null;
         Vector2 centered = local - boardRoot.rect.center;
-        int col = Mathf.FloorToInt(centered.x / cell + Match3Board.Size / 2f);
-        int row = Mathf.FloorToInt(Match3Board.Size / 2f - centered.y / cell);
+        int col = Mathf.FloorToInt(centered.x / cell + Match3Board.Cols / 2f);
+        int row = Mathf.FloorToInt(Match3Board.Rows / 2f - centered.y / cell);
         Match3Cell found = new Match3Cell(row, col);
         return Match3Board.IsInside(found) ? found : (Match3Cell?)null;
     }
@@ -810,15 +814,18 @@ public class Match3Panel : MonoBehaviour
 
     private bool IsRow => dragAxis == Axis.Row;
 
+    /// <summary>The number of places of the line that is dragged: a row has Cols of them, a column Rows.</summary>
+    private int LineLength => IsRow ? Match3Board.Cols : Match3Board.Rows;
+
     /// <summary>Position along the line of the place i, from the center of the board (to the right, or downward).</summary>
     private float Along(int i)
     {
-        return (i - (Match3Board.Size - 1) / 2f) * cell;
+        return (i - (LineLength - 1) / 2f) * cell;
     }
 
     private void StartDrag()
     {
-        int size = Match3Board.Size;
+        int size = LineLength;
         dragLine = new Image[size];
         dragGhosts = new Image[size];
         for (int i = 0; i < size; i++)
@@ -836,7 +843,7 @@ public class Match3Panel : MonoBehaviour
     /// </summary>
     private void RenderLine(float offset)
     {
-        int size = Match3Board.Size;
+        int size = LineLength;
         float period = size * cell;
         for (int i = 0; i < size; i++)
         {
@@ -856,7 +863,7 @@ public class Match3Panel : MonoBehaviour
     private IEnumerator DropLine()
     {
         busy = true;
-        int size = Match3Board.Size;
+        int size = LineLength;
         int places = Mathf.RoundToInt(dragOffset / cell);
         int offset = ((places % size) + size) % size;
         if (offset > size / 2) offset -= size;
@@ -991,16 +998,16 @@ public class Match3Panel : MonoBehaviour
         Text model = UIBuilder.ModelText;
         UIBuilder.Image(root, null, new Color(0.02f, 0.02f, 0.05f, 0.92f), true);
 
-        walkZone = UIBuilder.Child("WalkZone", root, new Vector2(0.03f, 0.58f), new Vector2(0.97f, 0.935f));
+        walkZone = UIBuilder.Child("WalkZone", root, new Vector2(0.03f, 0.755f), new Vector2(0.97f, 0.94f));
         UIBuilder.Image(walkZone, null, new Color(0.12f, 0.12f, 0.16f), false);
 
-        RectTransform characterRect = UIBuilder.Child("Character", walkZone, new Vector2(0.26f, 0.1f), Vector2.zero, new Vector2(240f, 240f));
+        RectTransform characterRect = UIBuilder.Child("Character", walkZone, new Vector2(0.26f, 0.1f), Vector2.zero, new Vector2(200f, 200f));
         characterRect.pivot = new Vector2(0.5f, 0f);
         character = characterRect;
         characterImage = UIBuilder.Image(characterRect, null, Color.white, false);
         characterImage.preserveAspect = true;
 
-        encounterBox = UIBuilder.Child("Encounter", walkZone, new Vector2(0.74f, 0.1f), Vector2.zero, new Vector2(240f, 330f)).gameObject;
+        encounterBox = UIBuilder.Child("Encounter", walkZone, new Vector2(0.74f, 0.1f), Vector2.zero, new Vector2(200f, 270f)).gameObject;
         RectTransform box = (RectTransform)encounterBox.transform;
         box.pivot = new Vector2(0.5f, 0f);
         RectTransform imageRect = UIBuilder.Child("Image", box, new Vector2(0f, 0.2f), new Vector2(1f, 1f));
@@ -1034,13 +1041,13 @@ public class Match3Panel : MonoBehaviour
         leaveButton = UIBuilder.Button(leaveRect, "", 40, () => { });
         leaveText = leaveRect.GetComponentInChildren<Text>();
 
-        RectTransform hpRect = UIBuilder.Child("HpBar", root, new Vector2(0.03f, 0.535f), new Vector2(0.97f, 0.575f));
+        RectTransform hpRect = UIBuilder.Child("HpBar", root, new Vector2(0.03f, 0.712f), new Vector2(0.97f, 0.748f));
         UIBuilder.Image(hpRect, null, new Color(0f, 0f, 0f, 0.7f), false);
         hpFill = UIBuilder.Child("Fill", hpRect, Vector2.zero, Vector2.one);
         UIBuilder.Image(hpFill, null, new Color(0.25f, 0.75f, 0.3f), false);
         hpText = UIBuilder.Text(UIBuilder.Child("Text", hpRect, Vector2.zero, Vector2.one), model, "", 36, TextAnchor.MiddleCenter);
 
-        boardRoot = UIBuilder.Child("Board", root, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.52f));
+        boardRoot = UIBuilder.Child("Board", root, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.70f));
         UIBuilder.Image(boardRoot, null, new Color(0f, 0f, 0f, 0.45f), true);
 
         RectTransform recapRect = UIBuilder.Child("Recap", root, new Vector2(0.1f, 0.25f), new Vector2(0.9f, 0.75f));

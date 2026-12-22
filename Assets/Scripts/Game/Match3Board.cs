@@ -59,17 +59,18 @@ public class Match3Step
 }
 
 /// <summary>
-/// The rules of the match 3, with no Unity in it: a square board of Size x Size bricks. A move shifts a whole row (or a
+/// The rules of the match 3, with no Unity in it: a board of Rows x Cols bricks (8 rows of 6). A move shifts a whole row (or a
 /// whole column) by one place, the brick that leaves one end coming back at the other end; it is allowed when it makes
 /// at least one line of three or more (several lines may come at once). The lines disappear, the bricks above fall, new
 /// ones come in, and the chain goes on while new lines appear. The board is shuffled when no move is possible any more.
 /// </summary>
 public class Match3Board
 {
-    public const int Size = 6;
+    public const int Rows = 8;
+    public const int Cols = 6;
     private const int brickKinds = 5;
 
-    private readonly Match3Brick[,] cells = new Match3Brick[Size, Size];
+    private readonly Match3Brick[,] cells = new Match3Brick[Rows, Cols];
     private readonly System.Random random;
 
     /// <summary>True when the last swap left no possible move: the board was shuffled (the view must redraw it).</summary>
@@ -97,7 +98,7 @@ public class Match3Board
 
     public static bool IsInside(Match3Cell cell)
     {
-        return cell.row >= 0 && cell.row < Size && cell.col >= 0 && cell.col < Size;
+        return cell.row >= 0 && cell.row < Rows && cell.col >= 0 && cell.col < Cols;
     }
 
     /// <summary>
@@ -109,7 +110,8 @@ public class Match3Board
     {
         steps = new List<Match3Step>();
         Reshuffled = false;
-        if (index < 0 || index >= Size || offset == 0 || System.Math.Abs(offset) >= Size) return false;
+        int length = isRow ? Cols : Rows;
+        if (index < 0 || index >= (isRow ? Rows : Cols) || offset == 0 || System.Math.Abs(offset) >= length) return false;
         Shift(isRow, index, offset);
         if (!HasRun())
         {
@@ -118,7 +120,7 @@ public class Match3Board
         }
         while (true)
         {
-            bool[,] marked = new bool[Size, Size];
+            bool[,] marked = new bool[Rows, Cols];
             Match3Step step = new Match3Step();
             FindRuns(marked, step.runs);
             if (step.runs.Count == 0) break;
@@ -136,11 +138,18 @@ public class Match3Board
     /// <summary>Whether some shift of a row or a column makes a line.</summary>
     public bool HasMove()
     {
-        for (int index = 0; index < Size; index++)
+        for (int index = 0; index < Rows; index++)
         {
-            for (int offset = 1; offset < Size; offset++)
+            for (int offset = 1; offset < Cols; offset++)
             {
-                if (Makes(true, index, offset) || Makes(false, index, offset)) return true;
+                if (Makes(true, index, offset)) return true;
+            }
+        }
+        for (int index = 0; index < Cols; index++)
+        {
+            for (int offset = 1; offset < Rows; offset++)
+            {
+                if (Makes(false, index, offset)) return true;
             }
         }
         return false;
@@ -157,11 +166,12 @@ public class Match3Board
     /// <summary>Moves every brick of a row (or column) by "offset" places, the ones that leave an end coming back at the other.</summary>
     private void Shift(bool row, int index, int offset)
     {
-        Match3Brick[] line = new Match3Brick[Size];
-        for (int i = 0; i < Size; i++) line[i] = row ? cells[index, i] : cells[i, index];
-        for (int i = 0; i < Size; i++)
+        int length = row ? Cols : Rows;
+        Match3Brick[] line = new Match3Brick[length];
+        for (int i = 0; i < length; i++) line[i] = row ? cells[index, i] : cells[i, index];
+        for (int i = 0; i < length; i++)
         {
-            Match3Brick brick = line[((i - offset) % Size + Size) % Size];
+            Match3Brick brick = line[((i - offset) % length + length) % length];
             if (row) cells[index, i] = brick;
             else cells[i, index] = brick;
         }
@@ -176,20 +186,20 @@ public class Match3Board
 
     private bool HasRun()
     {
-        return FindRuns(new bool[Size, Size], null);
+        return FindRuns(new bool[Rows, Cols], null);
     }
 
     /// <summary>Marks the bricks of every line of three or more; the runs are added to the list when there is one.</summary>
     private bool FindRuns(bool[,] marked, List<Match3Run> runs)
     {
         bool found = false;
-        for (int row = 0; row < Size; row++)
+        for (int row = 0; row < Rows; row++)
         {
             int col = 0;
-            while (col < Size)
+            while (col < Cols)
             {
                 int end = col;
-                while (end + 1 < Size && cells[row, end + 1] == cells[row, col]) end++;
+                while (end + 1 < Cols && cells[row, end + 1] == cells[row, col]) end++;
                 int length = end - col + 1;
                 if (length >= 3)
                 {
@@ -200,13 +210,13 @@ public class Match3Board
                 col = end + 1;
             }
         }
-        for (int col = 0; col < Size; col++)
+        for (int col = 0; col < Cols; col++)
         {
             int row = 0;
-            while (row < Size)
+            while (row < Rows)
             {
                 int end = row;
-                while (end + 1 < Size && cells[end + 1, col] == cells[row, col]) end++;
+                while (end + 1 < Rows && cells[end + 1, col] == cells[row, col]) end++;
                 int length = end - row + 1;
                 if (length >= 3)
                 {
@@ -223,17 +233,17 @@ public class Match3Board
     /// <summary>Removes the marked bricks, lets the others fall and fills the top of each column.</summary>
     private void Resolve(bool[,] marked, Match3Step step)
     {
-        for (int row = 0; row < Size; row++)
+        for (int row = 0; row < Rows; row++)
         {
-            for (int col = 0; col < Size; col++)
+            for (int col = 0; col < Cols; col++)
             {
                 if (marked[row, col]) step.cleared.Add(new Match3Cell(row, col));
             }
         }
-        for (int col = 0; col < Size; col++)
+        for (int col = 0; col < Cols; col++)
         {
-            int write = Size - 1;
-            for (int row = Size - 1; row >= 0; row--)
+            int write = Rows - 1;
+            for (int row = Rows - 1; row >= 0; row--)
             {
                 if (marked[row, col]) continue;
                 if (row != write)
@@ -261,9 +271,9 @@ public class Match3Board
     /// <summary>Fills the board with no line of three.</summary>
     private void Fill()
     {
-        for (int row = 0; row < Size; row++)
+        for (int row = 0; row < Rows; row++)
         {
-            for (int col = 0; col < Size; col++)
+            for (int col = 0; col < Cols; col++)
             {
                 Match3Brick brick;
                 do
@@ -282,11 +292,11 @@ public class Match3Board
     {
         for (int attempt = 0; attempt < 50; attempt++)
         {
-            for (int i = Size * Size - 1; i > 0; i--)
+            for (int i = Rows * Cols - 1; i > 0; i--)
             {
                 int j = random.Next(i + 1);
-                Match3Cell a = new Match3Cell(i / Size, i % Size);
-                Match3Cell b = new Match3Cell(j / Size, j % Size);
+                Match3Cell a = new Match3Cell(i / Cols, i % Cols);
+                Match3Cell b = new Match3Cell(j / Cols, j % Cols);
                 Swap(a, b);
             }
             if (!HasRun() && HasMove()) return;
