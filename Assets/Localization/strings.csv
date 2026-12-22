@@ -5,7 +5,7 @@ menu.forge,Forge,Forge
 menu.shop,Shop,Boutique
 inventory.title,Inventory,Inventaire
 inventory.sell,Sell,Vendre
-inventory.tab.consumable,Consumables,Consommables
+inventory.tab.consumable,Resources,Ressources
 inventory.tab.equipment,Equipment,Équipements
 inventory.tab.treasure,Treasures,Trésors
 inventory.choose,{0}: choose,{0} : choisir
@@ -17,6 +17,7 @@ inventory.best2,choice,choix
 inventory.sold.title,Sold!,Vendu !
 inventory.sold.body,{0} items sold for {1},{0} objets ont été vendu pour {1}
 item.price,Price: {0},Prix : {0}
+item.quantity,Quantity: {0},Quantité : {0}
 slot.1,Head,Tête
 slot.2,Armor,Armure
 slot.3,Weapon,Arme
@@ -202,12 +203,12 @@ tuto.06,"So the board, that is me and a parrot, posted an ad: ""CEO wanted. No e
 tuto.07,"You are the only one who answered. Congratulations, the company is yours!","Vous êtes le seul à avoir répondu. Félicitations, la société est à vous !"
 tuto.08,"The job: send adventurers to dangerous places, sell what they bring back, and recruit sturdier ones.","Le métier : envoyer des aventuriers dans des endroits dangereux, revendre ce qu'ils rapportent, et en recruter de plus solides."
 tuto.09,"Enough talk, let me show you. My knee doesn't like waiting.","Assez parlé, je vous montre. Mon genou n'aime pas attendre."
-tuto.10,"""Story"". Events can wait until you know how to read a map.","« Histoire ». Les évènements, ce sera pour quand vous saurez lire une carte."
+tuto.10,"""Expedition"", again. The mine and the events can wait until you know how to read a map.","« Expédition », encore. La mine et les évènements, ce sera pour quand vous saurez lire une carte."
 tuto.11,"Tap the ""Expedition"" button. The big one, there. No, not that one.","Touchez le bouton « Expédition ». Le gros, là. Non, pas l'autre."
 tuto.12,"For a first time, two floors will do. I wouldn't want to traumatize you on day one.","Pour une première, deux étages suffiront. Je ne voudrais pas vous traumatiser dès le premier jour."
 tuto.13,"And here is Kentucky Johanes, our finest. He is afraid of snakes, spiders, the dark and goats. But what motivation!","Et voici Kentucky Johanes, notre meilleur élément. Il a peur des serpents, des araignées, du noir et des chèvres. Mais quelle motivation !"
 tuto.14,"Tap ""Send"".",Touchez « Envoyer ».
-tuto.15,"""Story"", I said.","« Histoire », je vous dis."
+tuto.15,"""Expedition"", I said.","« Expédition », je vous dis."
 tuto.16,"The ""Expedition"" button, please.","Le bouton « Expédition », s'il vous plaît."
 tuto.17,Kentucky is heading into the depths. Tap his expedition to cheer him on: he walks faster when someone watches. Like my cat.,Kentucky descend dans les profondeurs. Touchez son expédition pour l'encourager : il marche plus vite quand on le regarde. Comme mon chat.
 tuto.18,"Cheer him on! Tap, tap!","Encouragez-le ! Tapotez, tapotez !"
@@ -297,13 +298,13 @@ loot.origin.scout,scout,éclaireur
 loot.origin.character,character,personnage
 loot.origin.treasure_map,treasure map,carte au trésor
 item.treasure_map.uncommon.name,Uncommon treasure map,Carte au trésor peu commune
-item.treasure_map.uncommon.desc,"Given to an expedition of the story, it brings back an uncommon item.","Confiée à une expédition de l'histoire, elle rapporte un objet peu commun."
+item.treasure_map.uncommon.desc,"Given to an expedition, it brings back an uncommon item.","Confiée à une expédition, elle rapporte un objet peu commun."
 item.treasure_map.rare.name,Rare treasure map,Carte au trésor rare
-item.treasure_map.rare.desc,"Given to an expedition of the story, it brings back a rare item.","Confiée à une expédition de l'histoire, elle rapporte un objet rare."
+item.treasure_map.rare.desc,"Given to an expedition, it brings back a rare item.","Confiée à une expédition, elle rapporte un objet rare."
 item.treasure_map.epic.name,Epic treasure map,Carte au trésor épique
-item.treasure_map.epic.desc,"Given to an expedition of the story, it brings back an epic item.","Confiée à une expédition de l'histoire, elle rapporte un objet épique."
+item.treasure_map.epic.desc,"Given to an expedition, it brings back an epic item.","Confiée à une expédition, elle rapporte un objet épique."
 item.treasure_map.legendary.name,Legendary treasure map,Carte au trésor légendaire
-item.treasure_map.legendary.desc,"Given to an expedition of the story, it brings back a legendary item.","Confiée à une expédition de l'histoire, elle rapporte un objet légendaire."
+item.treasure_map.legendary.desc,"Given to an expedition, it brings back a legendary item.","Confiée à une expédition, elle rapporte un objet légendaire."
 item.xp_potion.name,XP potion,Potion d'XP
 item.xp_potion.desc,Your characters earn more experience for a while.,Vos personnages gagnent plus d'expérience pendant un moment.
 shop.potions,Potions,Potions
@@ -327,7 +328,8 @@ events.no_limit,No limit,Sans limite
 events.until,until {0},jusqu'au {0}
 expedition.error.too_many.title,Too many expeditions,Trop d'expéditions
 expedition.error.too_many,Wait for an expedition to come back before sending another one.,Attendez le retour d'une expédition avant d'en envoyer une autre.
-expedition.story,Story,Histoire
+expedition.story,Expedition,Expédition
+expedition.mine,The mine,La mine
 dig.error.money,You do not have enough money to dig here.,Vous n'avez pas assez d'argent pour creuser ici.
 error.nobody.title,Nobody available,Personne de disponible
 error.nobody,All your characters are on expeditions. Open the chest of a returned expedition to get one back.,Tous vos personnages sont en expédition. Ouvrez le coffre d'une expédition revenue pour en retrouver un.
@@ -777,7 +779,6 @@ expedition.adj.abundant.f,abundant,féconde
 expedition.adj.inexhaustible,inexhaustible,intarissable
 expedition.adj.generous,generous,généreux
 expedition.adj.generous.f,generous,généreuse
-match3.button,Mini-game,Mini-jeu
 match3.leave,Head home,Rentrer
 match3.close,Close,Fermer
 match3.title.dead,Out of strength!,À bout de forces !
@@ -786,9 +787,44 @@ match3.plants,Plants,Plantes
 match3.ore,Ore,Minerai
 match3.kills,Monsters,Monstres
 match3.chests,Chests,Coffres
-match3.prototype,Prototype: nothing is brought back yet.,Prototype : rien n'est rapporté pour l'instant.
 match3.combo,Combo x{0}!,Combo x{0} !
 match3.potions,Potions,Potions
 match3.choose,Who goes into the mine?,Qui part dans la mine ?
 match3.harder,Harder!,Plus dur !
 match3.level,Lv {0},Niv. {0}
+material.ore.name,Ore,Minerai
+material.ore.desc,"Raw ore from the mine. Heavy, dirty, promising.","Du minerai brut de la mine. Lourd, sale, prometteur."
+material.plant.name,Plants,Plantes
+material.plant.desc,"Plants from the bottom of the mine. Not for tea, says Marius.","Des plantes du fond de la mine. Pas en tisane, dit Marius."
+mine.count.ore.one,{0} ore,{0} minerai
+mine.count.ore.other,{0} ore,{0} minerais
+mine.count.plant.one,{0} plant,{0} plante
+mine.count.plant.other,{0} plants,{0} plantes
+mine.count.material.one,{0} ore or plant,{0} minerai ou plante
+mine.count.material.other,{0} ore and plants,{0} minerais et plantes
+mine.retry,Try again,Réessayer
+mine.return.waiting,The boat is on its way…,Le bateau est en route…
+mine.return.found,Brought back,Rapporté
+mine.return.nothing,Nothing in the bag this time. At least the way back is free!,"Rien dans la besace, cette fois. Au moins, le retour est gratuit !"
+mine.return.nothing_paid,Not enough gold to rent a boat: everything stayed on the quay.,Pas assez d'or pour louer un bateau : tout est resté à quai.
+mine.return.left,"Not enough gold, left on the quay: {0}. Bringing everything back would have cost {1}.","Faute d'or, restés à quai : {0}. Tout rapporter aurait coûté {1}."
+mine.return.money,Gold left: {0},Or restant : {0}
+mine.bill.title,The bill for the way back,La note du retour
+mine.bill.boat,Boat: {0} (x {1}),Bateau : {0} (x {1})
+mine.bill.none,No boat to rent,Aucun bateau à louer
+mine.bill.total,Total,Total
+mine.boat.rowboat,rowboat,barque
+mine.boat.sloop,sloop,sloop
+mine.boat.brig,brig,brick
+mine.boat.galleon,galleon,galion
+mine.error.start,"The mine is closed for now, please try again later!","La mine est fermée pour le moment, veuillez réessayer ultérieurement !"
+mine.error.away,This character is already on an expedition.,Ce personnage est déjà en expédition.
+mine.error.finish,"The boat did not answer. Your loot is kept safe: try again now, or come back to the mine later.","Le bateau ne répond pas. Votre butin est à l'abri : réessayez maintenant, ou revenez à la mine plus tard."
+mine.error.lost,The boat left without waiting: this trip to the mine is over and its loot is lost.,Le bateau est parti sans attendre : cette sortie à la mine est terminée et son butin est perdu.
+mine.guide.intro.1,"Welcome to the mine! Slide a row or a column to line up three identical tiles, or more. Four or five are worth even more.","Bienvenue à la mine ! Faites glisser une rangée ou une colonne pour aligner trois tuiles identiques, ou plus. Quatre ou cinq, ça rapporte davantage."
+mine.guide.intro.2,"Plants and ore go in the bag. Swords hit the monsters, keys open the chests, one item in each. Potions put you back on your feet.","Les plantes et le minerai vont dans la besace. Les épées frappent les monstres, les clés ouvrent les coffres : un objet dans chacun. Les potions remettent sur pied."
+mine.guide.intro.3,"Your strength wears down all by itself: it's the air down there. And every minute, it gets worse. I left a lung in it.","Les forces s'usent toutes seules : c'est l'air de la mine. Et à chaque minute, ça empire. Moi, j'y ai laissé un poumon."
+mine.guide.intro.4,"Had enough? ""Head home"". At the end of your strength, we drag you out with your loot. Off you go!","Assez creusé ? « Rentrer ». À bout de forces, on vous sort de là avec votre butin. Allez, au charbon !"
+mine.guide.bill.1,"Back already! One detail I may have forgotten: the mine is on an island, and the boat home isn't free.","Déjà de retour ! Un détail que j'ai peut-être oublié : la mine est sur une île, et le bateau du retour n'est pas gratuit."
+mine.guide.bill.2,"A light bag fits in a rowboat. Chests and heaps of ore need a sloop, a brig, even a galleon. And a galleon has a crew, and a crew eats.","Une besace légère tient dans une barque. Des coffres et des tas de minerai, il faut un sloop, un brick, voire un galion. Et un galion a un équipage, et un équipage, ça mange."
+mine.guide.bill.3,"So: the more loot, the bigger the boat, the steeper the bill. And if you run out of gold, the rest stays on the quay. The seagulls love it.","Donc : plus il y a de butin, plus le bateau est gros, plus la note est salée. Et si l'or manque, le reste demeure à quai. Les mouettes adorent."

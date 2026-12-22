@@ -67,6 +67,10 @@ public class NetworkManager : MonoBehaviour
     public static string shopBuyEndPoint = "/V1/user/{0}/shop/buy";
     // POST: uses an item of the inventory (a potion of experience), answers {item, xpBoost}
     public static string useItemEndPoint = "/V1/user/{0}/items/{1}/use";
+    /// <summary>POST: opens a game of the mine with a character.</summary>
+    public static string mineEndPoint = "/V1/user/{0}/mine/";
+    /// <summary>{1}: the id of the game; what was collected goes in the body.</summary>
+    public static string finishMineEndPoint = "/V1/user/{0}/mine/{1}/finish/";
     public static string giftsEndPoint = "/V1/user/{0}/gifts";
     // {1} is the id of the gift
     public static string claimGiftEndPoint = "/V1/user/{0}/gifts/{1}/claim";

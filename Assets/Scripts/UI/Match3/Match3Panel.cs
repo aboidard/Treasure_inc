@@ -5,11 +5,13 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Prototype of the match 3 expedition: a panel over the interface (the expeditions go on behind it) where Kentucky
+/// The mine, a match 3: a panel over the interface (the expeditions go on behind it) where the chosen character
 /// walks for ever at the top of the screen while the player swaps bricks in a 6 x 6 board below (rules: Match3Board).
 /// Plants and ore are collected; from time to time the walk stops at a monster (beaten by lines of swords) or a chest
 /// (opened by lines of keys). The life bar of the character goes down all the time and with each blow of a monster;
-/// the game ends when it is empty, or when the player heads home. Nothing is asked of the server nor brought back yet.
+/// the game ends when it is empty, or when the player heads home. The server opens the game and settles its end
+/// (MineManager): what comes back and what the boat costs are on the return screen (MineReturnView). Marius explains the
+/// mine before the first game, and the bill after it (MineGuide).
 ///
 /// The whole layout is the prefab Resources/Prefabs/Match3Panel (places, sizes and colors are set in the editor, the
 /// code finds its parts through the fields below). Without the prefab the same layout is built by code, which is
@@ -18,11 +20,8 @@ using UnityEngine.UI;
 public class Match3Panel : MonoBehaviour
 {
     private const string Prefab = "Prefabs/Match3Panel";
-    private const string ButtonName = "Match3Button";
-    /// <summary>Kentucky Johanes (TutorialManager.KENTUCKY): the character when none can be chosen.</summary>
-    private const int FallbackCharacter = 1;
 
-    // The look of the game, to be tuned: nothing here is known to the server yet
+    // The rules of the game, to be tuned. The server only bounds what can be collected in the time of a game
     /// <summary>The wear, in percent of the maximum life per second, at level 0.</summary>
     private const float wearPercentPerSecond = 1f;
     private const float firstEncounterSeconds = 2f;
@@ -104,11 +103,7 @@ public class Match3Panel : MonoBehaviour
     public Sprite[] openChests;
 
     [Header("End of the game")]
-    public GameObject recap;
-    public Text recapTitle;
-    public Text recapText;
-    public Button recapButton;
-    public Text recapButtonText;
+    public MineReturnView returnView;
 
     private static readonly Color[] brickColors =
     {
@@ -171,8 +166,8 @@ public class Match3Panel : MonoBehaviour
     // ---------------------------------------------------------------- creation
 
     /// <summary>
-    /// Puts the panel (from the prefab, or built by code) in the root canvas, hidden, and wires the big button of the
-    /// HUD (the object "Match3Button" of the scene when there is one, otherwise a button built next to the gift box).
+    /// Puts the panel (from the prefab, or built by code) in the root canvas, hidden. It is opened by "La mine", in the
+    /// menu of the expeditions (see ExpeditionMenu).
     /// </summary>
     public static Match3Panel Create(GameObject crewPanel)
     {
@@ -195,31 +190,7 @@ public class Match3Panel : MonoBehaviour
         instance = panel;
         panel.Wire();
         panel.gameObject.SetActive(false);
-        CreateButton(canvas);
         return panel;
-    }
-
-    private static void CreateButton(Canvas canvas)
-    {
-        Transform hud = canvas.transform.Find("HUDPanel");
-        Transform parent = hud != null ? hud : canvas.transform;
-        Transform existing = parent.Find(ButtonName);
-        Button button = existing != null ? existing.GetComponent<Button>() : null;
-        if (button == null)
-        {
-            // the quests, then the gift box (see GiftButton), then this one, bigger: a quick way to start the game
-            const float size = 176f;
-            const float giftRight = 64f + 144f + 64f;
-            const float gap = 16f;
-            RectTransform rect = hud != null
-                ? UIBuilder.Child(ButtonName, hud, new Vector2(0f, 0.5f), new Vector2(giftRight + gap + size / 2f, 0f), new Vector2(size, size))
-                : UIBuilder.Child(ButtonName, canvas.transform, new Vector2(0f, 1f), new Vector2(giftRight + gap + size / 2f, -113f), new Vector2(size, size));
-            button = UIBuilder.Button(rect, L.T("match3.button"), 40, () => { });
-        }
-        Text label = button.GetComponentInChildren<Text>();
-        if (label != null) label.text = L.T("match3.button");
-        button.onClick.RemoveAllListeners();
-        button.onClick.AddListener(() => instance.Choose());
     }
 
     private void Awake()
@@ -239,9 +210,8 @@ public class Match3Panel : MonoBehaviour
         }
         encounterRestX = ((RectTransform)encounterBox.transform).anchoredPosition.x;
         leaveButton.onClick.AddListener(() => End(false));
-        recapButton.onClick.AddListener(Close);
+        returnView.Wire(Close, SendGame);
         leaveText.text = L.T("match3.leave");
-        recapButtonText.text = L.T("match3.close");
         // the touch: a swipe on a brick moves it
         if (boardRoot.GetComponent<Graphic>() == null)
         {
@@ -257,35 +227,54 @@ public class Match3Panel : MonoBehaviour
     // ---------------------------------------------------------------- the game
 
     /// <summary>
-    /// The button of the HUD: the window of the expeditions asks which character goes (only the characters that are
-    /// not away can be chosen; nothing is sent to the server), then the game starts with that character.
+    /// "La mine": the window of the expeditions asks which character goes (only those that are not away can be chosen),
+    /// the server opens the game, then it starts. A game whose end could not be told to the server is settled first.
     /// </summary>
     public void Choose()
     {
-        if (CharacterManager.Instance == null || CharacterManager.Instance.characters.Count == 0)
+        if (MineManager.Instance.isBusy) return;
+        if (MineManager.Instance.Pending != null)
         {
-            Open();
+            OpenPending();
+            return;
+        }
+        if (!CharacterManager.Instance.characters.Exists(character => character.IsAvailable))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("error.nobody.title"), L.T("error.nobody"));
             return;
         }
         Transform send = transform.parent.Find("SendExpeditionPanel");
         Image background = send != null ? send.GetComponent<Image>() : null;
         CharacterChooser.Show(transform.parent, UIBuilder.ModelText, background != null ? background.sprite : null,
-            character => Open(character), null, "match3.choose");
+            character => MineManager.Instance.Begin(character, ok => { if (ok) Open(character); }), null, "match3.choose");
     }
 
-    public void Open()
-    {
-        Open(CharacterManager.Instance != null ? CharacterManager.Instance.Get(FallbackCharacter) : null);
-    }
-
-    public void Open(GameCharacter chosen)
+    private void Open(GameCharacter chosen)
     {
         hero = chosen;
-        transform.SetAsLastSibling();
-        gameObject.SetActive(true);
+        OpenPanel();
         SoundManager.Play(Sfx.PanelOpen);
         Canvas.ForceUpdateCanvases();
         StartGame();
+        // nothing moves, and the life does not go down, until Marius has explained the mine
+        MineGuide.Intro(() => running = true,
+            new MineGuide.Line("mine.guide.intro.1", boardRoot),
+            new MineGuide.Line("mine.guide.intro.2", boardRoot),
+            new MineGuide.Line("mine.guide.intro.3", (RectTransform)hpFill.parent),
+            new MineGuide.Line("mine.guide.intro.4", (RectTransform)leaveButton.transform));
+    }
+
+    /// <summary>The return screen alone, for the last game, whose end the server did not hear.</summary>
+    private void OpenPending()
+    {
+        OpenPanel();
+        ShowReturn(L.T("match3.title.home"));
+    }
+
+    private void OpenPanel()
+    {
+        transform.SetAsLastSibling();
+        gameObject.SetActive(true);
     }
 
     public void Close()
@@ -300,7 +289,7 @@ public class Match3Panel : MonoBehaviour
         StopAllCoroutines();
         busy = false;
         pressed = null;
-        recap.SetActive(false);
+        returnView.gameObject.SetActive(false);
         ClearLeavingChests();
         if (recapRow != null) Destroy(recapRow.gameObject);
         GameCharacter kentucky = hero;
@@ -331,7 +320,7 @@ public class Match3Panel : MonoBehaviour
         SetupBackground();
         board = new Match3Board(Random.Range(0, int.MaxValue));
         BuildViews();
-        running = true;
+        running = false;
         Refresh();
     }
 
@@ -553,6 +542,8 @@ public class Match3Panel : MonoBehaviour
     /// <summary>What a line of bricks does: gives matter, hurts the monster, opens the chest.</summary>
     private void Apply(Match3Run run)
     {
+        // the chain under way when the player heads home no longer counts: the game is already told to the server
+        if (!running) return;
         // the later links of a chain give more
         int units = Mathf.Max(run.Units, Mathf.RoundToInt(run.Units * comboMultiplier));
         switch (run.brick)
@@ -599,31 +590,60 @@ public class Match3Panel : MonoBehaviour
         }
     }
 
-    /// <summary>The totals of the game, as the counters of the top of the screen (a copy of that row) above the text.</summary>
-    private void ShowRecapCounters()
-    {
-        if (recapRow != null) Destroy(recapRow.gameObject);
-        recapRow = null;
-        if (statsRow == null) return;
-        recapRow = Instantiate(statsRow, recap.transform, false);
-        recapRow.name = "RecapCounters";
-        recapRow.anchorMin = new Vector2(0.08f, 0.6f);
-        recapRow.anchorMax = new Vector2(0.92f, 0.78f);
-        recapRow.offsetMin = Vector2.zero;
-        recapRow.offsetMax = Vector2.zero;
-        Text[] counts = recapRow.GetComponentsInChildren<Text>();
-        if (counts.Length >= 5) SetCounts(counts[0], counts[1], counts[2], counts[3], counts[4], plants, ore, potions, kills, chests);
-    }
-
     private void End(bool dead)
     {
         if (!running) return;
         running = false;
-        recapTitle.text = L.T(dead ? "match3.title.dead" : "match3.title.home");
-        ShowRecapCounters();
-        recapText.text = L.T("match3.prototype");
-        recap.SetActive(true);
-        recap.transform.SetAsLastSibling();
+        MineManager.Instance.Finish(plants, ore, potions, kills, chests);
+        ShowReturn(L.T(dead ? "match3.title.dead" : "match3.title.home"));
+    }
+
+    /// <summary>The return screen, first with the counters of the game alone, while the server settles it.</summary>
+    private void ShowReturn(string title)
+    {
+        ShowReturnCounters(MineManager.Instance.Pending);
+        returnView.ShowWaiting(title);
+        SendGame();
+    }
+
+    /// <summary>Tells the server the end of the game; also the button to try again.</summary>
+    private void SendGame()
+    {
+        if (MineManager.Instance.isBusy) return;
+        returnView.ShowWaiting(returnView.title.text);
+        MineManager.Instance.Send((result, lost) =>
+        {
+            // the scene may have been left meanwhile
+            if (this == null) return;
+            if (result == null)
+            {
+                returnView.ShowFailure(!lost);
+                return;
+            }
+            returnView.ShowResult(result, InventoryPanel.instance.objectPanelPrefab);
+            bool rare = result.items.Exists(item => item.rarity.ToLowerInvariant() == "epic" || item.rarity.ToLowerInvariant() == "legendary");
+            SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
+            MineGuide.Bill(null,
+                new MineGuide.Line("mine.guide.bill.1"),
+                new MineGuide.Line("mine.guide.bill.2", returnView.BillFrame),
+                new MineGuide.Line("mine.guide.bill.3", returnView.BillFrame));
+        });
+    }
+
+    /// <summary>The totals of the game, as the counters of the top of the screen (a copy of that row).</summary>
+    private void ShowReturnCounters(MineManager.PendingGame game)
+    {
+        if (recapRow != null) Destroy(recapRow.gameObject);
+        recapRow = null;
+        if (statsRow == null || game == null) return;
+        recapRow = Instantiate(statsRow, returnView.counters, false);
+        recapRow.name = "RecapCounters";
+        recapRow.anchorMin = Vector2.zero;
+        recapRow.anchorMax = Vector2.one;
+        recapRow.offsetMin = Vector2.zero;
+        recapRow.offsetMax = Vector2.zero;
+        Text[] counts = recapRow.GetComponentsInChildren<Text>();
+        if (counts.Length >= 5) SetCounts(counts[0], counts[1], counts[2], counts[3], counts[4], game.plants, game.ore, game.potions, game.monsters, game.chests);
     }
 
     private void Refresh()
@@ -732,7 +752,7 @@ public class Match3Panel : MonoBehaviour
         return tile;
     }
 
-    private Sprite BrickSprite(Match3Brick brick)
+    public Sprite BrickSprite(Match3Brick brick)
     {
         if (brickSprites != null && brickSprites.Length == 5 && brickSprites[(int)brick] != null) return brickSprites[(int)brick];
         if (pixelBricks == null)
@@ -1101,16 +1121,7 @@ public class Match3Panel : MonoBehaviour
         boardRoot = UIBuilder.Child("Board", root, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.70f));
         UIBuilder.Image(boardRoot, null, new Color(0f, 0f, 0f, 0.45f), true);
 
-        RectTransform recapRect = UIBuilder.Child("Recap", root, new Vector2(0.1f, 0.25f), new Vector2(0.9f, 0.75f));
-        recap = recapRect.gameObject;
-        Image frame = UIBuilder.ModelPanel;
-        Image recapFrame = UIBuilder.Image(recapRect, frame.sprite, frame.color, true);
-        recapFrame.type = frame.type;
-        recapTitle = UIBuilder.Text(UIBuilder.Child("Title", recapRect, new Vector2(0.08f, 0.8f), new Vector2(0.92f, 0.95f)), model, "", 64, TextAnchor.MiddleCenter);
-        recapText = UIBuilder.Text(UIBuilder.Child("Text", recapRect, new Vector2(0.08f, 0.25f), new Vector2(0.92f, 0.78f)), model, "", 48, TextAnchor.UpperLeft);
-        RectTransform closeRect = UIBuilder.Child("CloseButton", recapRect, new Vector2(0.25f, 0.05f), new Vector2(0.75f, 0.2f));
-        recapButton = UIBuilder.Button(closeRect, "", 48, () => { });
-        recapButtonText = closeRect.GetComponentInChildren<Text>();
-        recap.SetActive(false);
+        returnView = MineReturnView.Build(UIBuilder.Child("Recap", root, new Vector2(0.01f, 0.01f), new Vector2(0.99f, 1f)));
+        returnView.gameObject.SetActive(false);
     }
 }

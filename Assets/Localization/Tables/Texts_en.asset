@@ -702,7 +702,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039378
-    m_Localized: '"Story". Events can wait until you know how to read a map.'
+    m_Localized: '"Expedition", again. The mine and the events can wait until you
+      know how to read a map.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039379
@@ -724,7 +725,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039383
-    m_Localized: '"Story", I said.'
+    m_Localized: '"Expedition", I said.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039384
@@ -955,7 +956,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039437
-    m_Localized: Story
+    m_Localized: Expedition
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039438
@@ -2924,8 +2925,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684315
-    m_Localized: Given to an expedition of the story, it brings back an uncommon
-      item.
+    m_Localized: Given to an expedition, it brings back an uncommon item.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684316
@@ -2933,7 +2933,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684317
-    m_Localized: Given to an expedition of the story, it brings back a rare item.
+    m_Localized: Given to an expedition, it brings back a rare item.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684318
@@ -2941,7 +2941,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684319
-    m_Localized: Given to an expedition of the story, it brings back an epic item.
+    m_Localized: Given to an expedition, it brings back an epic item.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684320
@@ -2949,8 +2949,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684321
-    m_Localized: Given to an expedition of the story, it brings back a legendary
-      item.
+    m_Localized: Given to an expedition, it brings back a legendary item.
     m_Metadata:
       m_Items: []
   - m_Id: 3196436238233600
@@ -3171,7 +3170,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4427877454376960
-    m_Localized: Consumables
+    m_Localized: Resources
     m_Metadata:
       m_Items: []
   - m_Id: 4427877487931392
@@ -3192,10 +3191,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4449668671401984
     m_Localized: choice
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4684723016626176
-    m_Localized: Mini-game
     m_Metadata:
       m_Items: []
   - m_Id: 4684723045986304
@@ -3230,10 +3225,6 @@ MonoBehaviour:
     m_Localized: Chests
     m_Metadata:
       m_Items: []
-  - m_Id: 4684723045986312
-    m_Localized: 'Prototype: nothing is brought back yet.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 4709704370941952
     m_Localized: Combo x{0}!
     m_Metadata:
@@ -3252,6 +3243,168 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5017533334089728
     m_Localized: Lv {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504083001344
+    m_Localized: 'Quantity: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504120750080
+    m_Localized: The mine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944384
+    m_Localized: Ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944385
+    m_Localized: Raw ore from the mine. Heavy, dirty, promising.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944386
+    m_Localized: Plants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944387
+    m_Localized: Plants from the bottom of the mine. Not for tea, says Marius.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944388
+    m_Localized: '{0} ore'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944389
+    m_Localized: '{0} ore'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944390
+    m_Localized: '{0} plant'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944391
+    m_Localized: '{0} plants'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944392
+    m_Localized: '{0} ore or plant'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944393
+    m_Localized: '{0} ore and plants'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944394
+    m_Localized: Try again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944395
+    m_Localized: "The boat is on its way\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944396
+    m_Localized: Brought back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944397
+    m_Localized: Nothing in the bag this time. At least the way back is free!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944398
+    m_Localized: 'Not enough gold to rent a boat: everything stayed on the quay.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944399
+    m_Localized: 'Not enough gold, left on the quay: {0}. Bringing everything back
+      would have cost {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944400
+    m_Localized: 'Gold left: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944401
+    m_Localized: The bill for the way back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944402
+    m_Localized: 'Boat: {0} (x {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944403
+    m_Localized: No boat to rent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944404
+    m_Localized: Total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944405
+    m_Localized: rowboat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944406
+    m_Localized: sloop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944407
+    m_Localized: brig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944408
+    m_Localized: galleon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944409
+    m_Localized: The mine is closed for now, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944410
+    m_Localized: This character is already on an expedition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944411
+    m_Localized: 'The boat did not answer. Your loot is kept safe: try again now,
+      or come back to the mine later.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944412
+    m_Localized: 'The boat left without waiting: this trip to the mine is over and
+      its loot is lost.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944413
+    m_Localized: Welcome to the mine! Slide a row or a column to line up three identical
+      tiles, or more. Four or five are worth even more.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944414
+    m_Localized: Plants and ore go in the bag. Swords hit the monsters, keys open
+      the chests, one item in each. Potions put you back on your feet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944415
+    m_Localized: 'Your strength wears down all by itself: it''s the air down there.
+      And every minute, it gets worse. I left a lung in it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944416
+    m_Localized: Had enough? "Head home". At the end of your strength, we drag you
+      out with your loot. Off you go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944417
+    m_Localized: 'Back already! One detail I may have forgotten: the mine is on an
+      island, and the boat home isn''t free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944418
+    m_Localized: A light bag fits in a rowboat. Chests and heaps of ore need a sloop,
+      a brig, even a galleon. And a galleon has a crew, and a crew eats.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944419
+    m_Localized: 'So: the more loot, the bigger the boat, the steeper the bill. And
+      if you run out of gold, the rest stays on the quay. The seagulls love it.'
     m_Metadata:
       m_Items: []
   references:

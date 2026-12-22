@@ -50,7 +50,8 @@ public class ItemInfoPanel : MonoBehaviour
         BuildScroll();
         name.text = item.GetColoredName();
         // the stats of an equipment are shown with the price, above the description
-        properties.text = L.F("item.price", item.price);
+        // a raw material has no price: how much of it there is
+        properties.text = item.IsMaterial ? L.F("item.quantity", UIBuilder.Number(item.quantity)) : L.F("item.price", item.price);
         if (item.IsEquipable)
         {
             properties.text += "\n<b>" + Equipment.SlotName(item.Slot) + "</b>\n" + Equipment.Describe(item.stats);

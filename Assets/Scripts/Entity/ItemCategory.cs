@@ -9,12 +9,13 @@ public enum ItemCategory
 public static class ItemCategories
 {
     /// <summary>
-    /// Equipment: what a character can wear. Consumable: the treasure maps and the potions of experience. Treasure:
+    /// Equipment: what a character can wear. Consumable ("Ressources" on the screen): the treasure maps, the
+    /// potions of experience and the raw materials. Treasure:
     /// all the rest, with the raw items the forge can still make an equipment of.
     /// </summary>
     public static ItemCategory Of(Item item)
     {
         if (item.IsEquipable) return ItemCategory.Equipment;
-        return TreasureMap.IsMap(item) || XpBoost.IsPotion(item) ? ItemCategory.Consumable : ItemCategory.Treasure;
+        return item.IsMaterial || TreasureMap.IsMap(item) || XpBoost.IsPotion(item) ? ItemCategory.Consumable : ItemCategory.Treasure;
     }
 }

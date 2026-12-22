@@ -95,6 +95,14 @@ public class InventoryPanel : Panel
         }
     }
 
+    /// <summary>What the inventory lists: the raw materials, then the items.</summary>
+    private static List<Item> Listed()
+    {
+        List<Item> listed = RawMaterial.AsItems(Inventory.Instance.Materials.ore, Inventory.Instance.Materials.plant);
+        listed.AddRange(Inventory.Instance.Items);
+        return listed;
+    }
+
     /// <summary>
     /// The number of items of each tab. The choice of an equipment lists only those of a slot: the tabs are hidden,
     /// and the list takes their place.
@@ -115,7 +123,7 @@ public class InventoryPanel : Panel
         tabs.gameObject.SetActive(!IsEquipMode);
         foreach (ItemCategory category in System.Enum.GetValues(typeof(ItemCategory)))
         {
-            tabs.SetCount(category, Inventory.Instance.Items.FindAll(item => ItemCategories.Of(item) == category).Count);
+            tabs.SetCount(category, Listed().FindAll(item => ItemCategories.Of(item) == category).Count);
         }
     }
     /// <summary>
@@ -219,9 +227,8 @@ public class InventoryPanel : Panel
         }
 
         listObjectPanel = new List<ObjectPanel>();
-        for (int i = 0; i < Inventory.Instance.Items.Count; i++)
+        foreach (Item item in Listed())
         {
-            Item item = Inventory.Instance.Items[i];
             if (IsEquipMode && item.Slot != equipSlot) continue;
 
             GameObject panel = Instantiate(objectPanelPrefab, listObject.transform);
@@ -413,7 +420,8 @@ public class InventoryPanel : Panel
         {
             Toggle toggle = item.deleteToggle;
             toggle.isOn = false;
-            toggle.gameObject.SetActive(!sellModeButton.activeInHierarchy);
+            // the raw materials are not sold
+            toggle.gameObject.SetActive(!sellModeButton.activeInHierarchy && !item.item.IsMaterial);
         }
     }
 
@@ -458,7 +466,7 @@ public class InventoryPanel : Panel
         for (int i = 0; i < listObject.transform.childCount; i++)
         {
             ObjectPanel objectPanel = listObject.transform.GetChild(i).GetComponent<ObjectPanel>();
-            if (IsListed(ItemCategories.Of(objectPanel.item)) && listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
+            if (!objectPanel.item.IsMaterial && IsListed(ItemCategories.Of(objectPanel.item)) && listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
             {
                 objectPanel.deleteToggle.isOn = true;
             }

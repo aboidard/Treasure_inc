@@ -19,6 +19,38 @@ public class ObjectPanel : MonoBehaviour
         itemImage.sprite = item.graphics;
         itemBorder.color = Item.getRarityColor(item.rarity);
         ShowGear(item.IsEquipable);
+        ShowQuantity(item.quantity);
+    }
+
+    /// <summary>The name of the text, bottom right of the picture, telling how much there is of a raw material.</summary>
+    public const string QuantityName = "Quantity";
+    private Text quantityText;
+
+    /// <summary>The object Quantity of the prefab ObjectPanel, built here if it is missing; hidden for an item.</summary>
+    private void ShowQuantity(int quantity)
+    {
+        if (quantityText == null)
+        {
+            Transform found = FindDeep(transform, QuantityName);
+            if (found != null) quantityText = found.GetComponent<Text>();
+            if (quantityText == null)
+            {
+                if (quantity <= 0) return;
+                quantityText = BuildQuantity(itemBorder.transform, itemName);
+            }
+        }
+        quantityText.gameObject.SetActive(quantity > 0);
+        quantityText.text = "x " + UIBuilder.Number(quantity);
+    }
+
+    public static Text BuildQuantity(Transform frame, Text model)
+    {
+        RectTransform rect = UIBuilder.Child(QuantityName, frame, new Vector2(0.3f, 0.04f), new Vector2(0.93f, 0.26f));
+        Text text = UIBuilder.Text(rect, model, "", 48, TextAnchor.LowerRight);
+        Outline outline = rect.gameObject.AddComponent<Outline>();
+        outline.effectColor = Color.black;
+        outline.effectDistance = new Vector2(3f, -3f);
+        return text;
     }
 
     private void ShowGear(bool equipable)

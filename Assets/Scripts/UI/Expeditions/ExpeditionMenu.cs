@@ -3,19 +3,20 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The small menu opened by the expedition button of the main menu: the story (the locations, always there) or the
-/// events (limited in time or special, given by the server). Same as CrewMenu: it is built by code above the button,
+/// The small menu opened by the expedition button of the main menu: the story (the locations, always there), the
+/// mine (the match 3, see Match3Panel) or the events (limited in time or special, given by the server). Same as CrewMenu: it is built by code above the button,
 /// on top of the canvas; a click anywhere else closes it.
 /// </summary>
 public class ExpeditionMenu : MonoBehaviour
 {
     private static ExpeditionMenu instance;
 
-    private static readonly Vector2 boxSize = new Vector2(460f, 290f);
+    private static readonly Vector2 boxSize = new Vector2(460f, 420f);
     private const float margin = 16f;
 
     private RectTransform box;
     private Action onStory;
+    private Action onMine;
     private Action onEvents;
 
     /// <summary>Whether the menu is on the screen.</summary>
@@ -25,7 +26,7 @@ public class ExpeditionMenu : MonoBehaviour
     public static RectTransform StoryButton => instance != null ? instance.box.Find("Story") as RectTransform : null;
 
     /// <summary>Opens the menu above the button, or closes it when it is open.</summary>
-    public static void Toggle(RectTransform button, Action onStory, Action onEvents)
+    public static void Toggle(RectTransform button, Action onStory, Action onMine, Action onEvents)
     {
         if (instance != null && instance.gameObject.activeSelf)
         {
@@ -40,6 +41,7 @@ public class ExpeditionMenu : MonoBehaviour
             instance.Build();
         }
         instance.onStory = onStory;
+        instance.onMine = onMine;
         instance.onEvents = onEvents;
         // the screen under way is left as soon as the menu opens
         UIManager.instance.CloseAllPanel();
@@ -62,9 +64,11 @@ public class ExpeditionMenu : MonoBehaviour
         Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
         frame.type = UIBuilder.ModelPanel.type;
 
-        UIBuilder.Button(UIBuilder.Child("Story", box, new Vector2(0.08f, 0.54f), new Vector2(0.92f, 0.9f)),
+        UIBuilder.Button(UIBuilder.Child("Story", box, new Vector2(0.08f, 0.67f), new Vector2(0.92f, 0.92f)),
             L.T("expedition.story"), 52, () => Choose(onStory));
-        UIBuilder.Button(UIBuilder.Child("Events", box, new Vector2(0.08f, 0.1f), new Vector2(0.92f, 0.46f)),
+        UIBuilder.Button(UIBuilder.Child("Mine", box, new Vector2(0.08f, 0.375f), new Vector2(0.92f, 0.625f)),
+            L.T("expedition.mine"), 52, () => Choose(onMine));
+        UIBuilder.Button(UIBuilder.Child("Events", box, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.33f)),
             L.T("events.title"), 52, () => Choose(onEvents));
     }
 

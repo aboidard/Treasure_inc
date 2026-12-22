@@ -5,7 +5,8 @@ using UnityEngine.UI;
 /// <summary>
 /// What the tutorial puts on top of the game (see TutorialManager), on a canvas of its own above every other one:
 ///   - Talk: Marius speaks. The screen is darkened, nothing else can be touched and the game is paused
-///     (Time.timeScale = 0); a touch shows the whole line, a second one goes on.
+///     (Time.timeScale = 0); a touch shows the whole line, a second one goes on. He may show an element, that the
+///     darkness leaves out, but it cannot be touched.
 ///   - Point: Marius tells what to do. The screen is darkened but for a hole around the element to touch, which an
 ///     arrow shows: only this element can be touched, the game runs. Without an element (a screen still opening),
 ///     nothing can be touched.
@@ -172,11 +173,14 @@ public class TutorialOverlay : MonoBehaviour
         return Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
     }
 
-    /// <summary>Marius says a line; onNext is called once the player touched the screen after reading it.</summary>
-    public void Talk(string text, Action onNext)
+    /// <summary>
+    /// Marius says a line; onNext is called once the player touched the screen after reading it. shows is the element
+    /// he talks about, if any.
+    /// </summary>
+    public void Talk(string text, Action onNext, Func<RectTransform> shows = null)
     {
         mode = Mode.Talk;
-        target = null;
+        target = shows;
         this.onNext = onNext;
         talkStart = Time.unscaledTime;
         Say(text);
@@ -258,7 +262,7 @@ public class TutorialOverlay : MonoBehaviour
         foreach (RectTransform shade in shades) shade.GetComponent<Image>().color = new Color(0f, 0f, 0f, mode == Mode.Wait ? 0f : dim);
 
         Rect area = root.rect;
-        RectTransform element = mode == Mode.Point ? target?.Invoke() : null;
+        RectTransform element = mode != Mode.Wait ? target?.Invoke() : null;
         Rect? hole = element != null && element.gameObject.activeInHierarchy ? HoleOf(element) : (Rect?)null;
         Shade(area, hole);
         PlaceArrow(hole);
