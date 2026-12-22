@@ -47,6 +47,8 @@ public class Match3Panel : MonoBehaviour
     private const int maxChestKeys = 6;
     /// <summary>The size of a chest, in the box of the encounter (the box is made for the monsters).</summary>
     private const float chestScale = 0.5f;
+    /// <summary>Height of the bottom of a chest above the ground of the zone (pixels).</summary>
+    private const float chestFootHeight = 12f;
     private const int defaultHp = 100;
     private const int defaultAttack = 10;
     private static readonly string[] monsters = { "rat", "bat", "goblin", "spider", "slime", "skeleton" };
@@ -490,6 +492,10 @@ public class Match3Panel : MonoBehaviour
                 encounterImage.color = new Color(0.85f, 0.6f, 0.3f);
             }
             encounterImage.rectTransform.localScale = new Vector3(chestScale, chestScale, 1f);
+            // the image shrinks around its center: it is lowered so that the chest stands on the ground of the hero
+            RectTransform image = encounterImage.rectTransform;
+            float gap = image.rect.height * (1f - chestScale) / 2f + image.anchorMin.y * ((RectTransform)encounterBox.transform).rect.height - chestFootHeight;
+            image.anchoredPosition = new Vector2(0f, -gap);
         }
         else
         {
@@ -501,6 +507,7 @@ public class Match3Panel : MonoBehaviour
             monsterTimer = monsterInterval;
             encounterImage.sprite = MonsterArt.Sprite(monsterKind);
             encounterImage.color = Color.white;
+            encounterImage.rectTransform.anchoredPosition = Vector2.zero;
             float scale = MonsterArt.Scale(monsterKind);
             encounterImage.rectTransform.localScale = new Vector3(scale, scale, 1f);
         }
