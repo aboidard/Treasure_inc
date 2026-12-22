@@ -3179,6 +3179,14 @@ MonoBehaviour:
     m_Key: match3.choose
     m_Metadata:
       m_Items: []
+  - m_Id: 5017533296340992
+    m_Key: match3.harder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533334089728
+    m_Key: match3.level
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -3309,6 +3309,14 @@ MonoBehaviour:
     m_Localized: Qui part dans la mine ?
     m_Metadata:
       m_Items: []
+  - m_Id: 5017533296340992
+    m_Localized: Plus dur !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533334089728
+    m_Localized: Niv. {0}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

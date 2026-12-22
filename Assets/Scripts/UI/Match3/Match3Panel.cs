@@ -23,7 +23,8 @@ public class Match3Panel : MonoBehaviour
     private const int FallbackCharacter = 1;
 
     // The look of the game, to be tuned: nothing here is known to the server yet
-    private const float wearPerSecond = 1.5f;
+    /// <summary>The wear, in percent of the maximum life per second, at level 0.</summary>
+    private const float wearPercentPerSecond = 1f;
     private const float firstEncounterSeconds = 2f;
     private const float encounterEverySeconds = 3f;
     /// <summary>Life given by a unit of potions, in percent of the maximum (3 bricks = 1 unit = 5 %, 4 = 10 %, 5 or more = 15 %).</summary>
@@ -38,6 +39,14 @@ public class Match3Panel : MonoBehaviour
     private const float swordDamageFromAttack = 0.4f;
     private const float monsterInterval = 2.5f;
     private const int keysPerChest = 2;
+    /// <summary>Every minute the wear grows, the monsters have more life and the chests ask for more keys.</summary>
+    private const float levelSeconds = 60f;
+    private const float wearGrowthPerMinute = 1f;
+    private const float monsterHpGrowthPerMinute = 0.5f;
+    private const int chestKeysGrowthPerMinute = 1;
+    private const int maxChestKeys = 6;
+    /// <summary>The size of a chest, in the box of the encounter (the box is made for the monsters).</summary>
+    private const float chestScale = 0.5f;
     private const int defaultHp = 100;
     private const int defaultAttack = 10;
     private static readonly string[] monsters = { "rat", "bat", "goblin", "spider", "slime", "skeleton" };
@@ -130,6 +139,9 @@ public class Match3Panel : MonoBehaviour
     private float nextMeetingIn;
     private string monsterKind;
     private float monsterHp;
+    private float elapsed;
+    private int chestKeysNeeded = keysPerChest;
+    private int Level => Mathf.FloorToInt(elapsed / levelSeconds);
     private float monsterMaxHp;
     private float monsterAttack;
     private float monsterTimer;
@@ -301,6 +313,7 @@ public class Match3Panel : MonoBehaviour
             characterImage.preserveAspect = true;
         }
         walked = 0f;
+        elapsed = 0f;
         meeting = Meeting.None;
         meetings = 0;
         nextMeetingIn = firstEncounterSeconds;
@@ -310,6 +323,7 @@ public class Match3Panel : MonoBehaviour
         kills = 0;
         chests = 0;
         encounterBox.SetActive(false);
+        character.SetAsLastSibling();
         arrived = true;
         ResetEncounterX();
         SetupBackground();
@@ -323,7 +337,10 @@ public class Match3Panel : MonoBehaviour
     {
         if (!running) return;
         float dt = Time.deltaTime;
-        hp -= wearPerSecond * dt;
+        elapsed += dt;
+        int levelBefore = Mathf.FloorToInt((elapsed - dt) / levelSeconds);
+        if (Level > levelBefore) FloatOver(character, L.T("match3.harder"), new Color(1f, 0.55f, 0.2f));
+        hp -= maxHp * wearPercentPerSecond / 100f * (1f + wearGrowthPerMinute * Level) * dt;
         if (meeting == Meeting.None)
         {
             Walk(dt);
@@ -409,6 +426,8 @@ public class Match3Panel : MonoBehaviour
         Transform bar = copy.Find("Bar");
         if (bar != null) Destroy(bar.gameObject);
         leavingChests.Add(copy);
+        // the hero stays in front of everything that scrolls
+        character.SetAsLastSibling();
         StartCoroutine(OpenPulse(copy));
         EndMeeting();
     }
@@ -457,6 +476,7 @@ public class Match3Panel : MonoBehaviour
         {
             meeting = Meeting.Chest;
             chestKeys = 0;
+            chestKeysNeeded = Mathf.Min(maxChestKeys, keysPerChest + chestKeysGrowthPerMinute * Level);
             if (HasChestArt)
             {
                 chestIndex = Random.Range(0, closedChests.Length);
@@ -469,13 +489,13 @@ public class Match3Panel : MonoBehaviour
                 encounterImage.sprite = ChestSprite();
                 encounterImage.color = new Color(0.85f, 0.6f, 0.3f);
             }
-            encounterImage.rectTransform.localScale = Vector3.one;
+            encounterImage.rectTransform.localScale = new Vector3(chestScale, chestScale, 1f);
         }
         else
         {
             meeting = Meeting.Monster;
             monsterKind = monsters[Random.Range(0, monsters.Length)];
-            monsterMaxHp = 30f + 10f * (meetings - 1);
+            monsterMaxHp = Mathf.Round((30f + 10f * (meetings - 1)) * (1f + monsterHpGrowthPerMinute * Level));
             monsterHp = monsterMaxHp;
             monsterAttack = 4f + 0.8f * (meetings - 1);
             monsterTimer = monsterInterval;
@@ -567,7 +587,7 @@ public class Match3Panel : MonoBehaviour
                 // a key without a chest is lost
                 if (meeting != Meeting.Chest || !arrived) break;
                 chestKeys += units;
-                if (chestKeys >= keysPerChest) OpenChest();
+                if (chestKeys >= chestKeysNeeded) OpenChest();
                 break;
         }
     }
@@ -602,7 +622,7 @@ public class Match3Panel : MonoBehaviour
     private void Refresh()
     {
         SetBar(hpFill, hp / maxHp);
-        hpText.text = Mathf.CeilToInt(hp) + " / " + Mathf.CeilToInt(maxHp);
+        hpText.text = Mathf.CeilToInt(hp) + " / " + Mathf.CeilToInt(maxHp) + "   " + L.F("match3.level", Level + 1);
         SetCounts(plantsCount, oreCount, potionsCount, killsCount, chestsCount, plants, ore, potions, kills, chests);
         if (meeting == Meeting.Monster)
         {
@@ -611,8 +631,8 @@ public class Match3Panel : MonoBehaviour
         }
         else if (meeting == Meeting.Chest)
         {
-            SetBar(encounterFill, (float)chestKeys / keysPerChest);
-            encounterText.text = chestKeys + " / " + keysPerChest;
+            SetBar(encounterFill, (float)chestKeys / chestKeysNeeded);
+            encounterText.text = chestKeys + " / " + chestKeysNeeded;
         }
     }
 

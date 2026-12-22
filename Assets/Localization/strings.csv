@@ -790,3 +790,5 @@ match3.prototype,Prototype: nothing is brought back yet.,Prototype : rien n'est 
 match3.combo,Combo x{0}!,Combo x{0} !
 match3.potions,Potions,Potions
 match3.choose,Who goes into the mine?,Qui part dans la mine ?
+match3.harder,Harder!,Plus dur !
+match3.level,Lv {0},Niv. {0}
