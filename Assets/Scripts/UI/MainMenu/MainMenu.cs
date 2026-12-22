@@ -192,6 +192,7 @@ public class MainMenu : MonoBehaviour
                     Inventory.Instance.CurrentGems = user.gems;
                     ExpeditionManager.underWay = user.expeditions ?? new List<UnderWayAPI>();
                     XpBoost.Apply(user.xpBoost);
+                    Inventory.Instance.Materials = user.materials;
                     NetworkManager.logedIn = true;
                 }
             }

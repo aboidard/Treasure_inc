@@ -313,6 +313,57 @@ public static class SoundSynth
                 Echo(b, 0.14f, 0.3f);
                 return b;
 
+            // the lines of the mine: short and light, they come back all the time
+            case Sfx.TilePlant:
+                b = Buffer(0.27f);
+                // leaves that rustle: three breaths without any note
+                Noise(b, 0f, 0.1f, 0.3f, 3000f, 9000f, true);
+                Noise(b, 0.08f, 0.08f, 0.2f, 9000f, 4000f);
+                Noise(b, 0.15f, 0.1f, 0.16f, 7000f, 3000f);
+                return b;
+
+            case Sfx.TileOre:
+                b = Buffer(0.2f);
+                // one blow of the pickaxe on the stone, and a bit of rock that falls
+                Noise(b, 0f, 0.05f, 0.3f, 5000f, 900f);
+                Tone(b, Wave.Triangle, 0f, 0.07f, 300f, 110f, 0.3f);
+                Bell(b, 0f, 0.07f, 1150f, 3.7f, 2f, 0.1f);
+                Noise(b, 0.11f, 0.04f, 0.14f, 2500f, 900f);
+                return b;
+
+            case Sfx.TileKey:
+                b = Buffer(0.32f);
+                // a bunch of keys: small bits of metal that knock together, never quite in time
+                Bell(b, 0f, 0.09f, 2700f, 2.76f, 1f, 0.21f);
+                Bell(b, 0.045f, 0.08f, 3400f, 2.76f, 1f, 0.17f);
+                Bell(b, 0.11f, 0.1f, 2950f, 2.76f, 1f, 0.2f);
+                Bell(b, 0.165f, 0.13f, 3800f, 2.41f, 0.8f, 0.16f);
+                return b;
+
+            case Sfx.TileSword:
+                b = Buffer(0.32f);
+                // the blade slides, then rings
+                Noise(b, 0f, 0.09f, 0.22f, 2500f, 12000f, true);
+                Tone(b, Wave.Triangle, 0f, 0.09f, 900f, 2100f, 0.12f, 0.5f, 0f, 0f, true);
+                Bell(b, 0.07f, 0.23f, 1750f, 1.41f, 1.6f, 0.2f);
+                return b;
+
+            case Sfx.TilePotion:
+                b = Buffer(0.3f);
+                // the cork, then two gulps
+                Tone(b, Wave.Triangle, 0f, 0.04f, 420f, 1000f, 0.32f);
+                Tone(b, Wave.Triangle, 0.09f, 0.08f, 240f, 480f, 0.34f);
+                Tone(b, Wave.Triangle, 0.19f, 0.09f, 280f, 600f, 0.3f);
+                return b;
+
+            case Sfx.BillStamp:
+                b = Buffer(0.17f);
+                // a rubber stamp on paper over a desk: a dull knock, without any ring
+                Tone(b, Wave.Triangle, 0f, 0.11f, 165f, 58f, 0.6f);
+                Noise(b, 0f, 0.05f, 0.5f, 1700f, 350f);
+                Noise(b, 0.09f, 0.06f, 0.1f, 2200f, 900f);
+                return b;
+
             default:
                 return Buffer(0.02f);
         }

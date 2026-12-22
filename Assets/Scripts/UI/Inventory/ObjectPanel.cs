@@ -19,6 +19,38 @@ public class ObjectPanel : MonoBehaviour
         itemImage.sprite = item.graphics;
         itemBorder.color = Item.getRarityColor(item.rarity);
         ShowGear(item.IsEquipable);
+        ShowQuantity(item.quantity);
+    }
+
+    /// <summary>The name of the text, bottom right of the picture, telling how much there is of a raw material.</summary>
+    public const string QuantityName = "Quantity";
+    private Text quantityText;
+
+    /// <summary>The object Quantity of the prefab ObjectPanel, built here if it is missing; hidden for an item.</summary>
+    private void ShowQuantity(int quantity)
+    {
+        if (quantityText == null)
+        {
+            Transform found = FindDeep(transform, QuantityName);
+            if (found != null) quantityText = found.GetComponent<Text>();
+            if (quantityText == null)
+            {
+                if (quantity <= 0) return;
+                quantityText = BuildQuantity(itemBorder.transform, itemName);
+            }
+        }
+        quantityText.gameObject.SetActive(quantity > 0);
+        quantityText.text = "x " + UIBuilder.Number(quantity);
+    }
+
+    public static Text BuildQuantity(Transform frame, Text model)
+    {
+        RectTransform rect = UIBuilder.Child(QuantityName, frame, new Vector2(0.3f, 0.04f), new Vector2(0.93f, 0.26f));
+        Text text = UIBuilder.Text(rect, model, "", 48, TextAnchor.LowerRight);
+        Outline outline = rect.gameObject.AddComponent<Outline>();
+        outline.effectColor = Color.black;
+        outline.effectDistance = new Vector2(3f, -3f);
+        return text;
     }
 
     private void ShowGear(bool equipable)
@@ -63,6 +95,45 @@ public class ObjectPanel : MonoBehaviour
         bonusIcon.sprite = sprite;
         bonusIcon.gameObject.SetActive(sprite != null);
         if (sprite != null) bonusIcon.transform.SetAsLastSibling();
+    }
+
+    /// <summary>The name of the arrow, top left of the picture, that compares an item to the one worn (see ShowComparison).</summary>
+    public const string CompareArrowName = "CompareArrow";
+    private Image compareArrow;
+    private static Sprite[] compareSprites;
+    private static readonly Color compareUpColor = new Color(0.35f, 0.9f, 0.4f);
+    private static readonly Color compareDownColor = new Color(1f, 0.35f, 0.35f);
+    private static readonly Color compareEqualColor = new Color(0.7f, 0.7f, 0.7f);
+
+    /// <summary>
+    /// The arrow of the object CompareArrow of the prefab ObjectPanel: green and up when the item is better than the
+    /// one worn (see Equipment.Verdict), red and down when it is worse, grey and flat when it is worth the same;
+    /// hidden when verdict is null (the plain inventory).
+    /// </summary>
+    public void ShowComparison(int? verdict)
+    {
+        if (compareArrow == null)
+        {
+            Transform found = FindDeep(transform, CompareArrowName);
+            if (found != null) compareArrow = found.GetComponent<Image>();
+            if (compareArrow == null) return;
+            compareArrow.raycastTarget = false;
+        }
+        compareArrow.gameObject.SetActive(verdict.HasValue);
+        if (!verdict.HasValue) return;
+        if (compareSprites == null)
+        {
+            compareSprites = new[]
+            {
+                Resources.Load<Sprite>("Sprites/compare_down"),
+                Resources.Load<Sprite>("Sprites/compare_equal"),
+                Resources.Load<Sprite>("Sprites/compare_up"),
+            };
+        }
+        int index = verdict.Value + 1;
+        compareArrow.sprite = compareSprites[index];
+        compareArrow.color = index == 2 ? compareUpColor : index == 0 ? compareDownColor : compareEqualColor;
+        compareArrow.transform.SetAsLastSibling();
     }
 
     private static Transform FindDeep(Transform parent, string name)

@@ -39,6 +39,18 @@ MonoBehaviour:
     m_Key: inventory.sell
     m_Metadata:
       m_Items: []
+  - m_Id: 4427877454376960
+    m_Key: inventory.tab.consumable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931392
+    m_Key: inventory.tab.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931393
+    m_Key: inventory.tab.treasure
+    m_Metadata:
+      m_Items: []
   - m_Id: 1556205571
     m_Key: inventory.choose
     m_Metadata:
@@ -55,6 +67,14 @@ MonoBehaviour:
     m_Key: inventory.remove2
     m_Metadata:
       m_Items: []
+  - m_Id: 4449668642041856
+    m_Key: inventory.best1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668671401984
+    m_Key: inventory.best2
+    m_Metadata:
+      m_Items: []
   - m_Id: 1556205575
     m_Key: inventory.sold.title
     m_Metadata:
@@ -65,6 +85,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1556205577
     m_Key: item.price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504083001344
+    m_Key: item.quantity
     m_Metadata:
       m_Items: []
   - m_Id: 1556205578
@@ -923,6 +947,10 @@ MonoBehaviour:
     m_Key: tuto.37
     m_Metadata:
       m_Items: []
+  - m_Id: 4427877492125696
+    m_Key: tuto.treasure_tab
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039406
     m_Key: tuto.38
     m_Metadata:
@@ -1307,6 +1335,10 @@ MonoBehaviour:
     m_Key: expedition.story
     m_Metadata:
       m_Items: []
+  - m_Id: 5036504120750080
+    m_Key: expedition.mine
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039438
     m_Key: dig.error.money
     m_Metadata:
@@ -1461,6 +1493,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039476
     m_Key: forge.confirm_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207636180992
+    m_Key: forge.tab.ingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929728
+    m_Key: forge.tab.cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929729
+    m_Key: forge.tab.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929730
+    m_Key: forge.make_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929731
+    m_Key: forge.make_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929732
+    m_Key: forge.weave_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929733
+    m_Key: forge.weave_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929734
+    m_Key: forge.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929735
+    m_Key: forge.hint.ingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929736
+    m_Key: forge.hint.cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929737
+    m_Key: forge.error.materials
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039477
@@ -3101,6 +3177,362 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 109603761279154
     m_Key: expedition.adj.generous.f
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986304
+    m_Key: match3.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986305
+    m_Key: match3.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986306
+    m_Key: match3.title.dead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986307
+    m_Key: match3.title.home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986308
+    m_Key: match3.plants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986309
+    m_Key: match3.ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986310
+    m_Key: match3.kills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986311
+    m_Key: match3.chests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4709704370941952
+    m_Key: match3.combo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4710775814287360
+    m_Key: match3.potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5009311361593344
+    m_Key: match3.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533296340992
+    m_Key: match3.harder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192021237760
+    m_Key: match3.better_chests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533334089728
+    m_Key: match3.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944385
+    m_Key: material.ore.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124032
+    m_Key: material.ore_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124033
+    m_Key: material.ore_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124034
+    m_Key: material.ore_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124035
+    m_Key: material.ore_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124036
+    m_Key: material.ore_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124037
+    m_Key: material.ore_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124038
+    m_Key: material.ore_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124039
+    m_Key: material.plant_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124040
+    m_Key: material.plant_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124041
+    m_Key: material.plant_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124042
+    m_Key: material.plant_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124043
+    m_Key: material.plant_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124044
+    m_Key: material.plant_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124045
+    m_Key: material.plant_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124046
+    m_Key: material.plant_8.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124047
+    m_Key: material.plant_9.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124048
+    m_Key: material.plant_10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124049
+    m_Key: material.plant_11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124050
+    m_Key: material.plant_12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124051
+    m_Key: material.plant_13.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124052
+    m_Key: material.plant_14.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124053
+    m_Key: material.ingot_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124054
+    m_Key: material.ingot_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124055
+    m_Key: material.ingot_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124056
+    m_Key: material.ingot_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124057
+    m_Key: material.ingot_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124058
+    m_Key: material.ingot_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124059
+    m_Key: material.ingot_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124060
+    m_Key: material.cloth_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124061
+    m_Key: material.cloth_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124062
+    m_Key: material.cloth_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124063
+    m_Key: material.cloth_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124064
+    m_Key: material.cloth_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124065
+    m_Key: material.cloth_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124066
+    m_Key: material.cloth_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124067
+    m_Key: material.ingot.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124068
+    m_Key: material.cloth.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944387
+    m_Key: material.plant.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944388
+    m_Key: mine.count.ore.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944389
+    m_Key: mine.count.ore.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944390
+    m_Key: mine.count.plant.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944391
+    m_Key: mine.count.plant.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944392
+    m_Key: mine.count.material.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944393
+    m_Key: mine.count.material.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597888
+    m_Key: mine.pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597889
+    m_Key: mine.stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944394
+    m_Key: mine.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944395
+    m_Key: mine.return.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944396
+    m_Key: mine.return.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944397
+    m_Key: mine.return.nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944398
+    m_Key: mine.return.nothing_paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944399
+    m_Key: mine.return.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944400
+    m_Key: mine.return.money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944401
+    m_Key: mine.bill.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944402
+    m_Key: mine.bill.boat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944403
+    m_Key: mine.bill.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944404
+    m_Key: mine.bill.total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944405
+    m_Key: mine.boat.rowboat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944406
+    m_Key: mine.boat.sloop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944407
+    m_Key: mine.boat.brig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944408
+    m_Key: mine.boat.galleon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597890
+    m_Key: mine.boat.change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944409
+    m_Key: mine.error.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944410
+    m_Key: mine.error.away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944411
+    m_Key: mine.error.finish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944412
+    m_Key: mine.error.lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944413
+    m_Key: mine.guide.intro.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944414
+    m_Key: mine.guide.intro.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944415
+    m_Key: mine.guide.intro.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597891
+    m_Key: mine.guide.intro.boat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944416
+    m_Key: mine.guide.intro.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944417
+    m_Key: mine.guide.bill.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944418
+    m_Key: mine.guide.bill.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944419
+    m_Key: mine.guide.bill.3
     m_Metadata:
       m_Items: []
   m_Metadata:

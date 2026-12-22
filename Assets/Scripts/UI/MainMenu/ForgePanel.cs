@@ -5,65 +5,75 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The forge: the ordinary items of the inventory (those that cannot be equipped) whose icon shows an equipment (a
-/// ring, a helmet, a sword... see Equipment.CanForge: potions, books or herbs are not listed), each with what the forge
-/// asks to make it an equipment. A click on "Forger" asks for a confirmation; the forge then strikes the item, and the
-/// equipment it became is shown with its stats (LootPanel, ItemInfoPanel). Its slot is the one its icon shows; the
-/// server draws its stats from the rarity of the item, and sets the prices (ForgeManager).
-/// The scene has no such panel: it is built by code with the frame of the crew panel (see Create), and opened from
-/// the menu of the crew (CrewMenu).
+/// The forge, in three tabs: the ingots made of ore, the cloth made of plants, and the ordinary items of the inventory
+/// whose icon shows an equipment (a ring, a helmet, a sword... see Equipment.CanForge: potions, books or herbs are not
+/// listed), each with the gold, the ingots and the cloth the forge asks to make it an equipment. A click on "Forger" asks
+/// for a confirmation; the forge then strikes the item, and the equipment it became is shown with its stats (LootPanel,
+/// ItemInfoPanel). Its slot is the one its icon shows; the server draws its stats from the rarity of the item, and sets
+/// the prices (ForgeManager).
+/// Everything is laid out in the prefab Resources/Prefabs/ForgePanel, the models of the lines too (ItemRowModel and
+/// RefineRowModel); the code only fills it. It is opened from the menu of the crew (CrewMenu).
 /// </summary>
 public class ForgePanel : Panel
 {
     public static ForgePanel instance;
 
-    private const float rowHeight = 190f;
-    private const float rowGap = 12f;
+    /// <summary>The tabs, in the order of the prefab.</summary>
+    private enum Tab { Ingots, Cloth, Items }
+
+    private const string Prefab = "Prefabs/ForgePanel";
     // the forge strikes for this long at least, even when the server answers at once
     private const float minStrikeDuration = 1.2f;
     private const float strikePeriod = 0.3f;
-    private static readonly Color rowColor = new Color(0f, 0f, 0f, 0.3f);
-    private static readonly Color costColor = new Color(1f, 0.88f, 0.45f);
-    private static readonly Color tooDearColor = new Color(1f, 0.45f, 0.4f);
-    private static readonly Color shadeColor = new Color(0f, 0f, 0f, 0.7f);
     private static readonly Color fireColor = new Color(1f, 0.55f, 0.1f);
 
-    private Text subtitle;
-    private RectTransform content;
-    private Text empty;
+    [Header("Laid out in the prefab")]
+    public Text title;
+    public Text subtitle;
+    public Text hint;
+    public Text empty;
+    public TabBar tabs;
+    public Text[] tabLabels;
+    public ScrollRect scroll;
+    public RectTransform content;
+    public ForgeRow itemRowModel;
+    public ForgeRow refineRowModel;
 
-    // the confirmation, then the strikes of the forge, over the list
-    private RectTransform overlay;
-    private Image overlayIcon;
-    private RectTransform overlayIconRect;
-    private Image overlayGlow;
-    private Text overlayTitle;
-    private Text overlayText;
-    private GameObject confirmButtons;
+    [Header("The confirmation, then the strikes of the forge, over the list")]
+    public RectTransform overlay;
+    public Image overlayIcon;
+    public RectTransform overlayIconRect;
+    public Image overlayGlow;
+    public Text overlayTitle;
+    public Text overlayText;
+    public GameObject confirmButtons;
+    public Button confirmButton;
+    public Button cancelButton;
+
     private Item chosen;
     private bool striking;
 
-    /// <summary>Creates the panel next to the crew panel, with its place, its size and its frame.</summary>
+    /// <summary>Creates the panel next to the crew panel, from its prefab.</summary>
     public static ForgePanel Create(GameObject crewPanel)
     {
         RectTransform source = crewPanel.GetComponent<RectTransform>();
-        GameObject created = new GameObject("ForgePanel", typeof(RectTransform));
-        RectTransform rect = created.GetComponent<RectTransform>();
-        rect.SetParent(source.parent, false);
-        rect.anchorMin = source.anchorMin;
-        rect.anchorMax = source.anchorMax;
-        rect.pivot = source.pivot;
-        rect.sizeDelta = source.sizeDelta;
+        ForgePanel model = Resources.Load<ForgePanel>(Prefab);
+        ForgePanel forge;
+        if (model != null)
+        {
+            forge = Instantiate(model, source.parent, false);
+            forge.name = "ForgePanel";
+        }
+        else
+        {
+            Debug.LogWarning("Resources/" + Prefab + " not found : the forge is built by code");
+            forge = Build(crewPanel);
+        }
         // like the other panels, it waits out of the screen until it is opened
+        RectTransform rect = forge.GetComponent<RectTransform>();
         rect.anchoredPosition = source.anchoredPosition;
         rect.SetSiblingIndex(source.GetSiblingIndex() + 1);
 
-        Image frame = crewPanel.GetComponent<Image>();
-        Image image = UIBuilder.Image(rect, frame.sprite, frame.color, true);
-        image.type = frame.type;
-
-        ForgePanel forge = created.AddComponent<ForgePanel>();
-        forge.panel = created;
         // the panels close each other through this list
         List<Panel> panels = UIManager.instance.panels.ToList();
         panels.Add(forge);
@@ -83,45 +93,21 @@ public class ForgePanel : Panel
 
     protected override void WillStart()
     {
-        Transform root = panel.transform;
-        Text model = UIBuilder.ModelText;
-
-        UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, L.T("menu.forge"), 73, TextAnchor.MiddleCenter);
-        subtitle = UIBuilder.Text(UIBuilder.Child("Subtitle", root, new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.92f)),
-            model, "", 40, TextAnchor.MiddleCenter);
-
-        // the transparent image takes the drags that scroll the list
-        RectTransform viewport = UIBuilder.Child("Viewport", root, new Vector2(0.04f, 0.09f), new Vector2(0.96f, 0.865f));
-        UIBuilder.Image(viewport, null, new Color(0f, 0f, 0f, 0f), true);
-        viewport.gameObject.AddComponent<RectMask2D>();
-        // as wide as the viewport, as high as its items, hanging from the top
-        content = UIBuilder.Child("Content", viewport, new Vector2(0f, 1f), new Vector2(1f, 1f));
-        content.pivot = new Vector2(0.5f, 1f);
-        VerticalLayoutGroup layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
-        layout.childControlWidth = true;
-        layout.childControlHeight = true;
-        layout.childForceExpandWidth = true;
-        layout.childForceExpandHeight = false;
-        layout.spacing = rowGap;
-        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
-        scroll.content = content;
-        scroll.viewport = viewport;
-        scroll.horizontal = false;
-        scroll.vertical = true;
-        scroll.movementType = ScrollRect.MovementType.Clamped;
-        scroll.scrollSensitivity = 40f;
-
-        empty = UIBuilder.Text(UIBuilder.Child("Empty", root, new Vector2(0.1f, 0.4f), new Vector2(0.9f, 0.6f)),
-            model, "", 44, TextAnchor.MiddleCenter);
-
-        UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.025f), new Vector2(0.95f, 0.075f)),
-            model, L.T("forge.hint"),
-            30, TextAnchor.MiddleCenter);
-
-        BuildOverlay(root);
+        title.text = L.T("menu.forge");
+        tabLabels[(int)Tab.Ingots].text = L.T("forge.tab.ingots");
+        tabLabels[(int)Tab.Cloth].text = L.T("forge.tab.cloth");
+        tabLabels[(int)Tab.Items].text = L.T("forge.tab.items");
+        tabs.Opened += tab =>
+        {
+            SoundManager.Play(Sfx.Tick);
+            Render();
+        };
+        overlayGlow.sprite = FxSprites.Soft;
+        ForgeRow.SetButton(confirmButton, L.T("forge.button"), true, Confirm);
+        ForgeRow.SetButton(cancelButton, L.T("common.cancel"), true, HideOverlay);
+        itemRowModel.gameObject.SetActive(false);
+        refineRowModel.gameObject.SetActive(false);
+        overlay.gameObject.SetActive(false);
     }
 
     /// <summary>Opens the panel, unless it is already open.</summary>
@@ -149,7 +135,7 @@ public class ForgePanel : Panel
 
     void Update()
     {
-        if (overlayGlow != null && overlay.gameObject.activeSelf && !striking)
+        if (overlay.gameObject.activeSelf && !striking)
         {
             // the fire of the forge breathes while the user chooses
             float pulse = 1f + 0.08f * Mathf.Sin(Time.unscaledTime * 4f);
@@ -157,14 +143,16 @@ public class ForgePanel : Panel
         }
     }
 
-    /// <summary>The ordinary items of the inventory that look like an equipment, the rarest first, with their price.</summary>
-    private void Render()
+    /// <summary>Fills the list of the open tab, from its top or from where it is.</summary>
+    private void Render(bool toTop = true)
     {
         for (int i = content.childCount - 1; i >= 0; i--)
         {
+            GameObject row = content.GetChild(i).gameObject;
+            if (row == itemRowModel.gameObject || row == refineRowModel.gameObject) continue;
             // destroyed at the end of the frame: hidden until then, so the layout forgets it at once
-            content.GetChild(i).gameObject.SetActive(false);
-            Destroy(content.GetChild(i).gameObject);
+            row.SetActive(false);
+            Destroy(row);
         }
         subtitle.text = L.F("forge.gold", L.Money(Inventory.Instance.CurrentMoney));
 
@@ -173,49 +161,80 @@ public class ForgePanel : Panel
             .OrderByDescending(item => (int)item.rarity)
             .ThenBy(item => item.DisplayName)
             .ToList();
+        List<string> ores = RawMaterial.KeysOf(RawMaterial.Ore, RawMaterial.Grades).ToList();
+        List<string> plants = RawMaterial.KeysOf(RawMaterial.Plant, RawMaterial.Plants).ToList();
+        // what can be made now
+        tabs.SetCount((int)Tab.Ingots, ores.Sum(ForgeManager.Instance.CanMake));
+        tabs.SetCount((int)Tab.Cloth, plants.Sum(ForgeManager.Instance.CanMake));
+        tabs.SetCount((int)Tab.Items, forgeable.Count);
+
+        Tab open = (Tab)tabs.Index;
+        int refining = ForgeManager.Instance.refining;
+        hint.text = open == Tab.Ingots ? L.F("forge.hint.ingots", refining)
+            : open == Tab.Cloth ? L.F("forge.hint.cloth", refining) : L.T("forge.hint");
         bool priced = ForgeManager.Instance.costs != null;
         empty.text = !priced ? L.T("forge.loading")
-            : forgeable.Count == 0 ? L.T("forge.empty") : "";
+            : open == Tab.Items && forgeable.Count == 0 ? L.T("forge.empty") : "";
         if (!priced) return;
 
-        foreach (Item item in forgeable)
+        if (open == Tab.Items)
         {
-            RectTransform row = UIBuilder.Child("Item" + item.id, content, Vector2.zero, Vector2.one);
-            row.gameObject.AddComponent<LayoutElement>().preferredHeight = rowHeight;
-            FillRow(row, item);
+            foreach (Item item in forgeable) FillItem(NewRow(itemRowModel), item);
         }
-        // back to the top
+        else
+        {
+            foreach (string material in open == Tab.Ingots ? ores : plants) FillRefining(NewRow(refineRowModel), material);
+        }
+        if (!toTop) return;
+        scroll.StopMovement();
         content.anchoredPosition = Vector2.zero;
     }
 
-    /// <summary>An item: its picture in the color of its rarity, its name, its rarity, its price and the button.</summary>
-    private void FillRow(RectTransform row, Item item)
+    private ForgeRow NewRow(ForgeRow model)
     {
-        UIBuilder.Image(row, null, rowColor, false);
-        Text model = UIBuilder.ModelText;
-        Color rarityColor = Item.getRarityColor(item.rarity);
+        ForgeRow row = Instantiate(model, content, false);
+        row.gameObject.SetActive(true);
+        return row;
+    }
 
-        RectTransform frame = UIBuilder.Child("Frame", row, new Vector2(0.015f, 0.08f), new Vector2(0.19f, 0.92f));
-        UIBuilder.Image(frame, null, new Color(rarityColor.r, rarityColor.g, rarityColor.b, 0.35f), false);
-        Image icon = UIBuilder.Image(UIBuilder.Child("Icon", frame, new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.9f)),
-            item.graphics, Color.white, false);
-        icon.preserveAspect = true;
-
-        UIBuilder.Text(UIBuilder.Child("Name", row, new Vector2(0.22f, 0.55f), new Vector2(0.72f, 0.95f)),
-            model, item.GetColoredName(), 40, TextAnchor.MiddleLeft);
-        Text rarity = UIBuilder.Text(UIBuilder.Child("Rarity", row, new Vector2(0.22f, 0.3f), new Vector2(0.72f, 0.55f)),
-            model, RarityLabel(item), 30, TextAnchor.MiddleLeft);
-        rarity.color = Color.white;
-
+    /// <summary>An item: its name, its rarity, the gold and the materials it takes.</summary>
+    private void FillItem(ForgeRow row, Item item)
+    {
+        row.Show(item.graphics, item.GetColoredName(), RarityLabel(item), item.rarity);
         int cost = ForgeManager.Instance.CostOf(item);
-        bool affordable = cost >= 0 && Inventory.Instance.CurrentMoney >= cost;
-        Text price = UIBuilder.Text(UIBuilder.Child("Cost", row, new Vector2(0.22f, 0.05f), new Vector2(0.72f, 0.3f)),
-            model, cost >= 0 ? L.F("forge.cost", L.Money(cost)) : L.T("forge.unknown_price"), 32, TextAnchor.MiddleLeft);
-        price.color = affordable ? costColor : tooDearColor;
+        row.ShowCost(cost >= 0 ? L.F("forge.cost", L.Money(cost)) : L.T("forge.unknown_price"),
+            cost >= 0 && Inventory.Instance.CurrentMoney >= cost);
+        row.ShowIngredients(ForgeManager.Instance.RecipeOf(item));
+        ForgeRow.SetButton(row.makeButton, L.T("forge.button"), cost >= 0, () => AskConfirmation(item));
+    }
 
-        Button forge = UIBuilder.Button(UIBuilder.Child("Forge", row, new Vector2(0.75f, 0.2f), new Vector2(0.98f, 0.8f)),
-            L.T("forge.button"), 40, () => AskConfirmation(item));
-        forge.interactable = cost >= 0;
+    /// <summary>An ingot or a cloth: how many the user has, and what it is made of.</summary>
+    private void FillRefining(ForgeRow row, string material)
+    {
+        bool cloth = RawMaterial.Family(material) == RawMaterial.Plant;
+        string made = RawMaterial.Refined(material);
+        Rarity rarity = RawMaterial.RarityOf(made);
+        row.Show(RawMaterial.SpriteOf(made),
+            "<color=" + Item.getRarityColorString(rarity) + ">" + RawMaterial.DisplayName(made) + "</color>",
+            RawMaterial.DisplayName(material), rarity);
+        row.ShowCost(L.F("forge.owned", UIBuilder.Number(Inventory.Instance.Materials.Of(made))), true);
+        row.ShowIngredients(new Dictionary<string, int> { { material, ForgeManager.Instance.refining } });
+        int most = ForgeManager.Instance.CanMake(material);
+        ForgeRow.SetButton(row.makeButton, L.T(cloth ? "forge.weave_one" : "forge.make_one"), most >= 1, () => Refine(material, 1));
+        row.makeAllButton.gameObject.SetActive(most > 1);
+        ForgeRow.SetButton(row.makeAllButton, L.F(cloth ? "forge.weave_all" : "forge.make_all", UIBuilder.Number(most)), true,
+            () => Refine(material, most));
+    }
+
+    private void Refine(string material, int count)
+    {
+        if (striking || ForgeManager.Instance.isBusy) return;
+        SoundManager.Play(Sfx.Hit);
+        ForgeManager.Instance.Refine(material, count, made =>
+        {
+            if (made) SoundManager.Play(Sfx.RevealCommon);
+            if (IsOpen()) Render(false);
+        });
     }
 
     private static string RarityLabel(Item item)
@@ -225,38 +244,6 @@ public class ForgePanel : Panel
     }
 
     // ---- the confirmation and the strikes of the forge
-
-    private void BuildOverlay(Transform root)
-    {
-        Text model = UIBuilder.ModelText;
-        overlay = UIBuilder.Child("Confirm", root, Vector2.zero, Vector2.one);
-        // dark, and it takes every click made outside of its box
-        UIBuilder.Image(overlay, null, shadeColor, true);
-
-        RectTransform box = UIBuilder.Child("Box", overlay, new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.72f));
-        Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
-        frame.type = UIBuilder.ModelPanel.type;
-
-        overlayTitle = UIBuilder.Text(UIBuilder.Child("Title", box, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f)),
-            model, "", 52, TextAnchor.MiddleCenter);
-
-        // the item on the fire of the forge
-        RectTransform fire = UIBuilder.Child("Fire", box, new Vector2(0.5f, 0.6f), Vector2.zero, new Vector2(300f, 300f));
-        overlayGlow = UIBuilder.Image(fire, FxSprites.Soft, fireColor, false);
-        overlayIconRect = UIBuilder.Child("Icon", box, new Vector2(0.5f, 0.6f), Vector2.zero, new Vector2(170f, 170f));
-        overlayIcon = UIBuilder.Image(overlayIconRect, null, Color.white, false);
-        overlayIcon.preserveAspect = true;
-
-        overlayText = UIBuilder.Text(UIBuilder.Child("Text", box, new Vector2(0.06f, 0.2f), new Vector2(0.94f, 0.4f)),
-            model, "", 36, TextAnchor.MiddleCenter);
-
-        RectTransform buttons = UIBuilder.Child("Buttons", box, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.18f));
-        confirmButtons = buttons.gameObject;
-        UIBuilder.Button(UIBuilder.Child("Yes", buttons, new Vector2(0f, 0f), new Vector2(0.47f, 1f)), L.T("forge.button"), 40, Confirm);
-        UIBuilder.Button(UIBuilder.Child("No", buttons, new Vector2(0.53f, 0f), new Vector2(1f, 1f)), L.T("common.cancel"), 40, HideOverlay);
-
-        overlay.gameObject.SetActive(false);
-    }
 
     private void AskConfirmation(Item item)
     {
@@ -270,18 +257,31 @@ public class ForgePanel : Panel
                 + "\n" + L.T("forge.poor_hint"));
             return;
         }
+        if (!ForgeManager.Instance.HasMaterialsFor(item))
+        {
+            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("forge.error.materials"));
+            return;
+        }
         chosen = item;
         overlayTitle.text = item.GetColoredName();
         overlayIcon.sprite = item.graphics;
         overlayIconRect.localScale = Vector3.one;
         overlayIconRect.localRotation = Quaternion.identity;
         overlayGlow.color = fireColor;
-        overlayText.text = L.F("forge.confirm", L.Money(cost)) + "\n"
+        overlayText.text = L.F("forge.confirm", Price(item, cost)) + "\n"
             + L.F("forge.confirm_hint", RarityLabel(item).ToLowerInvariant());
         confirmButtons.SetActive(true);
         overlay.gameObject.SetActive(true);
         overlay.SetAsLastSibling();
         SoundManager.Play(Sfx.PanelOpen);
+    }
+
+    /// <summary>"20 000 pièces + 2 x Lingot de cuivre".</summary>
+    private static string Price(Item item, int cost)
+    {
+        IEnumerable<string> materials = ForgeManager.Instance.RecipeOf(item)
+            .Select(material => UIBuilder.Number(material.Value) + " x " + RawMaterial.DisplayName(material.Key));
+        return string.Join(" + ", new[] { L.Money(cost) }.Concat(materials));
     }
 
     /// <summary>Cancels the confirmation, or forgets strikes interrupted when the panel was closed.</summary>
@@ -384,5 +384,146 @@ public class ForgePanel : Panel
             case Rarity.Rare: return Sfx.RevealRare;
             default: return Sfx.RevealCommon;
         }
+    }
+
+    // ---- the layout of the prefab, also used when the prefab is missing
+
+    /// <summary>Builds the panel with the frame and the size of the crew panel, as it was first saved in the prefab.</summary>
+    public static ForgePanel Build(GameObject crewPanel)
+    {
+        RectTransform source = crewPanel.GetComponent<RectTransform>();
+        RectTransform root = UIBuilder.Child("ForgePanel", source.parent, source.anchorMin, source.anchorMax);
+        root.pivot = source.pivot;
+        root.sizeDelta = source.sizeDelta;
+        Image crewFrame = crewPanel.GetComponent<Image>();
+        UIBuilder.Image(root, crewFrame.sprite, crewFrame.color, true).type = crewFrame.type;
+        ForgePanel forge = root.gameObject.AddComponent<ForgePanel>();
+        forge.panel = root.gameObject;
+        forge.BuildLayout(root);
+        return forge;
+    }
+
+    private static Text Label(string name, Transform parent, Vector2 min, Vector2 max, int size, TextAnchor alignment) =>
+        UIBuilder.Text(UIBuilder.Child(name, parent, min, max), UIBuilder.ModelText, "", size, alignment);
+
+    private void BuildLayout(RectTransform root)
+    {
+        title = Label("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f), 73, TextAnchor.MiddleCenter);
+        subtitle = Label("Subtitle", root, new Vector2(0.05f, 0.885f), new Vector2(0.95f, 0.925f), 40, TextAnchor.MiddleCenter);
+
+        // the tabs of the inventory, with other icons
+        InventoryTabs model = InventoryPanel.instance.tabs;
+        GameObject bar = Instantiate(model.gameObject, root, false);
+        bar.name = "Tabs";
+        InventoryTabs copied = bar.GetComponent<InventoryTabs>();
+        tabs = bar.AddComponent<TabBar>();
+        tabs.tabs = copied.tabs;
+        tabs.openSprite = copied.openSprite;
+        tabs.openColor = copied.openColor;
+        tabs.closedSprite = copied.closedSprite;
+        tabs.closedColor = copied.closedColor;
+        tabs.closedIconAlpha = copied.closedIconAlpha;
+        tabs.firstTab = (int)Tab.Items;
+        DestroyImmediate(copied);
+        RectTransform barRect = bar.GetComponent<RectTransform>();
+        barRect.anchorMin = new Vector2(0.04f, 0.805f);
+        barRect.anchorMax = new Vector2(0.96f, 0.88f);
+        barRect.offsetMin = barRect.offsetMax = Vector2.zero;
+        string[] names = { "IngotsTab", "ClothTab", "ItemsTab" };
+        ItemManager items = FindObjectOfType<ItemManager>(true);
+        // an ingot, a cotton flower, a helmet
+        int[] icons = { 67, 168, 117 };
+        tabLabels = new Text[names.Length];
+        for (int i = 0; i < names.Length; i++)
+        {
+            tabs.tabs[i].button.name = names[i];
+            tabs.tabs[i].icon.sprite = items.sprites[icons[i]];
+            tabLabels[i] = tabs.tabs[i].button.transform.Find("Label").GetComponent<Text>();
+        }
+
+        // the transparent image takes the drags that scroll the list
+        RectTransform viewport = UIBuilder.Child("Viewport", root, new Vector2(0.04f, 0.09f), new Vector2(0.96f, 0.795f));
+        UIBuilder.Image(viewport, null, new Color(0f, 0f, 0f, 0f), true);
+        viewport.gameObject.AddComponent<RectMask2D>();
+        // as wide as the viewport, as high as its lines, hanging from the top
+        content = UIBuilder.Child("Content", viewport, new Vector2(0f, 1f), new Vector2(1f, 1f));
+        content.pivot = new Vector2(0.5f, 1f);
+        VerticalLayoutGroup layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+        layout.spacing = 12f;
+        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        scroll = viewport.gameObject.AddComponent<ScrollRect>();
+        scroll.content = content;
+        scroll.viewport = viewport;
+        scroll.horizontal = false;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 40f;
+        itemRowModel = BuildRow("ItemRowModel", false);
+        refineRowModel = BuildRow("RefineRowModel", true);
+
+        empty = Label("Empty", root, new Vector2(0.1f, 0.4f), new Vector2(0.9f, 0.6f), 44, TextAnchor.MiddleCenter);
+        hint = Label("Hint", root, new Vector2(0.05f, 0.02f), new Vector2(0.95f, 0.08f), 30, TextAnchor.MiddleCenter);
+        BuildOverlay(root);
+    }
+
+    private ForgeRow BuildRow(string name, bool refining)
+    {
+        RectTransform rect = UIBuilder.Child(name, content, Vector2.zero, Vector2.one);
+        rect.gameObject.AddComponent<LayoutElement>().preferredHeight = 240f;
+        UIBuilder.Image(rect, null, new Color(0f, 0f, 0f, 0.3f), false);
+        ForgeRow row = rect.gameObject.AddComponent<ForgeRow>();
+        RectTransform frame = UIBuilder.Child("Frame", rect, new Vector2(0.015f, 0.12f), new Vector2(0.2f, 0.88f));
+        row.frame = UIBuilder.Image(frame, null, new Color(1f, 1f, 1f, 0.35f), false);
+        row.icon = UIBuilder.Image(UIBuilder.Child("Icon", frame, new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.9f)), null, Color.white, false);
+        row.icon.preserveAspect = true;
+        row.title = Label("Title", rect, new Vector2(0.22f, 0.73f), new Vector2(0.73f, 0.97f), 40, TextAnchor.MiddleLeft);
+        row.detail = Label("Detail", rect, new Vector2(0.22f, 0.54f), new Vector2(0.73f, 0.73f), 30, TextAnchor.MiddleLeft);
+        row.detail.color = Color.white;
+        row.cost = Label("Cost", rect, new Vector2(0.22f, 0.34f), new Vector2(0.73f, 0.54f), 32, TextAnchor.MiddleLeft);
+        row.ingredients = new ForgeRow.Ingredient[refining ? 1 : 2];
+        for (int i = 0; i < row.ingredients.Length; i++)
+        {
+            RectTransform slot = UIBuilder.Child("Ingredient" + (i + 1), rect, new Vector2(0.22f + 0.26f * i, 0.04f), new Vector2(0.47f + 0.26f * i, 0.34f));
+            Image icon = UIBuilder.Image(UIBuilder.Child("Icon", slot, Vector2.zero, new Vector2(0.32f, 1f)), null, Color.white, false);
+            icon.preserveAspect = true;
+            row.ingredients[i] = new ForgeRow.Ingredient
+            {
+                root = slot.gameObject,
+                icon = icon,
+                count = Label("Count", slot, new Vector2(0.36f, 0f), Vector2.one, 34, TextAnchor.MiddleLeft)
+            };
+        }
+        row.makeButton = UIBuilder.Button(UIBuilder.Child("Make", rect, new Vector2(0.75f, refining ? 0.53f : 0.25f), new Vector2(0.98f, refining ? 0.93f : 0.75f)), "", 40, () => { });
+        if (refining)
+        {
+            row.makeAllButton = UIBuilder.Button(UIBuilder.Child("MakeAll", rect, new Vector2(0.75f, 0.07f), new Vector2(0.98f, 0.47f)), "", 40, () => { });
+        }
+        rect.gameObject.SetActive(false);
+        return row;
+    }
+
+    private void BuildOverlay(Transform root)
+    {
+        overlay = UIBuilder.Child("Confirm", root, Vector2.zero, Vector2.one);
+        // dark, and it takes every click made outside of its box
+        UIBuilder.Image(overlay, null, new Color(0f, 0f, 0f, 0.7f), true);
+        RectTransform box = UIBuilder.Child("Box", overlay, new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.72f));
+        UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true).type = UIBuilder.ModelPanel.type;
+        overlayTitle = Label("Title", box, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f), 52, TextAnchor.MiddleCenter);
+        // the item on the fire of the forge
+        RectTransform fire = UIBuilder.Child("Fire", box, new Vector2(0.5f, 0.64f), Vector2.zero, new Vector2(300f, 300f));
+        overlayGlow = UIBuilder.Image(fire, null, fireColor, false);
+        overlayIconRect = UIBuilder.Child("Icon", box, new Vector2(0.5f, 0.64f), Vector2.zero, new Vector2(170f, 170f));
+        overlayIcon = UIBuilder.Image(overlayIconRect, null, Color.white, false);
+        overlayIcon.preserveAspect = true;
+        overlayText = Label("Text", box, new Vector2(0.06f, 0.2f), new Vector2(0.94f, 0.46f), 36, TextAnchor.MiddleCenter);
+        RectTransform buttons = UIBuilder.Child("Buttons", box, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.18f));
+        confirmButtons = buttons.gameObject;
+        confirmButton = UIBuilder.Button(UIBuilder.Child("Yes", buttons, new Vector2(0f, 0f), new Vector2(0.47f, 1f)), "", 40, () => { });
+        cancelButton = UIBuilder.Button(UIBuilder.Child("No", buttons, new Vector2(0.53f, 0f), new Vector2(1f, 1f)), "", 40, () => { });
+        overlay.gameObject.SetActive(false);
     }
 }

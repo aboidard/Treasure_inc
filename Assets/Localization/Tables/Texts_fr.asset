@@ -716,8 +716,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039378
-    m_Localized: "\xAB Histoire \xBB. Les \xE9v\xE8nements, ce sera pour quand vous
-      saurez lire une carte."
+    m_Localized: "\xAB Exp\xE9dition \xBB, encore. La mine et les \xE9v\xE8nements,
+      ce sera pour quand vous saurez lire une carte."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039379
@@ -741,7 +741,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039383
-    m_Localized: "\xAB Histoire \xBB, je vous dis."
+    m_Localized: "\xAB Exp\xE9dition \xBB, je vous dis."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039384
@@ -978,7 +978,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039437
-    m_Localized: Histoire
+    m_Localized: "Exp\xE9dition"
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039438
@@ -2974,8 +2974,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684315
-    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
-      un objet peu commun."
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition, elle rapporte un objet peu commun."
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684316
@@ -2983,8 +2982,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684317
-    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
-      un objet rare."
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition, elle rapporte un objet rare."
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684318
@@ -2992,8 +2990,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684319
-    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
-      un objet \xE9pique."
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition, elle rapporte un objet \xE9pique."
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684320
@@ -3001,8 +2998,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684321
-    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition de l'histoire, elle rapporte
-      un objet l\xE9gendaire."
+    m_Localized: "Confi\xE9e \xE0 une exp\xE9dition, elle rapporte un objet l\xE9gendaire."
     m_Metadata:
       m_Items: []
   - m_Id: 3196436238233600
@@ -3231,6 +3227,460 @@ MonoBehaviour:
   - m_Id: 4368384683077632
     m_Localized: "Il est revenu ! Et en un seul morceau, en plus. Son coffre est
       dans le tiroir : touchez l'onglet \xE0 droite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877454376960
+    m_Localized: Ressources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931392
+    m_Localized: "\xC9quipements"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931393
+    m_Localized: "Tr\xE9sors"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877492125696
+    m_Localized: "Ouvrez l'onglet \xAB Tr\xE9sors \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668642041856
+    m_Localized: Meilleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668671401984
+    m_Localized: choix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986304
+    m_Localized: Rentrer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986305
+    m_Localized: Fermer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986306
+    m_Localized: "\xC0 bout de forces !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986307
+    m_Localized: De retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986308
+    m_Localized: Plantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986309
+    m_Localized: Minerai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986310
+    m_Localized: Monstres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986311
+    m_Localized: Coffres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4709704370941952
+    m_Localized: Combo x{0} !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4710775814287360
+    m_Localized: Potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5009311361593344
+    m_Localized: Qui part dans la mine ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533296340992
+    m_Localized: Plus dur !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533334089728
+    m_Localized: Niv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504083001344
+    m_Localized: "Quantit\xE9 : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504120750080
+    m_Localized: La mine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944385
+    m_Localized: Du minerai brut de la mine. Lourd, sale, prometteur.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944387
+    m_Localized: Des plantes du fond de la mine. Pas en tisane, dit Marius.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944388
+    m_Localized: '{0} minerai'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944389
+    m_Localized: '{0} minerais'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944390
+    m_Localized: '{0} plante'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944391
+    m_Localized: '{0} plantes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944392
+    m_Localized: '{0} minerai ou plante'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944393
+    m_Localized: '{0} minerais et plantes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944394
+    m_Localized: "R\xE9essayer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944395
+    m_Localized: "Le bateau est en route\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944396
+    m_Localized: "Rapport\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944397
+    m_Localized: Rien dans la besace, cette fois. Au moins, le retour est gratuit
+      !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944398
+    m_Localized: "Pas assez d'or pour louer un bateau : tout est rest\xE9 \xE0 quai."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944399
+    m_Localized: "Faute d'or, rest\xE9s \xE0 quai : {0}. Tout rapporter aurait co\xFBt\xE9
+      {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944400
+    m_Localized: 'Or restant : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944401
+    m_Localized: La note du retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944402
+    m_Localized: 'Bateau : {0} (x {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944403
+    m_Localized: "Aucun bateau \xE0 louer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944404
+    m_Localized: Total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944405
+    m_Localized: barque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944406
+    m_Localized: sloop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944407
+    m_Localized: brick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944408
+    m_Localized: galion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944409
+    m_Localized: "La mine est ferm\xE9e pour le moment, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944410
+    m_Localized: "Ce personnage est d\xE9j\xE0 en exp\xE9dition."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944411
+    m_Localized: "Le bateau ne r\xE9pond pas. Votre butin est \xE0 l'abri : r\xE9essayez
+      maintenant, ou revenez \xE0 la mine plus tard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944412
+    m_Localized: "Le bateau est parti sans attendre : cette sortie \xE0 la mine est
+      termin\xE9e et son butin est perdu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944413
+    m_Localized: "Bienvenue \xE0 la mine ! Faites glisser une rang\xE9e ou une colonne
+      pour aligner trois tuiles identiques, ou plus. Quatre ou cinq, \xE7a rapporte
+      davantage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944414
+    m_Localized: "Les plantes et le minerai vont dans la besace. Les \xE9p\xE9es
+      frappent les monstres, qui l\xE2chent du minerai. Les cl\xE9s ouvrent les coffres
+      : un objet dans chacun. Les potions remettent sur pied."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944415
+    m_Localized: "Les forces s'usent toutes seules : c'est l'air de la mine. \xC0
+      chaque minute, \xE7a empire, mais les coffres sont meilleurs. Moi, j'y ai laiss\xE9
+      un poumon."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944416
+    m_Localized: "Assez creus\xE9 ? \xAB\_Rentrer\_\xBB. \xC0 bout de forces, on
+      vous sort de l\xE0 avec votre butin. Allez, au charbon !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944417
+    m_Localized: "D\xE9j\xE0 de retour ! Un d\xE9tail que j'ai peut-\xEAtre oubli\xE9
+      : la mine est sur une \xEEle, et le bateau du retour n'est pas gratuit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944418
+    m_Localized: "Une besace l\xE9g\xE8re tient dans une barque. Des coffres et des
+      tas de minerai, il faut un sloop, un brick, voire un galion. Et un galion a
+      un \xE9quipage, et un \xE9quipage, \xE7a mange."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944419
+    m_Localized: "Donc : plus il y a de butin, plus le bateau est gros, plus la note
+      est sal\xE9e. Et si l'or manque, le reste demeure \xE0 quai. Les mouettes adorent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192021237760
+    m_Localized: Meilleurs coffres !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597888
+    m_Localized: Payer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597889
+    m_Localized: "PAY\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597890
+    m_Localized: Il faut un {0} !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597891
+    m_Localized: "Et \xE7a, c'est le bateau du retour. Plus la besace est lourde,
+      plus il est gros. Pourquoi je vous en parle ? Oh, pour rien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207636180992
+    m_Localized: Lingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929728
+    m_Localized: Tissus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929729
+    m_Localized: Objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929730
+    m_Localized: Forger 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929731
+    m_Localized: Forger {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929732
+    m_Localized: Tisser 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929733
+    m_Localized: Tisser {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929734
+    m_Localized: Vous en avez {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929735
+    m_Localized: "{0} minerais d'un m\xE9tal donnent un lingot. Plus le m\xE9tal
+      est rare plus il forge des objets rares."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929736
+    m_Localized: "{0} plantes d'une m\xEAme sorte donnent un tissu. Deux plantes
+      diff\xE9rentes donnent le m\xEAme tissu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929737
+    m_Localized: "Vous n'avez pas assez de mati\xE8res. Rapportez des minerais et
+      des plantes de la mine, puis faites-en ici des lingots et du tissu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124032
+    m_Localized: Minerai de cuivre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124033
+    m_Localized: Minerai de bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124034
+    m_Localized: "Minerai d'\xE9tain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124035
+    m_Localized: Minerai d'orichalque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124036
+    m_Localized: Minerai de cobalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124037
+    m_Localized: Minerai de mithril
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124038
+    m_Localized: Minerai d'adamantium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124039
+    m_Localized: "Foug\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124040
+    m_Localized: Ortie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124041
+    m_Localized: Muguet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124042
+    m_Localized: Varech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124043
+    m_Localized: "Champignon p\xE2le"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124044
+    m_Localized: "Liane torsad\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124045
+    m_Localized: Houx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124046
+    m_Localized: Fleur de coton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124047
+    m_Localized: "Feuille de m\xFBrier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124048
+    m_Localized: Chanvre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124049
+    m_Localized: Lin bleu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124050
+    m_Localized: Bolet brun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124051
+    m_Localized: "C\u0153ur-de-Marie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124052
+    m_Localized: Passiflore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124053
+    m_Localized: Lingot de cuivre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124054
+    m_Localized: Lingot de bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124055
+    m_Localized: "Lingot d'\xE9tain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124056
+    m_Localized: Lingot d'orichalque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124057
+    m_Localized: Lingot de cobalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124058
+    m_Localized: Lingot de mithril
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124059
+    m_Localized: Lingot d'adamantium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124060
+    m_Localized: "Toile grossi\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124061
+    m_Localized: Toile fine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124062
+    m_Localized: Feutre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124063
+    m_Localized: Tissu de coton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124064
+    m_Localized: Soie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124065
+    m_Localized: Lin royal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124066
+    m_Localized: "\xC9toffe de lune"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124067
+    m_Localized: "Tout droit sorti de la forge. Sert \xE0 fabriquer armes, casques,
+      armures et bijoux."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124068
+    m_Localized: "Tiss\xE9 \xE0 la forge, entre deux coups de marteau. Sert \xE0
+      fabriquer bottes, gants et armures."
     m_Metadata:
       m_Items: []
   references:

@@ -21,5 +21,7 @@ public class User
     public System.Collections.Generic.List<UnderWayAPI> expeditions { get; set; }
     /// <summary>The experience bonus under way at login; null without one.</summary>
     public XpBoostAPI xpBoost { get; set; }
+    /// <summary>The ore and the plants; null from an older server, or for a new player.</summary>
+    public MaterialsAPI materials { get; set; }
 
 }

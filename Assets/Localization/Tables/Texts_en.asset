@@ -702,7 +702,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039378
-    m_Localized: '"Story". Events can wait until you know how to read a map.'
+    m_Localized: '"Expedition", again. The mine and the events can wait until you
+      know how to read a map.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039379
@@ -724,7 +725,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039383
-    m_Localized: '"Story", I said.'
+    m_Localized: '"Expedition", I said.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039384
@@ -955,7 +956,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039437
-    m_Localized: Story
+    m_Localized: Expedition
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039438
@@ -2924,8 +2925,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684315
-    m_Localized: Given to an expedition of the story, it brings back an uncommon
-      item.
+    m_Localized: Given to an expedition, it brings back an uncommon item.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684316
@@ -2933,7 +2933,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684317
-    m_Localized: Given to an expedition of the story, it brings back a rare item.
+    m_Localized: Given to an expedition, it brings back a rare item.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684318
@@ -2941,7 +2941,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684319
-    m_Localized: Given to an expedition of the story, it brings back an epic item.
+    m_Localized: Given to an expedition, it brings back an epic item.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684320
@@ -2949,8 +2949,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684321
-    m_Localized: Given to an expedition of the story, it brings back a legendary
-      item.
+    m_Localized: Given to an expedition, it brings back a legendary item.
     m_Metadata:
       m_Items: []
   - m_Id: 3196436238233600
@@ -3168,6 +3167,454 @@ MonoBehaviour:
   - m_Id: 4368384683077632
     m_Localized: 'He''s back! And in one piece, too. His chest is in the drawer:
       tap the tab on the right.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877454376960
+    m_Localized: Resources
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931392
+    m_Localized: Equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877487931393
+    m_Localized: Treasures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4427877492125696
+    m_Localized: Open the "Treasures" tab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668642041856
+    m_Localized: Best
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4449668671401984
+    m_Localized: choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986304
+    m_Localized: Head home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986305
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986306
+    m_Localized: Out of strength!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986307
+    m_Localized: Back home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986308
+    m_Localized: Plants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986309
+    m_Localized: Ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986310
+    m_Localized: Monsters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684723045986311
+    m_Localized: Chests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4709704370941952
+    m_Localized: Combo x{0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4710775814287360
+    m_Localized: Potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5009311361593344
+    m_Localized: Who goes into the mine?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533296340992
+    m_Localized: Harder!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5017533334089728
+    m_Localized: Lv {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504083001344
+    m_Localized: 'Quantity: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504120750080
+    m_Localized: The mine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944385
+    m_Localized: Raw ore from the mine. Heavy, dirty, promising.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944387
+    m_Localized: Plants from the bottom of the mine. Not for tea, says Marius.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944388
+    m_Localized: '{0} ore'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944389
+    m_Localized: '{0} ore'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944390
+    m_Localized: '{0} plant'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944391
+    m_Localized: '{0} plants'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944392
+    m_Localized: '{0} ore or plant'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944393
+    m_Localized: '{0} ore and plants'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944394
+    m_Localized: Try again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944395
+    m_Localized: "The boat is on its way\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944396
+    m_Localized: Brought back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944397
+    m_Localized: Nothing in the bag this time. At least the way back is free!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944398
+    m_Localized: 'Not enough gold to rent a boat: everything stayed on the quay.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944399
+    m_Localized: 'Not enough gold, left on the quay: {0}. Bringing everything back
+      would have cost {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944400
+    m_Localized: 'Gold left: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944401
+    m_Localized: The bill for the way back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944402
+    m_Localized: 'Boat: {0} (x {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944403
+    m_Localized: No boat to rent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944404
+    m_Localized: Total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944405
+    m_Localized: rowboat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944406
+    m_Localized: sloop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944407
+    m_Localized: brig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944408
+    m_Localized: galleon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944409
+    m_Localized: The mine is closed for now, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944410
+    m_Localized: This character is already on an expedition.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944411
+    m_Localized: 'The boat did not answer. Your loot is kept safe: try again now,
+      or come back to the mine later.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944412
+    m_Localized: 'The boat left without waiting: this trip to the mine is over and
+      its loot is lost.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944413
+    m_Localized: Welcome to the mine! Slide a row or a column to line up three identical
+      tiles, or more. Four or five are worth even more.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944414
+    m_Localized: Plants and ore go in the bag. Swords hit the monsters, which drop
+      ore. Keys open the chests, one item in each. Potions put you back on your feet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944415
+    m_Localized: 'Your strength wears down all by itself: it''s the air down there.
+      Every minute it gets worse, but the chests get better. I left a lung in it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944416
+    m_Localized: Had enough? "Head home". At the end of your strength, we drag you
+      out with your loot. Off you go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944417
+    m_Localized: 'Back already! One detail I may have forgotten: the mine is on an
+      island, and the boat home isn''t free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944418
+    m_Localized: A light bag fits in a rowboat. Chests and heaps of ore need a sloop,
+      a brig, even a galleon. And a galleon has a crew, and a crew eats.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5036504124944419
+    m_Localized: 'So: the more loot, the bigger the boat, the steeper the bill. And
+      if you run out of gold, the rest stays on the quay. The seagulls love it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192021237760
+    m_Localized: Better chests!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597888
+    m_Localized: Pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597889
+    m_Localized: PAID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597890
+    m_Localized: Now it takes a {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597891
+    m_Localized: And this is the boat for the way home. The heavier the bag, the
+      bigger the boat. Why do I mention it? Oh, no reason.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207636180992
+    m_Localized: Ingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929728
+    m_Localized: Cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929729
+    m_Localized: Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929730
+    m_Localized: Make 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929731
+    m_Localized: Make {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929732
+    m_Localized: Weave 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929733
+    m_Localized: Weave {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929734
+    m_Localized: You have {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929735
+    m_Localized: '{0} ores of a metal make one ingot. The rarer the metal the rarer
+      the items it forges.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929736
+    m_Localized: '{0} plants of a kind make one cloth. Two different plants make
+      the same cloth.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929737
+    m_Localized: You do not have enough materials. Bring ore and plants back from
+      the mine, then make ingots and cloth here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124032
+    m_Localized: Copper ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124033
+    m_Localized: Bronze ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124034
+    m_Localized: Tin ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124035
+    m_Localized: Orichalcum ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124036
+    m_Localized: Cobalt ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124037
+    m_Localized: Mithril ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124038
+    m_Localized: Adamantium ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124039
+    m_Localized: Fern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124040
+    m_Localized: Nettle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124041
+    m_Localized: Lily of the valley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124042
+    m_Localized: Kelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124043
+    m_Localized: Pale mushroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124044
+    m_Localized: Twisted vine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124045
+    m_Localized: Holly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124046
+    m_Localized: Cotton flower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124047
+    m_Localized: Mulberry leaf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124048
+    m_Localized: Hemp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124049
+    m_Localized: Blue flax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124050
+    m_Localized: Brown bolete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124051
+    m_Localized: Bleeding heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124052
+    m_Localized: Passionflower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124053
+    m_Localized: Copper ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124054
+    m_Localized: Bronze ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124055
+    m_Localized: Tin ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124056
+    m_Localized: Orichalcum ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124057
+    m_Localized: Cobalt ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124058
+    m_Localized: Mithril ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124059
+    m_Localized: Adamantium ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124060
+    m_Localized: Coarse canvas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124061
+    m_Localized: Fine canvas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124062
+    m_Localized: Felt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124063
+    m_Localized: Cotton cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124064
+    m_Localized: Silk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124065
+    m_Localized: Royal linen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124066
+    m_Localized: Moon cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124067
+    m_Localized: Straight from the forge. Asked for to make weapons, helmets, armor
+      and jewels.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124068
+    m_Localized: Woven at the forge, between two hammer strokes. Asked for to make
+      boots, gloves and armor.
     m_Metadata:
       m_Items: []
   references:

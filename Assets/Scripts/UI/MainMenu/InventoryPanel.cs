@@ -15,6 +15,13 @@ public class InventoryPanel : Panel
     public GameObject sellYesButton;
     public GameObject sellNoButton;
     public GameObject autoSelectButton;
+    /// <summary>"Meilleur choix", shown while a slot is being filled: equips the item with the best score (see Equipment.Score).</summary>
+    public GameObject bestChoiceButton;
+    /// <summary>The tabs of the categories (object "CategoryTabs" of the panel); without them, every item is listed.</summary>
+    public InventoryTabs tabs;
+    /// <summary>What goes up to the top of the tabs while they are hidden: the list and its scrollbar.</summary>
+    public RectTransform[] belowTabs;
+    private float[] belowTabsTop;
     // set while the panel lists the items that fit a slot of a character (see ShowForEquip)
     private GameCharacter equipCharacter;
     private int equipSlot;
@@ -55,6 +62,69 @@ public class InventoryPanel : Panel
             return;
         }
         instance = this;
+        if (tabs != null) tabs.Selected += category => ChangeCategory();
+    }
+
+    /// <summary>The tab of a category; null when the panel has no tabs.</summary>
+    public RectTransform TabOf(ItemCategory category) => tabs != null ? tabs.ButtonOf(category) : null;
+
+    /// <summary>Whether the items of a category are listed: those of the open tab.</summary>
+    public bool IsListed(ItemCategory category) => tabs == null || IsEquipMode || tabs.Current == category;
+
+    /// <summary>Another tab: only its items stay in the list, and those checked for the sale in the last one are not.</summary>
+    private void ChangeCategory()
+    {
+        foreach (ObjectPanel line in listObjectPanel) line.deleteToggle.isOn = false;
+        FilterList();
+    }
+
+    /// <summary>Shows the items of the open tab, from the first one.</summary>
+    private void FilterList()
+    {
+        if (tabs == null) return;
+        foreach (ObjectPanel line in listObjectPanel)
+        {
+            line.gameObject.SetActive(IsListed(ItemCategories.Of(line.item)));
+        }
+        LayoutRebuilder.ForceRebuildLayoutImmediate(listObject.GetComponent<RectTransform>());
+        ScrollRect scroll = listObject.GetComponentInParent<ScrollRect>();
+        if (scroll != null)
+        {
+            scroll.StopMovement();
+            scroll.verticalNormalizedPosition = 1f;
+        }
+    }
+
+    /// <summary>What the inventory lists: the raw materials, then the items.</summary>
+    private static List<Item> Listed()
+    {
+        List<Item> listed = RawMaterial.AsItems(Inventory.Instance.Materials);
+        listed.AddRange(Inventory.Instance.Items);
+        return listed;
+    }
+
+    /// <summary>
+    /// The number of items of each tab. The choice of an equipment lists only those of a slot: the tabs are hidden,
+    /// and the list takes their place.
+    /// </summary>
+    private void UpdateTabs()
+    {
+        if (tabs == null) return;
+        if (belowTabsTop == null) belowTabsTop = System.Array.ConvertAll(belowTabs, rect => rect.offsetMax.y);
+        RectTransform tabsRect = tabs.GetComponent<RectTransform>();
+        for (int i = 0; i < belowTabs.Length; i++)
+        {
+            RectTransform rect = belowTabs[i];
+            rect.offsetMax = new Vector2(rect.offsetMax.x, belowTabsTop[i]);
+            if (!IsEquipMode) continue;
+            float gap = tabsRect.localPosition.y + tabsRect.rect.yMax - rect.localPosition.y - rect.rect.yMax;
+            rect.offsetMax += new Vector2(0f, gap);
+        }
+        tabs.gameObject.SetActive(!IsEquipMode);
+        foreach (ItemCategory category in System.Enum.GetValues(typeof(ItemCategory)))
+        {
+            tabs.SetCount(category, Listed().FindAll(item => ItemCategories.Of(item) == category).Count);
+        }
     }
     /// <summary>
     /// Opens the inventory on the items that fit a slot of a character: a click on one of them shows what it
@@ -157,9 +227,8 @@ public class InventoryPanel : Panel
         }
 
         listObjectPanel = new List<ObjectPanel>();
-        for (int i = 0; i < Inventory.Instance.Items.Count; i++)
+        foreach (Item item in Listed())
         {
-            Item item = Inventory.Instance.Items[i];
             if (IsEquipMode && item.Slot != equipSlot) continue;
 
             GameObject panel = Instantiate(objectPanelPrefab, listObject.transform);
@@ -173,17 +242,77 @@ public class InventoryPanel : Panel
                 objectPanel.itemName.resizeTextForBestFit = true;
                 objectPanel.itemName.resizeTextMinSize = 10;
                 objectPanel.itemName.resizeTextMaxSize = Mathf.Max(objectPanel.itemName.fontSize, 10);
+                objectPanel.ShowComparison(Equipment.Verdict(equipCharacter.Equipped(equipSlot)?.stats, item.stats));
             }
         }
         UpdateTitle();
+        UpdateTabs();
         UpdateUnequipButton();
+        UpdateBestChoiceButton();
         UpdateCancelButton();
         float width = listObject.GetComponent<RectTransform>().rect.width;
         Vector2 newSize = new Vector2(width / 3, width / 3);
         listObject.GetComponent<GridLayoutGroup>().cellSize = newSize;
+        FilterList();
 
         // the choice of an equipment is a step of the crew screen: the camera stays on the crew
         if (!IsEquipMode) UIManager.instance.setCameraPosition(CameraMovement.POSITION_INVENTORY);
+    }
+
+    /// <summary>The listed item that beats the one worn the most; null when none beats it (or the list is empty).</summary>
+    private Item BestItem()
+    {
+        if (!IsEquipMode || listObjectPanel == null) return null;
+        Item worn = equipCharacter.Equipped(equipSlot);
+        int wornScore = Equipment.Score(worn?.stats);
+        Item best = null;
+        int bestScore = wornScore;
+        foreach (ObjectPanel line in listObjectPanel)
+        {
+            if (line == null || line.item == null) continue;
+            int score = Equipment.Score(line.item.stats);
+            // on a tie the rarer item wins
+            if (score > bestScore || (best != null && score == bestScore && line.item.rarity > best.rarity))
+            {
+                best = line.item;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    /// <summary>"Meilleur choix": equips the best item of the list at once.</summary>
+    public void EquipBest()
+    {
+        Item best = BestItem();
+        if (best != null) EquipItem(best);
+    }
+
+    /// <summary>The button "Meilleur choix" (object of the scene) is shown while a slot is filled and some item beats the one worn.</summary>
+    private void UpdateBestChoiceButton()
+    {
+        if (bestChoiceButton == null) return;
+        bool needed = BestItem() != null;
+        if (needed)
+        {
+            Button button = bestChoiceButton.GetComponent<Button>();
+            button.onClick.RemoveListener(EquipBest);
+            button.onClick.AddListener(EquipBest);
+            Text[] texts = bestChoiceButton.GetComponentsInChildren<Text>(true);
+            // the copy of the "auto select" button has its two lines in one text
+            if (texts.Length == 1) texts[0].text = L.T("inventory.best1") + "\n" + L.T("inventory.best2");
+            else if (texts.Length > 0) texts[0].text = L.T("inventory.best1");
+            if (texts.Length > 1) texts[1].text = L.T("inventory.best2");
+            // the texts were sized for "Auto" and "Selection": a longer word was cut
+            foreach (Text text in texts)
+            {
+                RectTransform textRect = text.rectTransform;
+                textRect.sizeDelta = new Vector2(Mathf.Max(textRect.sizeDelta.x, ((RectTransform)bestChoiceButton.transform).rect.width * 0.9f), textRect.sizeDelta.y);
+                if (texts.Length > 1) UIBuilder.FitOneLine(text);
+                else { text.resizeTextForBestFit = true; text.resizeTextMinSize = 8; text.resizeTextMaxSize = Mathf.Max(text.fontSize, 8); }
+            }
+        }
+        bestChoiceButton.SetActive(needed);
     }
 
     private void UpdateTitle()
@@ -291,7 +420,8 @@ public class InventoryPanel : Panel
         {
             Toggle toggle = item.deleteToggle;
             toggle.isOn = false;
-            toggle.gameObject.SetActive(!sellModeButton.activeInHierarchy);
+            // the raw materials are not sold
+            toggle.gameObject.SetActive(!sellModeButton.activeInHierarchy && !item.item.IsMaterial);
         }
     }
 
@@ -329,13 +459,14 @@ public class InventoryPanel : Panel
     {
         autoSelectPanel.ShowAutoSelect();
     }
+    /// <summary>Selects the items of these rarities; only those of the open tab.</summary>
     /// <param name="includeEquipable">when false, the items that can be equipped are never selected</param>
     public void AutoSelect(List<Rarity> listRarityAutoSelect, bool includeEquipable = true)
     {
         for (int i = 0; i < listObject.transform.childCount; i++)
         {
             ObjectPanel objectPanel = listObject.transform.GetChild(i).GetComponent<ObjectPanel>();
-            if (listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
+            if (!objectPanel.item.IsMaterial && IsListed(ItemCategories.Of(objectPanel.item)) && listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
             {
                 objectPanel.deleteToggle.isOn = true;
             }

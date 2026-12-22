@@ -39,7 +39,7 @@ public class AutoSelectPanel : MonoBehaviour
         if(rare.isOn) listRarity.Add(Rarity.Rare);
         if(epic.isOn) listRarity.Add(Rarity.Epic);
         if(legendary.isOn) listRarity.Add(Rarity.Legendary);
-        InventoryPanel.instance.AutoSelect(listRarity, equipable == null || equipable.isOn);
+        InventoryPanel.instance.AutoSelect(listRarity, InventoryPanel.instance.tabs != null || equipable == null || equipable.isOn);
         ClosePanel();
     }
     /// <summary>A copy of the last rarity toggle, one row below it, unchecked: the equipment is kept by default.</summary>
@@ -66,6 +66,8 @@ public class AutoSelectPanel : MonoBehaviour
     {
         autoSelectPanel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
         autoSelectPanel.SetActive(true);
+        // the equipment has its own tab, and only the open one is selected
+        if (equipable != null) equipable.gameObject.SetActive(InventoryPanel.instance.tabs == null);
     }
 
     public void ClosePanel()

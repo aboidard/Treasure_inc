@@ -20,6 +20,11 @@ public class Item : ScriptableObject
     /// <summary>Null unless the item can be equipped; see Equipment for the content.</summary>
     public Dictionary<string, object> stats;
 
+    /// <summary>For a raw material (see RawMaterial), how much of it there is; 0 for a real item.</summary>
+    public int quantity;
+
+    public bool IsMaterial => quantity > 0;
+
     public bool IsEquipable => stats != null;
 
     /// <summary>The slot number the item is equipped in; 0 when it cannot be equipped.</summary>
