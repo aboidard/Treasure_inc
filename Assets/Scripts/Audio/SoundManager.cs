@@ -21,6 +21,8 @@ public enum Sfx
     // a chest opening, by the best rarity of what it holds (see ChestContent.Sound): the audio files of
     // Resources/Sounds play them, ChestOpen is computed when a file is missing
     ChestEmpty, ChestCommon, ChestUncommon, ChestRare, ChestEpic, ChestLegendary,
+    // the mine: a line of each kind of brick
+    TilePlant, TileOre, TileKey, TileSword, TilePotion,
 }
 
 /// <summary>
@@ -33,7 +35,7 @@ public enum Sfx
 public class SoundManager : MonoBehaviour
 {
     private const string mutedKey = "soundMuted";
-    private const int voices = 8;
+    private const int voices = 12;
     private const float masterVolume = 0.8f;
     // the same sound asked again within this time is played once (e.g. several expeditions coming back together)
     private const float sameSoundDelay = 0.05f;
@@ -153,7 +155,11 @@ public class SoundManager : MonoBehaviour
         if (lastPlayed.TryGetValue(sfx, out float last) && now - last < sameSoundDelay) return;
         lastPlayed[sfx] = now;
 
-        // the voices are taken in turn: the oldest sound is cut when they all play
+        // the voices are taken in turn, those that are silent first: a sound is cut only when they all play
+        for (int i = 0; i < sources.Length && sources[nextSource].isPlaying; i++)
+        {
+            nextSource = (nextSource + 1) % sources.Length;
+        }
         AudioSource source = sources[nextSource];
         nextSource = (nextSource + 1) % sources.Length;
         source.Stop();

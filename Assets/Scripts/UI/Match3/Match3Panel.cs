@@ -21,6 +21,14 @@ public class Match3Panel : MonoBehaviour
 {
     private const string Prefab = "Prefabs/Match3Panel";
 
+    // The sounds of the lines: light, they stay under those of the combos and of the chests
+    private const float tileVolume = 0.6f;
+    /// <summary>What is left of the volume of a key without a chest or of a sword without a monster: the line is lost.</summary>
+    private const float lostTileVolume = 0.45f;
+    /// <summary>Between the sounds of two kinds of bricks that disappear together.</summary>
+    private const float tileSoundGap = 0.06f;
+    private static readonly Sfx[] tileSounds = { Sfx.TilePlant, Sfx.TileOre, Sfx.TileKey, Sfx.TileSword, Sfx.TilePotion };
+
     // The rules of the game, to be tuned. The server only bounds what can be collected in the time of a game
     /// <summary>The wear, in percent of the maximum life per second, at level 0.</summary>
     private const float wearPercentPerSecond = 1f;
@@ -522,6 +530,7 @@ public class Match3Panel : MonoBehaviour
     private void Hurt(int damage)
     {
         hp -= damage;
+        SoundManager.Play(Sfx.Hurt, 1f, 0.5f);
         FloatOver(character, "-" + damage, new Color(1f, 0.35f, 0.3f));
         StartCoroutine(Flash(characterImage, new Color(1f, 0.4f, 0.4f)));
     }
@@ -575,9 +584,14 @@ public class Match3Panel : MonoBehaviour
                 monsterHp -= damage;
                 FloatOver(encounterImage.rectTransform, "-" + damage, Color.white);
                 StartCoroutine(EncounterView.Punch(character, new Vector2(18f, 0f), 0.15f));
-                if (monsterHp <= 0f)
+                if (monsterHp > 0f)
+                {
+                    SoundManager.Play(Sfx.Hit, 1f, 0.35f);
+                }
+                else
                 {
                     kills++;
+                    SoundManager.Play(Sfx.MonsterDown, 1f, 0.5f);
                     EndMeeting();
                 }
                 break;
@@ -872,7 +886,10 @@ public class Match3Panel : MonoBehaviour
             StartDrag();
         }
         // along the row to the right, along the column downward
+        int placesBefore = Mathf.RoundToInt(dragOffset / cell);
         dragOffset = dragAxis == Axis.Row ? delta.x : -delta.y;
+        // a light notch each time the line passes a place
+        if (Mathf.RoundToInt(dragOffset / cell) != placesBefore) SoundManager.Play(Sfx.Tick, 0.8f, 0.25f);
         RenderLine(dragOffset);
     }
 
@@ -896,6 +913,7 @@ public class Match3Panel : MonoBehaviour
 
     private void StartDrag()
     {
+        dragOffset = 0f;
         int size = LineLength;
         dragLine = new Image[size];
         dragGhosts = new Image[size];
@@ -943,6 +961,8 @@ public class Match3Panel : MonoBehaviour
         float from = dragOffset;
         float to = done ? places * cell : 0f;
         if (!done && offset == 0) to = places * cell;
+        // no line: a low note as it goes back
+        if (!done && offset != 0) SoundManager.Play(Sfx.Pop, 0.5f, 0.35f);
         for (float time = 0f; time < 0.12f; time += Time.deltaTime)
         {
             RenderLine(Mathf.Lerp(from, to, Mathf.SmoothStep(0f, 1f, time / 0.12f)));
@@ -981,6 +1001,7 @@ public class Match3Panel : MonoBehaviour
                 chain++;
                 comboMultiplier = Mathf.Min(maxCombo, 1f + comboStep * (chain - 1));
                 if (chain > 1) ShowCombo(chain, comboMultiplier);
+                PlayTileSounds(step, chain);
                 yield return PlayStep(step);
             }
             comboMultiplier = 1f;
@@ -995,6 +1016,36 @@ public class Match3Panel : MonoBehaviour
         Color color = Color.Lerp(new Color(1f, 0.85f, 0.2f), new Color(1f, 0.3f, 0.2f), Mathf.Clamp01((count - 2) / 4f));
         EncounterView.FloatText(boardRoot, Vector2.zero, UIBuilder.ModelText, string.Format(L.T("match3.combo"), count) + "\nx" + multiplier.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture), color, 60 + 8 * Mathf.Min(count, 6));
         SoundManager.Play(Sfx.RareItem, 1f + 0.1f * Mathf.Min(count - 2, 6));
+    }
+
+    /// <summary>
+    /// One sound for each kind of brick that disappears, however many lines it makes, one after the other and quieter when
+    /// there are several kinds; a little higher at each link of a chain. To be called before the lines are applied: they
+    /// may end the meeting that makes a key or a sword useful.
+    /// </summary>
+    private void PlayTileSounds(Match3Step step, int chain)
+    {
+        if (!running) return;
+        List<Match3Brick> kinds = new List<Match3Brick>();
+        foreach (Match3Run run in step.runs)
+        {
+            if (!kinds.Contains(run.brick)) kinds.Add(run.brick);
+        }
+        float pitch = 1f + 0.04f * Mathf.Min(chain - 1, 6);
+        for (int i = 0; i < kinds.Count; i++)
+        {
+            Match3Brick kind = kinds[i];
+            bool lost = (kind == Match3Brick.Key && !(meeting == Meeting.Chest && arrived))
+                || (kind == Match3Brick.Sword && !(meeting == Meeting.Monster && arrived));
+            float volume = tileVolume * (lost ? lostTileVolume : 1f) / Mathf.Sqrt(kinds.Count);
+            StartCoroutine(PlayTileSound(tileSounds[(int)kind], pitch * Random.Range(0.95f, 1.05f), volume, i * tileSoundGap));
+        }
+    }
+
+    private IEnumerator PlayTileSound(Sfx sfx, float pitch, float volume, float delay)
+    {
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        SoundManager.Play(sfx, pitch, volume);
     }
 
     private IEnumerator PlayStep(Match3Step step)
