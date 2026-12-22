@@ -3,12 +3,19 @@ using System.Collections.Generic;
 
 // What the API sends and receives for the games of the mine (the match 3).
 
-/// <summary>The raw materials of the user, or a part of them: they are counted, they are not items.</summary>
+/// <summary>
+/// The materials of the user, or a part of them, by key ("ore_1", "cloth_7"... see RawMaterial): they are counted, they
+/// are not items.
+/// </summary>
 [Serializable]
-public class MaterialsAPI
+public class MaterialsAPI : Dictionary<string, int>
 {
-    public int ore { get; set; }
-    public int plant { get; set; }
+    public int Of(string key) => TryGetValue(key, out int count) ? count : 0;
+
+    public void Take(IDictionary<string, int> taken)
+    {
+        foreach (KeyValuePair<string, int> material in taken) this[material.Key] = Math.Max(0, Of(material.Key) - material.Value);
+    }
 }
 
 [Serializable]
@@ -73,8 +80,11 @@ public class FinishMineRequest
 public class MineResultAPI
 {
     public List<ItemAPI> items { get; set; }
+    /// <summary>All the ore and all the plants brought back; loot has the detail.</summary>
     public int ore { get; set; }
     public int plant { get; set; }
+    /// <summary>What was brought back of each ore and plant, drawn by the server.</summary>
+    public MaterialsAPI loot { get; set; }
     public int monsters { get; set; }
     public int chests { get; set; }
     public MineBillAPI bill { get; set; }

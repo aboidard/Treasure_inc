@@ -369,6 +369,17 @@ forge.button,Forge,Forger
 common.cancel,Cancel,Annuler
 forge.confirm,Forge this item for <b>{0}</b>?,Forger cet objet pour <b>{0}</b> ?
 forge.confirm_hint,"It becomes {0} equipment shaped like its icon, with random stats.","Il deviendra un équipement {0} de la forme de son icône, aux caractéristiques tirées au hasard."
+forge.tab.ingots,Ingots,Lingots
+forge.tab.cloth,Cloth,Tissus
+forge.tab.items,Items,Objets
+forge.make_one,Make 1,Forger 1
+forge.make_all,Make {0},Forger {0}
+forge.weave_one,Weave 1,Tisser 1
+forge.weave_all,Weave {0},Tisser {0}
+forge.owned,You have {0},Vous en avez {0}
+forge.hint.ingots,{0} ores of a metal make one ingot. The rarer the metal the rarer the items it forges.,{0} minerais d'un métal donnent un lingot. Plus le métal est rare plus il forge des objets rares.
+forge.hint.cloth,{0} plants of a kind make one cloth. Two different plants make the same cloth.,{0} plantes d'une même sorte donnent un tissu. Deux plantes différentes donnent le même tissu.
+forge.error.materials,"You do not have enough materials. Bring ore and plants back from the mine, then make ingots and cloth here.","Vous n'avez pas assez de matières. Rapportez des minerais et des plantes de la mine, puis faites-en ici des lingots et du tissu."
 forge.heating,The forge is heating up...,La forge chauffe...
 forge.done,Forging done!,Forge réussie !
 shop.mystery,Mystery chests,Coffres mystère
@@ -793,9 +804,44 @@ match3.choose,Who goes into the mine?,Qui part dans la mine ?
 match3.harder,Harder!,Plus dur !
 match3.better_chests,Better chests!,Meilleurs coffres !
 match3.level,Lv {0},Niv. {0}
-material.ore.name,Ore,Minerai
 material.ore.desc,"Raw ore from the mine. Heavy, dirty, promising.","Du minerai brut de la mine. Lourd, sale, prometteur."
-material.plant.name,Plants,Plantes
+material.ore_1.name,Copper ore,Minerai de cuivre
+material.ore_2.name,Bronze ore,Minerai de bronze
+material.ore_3.name,Tin ore,Minerai d'étain
+material.ore_4.name,Orichalcum ore,Minerai d'orichalque
+material.ore_5.name,Cobalt ore,Minerai de cobalt
+material.ore_6.name,Mithril ore,Minerai de mithril
+material.ore_7.name,Adamantium ore,Minerai d'adamantium
+material.plant_1.name,Fern,Fougère
+material.plant_2.name,Nettle,Ortie
+material.plant_3.name,Lily of the valley,Muguet
+material.plant_4.name,Kelp,Varech
+material.plant_5.name,Pale mushroom,Champignon pâle
+material.plant_6.name,Twisted vine,Liane torsadée
+material.plant_7.name,Holly,Houx
+material.plant_8.name,Cotton flower,Fleur de coton
+material.plant_9.name,Mulberry leaf,Feuille de mûrier
+material.plant_10.name,Hemp,Chanvre
+material.plant_11.name,Blue flax,Lin bleu
+material.plant_12.name,Brown bolete,Bolet brun
+material.plant_13.name,Bleeding heart,Cœur-de-Marie
+material.plant_14.name,Passionflower,Passiflore
+material.ingot_1.name,Copper ingot,Lingot de cuivre
+material.ingot_2.name,Bronze ingot,Lingot de bronze
+material.ingot_3.name,Tin ingot,Lingot d'étain
+material.ingot_4.name,Orichalcum ingot,Lingot d'orichalque
+material.ingot_5.name,Cobalt ingot,Lingot de cobalt
+material.ingot_6.name,Mithril ingot,Lingot de mithril
+material.ingot_7.name,Adamantium ingot,Lingot d'adamantium
+material.cloth_1.name,Coarse canvas,Toile grossière
+material.cloth_2.name,Fine canvas,Toile fine
+material.cloth_3.name,Felt,Feutre
+material.cloth_4.name,Cotton cloth,Tissu de coton
+material.cloth_5.name,Silk,Soie
+material.cloth_6.name,Royal linen,Lin royal
+material.cloth_7.name,Moon cloth,Étoffe de lune
+material.ingot.desc,"Straight from the forge. Asked for to make weapons, helmets, armor and jewels.","Tout droit sorti de la forge. Sert à fabriquer armes, casques, armures et bijoux."
+material.cloth.desc,"Woven at the forge, between two hammer strokes. Asked for to make boots, gloves and armor.","Tissé à la forge, entre deux coups de marteau. Sert à fabriquer bottes, gants et armures."
 material.plant.desc,"Plants from the bottom of the mine. Not for tea, says Marius.","Des plantes du fond de la mine. Pas en tisane, dit Marius."
 mine.count.ore.one,{0} ore,{0} minerai
 mine.count.ore.other,{0} ore,{0} minerais

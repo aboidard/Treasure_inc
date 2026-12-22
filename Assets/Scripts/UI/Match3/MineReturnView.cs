@@ -167,7 +167,7 @@ public class MineReturnView : MonoBehaviour
         closeButton.gameObject.SetActive(true);
 
         List<Item> items = result.items.Select(Item.CreateItemAPI).OrderByDescending(item => item.rarity).ToList();
-        items.AddRange(RawMaterial.AsItems(result.ore, result.plant));
+        items.AddRange(RawMaterial.AsItems(result.loot));
         itemsTitle.text = L.T("mine.return.found");
         foreach (Item item in items)
         {

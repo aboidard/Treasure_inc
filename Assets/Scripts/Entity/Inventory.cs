@@ -170,7 +170,7 @@ public class Inventory : MonoBehaviour
     public List<Item> Items => items;
 
     private MaterialsAPI materials = new MaterialsAPI();
-    /// <summary>The ore and the plants of the user: quantities, not items (see RawMaterial). Never null.</summary>
+    /// <summary>The ores, plants, ingots and cloth of the user: quantities, not items (see RawMaterial). Never null.</summary>
     public MaterialsAPI Materials
     {
         get => materials;

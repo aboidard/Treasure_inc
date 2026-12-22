@@ -98,7 +98,7 @@ public class InventoryPanel : Panel
     /// <summary>What the inventory lists: the raw materials, then the items.</summary>
     private static List<Item> Listed()
     {
-        List<Item> listed = RawMaterial.AsItems(Inventory.Instance.Materials.ore, Inventory.Instance.Materials.plant);
+        List<Item> listed = RawMaterial.AsItems(Inventory.Instance.Materials);
         listed.AddRange(Inventory.Instance.Items);
         return listed;
     }

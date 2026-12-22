@@ -3253,16 +3253,8 @@ MonoBehaviour:
     m_Localized: The mine
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944384
-    m_Localized: Ore
-    m_Metadata:
-      m_Items: []
   - m_Id: 5036504124944385
     m_Localized: Raw ore from the mine. Heavy, dirty, promising.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944386
-    m_Localized: Plants
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944387
@@ -3426,6 +3418,203 @@ MonoBehaviour:
   - m_Id: 5078192050597891
     m_Localized: And this is the boat for the way home. The heavier the bag, the
       bigger the boat. Why do I mention it? Oh, no reason.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207636180992
+    m_Localized: Ingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929728
+    m_Localized: Cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929729
+    m_Localized: Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929730
+    m_Localized: Make 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929731
+    m_Localized: Make {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929732
+    m_Localized: Weave 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929733
+    m_Localized: Weave {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929734
+    m_Localized: You have {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929735
+    m_Localized: '{0} ores of a metal make one ingot. The rarer the metal the rarer
+      the items it forges.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929736
+    m_Localized: '{0} plants of a kind make one cloth. Two different plants make
+      the same cloth.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929737
+    m_Localized: You do not have enough materials. Bring ore and plants back from
+      the mine, then make ingots and cloth here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124032
+    m_Localized: Copper ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124033
+    m_Localized: Bronze ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124034
+    m_Localized: Tin ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124035
+    m_Localized: Orichalcum ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124036
+    m_Localized: Cobalt ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124037
+    m_Localized: Mithril ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124038
+    m_Localized: Adamantium ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124039
+    m_Localized: Fern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124040
+    m_Localized: Nettle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124041
+    m_Localized: Lily of the valley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124042
+    m_Localized: Kelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124043
+    m_Localized: Pale mushroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124044
+    m_Localized: Twisted vine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124045
+    m_Localized: Holly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124046
+    m_Localized: Cotton flower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124047
+    m_Localized: Mulberry leaf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124048
+    m_Localized: Hemp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124049
+    m_Localized: Blue flax
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124050
+    m_Localized: Brown bolete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124051
+    m_Localized: Bleeding heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124052
+    m_Localized: Passionflower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124053
+    m_Localized: Copper ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124054
+    m_Localized: Bronze ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124055
+    m_Localized: Tin ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124056
+    m_Localized: Orichalcum ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124057
+    m_Localized: Cobalt ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124058
+    m_Localized: Mithril ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124059
+    m_Localized: Adamantium ingot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124060
+    m_Localized: Coarse canvas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124061
+    m_Localized: Fine canvas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124062
+    m_Localized: Felt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124063
+    m_Localized: Cotton cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124064
+    m_Localized: Silk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124065
+    m_Localized: Royal linen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124066
+    m_Localized: Moon cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124067
+    m_Localized: Straight from the forge. Asked for to make weapons, helmets, armor
+      and jewels.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124068
+    m_Localized: Woven at the forge, between two hammer strokes. Asked for to make
+      boots, gloves and armor.
     m_Metadata:
       m_Items: []
   references:

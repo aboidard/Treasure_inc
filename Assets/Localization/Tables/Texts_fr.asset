@@ -3313,16 +3313,8 @@ MonoBehaviour:
     m_Localized: La mine
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944384
-    m_Localized: Minerai
-    m_Metadata:
-      m_Items: []
   - m_Id: 5036504124944385
     m_Localized: Du minerai brut de la mine. Lourd, sale, prometteur.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944386
-    m_Localized: Plantes
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944387
@@ -3492,6 +3484,203 @@ MonoBehaviour:
   - m_Id: 5078192050597891
     m_Localized: "Et \xE7a, c'est le bateau du retour. Plus la besace est lourde,
       plus il est gros. Pourquoi je vous en parle ? Oh, pour rien."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207636180992
+    m_Localized: Lingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929728
+    m_Localized: Tissus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929729
+    m_Localized: Objets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929730
+    m_Localized: Forger 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929731
+    m_Localized: Forger {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929732
+    m_Localized: Tisser 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929733
+    m_Localized: Tisser {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929734
+    m_Localized: Vous en avez {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929735
+    m_Localized: "{0} minerais d'un m\xE9tal donnent un lingot. Plus le m\xE9tal
+      est rare plus il forge des objets rares."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929736
+    m_Localized: "{0} plantes d'une m\xEAme sorte donnent un tissu. Deux plantes
+      diff\xE9rentes donnent le m\xEAme tissu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929737
+    m_Localized: "Vous n'avez pas assez de mati\xE8res. Rapportez des minerais et
+      des plantes de la mine, puis faites-en ici des lingots et du tissu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124032
+    m_Localized: Minerai de cuivre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124033
+    m_Localized: Minerai de bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124034
+    m_Localized: "Minerai d'\xE9tain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124035
+    m_Localized: Minerai d'orichalque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124036
+    m_Localized: Minerai de cobalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124037
+    m_Localized: Minerai de mithril
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124038
+    m_Localized: Minerai d'adamantium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124039
+    m_Localized: "Foug\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124040
+    m_Localized: Ortie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124041
+    m_Localized: Muguet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124042
+    m_Localized: Varech
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124043
+    m_Localized: "Champignon p\xE2le"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124044
+    m_Localized: "Liane torsad\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124045
+    m_Localized: Houx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124046
+    m_Localized: Fleur de coton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124047
+    m_Localized: "Feuille de m\xFBrier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124048
+    m_Localized: Chanvre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124049
+    m_Localized: Lin bleu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124050
+    m_Localized: Bolet brun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124051
+    m_Localized: "C\u0153ur-de-Marie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124052
+    m_Localized: Passiflore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124053
+    m_Localized: Lingot de cuivre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124054
+    m_Localized: Lingot de bronze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124055
+    m_Localized: "Lingot d'\xE9tain"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124056
+    m_Localized: Lingot d'orichalque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124057
+    m_Localized: Lingot de cobalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124058
+    m_Localized: Lingot de mithril
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124059
+    m_Localized: Lingot d'adamantium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124060
+    m_Localized: "Toile grossi\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124061
+    m_Localized: Toile fine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124062
+    m_Localized: Feutre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124063
+    m_Localized: Tissu de coton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124064
+    m_Localized: Soie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124065
+    m_Localized: Lin royal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124066
+    m_Localized: "\xC9toffe de lune"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124067
+    m_Localized: "Tout droit sorti de la forge. Sert \xE0 fabriquer armes, casques,
+      armures et bijoux."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124068
+    m_Localized: "Tiss\xE9 \xE0 la forge, entre deux coups de marteau. Sert \xE0
+      fabriquer bottes, gants et armures."
     m_Metadata:
       m_Items: []
   references:

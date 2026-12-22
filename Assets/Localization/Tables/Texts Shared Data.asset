@@ -1495,6 +1495,50 @@ MonoBehaviour:
     m_Key: forge.confirm_hint
     m_Metadata:
       m_Items: []
+  - m_Id: 5092207636180992
+    m_Key: forge.tab.ingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929728
+    m_Key: forge.tab.cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929729
+    m_Key: forge.tab.items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929730
+    m_Key: forge.make_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929731
+    m_Key: forge.make_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929732
+    m_Key: forge.weave_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929733
+    m_Key: forge.weave_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929734
+    m_Key: forge.owned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929735
+    m_Key: forge.hint.ingots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929736
+    m_Key: forge.hint.cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207673929737
+    m_Key: forge.error.materials
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039477
     m_Key: forge.heating
     m_Metadata:
@@ -3191,16 +3235,156 @@ MonoBehaviour:
     m_Key: match3.level
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944384
-    m_Key: material.ore.name
-    m_Metadata:
-      m_Items: []
   - m_Id: 5036504124944385
     m_Key: material.ore.desc
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944386
-    m_Key: material.plant.name
+  - m_Id: 5092207678124032
+    m_Key: material.ore_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124033
+    m_Key: material.ore_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124034
+    m_Key: material.ore_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124035
+    m_Key: material.ore_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124036
+    m_Key: material.ore_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124037
+    m_Key: material.ore_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124038
+    m_Key: material.ore_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124039
+    m_Key: material.plant_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124040
+    m_Key: material.plant_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124041
+    m_Key: material.plant_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124042
+    m_Key: material.plant_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124043
+    m_Key: material.plant_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124044
+    m_Key: material.plant_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124045
+    m_Key: material.plant_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124046
+    m_Key: material.plant_8.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124047
+    m_Key: material.plant_9.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124048
+    m_Key: material.plant_10.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124049
+    m_Key: material.plant_11.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124050
+    m_Key: material.plant_12.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124051
+    m_Key: material.plant_13.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124052
+    m_Key: material.plant_14.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124053
+    m_Key: material.ingot_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124054
+    m_Key: material.ingot_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124055
+    m_Key: material.ingot_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124056
+    m_Key: material.ingot_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124057
+    m_Key: material.ingot_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124058
+    m_Key: material.ingot_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124059
+    m_Key: material.ingot_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124060
+    m_Key: material.cloth_1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124061
+    m_Key: material.cloth_2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124062
+    m_Key: material.cloth_3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124063
+    m_Key: material.cloth_4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124064
+    m_Key: material.cloth_5.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124065
+    m_Key: material.cloth_6.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124066
+    m_Key: material.cloth_7.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124067
+    m_Key: material.ingot.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5092207678124068
+    m_Key: material.cloth.desc
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944387

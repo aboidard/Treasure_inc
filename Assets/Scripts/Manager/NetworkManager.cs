@@ -63,6 +63,8 @@ public class NetworkManager : MonoBehaviour
     public static string forgeEndPoint = "/V1/forge";
     // {1} is the id of the item
     public static string forgeItemEndPoint = "/V1/user/{0}/items/{1}/forge";
+    /// <summary>POST {material, count}: makes ingots of an ore, or cloth of a plant.</summary>
+    public static string refineEndPoint = "/V1/user/{0}/materials/refine";
     public static string shopEndPoint = "/V1/user/{0}/shop";
     public static string shopBuyEndPoint = "/V1/user/{0}/shop/buy";
     // POST: uses an item of the inventory (a potion of experience), answers {item, xpBoost}
