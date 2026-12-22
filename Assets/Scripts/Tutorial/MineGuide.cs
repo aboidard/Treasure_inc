@@ -9,7 +9,8 @@ using UnityEngine;
 /// </summary>
 public class MineGuide : MonoBehaviour
 {
-    private const string IntroPref = "mine.guide.intro.";
+    // "2": the boat gauge and the better chests came with the second version, those who heard the first one hear it once
+    private const string IntroPref = "mine.guide.intro2.";
     private const string BillPref = "mine.guide.bill.";
 
     private TutorialOverlay overlay;

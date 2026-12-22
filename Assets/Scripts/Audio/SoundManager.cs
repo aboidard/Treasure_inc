@@ -23,6 +23,8 @@ public enum Sfx
     ChestEmpty, ChestCommon, ChestUncommon, ChestRare, ChestEpic, ChestLegendary,
     // the mine: a line of each kind of brick
     TilePlant, TileOre, TileKey, TileSword, TilePotion,
+    // the bill of the mine is paid
+    BillStamp,
 }
 
 /// <summary>

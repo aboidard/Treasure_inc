@@ -3183,6 +3183,10 @@ MonoBehaviour:
     m_Key: match3.harder
     m_Metadata:
       m_Items: []
+  - m_Id: 5078192021237760
+    m_Key: match3.better_chests
+    m_Metadata:
+      m_Items: []
   - m_Id: 5017533334089728
     m_Key: match3.level
     m_Metadata:
@@ -3225,6 +3229,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5036504124944393
     m_Key: mine.count.material.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597888
+    m_Key: mine.pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597889
+    m_Key: mine.stamp
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944394
@@ -3287,6 +3299,10 @@ MonoBehaviour:
     m_Key: mine.boat.galleon
     m_Metadata:
       m_Items: []
+  - m_Id: 5078192050597890
+    m_Key: mine.boat.change
+    m_Metadata:
+      m_Items: []
   - m_Id: 5036504124944409
     m_Key: mine.error.start
     m_Metadata:
@@ -3313,6 +3329,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5036504124944415
     m_Key: mine.guide.intro.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597891
+    m_Key: mine.guide.intro.boat
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944416

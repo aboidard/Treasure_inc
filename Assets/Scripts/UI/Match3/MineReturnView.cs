@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -8,6 +9,8 @@ using UnityEngine.UI;
 /// The return screen of the mine (object "Recap" of the prefab Match3Panel): what came back, what stayed on the quay
 /// for lack of gold, the bill of the boat line by line, and the gold left. While the server is asked, or when it cannot
 /// be reached, only the counters and a message are shown, with a button to try again.
+/// When there is a bill, the button pays it: a stamp falls on it, then the whole screen leaves upward. This is only for
+/// show: the server took the gold when it settled the game.
 /// Places, sizes and colors are those of the prefab; the code fills it, and only creates the items and the lines of the
 /// bill (copies of BillRow).
 /// </summary>
@@ -31,6 +34,8 @@ public class MineReturnView : MonoBehaviour
     public RectTransform billRow;
     public RectTransform totalRow;
     public Text money;
+    [Tooltip("Falls on the bill when it is paid: its place, size and angle are those where it stops")]
+    public RectTransform stamp;
     [Header("Buttons")]
     public Button closeButton;
     public Button retryButton;
@@ -40,13 +45,91 @@ public class MineReturnView : MonoBehaviour
     /// <summary>What Marius shows when he explains the price of the way back.</summary>
     public RectTransform BillFrame => bill;
 
-    public void Wire(Action onClose, Action onRetry)
+    // the payment, in seconds
+    private const float stampFall = 0.14f;
+    private const float stampRebound = 0.16f;
+    private const float stampRead = 0.45f;
+    private const float leaving = 0.4f;
+    private const float stampHeight = 2.8f;
+
+    /// <summary>There is a bill: the button pays it before it closes.</summary>
+    private bool toPay;
+    private bool paying;
+    private Vector2 restPosition;
+    private Vector3 stampRest = Vector3.one;
+
+    /// <param name="onLeave">called while the paid bill leaves, from 0 to 1</param>
+    public void Wire(Action onClose, Action onRetry, Action<float> onLeave)
     {
-        closeButton.onClick.AddListener(() => onClose());
+        restPosition = ((RectTransform)transform).anchoredPosition;
+        if (stamp != null)
+        {
+            stampRest = stamp.localScale;
+            stamp.GetComponentInChildren<Text>(true).text = L.T("mine.stamp");
+        }
+        closeButton.onClick.AddListener(() =>
+        {
+            if (paying) return;
+            if (toPay) StartCoroutine(Pay(onClose, onLeave));
+            else onClose();
+        });
         retryButton.onClick.AddListener(() => onRetry());
-        closeButton.GetComponentInChildren<Text>(true).text = L.T("match3.close");
         retryButton.GetComponentInChildren<Text>(true).text = L.T("mine.retry");
         billRow.gameObject.SetActive(false);
+        ResetPayment(false);
+    }
+
+    /// <summary>Everything back in place, as before a payment; the button pays or closes.</summary>
+    private void ResetPayment(bool bill)
+    {
+        StopAllCoroutines();
+        toPay = bill;
+        paying = false;
+        ((RectTransform)transform).anchoredPosition = restPosition;
+        closeButton.interactable = true;
+        closeButton.GetComponentInChildren<Text>(true).text = L.T(bill ? "mine.pay" : "match3.close");
+        if (stamp == null) return;
+        stamp.localScale = stampRest;
+        stamp.gameObject.SetActive(false);
+    }
+
+    /// <summary>The stamp falls on the bill and rebounds a little, a moment to read it, then the screen slides upward.</summary>
+    private IEnumerator Pay(Action onClose, Action<float> onLeave)
+    {
+        paying = true;
+        closeButton.interactable = false;
+        if (stamp != null)
+        {
+            stamp.SetAsLastSibling();
+            stamp.gameObject.SetActive(true);
+            for (float t = 0f; t < stampFall; t += Time.unscaledDeltaTime)
+            {
+                float k = t / stampFall;
+                stamp.localScale = stampRest * Mathf.Lerp(stampHeight, 1f, k * k);
+                yield return null;
+            }
+        }
+        SoundManager.Play(Sfx.BillStamp);
+        for (float t = 0f; t < stampRebound; t += Time.unscaledDeltaTime)
+        {
+            if (stamp != null) stamp.localScale = stampRest * (1f + 0.1f * Mathf.Sin(t / stampRebound * Mathf.PI));
+            yield return null;
+        }
+        if (stamp != null) stamp.localScale = stampRest;
+        yield return new WaitForSecondsRealtime(stampRead);
+        RectTransform sheet = (RectTransform)transform;
+        float height = ((RectTransform)sheet.parent).rect.height * 1.02f;
+        for (float t = 0f; t < leaving; t += Time.unscaledDeltaTime)
+        {
+            float k = t / leaving;
+            sheet.anchoredPosition = restPosition + new Vector2(0f, height * k * k);
+            onLeave?.Invoke(k);
+            yield return null;
+        }
+        // closing hides this screen; it is put back in place for the next game
+        gameObject.SetActive(false);
+        ResetPayment(false);
+        onClose();
     }
 
     /// <summary>The server is being asked: nothing can be closed yet.</summary>
@@ -66,6 +149,7 @@ public class MineReturnView : MonoBehaviour
 
     private void ShowMessage(string text, bool canRetry, bool canClose)
     {
+        ResetPayment(false);
         content.SetActive(false);
         status.gameObject.SetActive(true);
         status.text = text;
@@ -99,6 +183,7 @@ public class MineReturnView : MonoBehaviour
         left.gameObject.SetActive(anyLeft);
         if (anyLeft) left.text = L.F("mine.return.left", LeftList(behind), L.Money(result.fullPrice));
 
+        ResetPayment(result.bill.total > 0);
         FillBill(result.bill);
         money.text = L.F("mine.return.money", L.Money(result.money));
         LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)content.transform);
@@ -132,8 +217,14 @@ public class MineReturnView : MonoBehaviour
         }
         if (paid.lines.Count > 0)
         {
-            AddRow(L.F("mine.bill.boat", L.T("mine.boat." + paid.boat), L.Decimal(paid.rate / 100.0, "0.##")),
+            RectTransform boatRow = AddRow(L.F("mine.bill.boat", L.T("mine.boat." + paid.boat), L.Decimal(paid.rate / 100.0, "0.##")),
                 "+ " + UIBuilder.Number(paid.total - paid.subtotal));
+            MineBoatView boat = boatRow.GetComponentInChildren<MineBoatView>(true);
+            if (boat != null)
+            {
+                boat.gameObject.SetActive(true);
+                boat.Show(paid.boat);
+            }
         }
         else
         {
@@ -147,13 +238,14 @@ public class MineReturnView : MonoBehaviour
     private static string ItemCount(string rarity, int count) =>
         L.F(L.Plural("count.item_rarity", count), count, L.T(L.Plural("rarity." + rarity, count)));
 
-    private void AddRow(string label, string amount)
+    private RectTransform AddRow(string label, string amount)
     {
         RectTransform row = Instantiate(billRow, bill, false);
         row.name = "Row";
         row.gameObject.SetActive(true);
         SetRow(row, label, amount);
         created.Add(row.gameObject);
+        return row;
     }
 
     private static void SetRow(RectTransform row, string label, string amount)
@@ -227,7 +319,10 @@ public class MineReturnView : MonoBehaviour
         rows.childForceExpandWidth = true;
         rows.childForceExpandHeight = false;
         view.billRow = Row("BillRow", view.bill, model, 38, 54f);
+        MineBoatView boat = MineCargoGauge.BuildBoat(UIBuilder.Child("Boat", view.billRow, new Vector2(0.62f, 0f), Vector2.zero, new Vector2(54f, 54f)));
+        boat.gameObject.SetActive(false);
         view.totalRow = Row("TotalRow", view.bill, model, 46, 66f);
+        view.stamp = Stamp(view.bill, model);
         view.money = Line("Money", content, model, 44, 56f);
         view.money.alignment = TextAnchor.MiddleRight;
 
@@ -252,6 +347,33 @@ public class MineReturnView : MonoBehaviour
         element.minHeight = height;
         element.preferredHeight = height;
         return UIBuilder.Text(rect, model, "", size, TextAnchor.MiddleLeft);
+    }
+
+    /// <summary>Red ink, a thick frame around the word, a little askew; it is over the lines of the bill.</summary>
+    public static RectTransform Stamp(RectTransform bill, Text model)
+    {
+        Color ink = new Color(0.78f, 0.08f, 0.1f);
+        RectTransform root = UIBuilder.Child("Stamp", bill, new Vector2(0.42f, 0.5f), Vector2.zero, new Vector2(430f, 170f));
+        root.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        root.gameObject.AddComponent<CanvasGroup>().alpha = 0.88f;
+        root.localEulerAngles = new Vector3(0f, 0f, 11f);
+        const float width = 11f;
+        Edge("Top", root, new Vector2(0f, 1f), Vector2.one, new Vector2(0f, -width), Vector2.zero, ink);
+        Edge("Bottom", root, Vector2.zero, new Vector2(1f, 0f), Vector2.zero, new Vector2(0f, width), ink);
+        Edge("Left", root, Vector2.zero, new Vector2(0f, 1f), new Vector2(0f, width), new Vector2(width, -width), ink);
+        Edge("Right", root, new Vector2(1f, 0f), Vector2.one, new Vector2(-width, width), new Vector2(0f, -width), ink);
+        Text word = UIBuilder.Text(UIBuilder.Child("Text", root, new Vector2(0.05f, 0f), new Vector2(0.95f, 0.88f)), model, "", 112, TextAnchor.MiddleCenter);
+        word.color = ink;
+        root.gameObject.SetActive(false);
+        return root;
+    }
+
+    private static void Edge(string name, RectTransform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax, Color ink)
+    {
+        RectTransform rect = UIBuilder.Child(name, parent, anchorMin, anchorMax);
+        rect.offsetMin = offsetMin;
+        rect.offsetMax = offsetMax;
+        UIBuilder.Image(rect, null, ink, false);
     }
 
     private static Button PanelButton(string name, RectTransform parent)

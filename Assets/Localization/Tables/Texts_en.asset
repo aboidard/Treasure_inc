@@ -3378,13 +3378,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944414
-    m_Localized: Plants and ore go in the bag. Swords hit the monsters, keys open
-      the chests, one item in each. Potions put you back on your feet.
+    m_Localized: Plants and ore go in the bag. Swords hit the monsters, which drop
+      ore. Keys open the chests, one item in each. Potions put you back on your feet.
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944415
     m_Localized: 'Your strength wears down all by itself: it''s the air down there.
-      And every minute, it gets worse. I left a lung in it.'
+      Every minute it gets worse, but the chests get better. I left a lung in it.'
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944416
@@ -3405,6 +3405,27 @@ MonoBehaviour:
   - m_Id: 5036504124944419
     m_Localized: 'So: the more loot, the bigger the boat, the steeper the bill. And
       if you run out of gold, the rest stays on the quay. The seagulls love it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192021237760
+    m_Localized: Better chests!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597888
+    m_Localized: Pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597889
+    m_Localized: PAID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597890
+    m_Localized: Now it takes a {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597891
+    m_Localized: And this is the boat for the way home. The heavier the bag, the
+      bigger the boat. Why do I mention it? Oh, no reason.
     m_Metadata:
       m_Items: []
   references:

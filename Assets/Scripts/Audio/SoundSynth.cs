@@ -356,6 +356,14 @@ public static class SoundSynth
                 Tone(b, Wave.Triangle, 0.19f, 0.09f, 280f, 600f, 0.3f);
                 return b;
 
+            case Sfx.BillStamp:
+                b = Buffer(0.17f);
+                // a rubber stamp on paper over a desk: a dull knock, without any ring
+                Tone(b, Wave.Triangle, 0f, 0.11f, 165f, 58f, 0.6f);
+                Noise(b, 0f, 0.05f, 0.5f, 1700f, 350f);
+                Noise(b, 0.09f, 0.06f, 0.1f, 2200f, 900f);
+                return b;
+
             default:
                 return Buffer(0.02f);
         }

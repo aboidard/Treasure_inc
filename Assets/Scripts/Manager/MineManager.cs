@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using Newtonsoft.Json;
 using UnityEngine;
 
@@ -19,6 +20,12 @@ public class MineManager : MonoBehaviour
 
     private string mine;
 
+    /// <summary>The boats of the game that was opened last (null when the server does not tell them).</summary>
+    public MineCargoAPI Cargo { get; private set; }
+
+    /// <summary>For how many minutes the chests get better, in the game that was opened last.</summary>
+    public int Depths { get; private set; }
+
     /// <summary>A game that is over, until the server knows it.</summary>
     [Serializable]
     public class PendingGame
@@ -29,6 +36,8 @@ public class MineManager : MonoBehaviour
         public int potions;
         public int monsters;
         public int chests;
+        /// <summary>The chests of each minute; null in a game kept by an older version.</summary>
+        public List<int> chestDepths;
     }
 
     public static MineManager Instance
@@ -99,14 +108,17 @@ public class MineManager : MonoBehaviour
             onDone?.Invoke(false);
             yield break;
         }
-        mine = JsonConvert.DeserializeObject<MineStartAPI>(response).mine;
+        MineStartAPI start = JsonConvert.DeserializeObject<MineStartAPI>(response);
+        mine = start.mine;
+        Cargo = start.cargo;
+        Depths = start.depths;
         onDone?.Invoke(true);
     }
 
     /// <summary>The game is over: what was collected is kept until the server answered (see Send).</summary>
-    public void Finish(int plants, int ore, int potions, int monsters, int chests)
+    public void Finish(int plants, int ore, int potions, int monsters, int chests, List<int> chestDepths)
     {
-        Pending = new PendingGame { mine = mine, plants = plants, ore = ore, potions = potions, monsters = monsters, chests = chests };
+        Pending = new PendingGame { mine = mine, plants = plants, ore = ore, potions = potions, monsters = monsters, chests = chests, chestDepths = chestDepths };
     }
 
     /// <summary>
@@ -132,7 +144,7 @@ public class MineManager : MonoBehaviour
         long status = 0;
         string response = null;
         yield return NetworkManager.Instance.PostJson(string.Format(NetworkManager.finishMineEndPoint, "{0}", game.mine),
-            new FinishMineRequest { plants = game.plants, ore = game.ore, monsters = game.monsters, chests = game.chests },
+            new FinishMineRequest { plants = game.plants, ore = game.ore, monsters = game.monsters, chests = game.chests, chestDepths = game.chestDepths },
             (code, text) =>
             {
                 status = code;

@@ -23,6 +23,37 @@ public class MineStartAPI
     /// <summary>The id of the game, given back at its end.</summary>
     public string mine { get; set; }
     public int character { get; set; }
+    /// <summary>The number of minutes over which the chests get better; 0 from an older server.</summary>
+    public int depths { get; set; }
+    /// <summary>What each boat of the way back carries; null from an older server.</summary>
+    public MineCargoAPI cargo { get; set; }
+}
+
+[Serializable]
+public class MineCargoAPI
+{
+    /// <summary>The room an item takes in the boat; a unit of ore or plant takes 1.</summary>
+    public int itemLoad { get; set; }
+    /// <summary>From the smallest to the biggest.</summary>
+    public List<MineBoatAPI> boats { get; set; }
+
+    /// <summary>The place in the list of the smallest boat that carries this load.</summary>
+    public int BoatFor(int load)
+    {
+        int found = boats.FindIndex(boat => !boat.maxLoad.HasValue || load <= boat.maxLoad.Value);
+        return found >= 0 ? found : boats.Count - 1;
+    }
+}
+
+[Serializable]
+public class MineBoatAPI
+{
+    /// <summary>"rowboat", "sloop", "brig" or "galleon".</summary>
+    public string name { get; set; }
+    /// <summary>Null for the last one: it carries everything.</summary>
+    public int? maxLoad { get; set; }
+    /// <summary>What it makes of the prices, in percent.</summary>
+    public int rate { get; set; }
 }
 
 /// <summary>What the player collected in a game; the server draws the items of the chests.</summary>
@@ -33,6 +64,8 @@ public class FinishMineRequest
     public int ore { get; set; }
     public int monsters { get; set; }
     public int chests { get; set; }
+    /// <summary>The chests opened in each minute of the game, from the first one: the deeper, the better.</summary>
+    public List<int> chestDepths { get; set; }
 }
 
 /// <summary>A game that is over: what came back, what the boat cost, and what stayed on the quay.</summary>

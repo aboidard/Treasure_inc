@@ -52,6 +52,8 @@ public class Match3Panel : MonoBehaviour
     private const float monsterHpGrowthPerMinute = 0.5f;
     private const int chestKeysGrowthPerMinute = 1;
     private const int maxChestKeys = 6;
+    /// <summary>The ore a monster drops, by minute of the game; the last value for all the minutes after.</summary>
+    private static readonly int[] monsterOre = { 2, 3, 4 };
     /// <summary>The size of a chest, in the box of the encounter (the box is made for the monsters).</summary>
     private const float chestScale = 0.5f;
     /// <summary>Height of the bottom of a chest above the ground of the zone (pixels).</summary>
@@ -95,6 +97,9 @@ public class Match3Panel : MonoBehaviour
     public RectTransform hpFill;
     public Text hpText;
 
+    [Header("The boat of the way back")]
+    public MineCargoGauge cargoGauge;
+
     [Header("Monster or chest on the way")]
     public GameObject encounterBox;
     public Image encounterImage;
@@ -130,6 +135,8 @@ public class Match3Panel : MonoBehaviour
     private bool running;
     private bool busy;
     private bool wired;
+    /// <summary>The opacity of the background in the prefab; negative until it is read.</summary>
+    private float darkness = -1f;
 
     // the character
     private float maxHp;
@@ -157,6 +164,8 @@ public class Match3Panel : MonoBehaviour
     private int ore;
     private int kills;
     private int chests;
+    /// <summary>The chests by minute of the game in which they were opened: the deeper, the better (the server draws).</summary>
+    private readonly List<int> chestDepths = new List<int>();
 
     private readonly List<RectTransform> backgrounds = new List<RectTransform>();
     private float backgroundWidth;
@@ -218,7 +227,7 @@ public class Match3Panel : MonoBehaviour
         }
         encounterRestX = ((RectTransform)encounterBox.transform).anchoredPosition.x;
         leaveButton.onClick.AddListener(() => End(false));
-        returnView.Wire(Close, SendGame);
+        returnView.Wire(Close, SendGame, FadeBehind);
         leaveText.text = L.T("match3.leave");
         // the touch: a swipe on a brick moves it
         if (boardRoot.GetComponent<Graphic>() == null)
@@ -265,11 +274,18 @@ public class Match3Panel : MonoBehaviour
         Canvas.ForceUpdateCanvases();
         StartGame();
         // nothing moves, and the life does not go down, until Marius has explained the mine
-        MineGuide.Intro(() => running = true,
+        List<MineGuide.Line> lines = new List<MineGuide.Line>
+        {
             new MineGuide.Line("mine.guide.intro.1", boardRoot),
             new MineGuide.Line("mine.guide.intro.2", boardRoot),
             new MineGuide.Line("mine.guide.intro.3", (RectTransform)hpFill.parent),
-            new MineGuide.Line("mine.guide.intro.4", (RectTransform)leaveButton.transform));
+        };
+        if (cargoGauge != null && cargoGauge.gameObject.activeSelf)
+        {
+            lines.Add(new MineGuide.Line("mine.guide.intro.boat", (RectTransform)cargoGauge.transform));
+        }
+        lines.Add(new MineGuide.Line("mine.guide.intro.4", (RectTransform)leaveButton.transform));
+        MineGuide.Intro(() => running = true, lines.ToArray());
     }
 
     /// <summary>The return screen alone, for the last game, whose end the server did not hear.</summary>
@@ -283,6 +299,27 @@ public class Match3Panel : MonoBehaviour
     {
         transform.SetAsLastSibling();
         gameObject.SetActive(true);
+        FadeBehind(0f);
+    }
+
+    /// <summary>
+    /// While the paid bill leaves (0..1), the mine behind it gives way to the interface; still nothing there can be
+    /// touched before the panel closes. 0 puts everything back.
+    /// </summary>
+    private void FadeBehind(float gone)
+    {
+        foreach (Transform part in transform)
+        {
+            if (part == returnView.transform) continue;
+            CanvasGroup group = part.GetComponent<CanvasGroup>();
+            if (group == null) group = part.gameObject.AddComponent<CanvasGroup>();
+            // the mine goes at once, only the darkness fades
+            group.alpha = gone > 0f ? 0f : 1f;
+        }
+        Image dark = GetComponent<Image>();
+        if (dark == null) return;
+        if (darkness < 0f) darkness = dark.color.a;
+        dark.color = new Color(dark.color.r, dark.color.g, dark.color.b, darkness * (1f - gone));
     }
 
     public void Close()
@@ -321,6 +358,8 @@ public class Match3Panel : MonoBehaviour
         ore = 0;
         kills = 0;
         chests = 0;
+        chestDepths.Clear();
+        if (cargoGauge != null) cargoGauge.Begin(MineManager.Instance.Cargo);
         encounterBox.SetActive(false);
         character.SetAsLastSibling();
         arrived = true;
@@ -338,7 +377,14 @@ public class Match3Panel : MonoBehaviour
         float dt = Time.deltaTime;
         elapsed += dt;
         int levelBefore = Mathf.FloorToInt((elapsed - dt) / levelSeconds);
-        if (Level > levelBefore) FloatOver(character, L.T("match3.harder"), new Color(1f, 0.55f, 0.2f));
+        if (Level > levelBefore)
+        {
+            // the chests stop getting better before the mine stops getting harder
+            bool better = Level < MineManager.Instance.Depths;
+            // in the middle of the way, above the heads: the gains fly over the hero
+            EncounterView.FloatText(walkZone, new Vector2(0f, walkZone.rect.height * 0.12f), UIBuilder.ModelText,
+                L.T("match3.harder") + (better ? "\n" + L.T("match3.better_chests") : ""), new Color(1f, 0.55f, 0.2f), 52);
+        }
         hp -= maxHp * wearPercentPerSecond / 100f * (1f + wearGrowthPerMinute * Level) * dt;
         if (meeting == Meeting.None)
         {
@@ -414,6 +460,8 @@ public class Match3Panel : MonoBehaviour
     private void OpenChest()
     {
         chests++;
+        while (chestDepths.Count <= Level) chestDepths.Add(0);
+        chestDepths[Level]++;
         SoundManager.Play(Sfx.ChestOpen);
         if (HasChestArt && chestIndex >= 0 && chestIndex < openChests.Length && openChests[chestIndex] != null)
         {
@@ -591,6 +639,9 @@ public class Match3Panel : MonoBehaviour
                 else
                 {
                     kills++;
+                    int dropped = monsterOre[Mathf.Min(Level, monsterOre.Length - 1)];
+                    ore += dropped;
+                    FloatOver(character, "+" + dropped, brickColors[(int)Match3Brick.Ore]);
                     SoundManager.Play(Sfx.MonsterDown, 1f, 0.5f);
                     EndMeeting();
                 }
@@ -608,7 +659,7 @@ public class Match3Panel : MonoBehaviour
     {
         if (!running) return;
         running = false;
-        MineManager.Instance.Finish(plants, ore, potions, kills, chests);
+        MineManager.Instance.Finish(plants, ore, potions, kills, chests, new List<int>(chestDepths));
         ShowReturn(L.T(dead ? "match3.title.dead" : "match3.title.home"));
     }
 
@@ -665,6 +716,14 @@ public class Match3Panel : MonoBehaviour
         SetBar(hpFill, hp / maxHp);
         hpText.text = Mathf.CeilToInt(hp) + " / " + Mathf.CeilToInt(maxHp) + "   " + L.F("match3.level", Level + 1);
         SetCounts(plantsCount, oreCount, potionsCount, killsCount, chestsCount, plants, ore, potions, kills, chests);
+        string boat = cargoGauge != null ? cargoGauge.SetLoot(plants + ore, chests) : null;
+        if (boat != null && running)
+        {
+            // from the bar of life, so that the gauge can still be read
+            Vector2 above = transform.InverseTransformPoint(hpFill.parent.position);
+            EncounterView.FloatText(transform, above, UIBuilder.ModelText, L.F("mine.boat.change", L.T("mine.boat." + boat)), new Color(1f, 0.82f, 0.25f), 64);
+            SoundManager.Play(Sfx.EventReach, 0.9f, 0.5f);
+        }
         if (meeting == Meeting.Monster)
         {
             SetBar(encounterFill, monsterHp / monsterMaxHp);
@@ -1169,7 +1228,9 @@ public class Match3Panel : MonoBehaviour
         UIBuilder.Image(hpFill, null, new Color(0.25f, 0.75f, 0.3f), false);
         hpText = UIBuilder.Text(UIBuilder.Child("Text", hpRect, Vector2.zero, Vector2.one), model, "", 36, TextAnchor.MiddleCenter);
 
-        boardRoot = UIBuilder.Child("Board", root, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.70f));
+        cargoGauge = MineCargoGauge.Build(UIBuilder.Child("Cargo", root, new Vector2(0.03f, 0.65f), new Vector2(0.97f, 0.706f)), model);
+
+        boardRoot = UIBuilder.Child("Board", root, new Vector2(0.03f, 0.04f), new Vector2(0.97f, 0.645f));
         UIBuilder.Image(boardRoot, null, new Color(0f, 0f, 0f, 0.45f), true);
 
         returnView = MineReturnView.Build(UIBuilder.Child("Recap", root, new Vector2(0.01f, 0.01f), new Vector2(0.99f, 1f)));

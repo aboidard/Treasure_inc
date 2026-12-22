@@ -3442,13 +3442,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5036504124944414
     m_Localized: "Les plantes et le minerai vont dans la besace. Les \xE9p\xE9es
-      frappent les monstres, les cl\xE9s ouvrent les coffres : un objet dans chacun.
-      Les potions remettent sur pied."
+      frappent les monstres, qui l\xE2chent du minerai. Les cl\xE9s ouvrent les coffres
+      : un objet dans chacun. Les potions remettent sur pied."
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944415
-    m_Localized: "Les forces s'usent toutes seules : c'est l'air de la mine. Et \xE0
-      chaque minute, \xE7a empire. Moi, j'y ai laiss\xE9 un poumon."
+    m_Localized: "Les forces s'usent toutes seules : c'est l'air de la mine. \xC0
+      chaque minute, \xE7a empire, mais les coffres sont meilleurs. Moi, j'y ai laiss\xE9
+      un poumon."
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944416
@@ -3470,6 +3471,27 @@ MonoBehaviour:
   - m_Id: 5036504124944419
     m_Localized: "Donc : plus il y a de butin, plus le bateau est gros, plus la note
       est sal\xE9e. Et si l'or manque, le reste demeure \xE0 quai. Les mouettes adorent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192021237760
+    m_Localized: Meilleurs coffres !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597888
+    m_Localized: Payer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597889
+    m_Localized: "PAY\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597890
+    m_Localized: Il faut un {0} !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5078192050597891
+    m_Localized: "Et \xE7a, c'est le bateau du retour. Plus la besace est lourde,
+      plus il est gros. Pourquoi je vous en parle ? Oh, pour rien."
     m_Metadata:
       m_Items: []
   references:
