@@ -2819,7 +2819,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684288
-    m_Localized: Each case explored to the end reveals its neighbours. Each time
+    m_Localized: Each area explored to the end reveals its neighbours. Each time
       you go back, there is a bit less to pick up.
     m_Metadata:
       m_Items: []
@@ -2828,8 +2828,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684290
-    m_Localized: Before sending anyone, a scout can tell you what a case hides. One
-      per case and per expedition, at the price of a dig.
+    m_Localized: Before sending anyone, a scout can tell you what an area hides.
+      One per area and per expedition, at the price of a dig.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684291
@@ -2837,7 +2837,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684292
-    m_Localized: 'The color of the case tells its rarity. Pretty, isn''t it? And
+    m_Localized: 'The color of the area tells its rarity. Pretty, isn''t it? And
       if you find a treasure map, give it to the expedition: it brings back an item
       of its rarity.'
     m_Metadata:
@@ -2859,28 +2859,28 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684299
-    m_Localized: Choose a case
+    m_Localized: Choose an area
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684300
-    m_Localized: Choose a revealed case of the map before sending an expedition.
+    m_Localized: Choose a revealed area of the map before sending an expedition.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684301
-    m_Localized: Case being explored
+    m_Localized: Area being explored
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684302
-    m_Localized: An expedition is already exploring this case. Wait until its character
+    m_Localized: An expedition is already exploring this area. Wait until its character
       is back.
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684303
-    m_Localized: Case in the fog
+    m_Localized: Area in the fog
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684304
-    m_Localized: 'This case is not revealed yet: explore its neighbours to the end
+    m_Localized: 'This area is not revealed yet: explore its neighbours to the end
       first.'
     m_Metadata:
       m_Items: []
@@ -2993,7 +2993,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3196436267593743
-    m_Localized: Choose a case
+    m_Localized: Choose an area
     m_Metadata:
       m_Items: []
   - m_Id: 3204461275574272
@@ -3029,11 +3029,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3301031069282305
-    m_Localized: Complete {0} cases in {1} to unlock it ({2}/{0}).
+    m_Localized: Complete {0} areas in {1} to unlock it ({2}/{0}).
     m_Metadata:
       m_Items: []
   - m_Id: 3301031069282306
-    m_Localized: Complete more cases in the previous region to unlock it.
+    m_Localized: Complete more areas in the previous region to unlock it.
     m_Metadata:
       m_Items: []
   - m_Id: 3663423154352128
