@@ -17,6 +17,8 @@ public class MainMenu : MonoBehaviour
     public Text infos;
     private AppUpdateManager appUpdateManager;
     private bool loggingProcess = false;
+    // the last CheckServer read the server to play on: without it, no login (it could be the wrong one)
+    private bool serverKnown = false;
 
     private void Start()
     {
@@ -34,8 +36,43 @@ public class MainMenu : MonoBehaviour
     IEnumerator CheckServer(bool showBlock)
     {
         Loader.instance.SetLoading(true);
+        // production first: it tells whether this version is under internal test, and then plays on DEV
+        ServerInfos infos = null;
+        yield return ReadHealthcheck(GameServer.MainApiUrl, read => infos = read);
+        if (infos != null)
+        {
+            GameServer.Choose(infos);
+            if (GameServer.IsDev)
+            {
+                infos = null;
+                yield return ReadHealthcheck(GameServer.ApiUrl, read => infos = read);
+            }
+        }
+        serverKnown = infos != null;
+        if (serverKnown)
+        {
+            NetworkManager.serverInfos = infos;
+            NetworkManager.serverVersion = infos.version;
+        }
+        // the account of the server chosen
         LoadAndSaveData.instance.LoadUserKeys();
-        using (UnityWebRequest webRequest = UnityWebRequest.Get(NetworkManager.apiUrl + NetworkManager.healthcheckEndPoint))
+        // the maintenance that stopped the game is over when the server says so
+        if (NetworkManager.serverInfos != null && !NetworkManager.serverInfos.InMaintenance)
+        {
+            NetworkManager.pendingMaintenance = null;
+        }
+        MajInfosUI();
+        Loader.instance.SetLoading(false);
+        if (showBlock || NetworkManager.pendingMaintenance != null)
+        {
+            ShowBlock();
+        }
+    }
+
+    /// <summary>Reads the healthcheck of a server; onRead is not called when it fails (the message is shown).</summary>
+    IEnumerator ReadHealthcheck(string url, Action<ServerInfos> onRead)
+    {
+        using (UnityWebRequest webRequest = UnityWebRequest.Get(url + NetworkManager.healthcheckEndPoint))
         {
             // the API waits 2 s at most for the engine
             webRequest.timeout = 10;
@@ -53,25 +90,14 @@ public class MainMenu : MonoBehaviour
                 try
                 {
                     ServerInfos infos = ServerInfos.Parse(webRequest.downloadHandler.text);
-                    NetworkManager.serverInfos = infos;
-                    NetworkManager.serverVersion = infos.version;
+                    if (infos != null) onRead(infos);
                 }
                 catch (JsonException e)
                 {
                     Debug.LogError("Unreadable healthcheck: " + e.Message);
+                    MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("login.error"));
                 }
             }
-        }
-        // the maintenance that stopped the game is over when the server says so
-        if (NetworkManager.serverInfos != null && !NetworkManager.serverInfos.InMaintenance)
-        {
-            NetworkManager.pendingMaintenance = null;
-        }
-        MajInfosUI();
-        Loader.instance.SetLoading(false);
-        if (showBlock || NetworkManager.pendingMaintenance != null)
-        {
-            ShowBlock();
         }
     }
 
@@ -112,6 +138,8 @@ public class MainMenu : MonoBehaviour
     {
         if (loggingProcess) yield break;
         yield return CheckServer(false);
+        // the message is already shown; the button tries again
+        if (!serverKnown) yield break;
         if (ShowBlock())
         {
             if (CurrentMaintenance() == null && Application.platform == RuntimePlatform.Android)
@@ -277,6 +305,10 @@ public class MainMenu : MonoBehaviour
         if (null != NetworkManager.serverVersion)
         {
             infos.text += "\n" + L.F("infos.server", NetworkManager.serverVersion);
+        }
+        if (GameServer.IsDev)
+        {
+            infos.text += "\n" + L.T("infos.dev");
         }
         // stays on screen when the message is closed
         MaintenanceInfos maintenance = CurrentMaintenance();

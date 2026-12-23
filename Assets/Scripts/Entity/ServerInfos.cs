@@ -13,6 +13,8 @@ public class ServerInfos
     public MaintenanceInfos maintenance { get; set; }
     // "0": any version
     public string minClientVersion { get; set; }
+    // the version under internal test, which plays on DEV (see GameServer); null when none
+    public string testClientVersion { get; set; }
 
     /// <summary>Keeps the ISO-8601 times as they are: by default Json.NET rewrites them in the format of the phone.</summary>
     public static readonly JsonSerializerSettings JsonSettings = new JsonSerializerSettings { DateParseHandling = DateParseHandling.None };

@@ -47,6 +47,6 @@ public class SettingsPanel : Panel
 
     public void OnClickSite()
     {
-        Application.OpenURL("https://www.treasure-inc.fr/chest?id=" + NetworkManager.Instance.publicKey);
+        Application.OpenURL(GameServer.SiteUrl + "/chest?id=" + NetworkManager.Instance.publicKey);
     }
 }
