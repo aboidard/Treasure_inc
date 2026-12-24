@@ -40,12 +40,12 @@ public partial class SendExpeditionPanel
     private const int VeinFloor = LocationGridButton.VeinFloor;
 
     /// <summary>
-    /// Whether the location shown is still locked, as its map tells: the server unlocks a region once enough cases of
-    /// the one before are completed (20). Its map shows under the veil, and nothing can be scouted nor sent there.
+    /// Whether the location shown is still locked, as its map tells: the server unlocks a region once all the cases of
+    /// the one before are finished (green check). Its map shows under the veil, and nothing can be scouted nor sent there.
     /// </summary>
     public bool Locked => map != null && !map.unlocked;
 
-    /// <summary>What unlocks the location shown: "Complete 20 cases in Mordak (12/20)".</summary>
+    /// <summary>What unlocks the location shown: "Finish 24 areas in Mordak (12/24)".</summary>
     public string LockedText()
     {
         if (map == null || string.IsNullOrEmpty(map.unlockAfter)) return L.T("story.locked.short");
@@ -353,8 +353,8 @@ public partial class SendExpeditionPanel
     }
 
     /// <summary>
-    /// The share of the cases of the location that are finished, those with the green check. Not what unlocks the next
-    /// location: the server counts the cases done to their end at least once (unlockProgress).
+    /// The share of the cases of the location that are finished, those with the green check. Once they all are, the
+    /// server unlocks the next location (unlockProgress).
     /// </summary>
     private void ShowProgress()
     {

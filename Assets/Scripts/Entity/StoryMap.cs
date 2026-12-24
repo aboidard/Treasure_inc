@@ -12,7 +12,7 @@ public class StoryMapAPI
     public int columns { get; set; }
     public int rows { get; set; }
     public int village { get; set; }
-    /// <summary>False while the region is locked: unlockProgress cases out of unlockCompleted done in unlockAfter.</summary>
+    /// <summary>False while the region is locked: unlockProgress cases out of unlockCompleted finished in unlockAfter.</summary>
     public bool unlocked { get; set; } = true;
     public string unlockAfter { get; set; }
     public int unlockProgress { get; set; }

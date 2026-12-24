@@ -290,8 +290,8 @@ story.reveal.title,New lands discovered!,Nouvelles terres découvertes !
 story.reveal.close,Tap to continue,Touchez pour continuer
 story.locked.label,LOCKED,VERROUILLÉ
 story.locked.title,Region locked,Région verrouillée
-story.locked,Complete {0} areas in {1} to unlock it ({2}/{0}).,Complète {0} cases à {1} pour la déverrouiller ({2}/{0}).
-story.locked.short,Complete more areas in the previous region to unlock it.,Complète plus de cases dans la région précédente pour la déverrouiller.
+story.locked,Finish {0} areas in {1} to unlock it ({2}/{0}).,Termine {0} zones à {1} pour la déverrouiller ({2}/{0}).
+story.locked.short,Finish all the areas in the previous region to unlock it.,Termine toutes les zones de la région précédente pour la déverrouiller.
 loot.drawer,Loot,Butin
 loot.bonus,Bonus,Bonus
 loot.origin.scout,scout,éclaireur
