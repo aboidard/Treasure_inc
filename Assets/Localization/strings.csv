@@ -427,6 +427,7 @@ update.min,Minimum version: {0},Version minimale : {0}
 infos.id,Player ID: {0},Identifiant : {0}
 infos.version,Version: {0},Version : {0}
 infos.server,Server: {0},Serveur : {0}
+infos.dev,DEV: test server,DEV : serveur de test
 infos.maintenance_now,in progress,en cours
 infos.maintenance,Maintenance: {0},Maintenance : {0}
 infos.update,Update required (minimum version {0}),Mise à jour requise (version minimale {0})

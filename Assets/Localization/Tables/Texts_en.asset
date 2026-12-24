@@ -3653,6 +3653,10 @@ MonoBehaviour:
       boots, gloves and armor.
     m_Metadata:
       m_Items: []
+  - m_Id: 5405758208798720
+    m_Localized: 'DEV: test server'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

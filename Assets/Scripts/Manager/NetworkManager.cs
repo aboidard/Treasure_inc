@@ -15,14 +15,8 @@ public class NetworkManager : MonoBehaviour
     public string privateKey;
     public static readonly HttpClient client = new HttpClient();
 
-#if UNITY_EDITOR
-    //public static string apiUrl = "https://api.treasure-inc.fr";
-    public static string apiUrl = "http://127.0.0.1:8081";
-#else
-    public static string apiUrl = "https://api.treasure-inc.fr";
-#endif
-
-
+    /// <summary>The server of this session, chosen by the main menu before the login: see GameServer.</summary>
+    public static string apiUrl => GameServer.ApiUrl;
 
     public static bool logedIn = false;
     private Queue<NetworkRequest> queueRequest = new Queue<NetworkRequest>();
