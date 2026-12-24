@@ -30,7 +30,7 @@ public partial class SendExpeditionPanel
     private Text veinPercent;
     private Text caseDetails;
     private Text casePrompt;
-    // under the name of the location: how many of its cases are done to their end
+    // under the name of the location: how many of its cases are finished (green check)
     private RectTransform progress;
     /// <summary>How many lines of story.rarity.unknown.N there are, for a case no scout went to.</summary>
     private const int UnknownLines = 8;
@@ -352,12 +352,15 @@ public partial class SendExpeditionPanel
         return rect;
     }
 
-    /// <summary>The share of the cases of the location done to their end; full when the whole map is.</summary>
+    /// <summary>
+    /// The share of the cases of the location that are finished, those with the green check. Not what unlocks the next
+    /// location: the server counts the cases done to their end at least once (unlockProgress).
+    /// </summary>
     private void ShowProgress()
     {
         if (progress == null) return;
         progress.gameObject.SetActive(!Locked);
-        int done = map != null && map.cases != null ? map.cases.Count(c => c.completed) : 0;
+        int done = map != null && map.cases != null ? map.cases.Count(c => c.IsFinished) : 0;
         RectTransform fill = Part<RectTransform>(progress, "Fill");
         if (fill != null) fill.anchorMax = new Vector2(Mathf.Clamp01((float)done / CaseCount), 1f);
         Text count = Part<Text>(progress, "Text");

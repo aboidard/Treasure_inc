@@ -83,7 +83,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         // a case worked out, its vein run down to the floor (the bar of the strip under the map is full): the green
         // check of its bottom right corner, set in the prefab
         Transform done = transform.Find("CompletedMark");
-        if (done != null) done.gameObject.SetActive(revealed && state.completed && state.lootPercent <= VeinFloor);
+        if (done != null) done.gameObject.SetActive(state != null && state.IsFinished);
 
         isClicked = revealed && state.rarity.HasValue;
         Tint(isClicked ? state.rarity.Value : -1);
