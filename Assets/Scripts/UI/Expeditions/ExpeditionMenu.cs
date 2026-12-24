@@ -25,6 +25,9 @@ public class ExpeditionMenu : MonoBehaviour
     /// <summary>The button of the story; null while the menu was never opened.</summary>
     public static RectTransform StoryButton => instance != null ? instance.box.Find("Story") as RectTransform : null;
 
+    /// <summary>The button of the mine; null while the menu was never opened.</summary>
+    public static RectTransform MineButton => instance != null ? instance.box.Find("Mine") as RectTransform : null;
+
     /// <summary>Opens the menu above the button, or closes it when it is open.</summary>
     public static void Toggle(RectTransform button, Action onStory, Action onMine, Action onEvents)
     {

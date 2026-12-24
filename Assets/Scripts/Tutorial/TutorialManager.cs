@@ -15,7 +15,7 @@ using UnityEngine.UI;
 ///   3 equip       the machete of the chest goes to Kentucky
 ///   4 sell        the four trinkets of the chest are sold
 ///   5 summon      the money of the sale pays a summon
-///   6 farewell    Marius leaves the player to it
+///   6 farewell    a character of the player's choice goes down the mine (Match3Panel), then Marius leaves the player to it
 ///   7 done
 /// The server keeps the step reached (it sets 2 when the expedition leaves and 6 when the summon is made, the client
 /// the others): a player who quits goes on from the step it reached. The numbers are those of the engine (Tutorial).
@@ -70,6 +70,11 @@ public class TutorialManager : MonoBehaviour
     /// <summary>The obstacles met by the expedition of the tutorial, in order.</summary>
     private readonly List<string> met = new List<string>();
 
+    /// <summary>How many times the mine may fail to answer before Marius goes on without it: nobody stays stuck.</summary>
+    private const int maxMineFailures = 2;
+    private bool mineSettled;
+    private int mineFailures;
+
     /// <summary>Starts the tutorial when the player has not finished it. Called once the main scene is open.</summary>
     public static void Begin()
     {
@@ -103,6 +108,18 @@ public class TutorialManager : MonoBehaviour
     public static void OnExpeditionAlreadySent()
     {
         if (instance != null) instance.expeditionAlreadyGone = true;
+    }
+
+    /// <summary>A game of the mine is settled: what it brought back is on the screen (or the server lost it).</summary>
+    public static void OnMineSettled()
+    {
+        if (instance != null) instance.mineSettled = true;
+    }
+
+    /// <summary>The server did not open the mine, or did not answer at its end.</summary>
+    public static void OnMineFailed()
+    {
+        if (instance != null) instance.mineFailures++;
     }
 
     private void OnEncounter(ExpeditionRunPanel panel, EncounterAPI encounter)
@@ -171,8 +188,10 @@ public class TutorialManager : MonoBehaviour
             yield return SetStep(SUMMON);
         }
         if (step <= SUMMON) yield return Summon();
-        yield return Farewell();
+        yield return Mine();
+        // before the farewell: a player who quits during it does not go down the mine again
         yield return SetStep(DONE);
+        yield return Farewell();
         Close();
     }
 
@@ -297,8 +316,12 @@ public class TutorialManager : MonoBehaviour
         yield return Do(() =>
         {
             if (inventory.IsShown && inventory.IsEquipMode)
-                return Guide(L.T("tuto.31"),
-                    inventory.PanelOf(machete));
+            {
+                // what the machete changes is shown next to it, with the button that equips it
+                RectTransform tooltip = inventory.TooltipOf(machete);
+                if (tooltip != null) return Guide(L.T("tuto.equip_button"), tooltip);
+                return Guide(L.T("tuto.31"), inventory.PanelOf(machete));
+            }
             if (team.IsShown)
             {
                 if (team.Selected != KENTUCKY) return Guide(L.T("tuto.32"), team.PortraitOf(KENTUCKY));
@@ -366,6 +389,33 @@ public class TutorialManager : MonoBehaviour
             return Guide(L.T("tuto.49"), CrewButton());
         }, () => summoned && !SummonAnimation.IsPlaying);
         yield return Say(L.T("tuto.50"));
+    }
+
+    /// <summary>
+    /// The end of the tutorial: a whole game of the mine, with the character the player wants. The mine explains itself
+    /// (MineGuide), and so does its bill; Marius only leads there, and waits until the return screen is closed.
+    /// </summary>
+    private IEnumerator Mine()
+    {
+        if (!CharacterManager.Instance.characters.Exists(character => character.IsAvailable)) yield break;
+        yield return Say(
+            L.T("tuto.mine.1"),
+            L.T("tuto.mine.2"));
+        while (!mineSettled && mineFailures < maxMineFailures)
+        {
+            yield return Do(() =>
+            {
+                // the server is opening the mine
+                if (MineManager.Instance.isBusy) return Guide(L.T("tuto.mine.choose"), null);
+                if (CharacterChooser.IsOpen) return Guide(L.T("tuto.mine.choose"), CharacterChooser.Window);
+                if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.mine.menu"), ExpeditionMenu.MineButton);
+                return Guide(L.T("tuto.mine.button"), ExpeditionButton());
+            }, () => Match3Panel.IsOpen || mineFailures >= maxMineFailures);
+            // the whole screen belongs to the game
+            overlay.Hide();
+            while (Match3Panel.IsOpen) yield return null;
+        }
+        yield return Say(L.T(mineSettled ? "tuto.mine.back" : "tuto.mine.closed"));
     }
 
     private IEnumerator Farewell()

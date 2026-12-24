@@ -795,8 +795,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039399
-    m_Localized: Tap the machete to see what it changes, then tap it again to equip
-      it.
+    m_Localized: "Tap the machete to see what it changes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000008
+    m_Localized: "That's what it changes. Tap \"Equip\", before he hurts himself with it."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039400
@@ -880,13 +883,46 @@ MonoBehaviour:
     m_Localized: Welcome aboard! Don't touch anything golden during your first week.
     m_Metadata:
       m_Items: []
+  - m_Id: 5830000000000001
+    m_Localized: 'One last thing, and not the least: the mine. It belongs to us.
+      Well, nobody ever came to say otherwise.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000002
+    m_Localized: No map down there, no scout. One adventurer, one pickaxe, and a
+      lot of dust.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000003
+    m_Localized: The "Expedition" button. Yes, still the big one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000004
+    m_Localized: '"The mine". This time, you''re allowed.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000005
+    m_Localized: Who's going down? The new recruit looks in great shape. It won't
+      last.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000006
+    m_Localized: 'Back in one piece! Keep the ore and the plants for the forge: they
+      make better things than a blunt machete.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000007
+    m_Localized: "The mine is closed today\u2026 A cave-in, or a Monday. You'll go
+      later, from the \"Expedition\" button."
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039419
     m_Localized: There, you know everything. Well, everything I remember.
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039420
-    m_Localized: 'Explore, sell, recruit, equip. And open chests carefully: look
-      where it got your predecessor.'
+    m_Localized: 'Explore, dig, sell, recruit, equip. And open chests carefully:
+      look where it got your predecessor.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039421

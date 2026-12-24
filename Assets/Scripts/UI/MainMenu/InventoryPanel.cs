@@ -40,6 +40,9 @@ public class InventoryPanel : Panel
         return line != null ? line.GetComponent<RectTransform>() : null;
     }
 
+    /// <summary>What an item changes, with the button that equips it; null while it is not shown.</summary>
+    public RectTransform TooltipOf(Item item) => tooltip != null && tooltip.IsShownFor(item) ? tooltip.Frame : null;
+
     /// <summary>The box that selects an item for the sale; null when it is not listed.</summary>
     public RectTransform ToggleOf(Item item)
     {

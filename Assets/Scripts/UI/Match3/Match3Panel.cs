@@ -77,6 +77,9 @@ public class Match3Panel : MonoBehaviour
 
     public static Match3Panel instance;
 
+    /// <summary>Whether the mine is on the screen, its return screen included.</summary>
+    public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
+
     [Header("Walk")]
     public RectTransform walkZone;
     public RectTransform character;
@@ -263,7 +266,11 @@ public class Match3Panel : MonoBehaviour
         Transform send = transform.parent.Find("SendExpeditionPanel");
         Image background = send != null ? send.GetComponent<Image>() : null;
         CharacterChooser.Show(transform.parent, UIBuilder.ModelText, background != null ? background.sprite : null,
-            character => MineManager.Instance.Begin(character, ok => { if (ok) Open(character); }), null, "match3.choose");
+            character => MineManager.Instance.Begin(character, ok =>
+            {
+                if (ok) Open(character);
+                else TutorialManager.OnMineFailed();
+            }), null, "match3.choose");
     }
 
     private void Open(GameCharacter chosen)
@@ -683,8 +690,11 @@ public class Match3Panel : MonoBehaviour
             if (result == null)
             {
                 returnView.ShowFailure(!lost);
+                if (lost) TutorialManager.OnMineSettled();
+                else TutorialManager.OnMineFailed();
                 return;
             }
+            TutorialManager.OnMineSettled();
             returnView.ShowResult(result, InventoryPanel.instance.objectPanelPrefab);
             bool rare = result.items.Exists(item => item.rarity.ToLowerInvariant() == "epic" || item.rarity.ToLowerInvariant() == "legendary");
             SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);

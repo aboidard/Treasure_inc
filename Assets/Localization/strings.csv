@@ -221,11 +221,12 @@ tuto.24,Go Kentucky! The chest is right there!,Allez Kentucky ! Le coffre est ju
 tuto.25,"Ah, you're back! Kentucky carried on without you. He does that sometimes.","Ah, vous revoilà ! Kentucky a continué sans vous. Il fait ça, parfois."
 tuto.26,Kentucky is still on his way… Patience.,Kentucky est encore en route… Patience.
 tuto.drawer,"He's back! And in one piece, too. His chest is in the drawer: tap the tab on the right.","Il est revenu ! Et en un seul morceau, en plus. Son coffre est dans le tiroir : touchez l'onglet à droite."
-tuto.27,"There it is! Open the chest, I can't wait!",Le voilà ! Ouvrez le coffre, je trépigne !
+tuto.27,"There it is! Open the chest, I can't wait!","Le voilà ! Ouvrez le coffre, je trépigne !"
 tuto.28,"Look at these wonders! Well, ""wonders""… Kentucky also gained experience. He says he already had plenty.","Regardez-moi ces merveilles ! Enfin, « merveilles »… Kentucky a aussi gagné de l'expérience. Il dit qu'il en avait déjà beaucoup."
 tuto.29,We keep the machete: you can tell equipment by its little gear. The rest is decoration for gullible antique dealers.,"La machette, on la garde : un équipement, ça se reconnaît à son petit engrenage. Le reste, c'est de la décoration pour antiquaire crédule."
 tuto.30,Let's start by giving Kentucky his machete. An unarmed adventurer is a tourist.,"Commençons par équiper Kentucky de sa machette. Un aventurier désarmé, c'est un touriste."
-tuto.31,"Tap the machete to see what it changes, then tap it again to equip it.","Touchez la machette pour voir ce qu'elle change, puis touchez-la encore pour l'équiper."
+tuto.31,Tap the machete to see what it changes.,Touchez la machette pour voir ce qu'elle change.
+tuto.equip_button,"That's what it changes. Tap ""Equip"", before he hurts himself with it.","Voilà ce qu'elle change. Touchez « Équiper », avant qu'il ne se blesse avec."
 tuto.32,Choose Kentucky Johanes.,Choisissez Kentucky Johanes.
 tuto.33,"Tap the weapon slot, on the left.","Touchez l'emplacement de l'arme, à gauche."
 tuto.34,"""Team"".",« Équipe ».
@@ -246,8 +247,15 @@ tuto.47,The Portal is waking up. One moment…,Le Portail se réveille. Un insta
 tuto.48,"Tap ""Summon x1"". The sale pays for it, exactly what it takes. What a coincidence.","Touchez « Invoquer x1 ». C'est payé avec la vente, pile ce qu'il faut. Le hasard fait bien les choses."
 tuto.49,"The team button, then ""Recruit"".","Le bouton de l'équipe, puis « Recrutement »."
 tuto.50,Welcome aboard! Don't touch anything golden during your first week.,Bienvenue à bord ! Ne touchez à rien de doré pendant votre première semaine.
+tuto.mine.1,"One last thing, and not the least: the mine. It belongs to us. Well, nobody ever came to say otherwise.","Une dernière chose, et pas la moindre : la mine. Elle est à nous. Enfin, personne n'est jamais venu dire le contraire."
+tuto.mine.2,"No map down there, no scout. One adventurer, one pickaxe, and a lot of dust.","Là-dessous, pas de carte, pas d'éclaireur. Un aventurier, une pioche, et beaucoup de poussière."
+tuto.mine.button,"The ""Expedition"" button. Yes, still the big one.","Le bouton « Expédition ». Oui, toujours le gros."
+tuto.mine.menu,"""The mine"". This time, you're allowed.","« La mine ». Cette fois, vous avez le droit."
+tuto.mine.choose,Who's going down? The new recruit looks in great shape. It won't last.,Qui descend ? La nouvelle recrue a l'air en pleine forme. Ça lui passera.
+tuto.mine.back,Back in one piece! Keep the ore and the plants for the forge: they make better things than a blunt machete.,"Revenus en un seul morceau ! Le minerai et les plantes, gardez-les pour la forge : on y fabrique mieux qu'une machette émoussée."
+tuto.mine.closed,"The mine is closed today… A cave-in, or a Monday. You'll go later, from the ""Expedition"" button.","La mine est fermée aujourd'hui… Un éboulement, ou un lundi. Vous irez plus tard, par le bouton « Expédition »."
 tuto.51,"There, you know everything. Well, everything I remember.","Voilà, vous savez tout. Enfin, tout ce dont je me souviens."
-tuto.52,"Explore, sell, recruit, equip. And open chests carefully: look where it got your predecessor.","Explorez, revendez, recrutez, équipez. Et ouvrez les coffres avec prudence : regardez où ça a mené votre prédécesseur."
+tuto.52,"Explore, dig, sell, recruit, equip. And open chests carefully: look where it got your predecessor.","Explorez, creusez, revendez, recrutez, équipez. Et ouvrez les coffres avec prudence : regardez où ça a mené votre prédécesseur."
 tuto.53,I'm off for a nap in the office sarcophagus. If there's a problem… don't wake me.,"Moi, je vais faire la sieste dans le sarcophage du bureau. En cas de problème… ne me réveillez pas."
 tuto.location,"Here is {0}. Free, not very dangerous, and our insurance no longer covers it. Perfect to start.","Voici {0}. Gratuit, peu dangereux, et l'assurance ne nous y rembourse plus. Parfait pour débuter."
 tuto.map.1,This is the map of the region. The fog hides everything we have not explored yet: only the village is known.,Voici la carte de la région. Le brouillard cache tout ce que nous n'avons pas encore exploré : seul le village est connu.

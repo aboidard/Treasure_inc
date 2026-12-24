@@ -793,7 +793,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039395
-    m_Localized: "Le voil\xE0 ! Ouvrez le coffre"
+    m_Localized: "Le voil\xE0 ! Ouvrez le coffre, je tr\xE9pigne !"
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039396
@@ -814,8 +814,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039399
-    m_Localized: "Touchez la machette pour voir ce qu'elle change, puis touchez-la
-      encore pour l'\xE9quiper."
+    m_Localized: "Touchez la machette pour voir ce qu'elle change."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000008
+    m_Localized: "Voil\xE0 ce qu'elle change. Touchez \xAB \xC9quiper \xBB, avant qu'il ne se blesse avec."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039400
@@ -901,13 +904,46 @@ MonoBehaviour:
       premi\xE8re semaine."
     m_Metadata:
       m_Items: []
+  - m_Id: 5830000000000001
+    m_Localized: "Une derni\xE8re chose, et pas la moindre : la mine. Elle est \xE0
+      nous. Enfin, personne n'est jamais venu dire le contraire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000002
+    m_Localized: "L\xE0-dessous, pas de carte, pas d'\xE9claireur. Un aventurier,
+      une pioche, et beaucoup de poussi\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000003
+    m_Localized: "Le bouton \xAB Exp\xE9dition \xBB. Oui, toujours le gros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000004
+    m_Localized: "\xAB La mine \xBB. Cette fois, vous avez le droit."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000005
+    m_Localized: "Qui descend ? La nouvelle recrue a l'air en pleine forme. \xC7a
+      lui passera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000006
+    m_Localized: "Revenus en un seul morceau ! Le minerai et les plantes, gardez-les
+      pour la forge : on y fabrique mieux qu'une machette \xE9mouss\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000007
+    m_Localized: "La mine est ferm\xE9e aujourd'hui\u2026 Un \xE9boulement, ou un
+      lundi. Vous irez plus tard, par le bouton \xAB Exp\xE9dition \xBB."
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039419
     m_Localized: "Voil\xE0, vous savez tout. Enfin, tout ce dont je me souviens."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039420
-    m_Localized: "Explorez, revendez, recrutez, \xE9quipez. Et ouvrez les coffres
-      avec prudence : regardez o\xF9 \xE7a a men\xE9 votre pr\xE9d\xE9cesseur."
+    m_Localized: "Explorez, creusez, revendez, recrutez, \xE9quipez. Et ouvrez les
+      coffres avec prudence : regardez o\xF9 \xE7a a men\xE9 votre pr\xE9d\xE9cesseur."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039421

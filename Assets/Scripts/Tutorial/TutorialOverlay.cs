@@ -241,8 +241,9 @@ public class TutorialOverlay : MonoBehaviour
 
     private void LateUpdate()
     {
-        bool aside = mode == Mode.Hidden
-            || (MessagePanel.instance != null && MessagePanel.instance.messagePanel.activeInHierarchy)
+        // hidden, it leaves the time alone: Marius may be talking on another overlay (MineGuide)
+        if (mode == Mode.Hidden) return;
+        bool aside = (MessagePanel.instance != null && MessagePanel.instance.messagePanel.activeInHierarchy)
             || SummonAnimation.IsPlaying;
         content.SetActive(!aside);
         // the game only stops while Marius talks
