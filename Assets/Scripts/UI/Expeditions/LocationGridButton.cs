@@ -8,9 +8,9 @@ using UnityEngine.EventSystems;
 using Newtonsoft.Json;
 
 /// <summary>
-/// A case of the map of the story (SendExpeditionPanel). Touching it only selects it, when it is revealed and no
-/// expedition explores it; the scout button of the panel then digs it (Scout), which tells its rarity, once per
-/// expedition. Under the fog of war a case is greyed and cannot be chosen.
+/// A case of the map of the story (SendExpeditionPanel). Touching it adds it to the cases chosen, or takes it out, when
+/// it is revealed and no expedition explores it; its number tells its place among them. The scout button of the panel
+/// then digs them (Dig), which tells their rarity, once per expedition. Under the fog of war a case is greyed and cannot be chosen.
 /// </summary>
 public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
@@ -31,8 +31,14 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
     public bool IsScouted => isClicked;
     public bool CanBeSent => State != null && State.revealed && !State.exploring;
 
+    /// <summary>Its place among the cases chosen, from 1; 0: not chosen.</summary>
+    public int Place { get; private set; }
+    public bool IsSelected => Place > 0;
+
     private Image fog;
     private Text info;
+    // its place among the cases chosen: the object SelectionNumber of the prefab
+    private RectTransform number;
 
     private void Awake()
     {
@@ -61,6 +67,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             StoryMapStyle.Halo(info);
             // the border of the selection stays above the fog and the texts
             if (border != null) border.transform.SetAsLastSibling();
+            NumberBadge().SetAsLastSibling();
         }
         bool revealed = state != null && state.revealed;
         // a case seen under its fog, revealed since (the map was read again): its fog lifts, as on the reveal screen
@@ -118,7 +125,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
     public void ClickLocation()
     {
         SendExpeditionPanel panel = SendExpeditionPanel.instance;
-        if (panel.isDiging) return;
+        if (panel.isDiging || ExpeditionManager.instance.isSending) return;
         if (State == null || !State.revealed || panel.Locked)
         {
             SoundManager.Play(Sfx.Error);
@@ -129,42 +136,49 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
             MessagePanel.instance.DisplayMessage(L.T("story.busy.title"), L.T("story.busy"));
             return;
         }
-        Select();
+        panel.TouchCase(this);
     }
 
-    public void Select()
+    /// <summary>
+    /// Shows the case as chosen, with its red border and its place (from 1), or as not chosen (0). The panel keeps the
+    /// cases chosen (SendExpeditionPanel.TouchCase).
+    /// </summary>
+    /// <param name="numbered">false: the border alone, as in the tutorial where a single case is chosen</param>
+    public void ShowSelected(int place, bool numbered = true)
     {
-        SendExpeditionPanel panel = SendExpeditionPanel.instance;
-        if (panel.locationButtonSelected != null && panel.locationButtonSelected != this)
+        Place = place;
+        border.GetComponent<Image>().color = IsSelected ? Color.red : Color.black;
+        border.SetActive(IsSelected);
+        RectTransform badge = NumberBadge();
+        badge.gameObject.SetActive(IsSelected && numbered);
+        Text label = badge.GetComponentInChildren<Text>(true);
+        if (label != null) label.text = place.ToString();
+    }
+
+    /// <summary>The number of the prefab, at the top left corner of the case; built by code when it has not got it.</summary>
+    private RectTransform NumberBadge()
+    {
+        if (number != null) return number;
+        number = transform.Find("SelectionNumber") as RectTransform;
+        if (number == null)
         {
-            panel.locationButtonSelected.Unselect();
+            number = UIBuilder.Child("SelectionNumber", transform, new Vector2(0.04f, 0.56f), new Vector2(0.44f, 0.96f));
+            UIBuilder.Image(number, null, new Color(0.75f, 0.1f, 0.1f, 1f), false);
+            UIBuilder.Text(UIBuilder.Child("Text", number, Vector2.zero, Vector2.one), UIBuilder.ModelText, "", 40,
+                TextAnchor.MiddleCenter).color = Color.white;
+            number.gameObject.SetActive(false);
         }
-        panel.locationButtonSelected = this;
-        border.SetActive(true);
-        border.GetComponent<Image>().color = Color.red;
-        panel.OnCaseSelected();
+        return number;
     }
 
     /// <summary>
     /// Sends a scout to the case: the dig of before, at the same price, which tells its rarity. onDone gets whether
-    /// the scout came back with it.
+    /// the scout came back with it. Run by the panel, one case after the other (SendExpeditionPanel.Scouting), on an
+    /// object that stays active: the case may be gone when the server answers.
     /// </summary>
-    public void Scout(Action<bool> onDone)
+    public IEnumerator Dig(Action<bool> onDone)
     {
-        if (SendExpeditionPanel.instance.isDiging || isClicked || !CanBeSent) return;
-        // nothing to scout for while nobody can leave on an expedition
-        if (!SendExpeditionPanel.instance.CheckCharacterAvailable())
-        {
-            onDone?.Invoke(false);
-            return;
-        }
         digCostText.SetActive(false);
-        StartCoroutine(Digging(onDone));
-    }
-
-    private IEnumerator Digging(Action<bool> onDone)
-    {
-        SendExpeditionPanel.instance.isDiging = true;
         SoundManager.Play(Sfx.Dig);
         GameObject Pickaxe = Instantiate(pickaxePrefab, this.transform);
         Pickaxe.transform.position = this.transform.position + new Vector3(25, 85, 0);
@@ -184,17 +198,20 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         {
             yield return new WaitForSeconds(remaining);
         }
-        Destroy(Pickaxe);
-        SendExpeditionPanel.instance.isDiging = false;
+        if (Pickaxe != null) Destroy(Pickaxe);
 
         if (status == 200)
         {
             DigCaseResponse dug = JsonConvert.DeserializeObject<DigCaseResponse>(response);
             Inventory.Instance.CurrentMoney = dug.money;
+            if (this == null)
+            {
+                // the panel was closed meanwhile: the map read when it opens again tells what was found
+                onDone?.Invoke(true);
+                yield break;
+            }
             isClicked = true;
             if (State != null) State.rarity = dug.rarity;
-            // a case dug counts for the quests
-            QuestManager.Instance.Refresh();
             //affichage du résultat
             Tint(dug.rarity);
             // the better the case, the higher the sound
@@ -235,16 +252,6 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
         onDone?.Invoke(false);
     }
 
-    public void Unselect()
-    {
-        if (SendExpeditionPanel.instance.locationButtonSelected == this)
-        {
-            SendExpeditionPanel.instance.locationButtonSelected = null;
-        }
-        border.GetComponent<Image>().color = Color.black;
-        border.SetActive(false);
-    }
-
     public void OnPointerEnter(PointerEventData eventData)
     {
         if (State != null && State.revealed) border.SetActive(true);
@@ -252,7 +259,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (SendExpeditionPanel.instance.locationButtonSelected != this)
+        if (!IsSelected)
         {
             border.SetActive(false);
         }

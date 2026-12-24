@@ -48,7 +48,13 @@ public partial class SendExpeditionPanel : Panel
         locationImage.sprite = location.graphics;
         if (difficultyStars == null) difficultyStars = CreateDifficultyStars();
         DifficultyStars.Show(difficultyStars, location.level);
-        int cost = ExpeditionManager.instance.ComputeCost(floor, location);
+        ShowCost();
+    }
+
+    /// <summary>The cost of all the cases chosen; that of one expedition while there is none.</summary>
+    private void ShowCost()
+    {
+        int cost = ExpeditionManager.instance.ComputeCost(floor, location) * Math.Max(1, selection.Count);
         costText.text = cost == 0 ? L.T("expedition.free") : "- " + cost;
     }
 
@@ -231,12 +237,18 @@ public partial class SendExpeditionPanel : Panel
         }
 
         // an expedition of the story explores a case of the map, revealed and that no expedition explores
-        LocationGridButton chosen = locationButtonSelected;
-        if (chosen == null || !chosen.CanBeSent)
+        KeepSendable();
+        if (selection.Count == 0)
         {
             MessagePanel.instance.DisplayMessage(L.T("story.choose.title"), L.T("story.choose"));
             return;
         }
+        if (selection.Count > 1)
+        {
+            SendSelection();
+            return;
+        }
+        LocationGridButton chosen = selection[0];
 
         // the user chooses who leads the expedition, then it is sent
         CharacterChooser.Show(panel.transform, locationText, panel.GetComponent<Image>().sprite, character =>
@@ -260,7 +272,10 @@ public partial class SendExpeditionPanel : Panel
     {
         // a dig under way stops with its button
         isDiging = false;
+        scouting++;
+        selection.Clear();
         locationButtonSelected = null;
+        caseTouched = null;
         // only the cases: the white map and the buttons above it stay
         foreach (LocationGridButton button in locationGridPanel.GetComponentsInChildren<LocationGridButton>(true))
         {

@@ -287,6 +287,11 @@ story.map.none,No map,Sans carte
 story.map.given,Map,Carte
 story.choose.title,Choose an area,Choisissez une case
 story.choose,Choose a revealed area of the map before sending an expedition.,Choisissez une case révélée de la carte avant d'envoyer une expédition.
+story.limit.title,No more areas,Pas plus de cases
+story.limit.max,You can choose up to {0} areas at once.,Vous pouvez choisir jusqu'à {0} cases à la fois.
+story.limit.characters,Characters available: {0}. Each area needs its own.,Personnages disponibles : {0}. Il en faut un par case.
+story.limit.room,Expeditions that can still leave: {0}. Wait for the others to come back.,Expéditions pouvant encore partir : {0}. Attendez le retour des autres.
+story.limit.gold,Expeditions your gold can pay for: {0}.,Expéditions que votre or peut payer : {0}.
 story.busy.title,Area being explored,Case en exploration
 story.busy,An expedition is already exploring this area. Wait until its character is back.,Une expédition explore déjà cette case. Attendez le retour de son personnage.
 story.hidden.title,Area in the fog,Case dans le brouillard
@@ -336,6 +341,7 @@ events.no_limit,No limit,Sans limite
 events.until,until {0},jusqu'au {0}
 expedition.error.too_many.title,Too many expeditions,Trop d'expéditions
 expedition.error.too_many,Wait for an expedition to come back before sending another one.,Attendez le retour d'une expédition avant d'en envoyer une autre.
+expedition.group.partial,Expeditions sent: {0} out of {1}.,Expéditions parties : {0} sur {1}.
 expedition.story,Expedition,Expédition
 expedition.mine,The mine,La mine
 dig.error.money,You do not have enough money to dig here.,Vous n'avez pas assez d'argent pour creuser ici.
@@ -360,6 +366,7 @@ loot.error.failed,"Could not open the chest, please try again later!","Impossibl
 loot.your_character,Your character,Votre personnage
 loot.fallen,{0} fell on floor {1}/{2}: here is what they could bring back.,{0} est tombé à l'étage {1}/{2} : voici ce qu'il a pu rapporter.
 loot.fallen_empty,{0} fell on floor {1}/{2} and comes back empty-handed...,{0} est tombé à l'étage {1}/{2} et revient les mains vides...
+loot.resend,Send back ({0}),Renvoyer ({0})
 character.level_top,Maximum level,Niveau maximum
 common.close,Close,Fermer
 details.combat,Combat,Combat
@@ -506,6 +513,8 @@ raid.error.not_enough,This raid needs {0} available characters.,Ce raid demande 
 raid.error.room,A raid takes two places: wait for expeditions to come back.,Un raid prend deux emplacements : attendez le retour d'expéditions.
 chooser.party,Choose {0} characters,Choisissez {0} personnages
 chooser.send_party,Go! ({0}/{1}),Partir ! ({0}/{1})
+chooser.group,"Choose {0} characters, in the order of the areas","Choisissez {0} personnages, dans l'ordre des cases"
+chooser.send_group,Send ({0}/{1}),Envoyer ({0}/{1})
 events.raid,Raid · {0} characters,Raid · {0} personnages
 events.reward_min,1 {0} item guaranteed,1 objet {0} garanti
 loot.raid_lost,"The boss was too strong: the party comes back empty-handed, but wiser.","Le boss était trop fort : le groupe revient les mains vides, mais plus expérimenté."

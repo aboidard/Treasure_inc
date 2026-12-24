@@ -48,6 +48,9 @@ public class TutorialManager : MonoBehaviour
 
     private static TutorialManager instance;
 
+    /// <summary>True as long as Marius leads the player, whatever the step.</summary>
+    public static bool IsRunning => instance != null;
+
     /// <summary>True while the tutorial asks for its expedition: the send button leaves with Kentucky only.</summary>
     public static bool SendsExpedition => instance != null && instance.sendsExpedition;
 

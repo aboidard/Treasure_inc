@@ -795,11 +795,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039399
-    m_Localized: "Tap the machete to see what it changes."
+    m_Localized: Tap the machete to see what it changes.
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000008
-    m_Localized: "That's what it changes. Tap \"Equip\", before he hurts himself with it."
+    m_Localized: That's what it changes. Tap "Equip", before he hurts himself with
+      it.
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039400
@@ -3065,11 +3066,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3301031069282305
-    m_Localized: Complete {0} areas in {1} to unlock it ({2}/{0}).
+    m_Localized: Finish {0} areas in {1} to unlock it ({2}/{0}).
     m_Metadata:
       m_Items: []
   - m_Id: 3301031069282306
-    m_Localized: Complete more areas in the previous region to unlock it.
+    m_Localized: Finish all the areas in the previous region to unlock it.
     m_Metadata:
       m_Items: []
   - m_Id: 3663423154352128
@@ -3659,6 +3660,43 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5815827832434688
     m_Localized: Chicken-seal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431073062912
+    m_Localized: No more areas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423040
+    m_Localized: You can choose up to {0} areas at once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423041
+    m_Localized: 'Characters available: {0}. Each area needs its own.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423042
+    m_Localized: 'Expeditions that can still leave: {0}. Wait for the others to come
+      back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423043
+    m_Localized: 'Expeditions your gold can pay for: {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423044
+    m_Localized: 'Expeditions sent: {0} out of {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423045
+    m_Localized: Send back ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423046
+    m_Localized: Choose {0} characters, in the order of the areas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423047
+    m_Localized: Send ({0}/{1})
     m_Metadata:
       m_Items: []
   references:

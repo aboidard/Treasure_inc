@@ -31,14 +31,20 @@ public class ExpeditionGridPanel : MonoBehaviour
 
     }
 
-    public bool isFreeSpot(int size)
+    /// <summary>How many places of the grid are free.</summary>
+    public int FreeSpots()
     {
         int freeSpot = 0;
         positions.ForEach(delegate (GameObject position)
         {
             if (position.transform.childCount == 0) freeSpot++;
         });
-        return freeSpot >= size ? true : false;
+        return freeSpot;
+    }
+
+    public bool isFreeSpot(int size)
+    {
+        return FreeSpots() >= size;
     }
 
     public GameObject GetConsecutiveFreeSpot(int size)

@@ -338,6 +338,89 @@ public class ExpeditionManager : MonoBehaviour
     {
         isSending = true;
         Loader.instance.SetLoading(true);
+        SendAttempt attempt = new SendAttempt();
+        yield return TrySend(location, floor, caseId, character, treasureMap, attempt);
+        Loader.instance.SetLoading(false);
+        isSending = false;
+
+        if (attempt.sent)
+        {
+            onSuccess?.Invoke();
+            yield break;
+        }
+        MessagePanel.instance.DisplayMessage(attempt.title, attempt.text);
+        attempt.recover?.Invoke();
+    }
+
+    /// <summary>
+    /// Asks the API to send several expeditions to the same location, one after the other: each case with the character
+    /// of the same rank, the treasure map with the first. It stops at the first refusal: those gone stay gone, and one
+    /// message tells how many left and why the next one did not.
+    /// </summary>
+    /// <param name="onSent">called with the rank of each expedition, as it leaves</param>
+    /// <param name="onDone">called at the end with whether they all left</param>
+    public void SendExpeditions(Location location, int floor, List<int> caseIds, List<GameCharacter> characters,
+        int? treasureMap, Action<int> onSent, Action<bool> onDone)
+    {
+        StartCoroutine(PostExpeditions(location, floor, caseIds, characters, treasureMap, onSent, onDone));
+    }
+
+    private IEnumerator PostExpeditions(Location location, int floor, List<int> caseIds, List<GameCharacter> characters,
+        int? treasureMap, Action<int> onSent, Action<bool> onDone)
+    {
+        // the same loading from the first to the last
+        isSending = true;
+        Loader.instance.SetLoading(true);
+        int total = Mathf.Min(caseIds.Count, characters.Count);
+        int sent = 0;
+        SendAttempt attempt = null;
+        while (sent < total)
+        {
+            attempt = new SendAttempt();
+            if (HasRoom(ExpeditionGridPanel.SIZE_S))
+            {
+                yield return TrySend(location, floor, caseIds[sent], characters[sent], sent == 0 ? treasureMap : null, attempt);
+            }
+            else
+            {
+                attempt.Refuse(L.T("expedition.error.too_many.title"), L.T("expedition.error.too_many"));
+            }
+            if (!attempt.sent) break;
+            onSent?.Invoke(sent);
+            sent++;
+        }
+        Loader.instance.SetLoading(false);
+        isSending = false;
+
+        if (sent < total)
+        {
+            MessagePanel.instance.DisplayMessage(attempt.title, L.F("expedition.group.partial", sent, total) + "\n" + attempt.text);
+            attempt.recover?.Invoke();
+        }
+        onDone?.Invoke(sent == total);
+    }
+
+    /// <summary>What became of an expedition the API was asked to send: gone, or refused and why.</summary>
+    private class SendAttempt
+    {
+        public bool sent;
+        public string title;
+        public string text;
+        /// <summary>What to read again after the refusal; null: nothing.</summary>
+        public Action recover;
+
+        public void Refuse(string title, string text, Action recover = null)
+        {
+            this.title = title;
+            this.text = text;
+            this.recover = recover;
+        }
+    }
+
+    /// <summary>Asks the API to send an expedition, which starts here once accepted; the caller tells the refusals.</summary>
+    private IEnumerator TrySend(Location location, int floor, int? caseId, GameCharacter character, int? treasureMap,
+        SendAttempt attempt)
+    {
         SendExpeditionRequest body = new SendExpeditionRequest
         {
             location = location.name, difficulty = floor, caseId = caseId, treasureMap = treasureMap, character = character.num
@@ -349,63 +432,61 @@ public class ExpeditionManager : MonoBehaviour
             status = code;
             response = text;
         });
-        Loader.instance.SetLoading(false);
-        isSending = false;
 
+        SendExpeditionPanel panel = SendExpeditionPanel.instance;
+        if (status == 200)
+        {
+            attempt.sent = true;
+            // the treasure map given to the expedition is spent
+            if (treasureMap.HasValue) panel.ForgetTreasureMap(treasureMap.Value);
+            try
+            {
+                SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
+                Launch(sent, location, floor, StringGenerator.ExpeditionNameGenerator(), character);
+            }
+            catch (Exception e)
+            {
+                // it left all the same: it is found again like after a restart
+                Debug.LogException(e);
+                CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
+            }
+            yield break;
+        }
+        // the refusals of the map of the story are told apart by the message of the engine (StoryErrors)
         if (status == 402)
         {
-            MessagePanel.instance.DisplayMessage(L.T("error.no_money.title"), L.T("expedition.error.money"));
-            yield break;
+            attempt.Refuse(L.T("error.no_money.title"), L.T("expedition.error.money"));
         }
-        // the refusals of the map of the story, told apart by the message of the engine (StoryErrors)
-        if (status == 409 && StoryErrors.IsCaseBusy(response))
+        else if (status == 409 && StoryErrors.IsCaseBusy(response))
         {
-            MessagePanel.instance.DisplayMessage(L.T("story.busy.title"), L.T("story.busy"));
-            SendExpeditionPanel.instance.LoadMap();
-            yield break;
+            attempt.Refuse(L.T("story.busy.title"), L.T("story.busy"), panel.LoadMap);
         }
-        if (status == 403 && StoryErrors.IsClosed(response))
+        else if (status == 403 && StoryErrors.IsClosed(response))
         {
-            SendExpeditionPanel panel = SendExpeditionPanel.instance;
-            MessagePanel.instance.DisplayMessage(L.T("story.locked.title"),
-                panel != null ? panel.LockedText() : L.T("story.locked.short"));
-            if (panel != null) panel.LoadMap();
-            yield break;
+            attempt.Refuse(L.T("story.locked.title"), panel.LockedText(), panel.LoadMap);
         }
-        if (status == 403 && StoryErrors.IsHidden(response))
+        else if (status == 403 && StoryErrors.IsHidden(response))
         {
-            MessagePanel.instance.DisplayMessage(L.T("story.hidden.title"), L.T("story.hidden"));
-            SendExpeditionPanel.instance.LoadMap();
-            yield break;
+            attempt.Refuse(L.T("story.hidden.title"), L.T("story.hidden"), panel.LoadMap);
         }
-        if (status == 404 && StoryErrors.IsMapMissing(response))
+        else if (status == 404 && StoryErrors.IsMapMissing(response))
         {
-            MessagePanel.instance.DisplayMessage(L.T("story.map.missing.title"), L.T("story.map.missing"));
-            if (treasureMap.HasValue) SendExpeditionPanel.instance.ForgetTreasureMap(treasureMap.Value);
-            yield break;
+            attempt.Refuse(L.T("story.map.missing.title"), L.T("story.map.missing"),
+                () => { if (treasureMap.HasValue) panel.ForgetTreasureMap(treasureMap.Value); });
         }
-        if (status == 400 && StoryErrors.NeedsCase(response))
+        else if (status == 400 && StoryErrors.NeedsCase(response))
         {
-            MessagePanel.instance.DisplayMessage(L.T("story.choose.title"), L.T("story.choose"));
-            yield break;
+            attempt.Refuse(L.T("story.choose.title"), L.T("story.choose"));
         }
-        if (status == 409)
+        else if (status == 409)
         {
-            MessagePanel.instance.DisplayMessage(L.T("character.away"), L.F("expedition.error.away", character.DisplayName));
-            CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); });
-            yield break;
+            attempt.Refuse(L.T("character.away"), L.F("expedition.error.away", character.DisplayName),
+                () => CharacterManager.Instance.Refresh(ok => { if (ok) RecoverLostExpeditions(); }));
         }
-        if (status != 200)
+        else
         {
-            MessagePanel.instance.DisplayMessage(L.T("error.title"), L.T("expedition.error.failed") + "\n" + response);
-            yield break;
+            attempt.Refuse(L.T("error.title"), L.T("expedition.error.failed") + "\n" + response);
         }
-
-        // the treasure map given to the expedition is spent
-        if (treasureMap.HasValue) SendExpeditionPanel.instance.ForgetTreasureMap(treasureMap.Value);
-        SendExpeditionResponse sent = JsonConvert.DeserializeObject<SendExpeditionResponse>(response);
-        Launch(sent, location, floor, StringGenerator.ExpeditionNameGenerator(), character);
-        onSuccess?.Invoke();
     }
 
     /// <summary>

@@ -9,8 +9,9 @@ using UnityEngine.UI;
 /// Up to 3 characters stand on one row; a bigger crew is shown smaller, on rows of 5.
 /// The row of buttons below the title sorts and filters the characters (CharacterFilterBar); the star of a
 /// character makes it a favorite.
-/// For a raid (ShowParty) several different characters are chosen: a click picks a character or puts it back, its
-/// number in the party is shown on it, and a button below sends the party once it is complete.
+/// For a raid, or several expeditions sent at once (ShowParty), several different characters are chosen: a click picks
+/// a character or puts it back, its number in the party is shown on it, and a button below sends the party once it is
+/// complete.
 /// </summary>
 public class CharacterChooser : MonoBehaviour
 {
@@ -45,6 +46,9 @@ public class CharacterChooser : MonoBehaviour
     private int partySize;
     private readonly List<GameCharacter> picked = new List<GameCharacter>();
     private Action<List<GameCharacter>> onParty;
+    /// <summary>The keys of the title and of the button of a party: those of a raid unless told otherwise.</summary>
+    private string partyTitleKey;
+    private string partyButtonKey;
     private Button partyButton;
 
     /// <summary>Whether the window is on the screen.</summary>
@@ -91,9 +95,14 @@ public class CharacterChooser : MonoBehaviour
     /// Opens the window to choose a party of size different characters; onChosen is called with them, in the order
     /// they were picked, and not at all when the window is closed.
     /// </summary>
-    public static void ShowParty(Transform owner, Text model, Sprite background, int size, Action<List<GameCharacter>> onChosen)
+    /// <param name="titleKey">the text of the title, given the size; that of a raid when null</param>
+    /// <param name="buttonKey">the text of the button, given how many are picked and the size; that of a raid when null</param>
+    public static void ShowParty(Transform owner, Text model, Sprite background, int size, Action<List<GameCharacter>> onChosen,
+        string titleKey = null, string buttonKey = null)
     {
         Show(owner, model, background, null);
+        instance.partyTitleKey = titleKey ?? "chooser.party";
+        instance.partyButtonKey = buttonKey ?? "chooser.send_party";
         instance.partySize = Mathf.Max(1, size);
         instance.onParty = onChosen;
         instance.Fill();
@@ -142,7 +151,7 @@ public class CharacterChooser : MonoBehaviour
             Destroy(list.GetChild(i).gameObject);
         }
         bool party = partySize > 0;
-        title.text = party ? L.F("chooser.party", partySize) : L.T(titleKey ?? "chooser.title");
+        title.text = party ? L.F(partyTitleKey, partySize) : L.T(titleKey ?? "chooser.title");
         partyButton.gameObject.SetActive(party);
         // room for the button below the characters
         list.offsetMin = new Vector2(0f, party ? partyButtonHeight : 0f);
@@ -150,7 +159,7 @@ public class CharacterChooser : MonoBehaviour
         {
             partyButton.interactable = picked.Count == partySize;
             Text label = partyButton.GetComponentInChildren<Text>();
-            if (label != null) label.text = L.F("chooser.send_party", picked.Count, partySize);
+            if (label != null) label.text = L.F(partyButtonKey, picked.Count, partySize);
         }
 
         // the characters the tutorial asks for are shown whatever the filters of the player
