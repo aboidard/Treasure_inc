@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -107,6 +108,22 @@ public class InventoryPanel : Panel
     }
 
     /// <summary>
+    /// The items worn by the characters, listed after the others with the head of who wears them: they can be looked at
+    /// and compared, but neither sold nor equipped. While a slot is being filled, those of its character are left out.
+    /// </summary>
+    private IEnumerable<(Item item, GameCharacter wearer)> Worn()
+    {
+        foreach (GameCharacter character in CharacterManager.Instance.characters)
+        {
+            if (IsEquipMode && character.num == equipCharacter.num) continue;
+            foreach (int slot in character.equipment.Keys.OrderBy(slot => slot))
+            {
+                yield return (character.equipment[slot], character);
+            }
+        }
+    }
+
+    /// <summary>
     /// The number of items of each tab. The choice of an equipment lists only those of a slot: the tabs are hidden,
     /// and the list takes their place.
     /// </summary>
@@ -124,9 +141,11 @@ public class InventoryPanel : Panel
             rect.offsetMax += new Vector2(0f, gap);
         }
         tabs.gameObject.SetActive(!IsEquipMode);
+        List<Item> listed = Listed();
+        listed.AddRange(Worn().Select(worn => worn.item));
         foreach (ItemCategory category in System.Enum.GetValues(typeof(ItemCategory)))
         {
-            tabs.SetCount(category, Listed().FindAll(item => ItemCategories.Of(item) == category).Count);
+            tabs.SetCount(category, listed.FindAll(item => ItemCategories.Of(item) == category).Count);
         }
     }
     /// <summary>
@@ -166,10 +185,12 @@ public class InventoryPanel : Panel
         }
         if (tooltip.IsShownFor(item))
         {
-            EquipItem(item);
+            if (objectPanel.Wearer != null) tooltip.Hide();
+            else EquipItem(item);
             return;
         }
-        tooltip.Show(item, equipCharacter.Equipped(equipSlot), objectPanel.GetComponent<RectTransform>(), () => EquipItem(item));
+        tooltip.Show(item, equipCharacter.Equipped(equipSlot), objectPanel.GetComponent<RectTransform>(), () => EquipItem(item),
+            objectPanel.Wearer);
     }
 
     /// <summary>Equips the item in the slot the panel was opened for, then goes back to the crew.</summary>
@@ -230,24 +251,8 @@ public class InventoryPanel : Panel
         }
 
         listObjectPanel = new List<ObjectPanel>();
-        foreach (Item item in Listed())
-        {
-            if (IsEquipMode && item.Slot != equipSlot) continue;
-
-            GameObject panel = Instantiate(objectPanelPrefab, listObject.transform);
-            ObjectPanel objectPanel = panel.GetComponent<ObjectPanel>();
-            listObjectPanel.Add(objectPanel);
-            objectPanel.SetItem(item);
-            if (IsEquipMode)
-            {
-                // the stats help to choose, as a click equips the item at once
-                objectPanel.itemName.text = item.DisplayName + "\n" + Equipment.Summary(item.stats);
-                objectPanel.itemName.resizeTextForBestFit = true;
-                objectPanel.itemName.resizeTextMinSize = 10;
-                objectPanel.itemName.resizeTextMaxSize = Mathf.Max(objectPanel.itemName.fontSize, 10);
-                objectPanel.ShowComparison(Equipment.Verdict(equipCharacter.Equipped(equipSlot)?.stats, item.stats));
-            }
-        }
+        foreach (Item item in Listed()) AddLine(item, null);
+        foreach ((Item item, GameCharacter wearer) in Worn()) AddLine(item, wearer);
         UpdateTitle();
         UpdateTabs();
         UpdateUnequipButton();
@@ -262,6 +267,25 @@ public class InventoryPanel : Panel
         if (!IsEquipMode) UIManager.instance.setCameraPosition(CameraMovement.POSITION_INVENTORY);
     }
 
+    /// <summary>Adds an item at the end of the list, unless it does not fit the slot being filled.</summary>
+    /// <param name="wearer">the character who wears it; null when nobody does</param>
+    private void AddLine(Item item, GameCharacter wearer)
+    {
+        if (IsEquipMode && item.Slot != equipSlot) return;
+
+        ObjectPanel objectPanel = Instantiate(objectPanelPrefab, listObject.transform).GetComponent<ObjectPanel>();
+        listObjectPanel.Add(objectPanel);
+        objectPanel.SetItem(item);
+        objectPanel.ShowWearer(wearer);
+        if (!IsEquipMode) return;
+        // the stats help to choose, as a click equips the item at once
+        objectPanel.itemName.text = item.DisplayName + "\n" + Equipment.Summary(item.stats);
+        objectPanel.itemName.resizeTextForBestFit = true;
+        objectPanel.itemName.resizeTextMinSize = 10;
+        objectPanel.itemName.resizeTextMaxSize = Mathf.Max(objectPanel.itemName.fontSize, 10);
+        objectPanel.ShowComparison(Equipment.Verdict(equipCharacter.Equipped(equipSlot)?.stats, item.stats));
+    }
+
     /// <summary>The listed item that beats the one worn the most; null when none beats it (or the list is empty).</summary>
     private Item BestItem()
     {
@@ -272,7 +296,8 @@ public class InventoryPanel : Panel
         int bestScore = wornScore;
         foreach (ObjectPanel line in listObjectPanel)
         {
-            if (line == null || line.item == null) continue;
+            // an item another character wears cannot be equipped
+            if (line == null || line.item == null || line.Wearer != null) continue;
             int score = Equipment.Score(line.item.stats);
             // on a tie the rarer item wins
             if (score > bestScore || (best != null && score == bestScore && line.item.rarity > best.rarity))
@@ -423,8 +448,8 @@ public class InventoryPanel : Panel
         {
             Toggle toggle = item.deleteToggle;
             toggle.isOn = false;
-            // the raw materials are not sold
-            toggle.gameObject.SetActive(!sellModeButton.activeInHierarchy && !item.item.IsMaterial);
+            // the raw materials are not sold, nor what a character wears
+            toggle.gameObject.SetActive(!sellModeButton.activeInHierarchy && !item.item.IsMaterial && item.Wearer == null);
         }
     }
 
@@ -434,7 +459,7 @@ public class InventoryPanel : Panel
         for (int i = 0; i < listObject.transform.childCount; i++)
         {
             ObjectPanel objectPanel = listObject.transform.GetChild(i).GetComponent<ObjectPanel>();
-            if (objectPanel.deleteToggle.isOn)
+            if (objectPanel.deleteToggle.isOn && objectPanel.Wearer == null)
             {
                 listToSell.Add(objectPanel.item);
             }
@@ -469,7 +494,7 @@ public class InventoryPanel : Panel
         for (int i = 0; i < listObject.transform.childCount; i++)
         {
             ObjectPanel objectPanel = listObject.transform.GetChild(i).GetComponent<ObjectPanel>();
-            if (!objectPanel.item.IsMaterial && IsListed(ItemCategories.Of(objectPanel.item)) && listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
+            if (!objectPanel.item.IsMaterial && objectPanel.Wearer == null && IsListed(ItemCategories.Of(objectPanel.item)) && listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
             {
                 objectPanel.deleteToggle.isOn = true;
             }

@@ -120,7 +120,7 @@ public class LootPanel : MonoBehaviour
         bool raid = chest.xps != null && chest.xps.Count > 0;
         // the portrait of the character who led the expedition marks the items its own bonus brought
         GameCharacter leader = chest.xp != null ? CharacterManager.Instance.Get(chest.xp.character) : null;
-        leaderSprite = leader != null ? Bust(leader.graphics) : null;
+        leaderSprite = leader != null ? CharacterArt.Bust(leader.graphics) : null;
         if (raid && chest.floors > 0 && chest.floorsCompleted < chest.floors)
         {
             // the boss won: the party comes back empty-handed, with what it learned
@@ -417,20 +417,6 @@ public class LootPanel : MonoBehaviour
     }
 
     private Sprite leaderSprite;
-    private static readonly Dictionary<Sprite, Sprite> busts = new Dictionary<Sprite, Sprite>();
-
-    /// <summary>The top of a portrait, its head and shoulders, in a square: the icon of the bonus of a character.</summary>
-    private static Sprite Bust(Sprite portrait)
-    {
-        if (portrait == null) return null;
-        if (busts.TryGetValue(portrait, out Sprite bust) && bust != null) return bust;
-        Rect r = portrait.textureRect;
-        float side = Mathf.Min(r.width, r.height * 0.5f);
-        Rect top = new Rect(r.x + (r.width - side) / 2f, r.yMax - side, side, side);
-        bust = Sprite.Create(portrait.texture, top, new Vector2(0.5f, 0.5f), portrait.pixelsPerUnit);
-        busts[portrait] = bust;
-        return bust;
-    }
     private static Sprite treasureMapSprite;
 
     /// <summary>The small icon of the bonus that brought an item: the pickaxe of the scout, the treasure map, the

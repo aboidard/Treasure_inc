@@ -32,6 +32,21 @@ public static class CharacterArt
         return bases[index % bases.Count];
     }
 
+    private static readonly Dictionary<Sprite, Sprite> busts = new Dictionary<Sprite, Sprite>();
+
+    /// <summary>The top of a portrait, its head and shoulders, in a square: the small icon of a character.</summary>
+    public static Sprite Bust(Sprite portrait)
+    {
+        if (portrait == null) return null;
+        if (busts.TryGetValue(portrait, out Sprite bust) && bust != null) return bust;
+        Rect r = portrait.textureRect;
+        float side = Mathf.Min(r.width, r.height * 0.5f);
+        Rect top = new Rect(r.x + (r.width - side) / 2f, r.yMax - side, side, side);
+        bust = Sprite.Create(portrait.texture, top, new Vector2(0.5f, 0.5f), portrait.pixelsPerUnit);
+        busts[portrait] = bust;
+        return bust;
+    }
+
     private static Sprite[] Others()
     {
         if (others == null)

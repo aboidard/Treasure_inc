@@ -8,6 +8,8 @@ public class ObjectPanel : MonoBehaviour
     public Image itemBorder;
     public Item item;
     public Toggle deleteToggle;
+    /// <summary>The character who wears the item, in the inventory; null for an item nobody wears (see ShowWearer).</summary>
+    public GameCharacter Wearer { get; private set; }
     private GameObject gearIcon;
     private static Sprite gearSprite;
 
@@ -95,6 +97,13 @@ public class ObjectPanel : MonoBehaviour
         bonusIcon.sprite = sprite;
         bonusIcon.gameObject.SetActive(sprite != null);
         if (sprite != null) bonusIcon.transform.SetAsLastSibling();
+    }
+
+    /// <summary>The item is worn by this character: its head is shown in the corner, like the bonus of a character.</summary>
+    public void ShowWearer(GameCharacter wearer)
+    {
+        Wearer = wearer;
+        ShowBonus(wearer != null ? CharacterArt.Bust(wearer.graphics) : null);
     }
 
     /// <summary>The name of the arrow, top left of the picture, that compares an item to the one worn (see ShowComparison).</summary>

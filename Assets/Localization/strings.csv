@@ -358,6 +358,7 @@ equip.instead,instead of: {0},à la place de : {0}
 equip.empty_slot,empty slot,emplacement vide
 equip.no_change,No change,Aucun changement
 equip.button,Equip,Équiper
+equip.worn_by,Worn by {0},Porté par {0}
 loot.back,"the expedition ""{0}"" is back!","l'expédition ""{0}"" est de retour !"
 loot.failed,"the expedition ""{0}"" was cut short...","l'expédition ""{0}"" a tourné court..."
 loot.error.not_back.title,Not back yet,Pas encore de retour

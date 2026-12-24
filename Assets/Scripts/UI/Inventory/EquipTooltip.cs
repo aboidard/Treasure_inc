@@ -52,7 +52,8 @@ public class EquipTooltip
     }
 
     /// <summary>Shows what "item" changes when it replaces "current" (null: the slot is empty), next to its cell.</summary>
-    public void Show(Item item, Item current, RectTransform cell, System.Action onEquip)
+    /// <param name="wearer">the character who wears the item: its name takes the place of the button; null when nobody does</param>
+    public void Show(Item item, Item current, RectTransform cell, System.Action onEquip, GameCharacter wearer = null)
     {
         Hide();
         LoadIcons();
@@ -108,6 +109,14 @@ public class EquipTooltip
         }
 
         y += pad;
+        if (wearer != null)
+        {
+            // the server refuses an item that is already worn: it can only be compared
+            Text worn = UIBuilder.Text(Row(rect, "Wearer", ref y, buttonHeight, pad, width, height),
+                textModel, L.F("equip.worn_by", wearer.DisplayName), FontSize(line), TextAnchor.MiddleCenter);
+            worn.color = secondaryColor;
+            return;
+        }
         RectTransform buttonRect = UIBuilder.Child("EquipButton", rect,
             new Vector2(0.2f, 1 - (y + buttonHeight) / height), new Vector2(0.8f, 1 - y / height));
         Image buttonImage = UIBuilder.Image(buttonRect, buttonModel.sprite, buttonModel.color, true);
