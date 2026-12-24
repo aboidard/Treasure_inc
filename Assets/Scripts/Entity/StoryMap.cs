@@ -12,7 +12,7 @@ public class StoryMapAPI
     public int columns { get; set; }
     public int rows { get; set; }
     public int village { get; set; }
-    /// <summary>False while the region is locked: unlockProgress cases out of unlockCompleted done in unlockAfter.</summary>
+    /// <summary>False while the region is locked: unlockProgress cases out of unlockCompleted finished in unlockAfter.</summary>
     public bool unlocked { get; set; } = true;
     public string unlockAfter { get; set; }
     public int unlockProgress { get; set; }
@@ -39,6 +39,12 @@ public class StoryCaseAPI
     public int lootPercent { get; set; } = 100;
     public bool exploring { get; set; }
     public int? rarity { get; set; }
+
+    /// <summary>
+    /// Finished: done to its end and its vein run down to the floor. It has the green check, and counts in the bar of
+    /// the location.
+    /// </summary>
+    public bool IsFinished => revealed && completed && lootPercent <= LocationGridButton.VeinFloor;
 }
 
 /// <summary>What an expedition of the story did to its case, told when its chest is opened.</summary>
