@@ -1955,6 +1955,10 @@ MonoBehaviour:
     m_Key: boss.fulbubulg
     m_Metadata:
       m_Items: []
+  - m_Id: 5815827832434688
+    m_Key: boss.poule_phoque
+    m_Metadata:
+      m_Items: []
   - m_Id: 2550965295575041
     m_Key: raid.fight
     m_Metadata:
