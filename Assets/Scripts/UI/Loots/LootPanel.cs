@@ -23,6 +23,12 @@ public class LootPanel : MonoBehaviour
     private readonly List<XpGainView> xpViews = new List<XpGainView>();
     // the gems and the money won, above the items
     private RectTransform gainsRow;
+    // sends the character back to the case it returns from: the object ResendButton of the scene
+    private Button resendButton;
+    private Text resendLabel;
+    private Location resendLocation;
+    private int resendCase;
+    private GameCharacter resendCharacter;
 
     void Awake()
     {
@@ -39,12 +45,12 @@ public class LootPanel : MonoBehaviour
         ClosePanel();
     }
 
-    public void ShowLoot(string expeditionId, string title)
+    public void ShowLoot(string expeditionId, string title, Expedition expedition = null)
     {
         lootTitle.text = title;
         InitPanel();
         OpenPanel();
-        StartCoroutine(OpenChest(expeditionId));
+        StartCoroutine(OpenChest(expeditionId, expedition));
     }
 
     /// <summary>Shows items the user just received otherwise than from a chest: the reward of a quest.</summary>
@@ -61,7 +67,7 @@ public class LootPanel : MonoBehaviour
         SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
     }
 
-    IEnumerator OpenChest(string expeditionId)
+    IEnumerator OpenChest(string expeditionId, Expedition expedition)
     {
         Loader.instance.SetLoading(true);
         long status = 0;
@@ -154,6 +160,7 @@ public class LootPanel : MonoBehaviour
         FillPanel();
         if (raid) chest.xps.ForEach(ShowXp);
         else ShowXp(chest.xp);
+        if (!raid) ShowResend(chest, expedition);
         if (TeamPanel.instance != null) TeamPanel.instance.RenderIfOpen();
         bool rare = this.items.Exists(item => item.rarity == Rarity.Epic || item.rarity == Rarity.Legendary);
         SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
@@ -221,6 +228,71 @@ public class LootPanel : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// The button that sends the character back to the case it returns from, with its cost: for an expedition of the
+    /// story only (the chest tells its case), never in the tutorial.
+    /// </summary>
+    private void ShowResend(OpenChestResponse chest, Expedition expedition)
+    {
+        if (chest.map == null || string.IsNullOrEmpty(chest.map.region) || TutorialManager.IsRunning) return;
+        resendLocation = LocationsDatabase.instance.allLocations.FirstOrDefault(l =>
+            string.Equals(l.name, chest.map.region, System.StringComparison.OrdinalIgnoreCase));
+        resendCase = chest.map.@case;
+        resendCharacter = chest.xp != null ? CharacterManager.Instance.Get(chest.xp.character) : null;
+        if (resendCharacter == null && expedition != null && expedition.character != null)
+        {
+            resendCharacter = CharacterManager.Instance.Get(expedition.character.num);
+        }
+        if (resendLocation == null || resendCharacter == null) return;
+
+        Button button = ResendButton();
+        int cost = ExpeditionManager.instance.ComputeCost(SendExpeditionPanel.Floors, resendLocation);
+        if (resendLabel != null)
+        {
+            // the cost stays on one line
+            resendLabel.text = L.F("loot.resend",
+                (cost == 0 ? L.T("expedition.free") : "- " + UIBuilder.Number(cost)).Replace(' ', '\u00a0'));
+        }
+        button.interactable = true;
+        button.gameObject.SetActive(true);
+    }
+
+    /// <summary>The button of the scene, under the panel; built by code when the scene has not got it.</summary>
+    private Button ResendButton()
+    {
+        if (resendButton != null) return resendButton;
+        RectTransform rect = lootPanel.transform.Find("ResendButton") as RectTransform;
+        if (rect == null)
+        {
+            rect = UIBuilder.Child("ResendButton", lootPanel.transform, new Vector2(0.25f, 0.02f), new Vector2(0.75f, 0.09f));
+            UIBuilder.Button(rect, "", 44, OnClickResend);
+        }
+        resendButton = rect.GetComponent<Button>();
+        resendLabel = rect.GetComponentInChildren<Text>(true);
+        resendButton.onClick.RemoveAllListeners();
+        resendButton.onClick.AddListener(OnClickResend);
+        return resendButton;
+    }
+
+    private void OnClickResend()
+    {
+        ExpeditionManager manager = ExpeditionManager.instance;
+        if (manager.isSending || !resendButton.gameObject.activeSelf) return;
+        if (!resendCharacter.IsAvailable)
+        {
+            MessagePanel.instance.DisplayMessage(L.T("character.away"),
+                L.F("expedition.error.away", resendCharacter.DisplayName));
+            return;
+        }
+        if (!manager.CheckRoom(ExpeditionGridPanel.SIZE_S)) return;
+        manager.SendExpedition(resendLocation, SendExpeditionPanel.Floors, resendCase, resendCharacter, () =>
+        {
+            ClosePanel();
+            // its map, if it is on the screen behind, shows the case as explored
+            if (SendExpeditionPanel.instance.IsShown) SendExpeditionPanel.instance.LoadMap();
+        });
+    }
+
     public void OpenPanel()
     {
         lootPanel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
@@ -230,6 +302,8 @@ public class LootPanel : MonoBehaviour
     public void InitPanel()
     {
         MakeScrollable();
+        // only the chest of an expedition of the story shows it, once received
+        ResendButton().gameObject.SetActive(false);
         for (int i = 0; i < listObject.childCount; i++)
         {
             Destroy(listObject.GetChild(i).gameObject);

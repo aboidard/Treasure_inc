@@ -814,11 +814,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039399
-    m_Localized: "Touchez la machette pour voir ce qu'elle change."
+    m_Localized: Touchez la machette pour voir ce qu'elle change.
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000008
-    m_Localized: "Voil\xE0 ce qu'elle change. Touchez \xAB \xC9quiper \xBB, avant qu'il ne se blesse avec."
+    m_Localized: "Voil\xE0 ce qu'elle change. Touchez \xAB \xC9quiper \xBB, avant
+      qu'il ne se blesse avec."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039400
@@ -3122,11 +3123,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3301031069282305
-    m_Localized: "Compl\xE8te {0} cases \xE0 {1} pour la d\xE9verrouiller ({2}/{0})."
+    m_Localized: "Termine {0} zones \xE0 {1} pour la d\xE9verrouiller ({2}/{0})."
     m_Metadata:
       m_Items: []
   - m_Id: 3301031069282306
-    m_Localized: "Compl\xE8te plus de cases dans la r\xE9gion pr\xE9c\xE9dente pour
+    m_Localized: "Termine toutes les zones de la r\xE9gion pr\xE9c\xE9dente pour
       la d\xE9verrouiller."
     m_Metadata:
       m_Items: []
@@ -3725,6 +3726,43 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5815827832434688
     m_Localized: Poule-phoque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431073062912
+    m_Localized: Pas plus de cases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423040
+    m_Localized: "Vous pouvez choisir jusqu'\xE0 {0} cases \xE0 la fois."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423041
+    m_Localized: 'Personnages disponibles : {0}. Il en faut un par case.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423042
+    m_Localized: "Exp\xE9ditions pouvant encore partir : {0}. Attendez le retour
+      des autres."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423043
+    m_Localized: "Exp\xE9ditions que votre or peut payer : {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423044
+    m_Localized: "Exp\xE9ditions parties : {0} sur {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423045
+    m_Localized: Renvoyer ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423046
+    m_Localized: Choisissez {0} personnages, dans l'ordre des cases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423047
+    m_Localized: Envoyer ({0}/{1})
     m_Metadata:
       m_Items: []
   references:

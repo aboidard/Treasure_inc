@@ -1167,6 +1167,26 @@ MonoBehaviour:
     m_Key: story.choose
     m_Metadata:
       m_Items: []
+  - m_Id: 5920431073062912
+    m_Key: story.limit.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423040
+    m_Key: story.limit.max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423041
+    m_Key: story.limit.characters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423042
+    m_Key: story.limit.room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423043
+    m_Key: story.limit.gold
+    m_Metadata:
+      m_Items: []
   - m_Id: 2888457500684301
     m_Key: story.busy.title
     m_Metadata:
@@ -1363,6 +1383,10 @@ MonoBehaviour:
     m_Key: expedition.error.too_many
     m_Metadata:
       m_Items: []
+  - m_Id: 5920431102423044
+    m_Key: expedition.group.partial
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039437
     m_Key: expedition.story
     m_Metadata:
@@ -1457,6 +1481,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039459
     m_Key: loot.fallen_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423045
+    m_Key: loot.resend
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039460
@@ -2041,6 +2069,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2550965295575053
     m_Key: chooser.send_party
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423046
+    m_Key: chooser.group
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5920431102423047
+    m_Key: chooser.send_group
     m_Metadata:
       m_Items: []
   - m_Id: 2550965295575054

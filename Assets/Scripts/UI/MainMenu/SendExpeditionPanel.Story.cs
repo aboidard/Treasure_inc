@@ -8,9 +8,10 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The map of the story in the panel that sends the expeditions: a grid of cases under a fog of war (getMap), over
-/// the drawing of the region. A case is chosen by touching it; the scout button above the map, at its top right,
-/// tells its rarity, and the treasure map button next to it gives one of the maps of the inventory to the
-/// expedition. The strip under the map tells what is left of the chosen case.
+/// the drawing of the region. Up to MaxSelection cases are chosen by touching them (SendExpeditionPanel.Selection.cs);
+/// the scout button above the map, at its top right, tells their rarity, and the treasure map button next to it gives
+/// one of the maps of the inventory to the first expedition. The strip under the map tells what is left of the case
+/// touched last.
 /// The drawing, the buttons, the strip and the "SOON" veil live in the scene, under LocationGridPanel, where they are
 /// laid out in the editor: the code only finds and
 /// fills them, without moving them. When the scene does not have them, they are built by code.
@@ -62,6 +63,7 @@ public partial class SendExpeditionPanel
     }
     private string backdropRegion;
     private Button scoutButton;
+    private Text scoutLabel;
     private Button mapButton;
     private Image mapIcon;
     private Text mapLabel;
@@ -147,9 +149,8 @@ public partial class SendExpeditionPanel
         if (casePrompt != null) casePrompt.text = Say("story.choose.case");
 
         scoutButton = scout.GetComponent<Button>();
-        int cost = locationGridButtonPrefab.GetComponent<LocationGridButton>().digCost;
-        Text scoutText = Part<Text>(scout, "Text");
-        if (scoutText != null) scoutText.text = Say("story.scout") + (cost > 0 ? "  - " + UIBuilder.Number(cost) : "");
+        scoutLabel = Part<Text>(scout, "Text");
+        ShowScoutCost(1);
         Image pickaxe = Part<Image>(scout, "Pickaxe");
         if (pickaxe != null && pickaxe.sprite == null) pickaxe.sprite = PickaxeSprite();
 
@@ -271,8 +272,7 @@ public partial class SendExpeditionPanel
     private void ShowMap()
     {
         LayoutCases();
-        LocationGridButton selected = locationButtonSelected;
-        if (selected != null && !selected.CanBeSent) selected.Unselect();
+        KeepSendable();
         ShowLocked();
         RefreshControls();
     }
@@ -497,17 +497,30 @@ public partial class SendExpeditionPanel
         return sprite != null ? sprite.sprite : null;
     }
 
-    /// <summary>What the buttons above the map show: whether the chosen case can be scouted, the chosen map.</summary>
+    /// <summary>The scout button with the price of the scouts it sends.</summary>
+    private void ShowScoutCost(int scouts)
+    {
+        if (scoutLabel == null) return;
+        int cost = locationGridButtonPrefab.GetComponent<LocationGridButton>().digCost * scouts;
+        scoutLabel.text = Say("story.scout") + (cost > 0 ? "  -\u00a0" + UIBuilder.Number(cost).Replace(' ', '\u00a0') : "");
+    }
+
+    /// <summary>
+    /// What the panel shows of the cases chosen: their cost, whether some can be scouted, the last one touched; and the
+    /// chosen map.
+    /// </summary>
     public void RefreshControls()
     {
+        ShowCost();
         if (scoutButton == null) return;
-        LocationGridButton selected = locationButtonSelected;
-        scoutButton.interactable = !Locked && selected != null && selected.CanBeSent && !selected.IsScouted;
+        int toScout = ToScout().Count;
+        scoutButton.interactable = !Locked && toScout > 0;
+        ShowScoutCost(Mathf.Max(1, toScout));
 
         List<Item> maps = TreasureMap.InInventory();
         if (treasureMap != null && !maps.Any(m => m.id == treasureMap.id)) treasureMap = null;
         mapButton.gameObject.SetActive(maps.Count > 0 && !Locked);
-        ShowCaseInfo(selected);
+        ShowCaseInfo(selection.Count > 0 ? caseTouched : null);
         ShowProgress();
         if (mapIcon == null || mapLabel == null) return;
         if (treasureMap == null)
@@ -525,27 +538,6 @@ public partial class SendExpeditionPanel
             mapLabel.text = "<color=" + Item.getRarityColorString(treasureMap.rarity) + ">" + L.T("story.map.given")
                 + "</color> (" + same + ")";
         }
-    }
-
-    /// <summary>A case was touched: the scout button tells whether it can be scouted.</summary>
-    public void OnCaseSelected()
-    {
-        RefreshControls();
-    }
-
-    public void OnClickScout()
-    {
-        LocationGridButton selected = locationButtonSelected;
-        if (selected == null)
-        {
-            MessagePanel.instance.DisplayMessage(L.T("story.choose.title"), L.T("story.choose"));
-            return;
-        }
-        selected.Scout(found =>
-        {
-            ScoutTried = true;
-            RefreshControls();
-        });
     }
 
     /// <summary>The treasure map button: no map, then one of each rarity of the inventory, the least rare first.</summary>
