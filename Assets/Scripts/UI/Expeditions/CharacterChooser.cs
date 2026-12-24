@@ -50,6 +50,9 @@ public class CharacterChooser : MonoBehaviour
     /// <summary>Whether the window is on the screen.</summary>
     public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
 
+    /// <summary>The window itself, with all its characters; null when it is not shown.</summary>
+    public static RectTransform Window => IsOpen ? instance.window : null;
+
     /// <summary>The portrait of a character in the window; null when it is not shown.</summary>
     public static RectTransform EntryOf(int num)
     {

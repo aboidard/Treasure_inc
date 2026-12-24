@@ -1003,6 +1003,34 @@ MonoBehaviour:
     m_Key: tuto.50
     m_Metadata:
       m_Items: []
+  - m_Id: 5830000000000001
+    m_Key: tuto.mine.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000002
+    m_Key: tuto.mine.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000003
+    m_Key: tuto.mine.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000004
+    m_Key: tuto.mine.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000005
+    m_Key: tuto.mine.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000006
+    m_Key: tuto.mine.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5830000000000007
+    m_Key: tuto.mine.closed
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039419
     m_Key: tuto.51
     m_Metadata:
