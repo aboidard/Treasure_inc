@@ -36,6 +36,9 @@ public class EquipTooltip
         this.buttonTextColor = buttonTextColor;
     }
 
+    /// <summary>The whole tooltip; null while it is hidden.</summary>
+    public RectTransform Frame => root != null ? root.GetComponent<RectTransform>() : null;
+
     public bool IsShownFor(Item item)
     {
         return root != null && shown == item;

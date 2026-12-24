@@ -923,6 +923,10 @@ MonoBehaviour:
     m_Key: tuto.31
     m_Metadata:
       m_Items: []
+  - m_Id: 5830000000000008
+    m_Key: tuto.equip_button
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039400
     m_Key: tuto.32
     m_Metadata:

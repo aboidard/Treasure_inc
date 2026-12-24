@@ -225,7 +225,8 @@ tuto.27,"There it is! Open the chest, I can't wait!","Le voilà ! Ouvrez le coff
 tuto.28,"Look at these wonders! Well, ""wonders""… Kentucky also gained experience. He says he already had plenty.","Regardez-moi ces merveilles ! Enfin, « merveilles »… Kentucky a aussi gagné de l'expérience. Il dit qu'il en avait déjà beaucoup."
 tuto.29,We keep the machete: you can tell equipment by its little gear. The rest is decoration for gullible antique dealers.,"La machette, on la garde : un équipement, ça se reconnaît à son petit engrenage. Le reste, c'est de la décoration pour antiquaire crédule."
 tuto.30,Let's start by giving Kentucky his machete. An unarmed adventurer is a tourist.,"Commençons par équiper Kentucky de sa machette. Un aventurier désarmé, c'est un touriste."
-tuto.31,"Tap the machete to see what it changes, then tap it again to equip it.","Touchez la machette pour voir ce qu'elle change, puis touchez-la encore pour l'équiper."
+tuto.31,Tap the machete to see what it changes.,Touchez la machette pour voir ce qu'elle change.
+tuto.equip_button,"That's what it changes. Tap ""Equip"", before he hurts himself with it.","Voilà ce qu'elle change. Touchez « Équiper », avant qu'il ne se blesse avec."
 tuto.32,Choose Kentucky Johanes.,Choisissez Kentucky Johanes.
 tuto.33,"Tap the weapon slot, on the left.","Touchez l'emplacement de l'arme, à gauche."
 tuto.34,"""Team"".",« Équipe ».

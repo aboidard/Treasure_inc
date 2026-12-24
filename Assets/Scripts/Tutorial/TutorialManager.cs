@@ -316,8 +316,12 @@ public class TutorialManager : MonoBehaviour
         yield return Do(() =>
         {
             if (inventory.IsShown && inventory.IsEquipMode)
-                return Guide(L.T("tuto.31"),
-                    inventory.PanelOf(machete));
+            {
+                // what the machete changes is shown next to it, with the button that equips it
+                RectTransform tooltip = inventory.TooltipOf(machete);
+                if (tooltip != null) return Guide(L.T("tuto.equip_button"), tooltip);
+                return Guide(L.T("tuto.31"), inventory.PanelOf(machete));
+            }
             if (team.IsShown)
             {
                 if (team.Selected != KENTUCKY) return Guide(L.T("tuto.32"), team.PortraitOf(KENTUCKY));
