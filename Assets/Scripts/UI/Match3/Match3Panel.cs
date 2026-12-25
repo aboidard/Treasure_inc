@@ -70,8 +70,10 @@ public class Match3Panel : MonoBehaviour
     private RectTransform recapRow;
     private GameCharacter hero;
     private int chestIndex = -1;
-    /// <summary>The chests that have been opened and go away with the scenery, to the left.</summary>
+    /// <summary>The chests that have been opened (and the dust of the beaten monsters), which go away with the scenery, to the left.</summary>
     private readonly List<RectTransform> leavingChests = new List<RectTransform>();
+    /// <summary>Seconds the hero still waits in front of the monster that crumbles.</summary>
+    private float crumbleLeft;
     private int potions;
     private float encounterRestX;
 
@@ -108,6 +110,13 @@ public class Match3Panel : MonoBehaviour
     public Image encounterImage;
     public RectTransform encounterFill;
     public Text encounterText;
+    [Tooltip("A beaten monster crumbles to dust: seconds to crumble from left to right, then seconds a grain flies")]
+    public float dustCrumbleSeconds = 0.45f;
+    public float dustFlySeconds = 0.7f;
+    [Tooltip("How far the grains fly, to the right and up")]
+    public Vector2 dustWind = new Vector2(280f, 170f);
+    [Tooltip("The tint of the grains at the end of their flight")]
+    public Color dustColor = new Color(0.85f, 0.8f, 0.75f);
 
     [Header("Board: the bricks are created here")]
     public RectTransform boardRoot;
@@ -372,6 +381,7 @@ public class Match3Panel : MonoBehaviour
         arrived = true;
         ResetEncounterX();
         SetupBackground();
+        crumbleLeft = 0f;
         board = new Match3Board(Random.Range(0, int.MaxValue));
         BuildViews();
         running = false;
@@ -395,7 +405,9 @@ public class Match3Panel : MonoBehaviour
         hp -= maxHp * wearPercentPerSecond / 100f * (1f + wearGrowthPerMinute * Level) * dt;
         if (meeting == Meeting.None)
         {
-            Walk(dt);
+            // the hero watches the beaten monster crumble before he walks on; the next meeting comes no later for it
+            if (crumbleLeft > 0f) crumbleLeft -= dt;
+            else Walk(dt);
             nextMeetingIn -= dt;
             if (nextMeetingIn <= 0f) Meet();
         }
@@ -433,7 +445,7 @@ public class Match3Panel : MonoBehaviour
 
     private bool HasChestArt => closedChests != null && openChests != null && closedChests.Length > 0 && openChests.Length >= closedChests.Length;
 
-    /// <summary>The opened chests stay where they are in the scenery: they go left with it and are gone when out of the zone.</summary>
+    /// <summary>The opened chests (and the dust of the monsters) stay where they are in the scenery: they go left with it and are gone when out of the zone.</summary>
     private void MoveLeavingChests(float distance)
     {
         for (int i = leavingChests.Count - 1; i >= 0; i--)
@@ -484,6 +496,17 @@ public class Match3Panel : MonoBehaviour
         character.SetAsLastSibling();
         StartCoroutine(OpenPulse(copy));
         EndMeeting();
+    }
+
+    /// <summary>The beaten monster crumbles to dust on its place, which goes away with the scenery like an opened chest.</summary>
+    private void CrumbleMonster()
+    {
+        DustEffect dust = DustEffect.Play(encounterImage, walkZone, dustCrumbleSeconds, dustFlySeconds, dustWind, dustColor);
+        if (dust == null) return;
+        leavingChests.Add(dust.rectTransform);
+        crumbleLeft = dustCrumbleSeconds;
+        // the hero stays in front of everything that scrolls
+        character.SetAsLastSibling();
     }
 
     private IEnumerator OpenPulse(RectTransform chest)
@@ -646,6 +669,7 @@ public class Match3Panel : MonoBehaviour
                 else
                 {
                     kills++;
+                    CrumbleMonster();
                     int dropped = monsterOre[Mathf.Min(Level, monsterOre.Length - 1)];
                     ore += dropped;
                     FloatOver(character, "+" + dropped, brickColors[(int)Match3Brick.Ore]);
