@@ -3619,6 +3619,38 @@ MonoBehaviour:
     m_Key: mine.guide.bill.3
     m_Metadata:
       m_Items: []
+  - m_Id: 5952501489004544
+    m_Key: news.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364672
+    m_Key: news.more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364673
+    m_Key: news.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364674
+    m_Key: news.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364675
+    m_Key: news.error.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558976
+    m_Key: news.category.update
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558977
+    m_Key: news.category.event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558978
+    m_Key: news.category.tip
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -144,6 +144,16 @@ demande la récompense d'une quête terminée (`POST /V1/user/{id}/quests/{quêt
 Le bouton et l'écran sont construits par code (`UIBuilder`), sans rien changer aux scènes : `QuestPanel.Create` est
 appelé par `TeamPanel`, dont il reprend le cadre.
 
+## Nouveautés
+
+`NewsWindow` (scène `MainScene`, fiche `Prefabs/UI/NewsEntry`) affiche les articles de `GET /V1/news`, écrits et publiés
+depuis /admin. Elle s'ouvre seule une fois par connexion, tutoriel fini, quand aucune autre fenêtre n'est ouverte ; rien ne
+s'ouvre sans article ou si le serveur ne répond pas. Le bouton journal du HUD la rouvre.
+
+Contenu (`NewsContent`, lu de la même façon par l'aperçu de TreasureIncWeb) : `## ` intertitre, `- ` puce, `**gras**`,
+`![légende](image)` seule sur sa ligne. Une image est `upload:<id>` (servie par l'API), une adresse https ou un sprite de
+`Resources/Sprites` ; absente, l'article se lit sans elle.
+
 ## Forge
 
 La forge rend équipable un objet ordinaire de l'inventaire, contre beaucoup d'or. Les règles (prix, caractéristiques)

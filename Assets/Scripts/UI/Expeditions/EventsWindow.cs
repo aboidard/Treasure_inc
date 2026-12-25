@@ -28,6 +28,8 @@ public class EventsWindow : MonoBehaviour
     [SerializeField] private GameObject entryPrefab;
     private Sprite background;
 
+    public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
+
     public static void Show()
     {
         Sprite frame = SendExpeditionPanel.instance.panel.GetComponent<Image>().sprite;

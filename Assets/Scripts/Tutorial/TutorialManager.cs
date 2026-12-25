@@ -156,6 +156,7 @@ public class TutorialManager : MonoBehaviour
         if (state.done)
         {
             Close();
+            NewsWindow.OnTutorialOver();
             yield break;
         }
         recruitCost = state.recruitCost;
@@ -196,6 +197,7 @@ public class TutorialManager : MonoBehaviour
         yield return SetStep(DONE);
         yield return Farewell();
         Close();
+        NewsWindow.OnTutorialOver();
     }
 
     private void Close()
