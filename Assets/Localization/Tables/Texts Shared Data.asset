@@ -659,6 +659,10 @@ MonoBehaviour:
     m_Key: equip.error.busy
     m_Metadata:
       m_Items: []
+  - m_Id: 5966703691755520
+    m_Key: equip.error.busy_worn
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646668845115
     m_Key: error.item_gone
     m_Metadata:

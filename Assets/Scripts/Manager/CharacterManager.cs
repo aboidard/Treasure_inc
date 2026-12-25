@@ -61,12 +61,19 @@ public class CharacterManager : MonoBehaviour
             response => Apply(JsonConvert.DeserializeObject<List<CharacterAPI>>(response))));
     }
 
-    /// <summary>Equips an item of the inventory in the slot of the character; the previous item goes back to the inventory.</summary>
-    public void Equip(GameCharacter character, int slot, Item item, Action<bool> onDone = null)
+    /// <summary>
+    /// Equips an item in the slot of the character; the previous item goes back to the inventory. The item comes from
+    /// the inventory, or from the character who wears it: the server refuses while one of the two is on an expedition.
+    /// </summary>
+    /// <param name="wearer">the other character who wears the item; null when it is in the inventory</param>
+    public void Equip(GameCharacter character, int slot, Item item, Action<bool> onDone = null, GameCharacter wearer = null)
     {
         string endPoint = String.Format(NetworkManager.equipItemEndPoint, "{0}", character.num);
         EquipItemRequest body = new EquipItemRequest { slot = slot, itemId = item.id };
-        StartCoroutine(Request(NetworkManager.Instance.PostJson(endPoint, body, Received), onDone, EquipmentError,
+        StartCoroutine(Request(NetworkManager.Instance.PostJson(endPoint, body, Received), onDone,
+            (status, response) => status == 409 && wearer != null
+                ? L.F("equip.error.busy_worn", wearer.DisplayName, character.DisplayName)
+                : EquipmentError(status, response),
             response => Apply(JsonConvert.DeserializeObject<List<CharacterAPI>>(response))));
     }
 

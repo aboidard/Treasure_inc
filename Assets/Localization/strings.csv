@@ -160,6 +160,7 @@ quest.quests,Complete {0} daily quests,Accomplissez {0} quêtes quotidiennes
 quest.unknown,Mystery quest ({0}): {1},Quête mystère ({0}) : {1}
 maintenance.default,The game is under maintenance.,Le jeu est en maintenance.
 equip.error.busy,This character is on an expedition: their equipment cannot be changed before they return.,Ce personnage est en expédition : son équipement ne peut pas être changé avant son retour.
+equip.error.busy_worn,{0} or {1} is on an expedition: this item cannot change hands before they return.,{0} ou {1} est en expédition : cet objet ne peut pas changer de porteur avant son retour.
 error.item_gone,This item is no longer in your inventory.,Cet objet n'est plus dans votre inventaire.
 equip.error.slot,This item does not fit this slot.,Cet objet ne va pas à cet emplacement.
 equip.error.failed,"Could not change the equipment, please try again later!","Impossible de changer l'équipement, veuillez réessayer ultérieurement !"

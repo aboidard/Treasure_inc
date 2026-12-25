@@ -109,7 +109,8 @@ public class InventoryPanel : Panel
 
     /// <summary>
     /// The items worn by the characters, listed after the others with the head of who wears them: they can be looked at
-    /// and compared, but neither sold nor equipped. While a slot is being filled, those of its character are left out.
+    /// and compared, but not sold; only the button of the tooltip takes one from its wearer to equip it. While a slot is
+    /// being filled, those of its character are left out.
     /// </summary>
     private IEnumerable<(Item item, GameCharacter wearer)> Worn()
     {
@@ -151,7 +152,7 @@ public class InventoryPanel : Panel
     /// <summary>
     /// Opens the inventory on the items that fit a slot of a character: a click on one of them shows what it
     /// changes compared to the item of the slot (see EquipTooltip), a second click or the button of the tooltip
-    /// equips it. The item already in the slot can be taken off with the "Retirer" button, and the arrow at the
+    /// equips it (only the button for an item another character wears: it is taken from them). The item already in the slot can be taken off with the "Retirer" button, and the arrow at the
     /// bottom right goes back to the crew without changing anything.
     /// </summary>
     public void ShowForEquip(GameCharacter character, int slot)
@@ -185,23 +186,34 @@ public class InventoryPanel : Panel
         }
         if (tooltip.IsShownFor(item))
         {
+            // taking the item of another character asks for the button: a second click only closes the tooltip
             if (objectPanel.Wearer != null) tooltip.Hide();
             else EquipItem(item);
             return;
         }
-        tooltip.Show(item, equipCharacter.Equipped(equipSlot), objectPanel.GetComponent<RectTransform>(), () => EquipItem(item),
-            objectPanel.Wearer);
+        // the wearer as known now: it may have left on an expedition or come back since the list was made
+        GameCharacter wearer = objectPanel.Wearer == null ? null
+            : CharacterManager.Instance.Get(objectPanel.Wearer.num) ?? objectPanel.Wearer;
+        tooltip.Show(item, equipCharacter.Equipped(equipSlot), objectPanel.GetComponent<RectTransform>(),
+            () => EquipItem(item, wearer), wearer);
     }
 
     /// <summary>Equips the item in the slot the panel was opened for, then goes back to the crew.</summary>
-    public void EquipItem(Item item)
+    /// <param name="wearer">the character the item is taken from; null when it is in the inventory</param>
+    public void EquipItem(Item item, GameCharacter wearer = null)
     {
         if (!IsEquipMode || CharacterManager.Instance.isBusy) return;
         CharacterManager.Instance.Equip(equipCharacter, equipSlot, item, ok =>
         {
             if (ok) SoundManager.Play(Sfx.Equip);
+            else if (wearer != null)
+            {
+                // the wearer left meanwhile: the next tooltip says so
+                if (tooltip != null) tooltip.Hide();
+                CharacterManager.Instance.Refresh();
+            }
             BackToTeam(ok);
-        });
+        }, wearer);
     }
 
     public void UnequipItem()
@@ -296,7 +308,7 @@ public class InventoryPanel : Panel
         int bestScore = wornScore;
         foreach (ObjectPanel line in listObjectPanel)
         {
-            // an item another character wears cannot be equipped
+            // an item another character wears is never taken without being asked for
             if (line == null || line.item == null || line.Wearer != null) continue;
             int score = Equipment.Score(line.item.stats);
             // on a tie the rarer item wins

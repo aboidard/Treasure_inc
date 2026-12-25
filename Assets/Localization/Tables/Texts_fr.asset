@@ -3769,6 +3769,11 @@ MonoBehaviour:
     m_Localized: "Port\xE9 par {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 5966703691755520
+    m_Localized: "{0} ou {1} est en exp\xE9dition : cet objet ne peut pas changer
+      de porteur avant son retour."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

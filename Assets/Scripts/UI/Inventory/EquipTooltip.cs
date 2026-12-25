@@ -52,7 +52,8 @@ public class EquipTooltip
     }
 
     /// <summary>Shows what "item" changes when it replaces "current" (null: the slot is empty), next to its cell.</summary>
-    /// <param name="wearer">the character who wears the item: its name takes the place of the button; null when nobody does</param>
+    /// <param name="wearer">the character who wears the item, named above the button that takes it from them; while they are on
+    /// an expedition it is said in place of the button. Null when nobody wears the item</param>
     public void Show(Item item, Item current, RectTransform cell, System.Action onEquip, GameCharacter wearer = null)
     {
         Hide();
@@ -66,6 +67,7 @@ public class EquipTooltip
         float subtitleHeight = line * 0.8f;
         float buttonHeight = line * 1.5f;
         float height = pad * 3 + titleHeight + subtitleHeight + buttonHeight;
+        if (wearer != null) height += buttonHeight + pad;
         foreach (Equipment.Change change in changes) height += RowHeight(change, line);
         if (changes.Count == 0) height += line;
 
@@ -111,11 +113,18 @@ public class EquipTooltip
         y += pad;
         if (wearer != null)
         {
-            // the server refuses an item that is already worn: it can only be compared
             Text worn = UIBuilder.Text(Row(rect, "Wearer", ref y, buttonHeight, pad, width, height),
                 textModel, L.F("equip.worn_by", wearer.DisplayName), FontSize(line), TextAnchor.MiddleCenter);
             worn.color = secondaryColor;
-            return;
+            y += pad;
+            if (!wearer.IsAvailable)
+            {
+                // the server refuses to take what a character has with them on an expedition
+                Text away = UIBuilder.Text(Row(rect, "WearerAway", ref y, buttonHeight, pad, width, height),
+                    textModel, wearer.AwayText, FontSize(line), TextAnchor.MiddleCenter);
+                away.color = badColor;
+                return;
+            }
         }
         RectTransform buttonRect = UIBuilder.Child("EquipButton", rect,
             new Vector2(0.2f, 1 - (y + buttonHeight) / height), new Vector2(0.8f, 1 - y / height));

@@ -3703,6 +3703,11 @@ MonoBehaviour:
     m_Localized: Worn by {0}
     m_Metadata:
       m_Items: []
+  - m_Id: 5966703691755520
+    m_Localized: '{0} or {1} is on an expedition: this item cannot change hands before
+      they return.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
