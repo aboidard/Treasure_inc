@@ -3765,6 +3765,10 @@ MonoBehaviour:
     m_Localized: Envoyer ({0}/{1})
     m_Metadata:
       m_Items: []
+  - m_Id: 5957627872210944
+    m_Localized: "Port\xE9 par {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

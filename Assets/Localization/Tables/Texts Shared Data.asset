@@ -1451,6 +1451,10 @@ MonoBehaviour:
     m_Key: equip.button
     m_Metadata:
       m_Items: []
+  - m_Id: 5957627872210944
+    m_Key: equip.worn_by
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039452
     m_Key: loot.back
     m_Metadata:
