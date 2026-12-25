@@ -46,6 +46,13 @@ public class ExpeditionRunPanel : MonoBehaviour
     // how many times faster than without touching the character walks now, from 1 to Expedition.maxBoost
     private float boost = 1f;
 
+    // the hop of the character at each step, the same as in the mine (Match3Panel.Walk): the pace, in radians per
+    // second, and the height, as a part of the height of the character
+    private const float hopPace = 7.2f;
+    private const float hopHeight = 0.07f;
+    // where the character is in its steps: 0 is a foot on the ground
+    private float hopPhase;
+
     // how far from the center of the character an obstacle stands when it stops it, in the units of the panel
     private const float obstacleGap = 105f;
     // the center of the character is about this far from the center of the chest when it reaches it
@@ -144,6 +151,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         float walk = expedition != null ? Mathf.Max(0.1f, expedition.walkSeconds) : ExpeditionTimingAPI.DEFAULT_WALK_MS / 1000f;
         boost = Mathf.Max(1f, boost - boostDecay * Time.deltaTime);
         progress = Mathf.Min(1f, progress + Time.deltaTime * boost / walk);
+        Hop(Time.deltaTime * boost);
         if (obstacles.Count > 0 && progress >= obstacles[0].at)
         {
             Obstacle obstacle = obstacles[0];
@@ -672,6 +680,17 @@ public class ExpeditionRunPanel : MonoBehaviour
     private void Stop()
     {
         stopped = true;
+        // back on the ground: the blows and the jump into the hole start from there
+        hopPhase = 0f;
+        if (crewImage != null) crewImage.anchoredPosition = Vector2.zero;
+    }
+
+    /// <summary>The character hops at each step, faster when it is hurried; its life bar does not move.</summary>
+    private void Hop(float walkedSeconds)
+    {
+        if (crewImage == null) return;
+        hopPhase = Mathf.Repeat(hopPhase + walkedSeconds * hopPace, Mathf.PI);
+        crewImage.anchoredPosition = new Vector2(0f, Mathf.Sin(hopPhase) * crewImage.rect.height * hopHeight);
     }
 
     private void Walk()
