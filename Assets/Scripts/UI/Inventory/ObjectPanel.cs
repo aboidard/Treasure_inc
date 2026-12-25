@@ -8,6 +8,8 @@ public class ObjectPanel : MonoBehaviour
     public Image itemBorder;
     public Item item;
     public Toggle deleteToggle;
+    /// <summary>The character who wears the item, in the inventory; null for an item nobody wears (see ShowWearer).</summary>
+    public GameCharacter Wearer { get; private set; }
     private GameObject gearIcon;
     private static Sprite gearSprite;
 
@@ -95,6 +97,38 @@ public class ObjectPanel : MonoBehaviour
         bonusIcon.sprite = sprite;
         bonusIcon.gameObject.SetActive(sprite != null);
         if (sprite != null) bonusIcon.transform.SetAsLastSibling();
+    }
+
+    /// <summary>The name of the head, bottom left of the picture, of the character who wears the item (see ShowWearer).</summary>
+    public const string WearerIconName = "WearerIcon";
+    private Image wearerIcon;
+
+    /// <summary>
+    /// The item is worn by this character: its head is shown in the bottom left corner of the picture, where it hides
+    /// neither the name nor the stats; none when wearer is null. The head is the object WearerIcon of the prefab
+    /// ObjectPanel (in the frame of the picture), built here if it is missing.
+    /// </summary>
+    public void ShowWearer(GameCharacter wearer)
+    {
+        Wearer = wearer;
+        Sprite head = wearer != null ? CharacterArt.Bust(wearer.graphics) : null;
+        if (wearerIcon == null)
+        {
+            Transform found = FindDeep(transform, WearerIconName);
+            if (found != null) wearerIcon = found.GetComponent<Image>();
+            if (wearerIcon == null)
+            {
+                if (head == null) return;
+                Transform frame = itemBorder != null ? itemBorder.transform : itemImage.transform;
+                RectTransform rect = UIBuilder.Child(WearerIconName, frame, new Vector2(0.04f, 0.04f), new Vector2(0.38f, 0.38f));
+                wearerIcon = UIBuilder.Image(rect, null, Color.white, false);
+                wearerIcon.preserveAspect = true;
+            }
+        }
+        wearerIcon.raycastTarget = false;
+        wearerIcon.sprite = head;
+        wearerIcon.gameObject.SetActive(head != null);
+        if (head != null) wearerIcon.transform.SetAsLastSibling();
     }
 
     /// <summary>The name of the arrow, top left of the picture, that compares an item to the one worn (see ShowComparison).</summary>

@@ -17,6 +17,9 @@ Les règles (génération des objets équipables, caractéristiques, compétence
   alors jamais sélectionnés.
 - Écran d'équipe (`TeamPanel`) : un clic sur un emplacement ouvre l'inventaire sur les objets qui y vont, un clic sur
   l'un d'eux l'équipe (il quitte l'inventaire). « Retirer » remet l'objet porté dans l'inventaire.
+- Les objets portés par les autres personnages sont en fin de liste, avec la tête du porteur (`WearerIcon`). Leur bulle
+  (`EquipTooltip`) a un bouton « Équiper » qui retire l'objet au porteur, sauf s'il est en expédition ; un second appui
+  sur l'objet ferme la bulle sans rien changer. Ni la vente ni « Meilleur choix » ne les prennent.
 - À l'envoi d'une expédition, le joueur choisit le personnage qui la mène (`CharacterChooser`) : c'est lui qui marche
   dans le mini-jeu. Il est indisponible jusqu'à l'ouverture du coffre ; quand tous sont partis, on ne peut plus ni
   creuser ni envoyer d'expédition.
