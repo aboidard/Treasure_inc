@@ -3765,6 +3765,39 @@ MonoBehaviour:
     m_Localized: Envoyer ({0}/{1})
     m_Metadata:
       m_Items: []
+  - m_Id: 5952501489004544
+    m_Localized: "Nouveaut\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364672
+    m_Localized: En savoir plus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364673
+    m_Localized: Retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364674
+    m_Localized: "Rien de neuf pour le moment : revenez bient\xF4t !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364675
+    m_Localized: "Impossible de charger les nouveaut\xE9s, veuillez r\xE9essayer
+      ult\xE9rieurement !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558976
+    m_Localized: "Mise \xE0 jour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558977
+    m_Localized: "\xC9v\xE8nement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558978
+    m_Localized: Conseil
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
