@@ -489,7 +489,7 @@ public class InventoryPanel : Panel
         }
         if (nb > 0)
         {
-            MessagePanel.instance.DisplayMessage(L.T("inventory.sold.title"), L.F("inventory.sold.body", nb, cost), Sfx.Coins);
+            MessagePanel.instance.DisplayMessage(L.T("inventory.sold.title"), L.F("inventory.sold.body", nb, Coins.Amount(cost)), Sfx.Coins);
             ToggleSellMode();
             Close();
         }

@@ -191,6 +191,7 @@ public class GiftPanel : Panel
 
         Text reward = UIBuilder.Text(UIBuilder.Child("Reward", row, new Vector2(0.03f, 0.25f), new Vector2(0.75f, 0.5f)),
             model, Gift.Reward(gift.reward), 32, TextAnchor.MiddleLeft);
+        CoinIcons.Show(reward);
         reward.color = gift.reward != null && gift.reward.gems > 0 ? Gems.TextColor : rewardColor;
 
         Text expiry = UIBuilder.Text(UIBuilder.Child("Expiry", row, new Vector2(0.03f, 0.04f), new Vector2(0.75f, 0.25f)),

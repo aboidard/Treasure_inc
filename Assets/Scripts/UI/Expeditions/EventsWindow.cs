@@ -217,8 +217,8 @@ public class EventsWindow : MonoBehaviour
             UIBuilder.Text(UIBuilder.Child("Description", entry, new Vector2(0.3f, 0.3f), new Vector2(0.97f, 0.56f)),
                 model, ev.DisplayDescription, 28, TextAnchor.UpperLeft);
         }
-        UIBuilder.Text(UIBuilder.Child("Rewards", entry, new Vector2(0.3f, 0.08f), new Vector2(0.72f, 0.28f)),
-            model, Rewards(ev.rewards), 32, TextAnchor.MiddleLeft);
+        CoinIcons.Show(UIBuilder.Text(UIBuilder.Child("Rewards", entry, new Vector2(0.3f, 0.08f), new Vector2(0.72f, 0.28f)),
+            model, Rewards(ev.rewards), 32, TextAnchor.MiddleLeft));
 
         bool done = ev.remainingToday.HasValue && ev.remainingToday.Value <= 0;
         Button go = UIBuilder.Button(UIBuilder.Child("Go", entry, new Vector2(0.74f, 0.62f), new Vector2(0.97f, 0.9f)),
@@ -233,7 +233,7 @@ public class EventsWindow : MonoBehaviour
         if (rewards == null) return "";
         List<string> parts = new List<string>();
         if (rewards.gems > 0) parts.Add("<color=#" + ColorUtility.ToHtmlStringRGB(Gems.TextColor) + ">" + Gems.Amount(rewards.gems) + "</color>");
-        if (rewards.money > 0) parts.Add(L.Money(rewards.money));
+        if (rewards.money > 0) parts.Add(Coins.Amount(rewards.money));
         if (rewards.items > 0) parts.Add(L.N("count.item", rewards.items));
         if (!string.IsNullOrEmpty(rewards.minRarity))
         {

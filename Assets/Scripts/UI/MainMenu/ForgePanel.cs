@@ -154,7 +154,7 @@ public class ForgePanel : Panel
             row.SetActive(false);
             Destroy(row);
         }
-        subtitle.text = L.F("forge.gold", L.Money(Inventory.Instance.CurrentMoney));
+        Coins.Write(subtitle, L.F("forge.gold", Coins.Amount(Inventory.Instance.CurrentMoney)));
 
         List<Item> forgeable = Inventory.Instance.Items
             .Where(Equipment.CanForge)
@@ -202,7 +202,7 @@ public class ForgePanel : Panel
     {
         row.Show(item.graphics, item.GetColoredName(), RarityLabel(item), item.rarity);
         int cost = ForgeManager.Instance.CostOf(item);
-        row.ShowCost(cost >= 0 ? L.F("forge.cost", L.Money(cost)) : L.T("forge.unknown_price"),
+        row.ShowCost(cost >= 0 ? L.F("forge.cost", Coins.Amount(cost)) : L.T("forge.unknown_price"),
             cost >= 0 && Inventory.Instance.CurrentMoney >= cost);
         row.ShowIngredients(ForgeManager.Instance.RecipeOf(item));
         ForgeRow.SetButton(row.makeButton, L.T("forge.button"), cost >= 0, () => AskConfirmation(item));
@@ -253,7 +253,7 @@ public class ForgePanel : Panel
         if (Inventory.Instance.CurrentMoney < cost)
         {
             MessagePanel.instance.DisplayMessage(L.T("error.no_gold.title"),
-                L.F("forge.poor", L.Money(cost), UIBuilder.Number(Inventory.Instance.CurrentMoney))
+                L.F("forge.poor", Coins.Amount(cost), UIBuilder.Number(Inventory.Instance.CurrentMoney))
                 + "\n" + L.T("forge.poor_hint"));
             return;
         }
@@ -268,20 +268,20 @@ public class ForgePanel : Panel
         overlayIconRect.localScale = Vector3.one;
         overlayIconRect.localRotation = Quaternion.identity;
         overlayGlow.color = fireColor;
-        overlayText.text = L.F("forge.confirm", Price(item, cost)) + "\n"
-            + L.F("forge.confirm_hint", RarityLabel(item).ToLowerInvariant());
+        Coins.Write(overlayText, L.F("forge.confirm", Price(item, cost)) + "\n"
+            + L.F("forge.confirm_hint", RarityLabel(item).ToLowerInvariant()));
         confirmButtons.SetActive(true);
         overlay.gameObject.SetActive(true);
         overlay.SetAsLastSibling();
         SoundManager.Play(Sfx.PanelOpen);
     }
 
-    /// <summary>"20 000 pièces + 2 x Lingot de cuivre".</summary>
+    /// <summary>"20 000 (the icon of the gold) + 2 x Lingot de cuivre".</summary>
     private static string Price(Item item, int cost)
     {
         IEnumerable<string> materials = ForgeManager.Instance.RecipeOf(item)
             .Select(material => UIBuilder.Number(material.Value) + " x " + RawMaterial.DisplayName(material.Key));
-        return string.Join(" + ", new[] { L.Money(cost) }.Concat(materials));
+        return string.Join(" + ", new[] { Coins.Amount(cost) }.Concat(materials));
     }
 
     /// <summary>Cancels the confirmation, or forgets strikes interrupted when the panel was closed.</summary>

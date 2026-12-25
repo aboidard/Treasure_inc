@@ -391,6 +391,7 @@ public class QuestPanel : Panel
         string state = quest.claimed ? L.T("quest.reward_claimed") : L.F("quest.reward", Quest.Reward(quest.reward));
         Text reward = UIBuilder.Text(UIBuilder.Child("Reward", row, new Vector2(0.03f, 0.05f), new Vector2(0.75f, 0.27f)),
             model, state, 30, TextAnchor.MiddleLeft);
+        CoinIcons.Show(reward);
         reward.color = new Color(rewardColor.r, rewardColor.g, rewardColor.b, alpha);
 
         RectTransform claim = UIBuilder.Child("Claim", row, new Vector2(0.77f, 0.06f), new Vector2(0.985f, 0.94f));

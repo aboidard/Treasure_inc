@@ -54,9 +54,6 @@ public static class L
     /// <summary>A count with its noun, e.g. N("count.item", 3): "3 items".</summary>
     public static string N(string key, int count) => F(Plural(key, count), UIBuilder.Number(count));
 
-    /// <summary>An amount of gold: "1 500 coins".</summary>
-    public static string Money(int amount) => N("count.coin", amount);
-
     /// <summary>A number with decimals, written as the language writes them ("1,5" in French).</summary>
     public static string Decimal(double value, string format) => value.ToString(format, Culture);
 

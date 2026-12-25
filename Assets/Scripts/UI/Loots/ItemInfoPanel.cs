@@ -51,11 +51,12 @@ public class ItemInfoPanel : MonoBehaviour
         name.text = item.GetColoredName();
         // the stats of an equipment are shown with the price, above the description
         // a raw material has no price: how much of it there is
-        properties.text = item.IsMaterial ? L.F("item.quantity", UIBuilder.Number(item.quantity)) : L.F("item.price", item.price);
+        properties.text = item.IsMaterial ? L.F("item.quantity", UIBuilder.Number(item.quantity)) : L.F("item.price", Coins.Amount(item.price));
         if (item.IsEquipable)
         {
             properties.text += "\n<b>" + Equipment.SlotName(item.Slot) + "</b>\n" + Equipment.Describe(item.stats);
         }
+        CoinIcons.Show(properties);
         description.text = item.DisplayDescription;
         description.transform.parent.gameObject.SetActive(!string.IsNullOrEmpty(item.description));
         image.sprite = item.graphics;
