@@ -3699,6 +3699,38 @@ MonoBehaviour:
     m_Localized: Send ({0}/{1})
     m_Metadata:
       m_Items: []
+  - m_Id: 5952501489004544
+    m_Localized: News
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364672
+    m_Localized: Learn more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364673
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364674
+    m_Localized: 'Nothing new right now: come back soon!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501518364675
+    m_Localized: Could not load the news, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558976
+    m_Localized: Update
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558977
+    m_Localized: Event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5952501522558978
+    m_Localized: Tip
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

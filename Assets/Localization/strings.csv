@@ -898,3 +898,11 @@ mine.guide.intro.4,"Had enough? ""Head home"". At the end of your strength, we d
 mine.guide.bill.1,"Back already! One detail I may have forgotten: the mine is on an island, and the boat home isn't free.","Déjà de retour ! Un détail que j'ai peut-être oublié : la mine est sur une île, et le bateau du retour n'est pas gratuit."
 mine.guide.bill.2,"A light bag fits in a rowboat. Chests and heaps of ore need a sloop, a brig, even a galleon. And a galleon has a crew, and a crew eats.","Une besace légère tient dans une barque. Des coffres et des tas de minerai, il faut un sloop, un brick, voire un galion. Et un galion a un équipage, et un équipage, ça mange."
 mine.guide.bill.3,"So: the more loot, the bigger the boat, the steeper the bill. And if you run out of gold, the rest stays on the quay. The seagulls love it.","Donc : plus il y a de butin, plus le bateau est gros, plus la note est salée. Et si l'or manque, le reste demeure à quai. Les mouettes adorent."
+news.title,News,Nouveautés
+news.more,Learn more,En savoir plus
+news.back,Back,Retour
+news.none,Nothing new right now: come back soon!,Rien de neuf pour le moment : revenez bientôt !
+news.error.load,"Could not load the news, please try again later!","Impossible de charger les nouveautés, veuillez réessayer ultérieurement !"
+news.category.update,Update,Mise à jour
+news.category.event,Event,Évènement
+news.category.tip,Tip,Conseil

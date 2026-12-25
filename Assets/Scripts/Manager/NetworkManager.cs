@@ -50,6 +50,10 @@ public class NetworkManager : MonoBehaviour
     public static string unequipItemEndPoint = "/V1/user/{0}/characters/{1}/unequip";
     public static string portalsEndPoint = "/V1/portals";
     public static string recruitEndPoint = "/V1/user/{0}/recruit";
+    /// <summary>The articles published from the administration; the same for every player.</summary>
+    public static string newsEndPoint = "/V1/news";
+    /// <summary>Followed by the id of a picture sent from the administration.</summary>
+    public static string newsImageEndPoint = "/V1/news/images/";
     public static string questsEndPoint = "/V1/user/{0}/quests";
     // {1} is the id of the quest
     public static string claimQuestEndPoint = "/V1/user/{0}/quests/{1}/claim";
