@@ -17,7 +17,7 @@ public class ShopCard : MonoBehaviour
     public Image icon;
     public Text title;
     public Text price;
-    [Tooltip("Shown when the price is in gems")]
+    [Tooltip("The currency of the price: the gem or the coins")]
     public Image gem;
     [Tooltip("One more line: how many maps the user has... May be missing")]
     public Text detail;
@@ -34,8 +34,8 @@ public class ShopCard : MonoBehaviour
         title.text = name;
         price.text = UIBuilder.Number(cost);
         price.color = ShopManager.Balance(currency) >= cost ? priceColor : tooDearColor;
-        gem.gameObject.SetActive(ShopManager.IsGems(currency));
-        if (gem.gameObject.activeSelf) gem.sprite = Gems.Icon;
+        gem.gameObject.SetActive(true);
+        gem.sprite = ShopManager.IsGems(currency) ? Gems.Icon : Coins.Icon;
         button.onClick.RemoveAllListeners();
         button.onClick.AddListener(onClick);
         SetSold(false, "");

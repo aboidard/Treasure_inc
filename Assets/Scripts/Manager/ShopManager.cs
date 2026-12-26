@@ -51,7 +51,7 @@ public class ShopManager : MonoBehaviour
     /// <summary>"40 000 pièces", "10 gemmes".</summary>
     public static string Amount(int amount, string currency)
     {
-        return IsGems(currency) ? Gems.Amount(amount) : L.Money(amount);
+        return IsGems(currency) ? Gems.Amount(amount) : Coins.Amount(amount);
     }
 
     /// <summary>Reads the shop of today, then calls onDone with true when it was received.</summary>

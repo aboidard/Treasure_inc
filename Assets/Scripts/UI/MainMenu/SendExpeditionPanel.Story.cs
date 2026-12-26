@@ -502,7 +502,7 @@ public partial class SendExpeditionPanel
     {
         if (scoutLabel == null) return;
         int cost = locationGridButtonPrefab.GetComponent<LocationGridButton>().digCost * scouts;
-        scoutLabel.text = Say("story.scout") + (cost > 0 ? "  -\u00a0" + UIBuilder.Number(cost).Replace(' ', '\u00a0') : "");
+        Coins.Write(scoutLabel, Say("story.scout") + (cost > 0 ? "  -\u00a0" + Coins.Amount(cost) : ""));
     }
 
     /// <summary>

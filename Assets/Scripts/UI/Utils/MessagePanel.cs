@@ -53,7 +53,7 @@ public class MessagePanel : MonoBehaviour
         canvas.overrideSorting = true;
         canvas.sortingOrder = 700;
         this.messageTitle.text = title;
-        this.messageText.text = text;
+        Coins.Write(this.messageText, text);
     }
 
     public void CloseMessage()

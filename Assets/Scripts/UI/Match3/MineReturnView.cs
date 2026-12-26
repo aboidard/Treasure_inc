@@ -181,11 +181,11 @@ public class MineReturnView : MonoBehaviour
         nothing.gameObject.SetActive(items.Count == 0);
         nothing.text = L.T(anyLeft ? "mine.return.nothing_paid" : "mine.return.nothing");
         left.gameObject.SetActive(anyLeft);
-        if (anyLeft) left.text = L.F("mine.return.left", LeftList(behind), L.Money(result.fullPrice));
+        if (anyLeft) Coins.Write(left, L.F("mine.return.left", LeftList(behind), Coins.Amount(result.fullPrice)));
 
         ResetPayment(result.bill.total > 0);
         FillBill(result.bill);
-        money.text = L.F("mine.return.money", L.Money(result.money));
+        Coins.Write(money, L.F("mine.return.money", Coins.Amount(result.money)));
         LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)content.transform);
         Canvas.ForceUpdateCanvases();
         itemsScroll.StopMovement();
@@ -213,12 +213,12 @@ public class MineReturnView : MonoBehaviour
             string label = line.kind == "rarity"
                 ? ItemCount(line.value, line.count)
                 : L.N("mine.count.material", line.count);
-            AddRow(label + "  x " + UIBuilder.Number(line.price), UIBuilder.Number(line.total));
+            AddRow(label + "  x " + UIBuilder.Number(line.price), Coins.Amount(line.total));
         }
         if (paid.lines.Count > 0)
         {
             RectTransform boatRow = AddRow(L.F("mine.bill.boat", L.T("mine.boat." + paid.boat), L.Decimal(paid.rate / 100.0, "0.##")),
-                "+ " + UIBuilder.Number(paid.total - paid.subtotal));
+                "+\u00a0" + Coins.Amount(paid.total - paid.subtotal));
             MineBoatView boat = boatRow.GetComponentInChildren<MineBoatView>(true);
             if (boat != null)
             {
@@ -228,9 +228,9 @@ public class MineReturnView : MonoBehaviour
         }
         else
         {
-            AddRow(L.T("mine.bill.none"), "0");
+            AddRow(L.T("mine.bill.none"), Coins.Amount(0));
         }
-        SetRow(totalRow, L.T("mine.bill.total"), L.Money(paid.total));
+        SetRow(totalRow, L.T("mine.bill.total"), Coins.Amount(paid.total));
         totalRow.SetAsLastSibling();
     }
 
@@ -252,7 +252,7 @@ public class MineReturnView : MonoBehaviour
     {
         Text[] texts = row.GetComponentsInChildren<Text>(true);
         texts[0].text = label;
-        texts[1].text = amount;
+        Coins.Write(texts[1], amount);
     }
 
     // ---------------------------------------------------------------- the layout built by code

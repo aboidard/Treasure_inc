@@ -42,7 +42,7 @@ public class LocationGridButton : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     private void Awake()
     {
-        digCostText.GetComponent<Text>().text = "- " + digCost;
+        Coins.Write(digCostText.GetComponent<Text>(), "-\u00a0" + Coins.Amount(digCost));
         digCostText.SetActive(false);
     }
 

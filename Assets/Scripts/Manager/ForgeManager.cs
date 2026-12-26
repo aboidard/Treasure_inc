@@ -209,7 +209,7 @@ public class ForgeManager : MonoBehaviour
         {
             case 402:
                 int cost = CostOf(item);
-                return L.F("forge.poor", cost > 0 ? L.Money(cost) : L.T("forge.more_gold"), UIBuilder.Number(Inventory.Instance.CurrentMoney))
+                return L.F("forge.poor", cost > 0 ? Coins.Amount(cost) : L.T("forge.more_gold"), UIBuilder.Number(Inventory.Instance.CurrentMoney))
                     + "\n" + L.T("forge.poor_hint");
             case 404: return L.T("error.item_gone");
             case 409: return L.T("forge.error.equipable");

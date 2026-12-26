@@ -186,7 +186,7 @@ public class LootPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// The gems (with their icon, not their name) and the money won, in a row above the items; nothing when there are
+    /// The gems and the money won, each with its icon, in a row above the items; nothing when there are
     /// none.
     /// </summary>
     private void ShowGains(int gems, int money)
@@ -223,8 +223,9 @@ public class LootPanel : MonoBehaviour
         if (money > 0)
         {
             Text coins = UIBuilder.Text(UIBuilder.Child("MoneyAmount", gainsRow, Vector2.zero, Vector2.one), lootTitle,
-                "+ " + L.Money(money), 60, TextAnchor.MiddleLeft);
+                "+ " + Coins.Amount(money), 60, TextAnchor.MiddleLeft);
             coins.resizeTextForBestFit = false;
+            CoinIcons.Show(coins);
         }
     }
 
@@ -250,8 +251,8 @@ public class LootPanel : MonoBehaviour
         if (resendLabel != null)
         {
             // the cost stays on one line
-            resendLabel.text = L.F("loot.resend",
-                (cost == 0 ? L.T("expedition.free") : "- " + UIBuilder.Number(cost)).Replace(' ', '\u00a0'));
+            Coins.Write(resendLabel, L.F("loot.resend",
+                (cost == 0 ? L.T("expedition.free") : "- " + Coins.Amount(cost)).Replace(' ', '\u00a0')));
         }
         button.interactable = true;
         button.gameObject.SetActive(true);

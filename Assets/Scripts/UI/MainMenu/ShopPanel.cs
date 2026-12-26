@@ -166,7 +166,7 @@ public class ShopPanel : Panel
 
     private void Render()
     {
-        balance.text = L.F("forge.gold", L.Money(Inventory.Instance.CurrentMoney));
+        Coins.Write(balance, L.F("forge.gold", Coins.Amount(Inventory.Instance.CurrentMoney)));
         ShopAPI shop = ShopManager.Instance.shop;
         status.text = shop == null ? L.T("common.loading") : "";
         page.gameObject.SetActive(shop != null);
@@ -279,7 +279,7 @@ public class ShopPanel : Panel
         overlayIcon.sprite = picture;
         ResetIcon();
         overlayGlow.color = Glow(rarity);
-        overlayText.text = text + "\n\n" + L.F("shop.confirm", ShopManager.Amount(price, currency));
+        Coins.Write(overlayText, text + "\n\n" + L.F("shop.confirm", ShopManager.Amount(price, currency)));
         overlayButtons.SetActive(true);
         overlay.SetActive(true);
         SoundManager.Play(Sfx.PanelOpen);

@@ -53,7 +53,6 @@ public class RecruitPanel : Panel
 
     /// <summary>The pictures of the portals, by their image (sprite name or URL); null when not found.</summary>
     private static readonly Dictionary<string, Sprite> pictures = new Dictionary<string, Sprite>();
-    private static Sprite goldIcon;
 
     /// <summary>Creates the panel next to the crew panel, with its place, its size and its frame.</summary>
     public static RecruitPanel Create(GameObject crewPanel)
@@ -209,23 +208,11 @@ public class RecruitPanel : Panel
         return cost;
     }
 
-    /// <summary>The coin of the HUD, next to the gold of the user; null when the scene has none.</summary>
-    private static Sprite GoldIcon()
+    /// <summary>The icon after a price: a gem, or the coins of the HUD.</summary>
+    private static void ShowCurrency(Image icon, bool gold)
     {
-        if (goldIcon != null) return goldIcon;
-        GameObject hud = GameObject.Find("MoneyImage");
-        Image image = hud != null ? hud.GetComponent<Image>() : null;
-        goldIcon = image != null ? image.sprite : null;
-        return goldIcon;
-    }
-
-    /// <summary>The icon after a price: a gem, or the coin of the HUD; without a coin, the price says "or".</summary>
-    private static void ShowCurrency(Image icon, Text cost, bool gold)
-    {
-        Sprite sprite = gold ? GoldIcon() : Gems.Icon;
-        icon.sprite = sprite;
-        icon.gameObject.SetActive(sprite != null);
-        if (gold && sprite == null) cost.text += " " + L.T("currency.gold");
+        icon.sprite = gold ? Coins.Icon : Gems.Icon;
+        icon.gameObject.SetActive(icon.sprite != null);
     }
 
     void Update()
@@ -324,13 +311,13 @@ public class RecruitPanel : Panel
         multiLabel.text = L.F("recruit.summon", portal.multi);
         singleCost.text = UIBuilder.Number(portal.cost);
         multiCost.text = UIBuilder.Number(portal.cost * portal.multi);
-        ShowCurrency(singleIcon, singleCost, portal.PaidInGold);
-        ShowCurrency(multiIcon, multiCost, portal.PaidInGold);
+        ShowCurrency(singleIcon, portal.PaidInGold);
+        ShowCurrency(multiIcon, portal.PaidInGold);
         if (TutorialManager.SummonPending)
         {
             // the summon of the tutorial is paid in gold, with what the sale brought
             singleCost.text = UIBuilder.Number(TutorialManager.RecruitCost);
-            ShowCurrency(singleIcon, singleCost, true);
+            ShowCurrency(singleIcon, true);
         }
 
         int owned = content.Count(c => CharacterManager.Instance.Get(c.num) != null);
@@ -478,7 +465,7 @@ public class RecruitPanel : Panel
         if (Inventory.Instance.CurrentMoney < TutorialManager.RecruitCost)
         {
             MessagePanel.instance.DisplayMessage(L.T("error.no_gold.title"),
-                L.F("recruit.tutorial_poor", L.Money(TutorialManager.RecruitCost)));
+                L.F("recruit.tutorial_poor", Coins.Amount(TutorialManager.RecruitCost)));
             return;
         }
         CharacterManager.Instance.RecruitTutorial(portal, response =>
@@ -510,7 +497,7 @@ public class RecruitPanel : Panel
         if (portal.PaidInGold && Inventory.Instance.CurrentMoney < price)
         {
             MessagePanel.instance.DisplayMessage(L.T("error.no_gold.title"),
-                L.F("recruit.poor_gold", L.Money(price), UIBuilder.Number(Inventory.Instance.CurrentMoney))
+                L.F("recruit.poor_gold", Coins.Amount(price), UIBuilder.Number(Inventory.Instance.CurrentMoney))
                 + "\n" + L.T("recruit.poor_gold_hint"));
             return;
         }

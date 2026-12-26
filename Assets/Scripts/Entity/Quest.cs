@@ -109,7 +109,7 @@ public static class Quest
     {
         if (reward == null) return "";
         List<string> parts = new List<string>();
-        if (reward.money > 0) parts.Add(L.Money(reward.money));
+        if (reward.money > 0) parts.Add(Coins.Amount(reward.money));
         if (reward.gems > 0) parts.Add(Gems.Amount(reward.gems));
         if (reward.items > 0) parts.Add(L.N("count.item", reward.items));
         if (reward.xpBoostMinutes > 0) parts.Add(XpBoostReward(reward.xpBoostMinutes));

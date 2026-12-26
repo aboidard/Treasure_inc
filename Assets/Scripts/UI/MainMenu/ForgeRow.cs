@@ -42,7 +42,7 @@ public class ForgeRow : MonoBehaviour
 
     public void ShowCost(string text, bool enough)
     {
-        cost.text = text;
+        Coins.Write(cost, text);
         cost.color = enough ? enoughColor : missingColor;
     }
 
