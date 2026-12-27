@@ -36,6 +36,13 @@ public class DustEffect : MaskableGraphic
 
     public override Texture mainTexture => sprite != null ? sprite.texture : s_WhiteTexture;
 
+    /// <summary>The same dust, slowed down or sped up to last exactly this long, from the first grain to the last.</summary>
+    public static DustEffect PlayFor(Image image, RectTransform parent, float seconds, Vector2 wind, Color ash)
+    {
+        float life = seconds * 0.5f;
+        return Play(image, parent, (seconds - life) / (1f + raggedness), life, wind, ash);
+    }
+
     /// <summary>
     /// Puts, in the given parent, dust with the place, size and sprite of the image. The image itself is not touched:
     /// the caller hides it.
@@ -64,16 +71,18 @@ public class DustEffect : MaskableGraphic
         }
         Vector3 scale = source.lossyScale;
         Vector3 parentScale = parent.lossyScale;
-        rect.sizeDelta = new Vector2(size.x * scale.x / parentScale.x, size.y * scale.y / parentScale.y);
+        // an image turned over (negative scale) keeps its look, and crumbles from left to right all the same
+        float width = size.x * scale.x / parentScale.x;
+        rect.sizeDelta = new Vector2(Mathf.Abs(width), size.y * scale.y / parentScale.y);
 
         DustEffect effect = dust.AddComponent<DustEffect>();
         effect.raycastTarget = false;
         effect.color = image.color;
-        effect.Build(image.sprite, rect.sizeDelta, Mathf.Max(0.01f, crumble), Mathf.Max(0.01f, life), wind, ash);
+        effect.Build(image.sprite, rect.sizeDelta, Mathf.Max(0.01f, crumble), Mathf.Max(0.01f, life), wind, ash, width < 0f);
         return effect;
     }
 
-    private void Build(Sprite source, Vector2 size, float crumble, float grainLife, Vector2 wind, Color ashColor)
+    private void Build(Sprite source, Vector2 size, float crumble, float grainLife, Vector2 wind, Color ashColor, bool mirrored)
     {
         sprite = source;
         life = grainLife;
@@ -83,6 +92,11 @@ public class DustEffect : MaskableGraphic
         // the transparent border of the sprite may be cut from its texture
         Vector4 uv = DataUtility.GetOuterUV(source);
         Vector4 padding = DataUtility.GetPadding(source);
+        if (mirrored)
+        {
+            (uv.x, uv.z) = (uv.z, uv.x);
+            (padding.x, padding.z) = (padding.z, padding.x);
+        }
         Vector2 unit = new Vector2(size.x / source.rect.width, size.y / source.rect.height);
         Vector2 origin = new Vector2(padding.x * unit.x, padding.y * unit.y) - size / 2f;
         float width = source.rect.width - padding.x - padding.z;

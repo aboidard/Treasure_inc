@@ -24,6 +24,8 @@ public static class ExpeditionProgress
         public string location;
         public int level;
         public Biome? biome;
+        /// <summary>The event of a raid; null for the others.</summary>
+        public string eventCode;
     }
 
     /// <summary>The floor the expedition is on started at this time.</summary>
@@ -38,7 +40,8 @@ public static class ExpeditionProgress
             name = expedition.expeditionName,
             location = expedition.location != null ? expedition.location.name : null,
             level = expedition.location != null ? expedition.location.level : 1,
-            biome = expedition.location != null ? expedition.location.biome : null
+            biome = expedition.location != null ? expedition.location.biome : null,
+            eventCode = expedition.eventCode
         };
         Write(all);
     }
