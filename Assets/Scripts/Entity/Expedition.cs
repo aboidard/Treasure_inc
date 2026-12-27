@@ -42,11 +42,12 @@ public class Expedition
     /// A raid: the fight of its party against a boss, as the server played it (see RaidPanel); null for an expedition.
     /// </summary>
     public RaidAPI raid;
+    /// <summary>The code of the event of a raid, to send its party there again; null when it is not known.</summary>
+    public string eventCode;
     /// <summary>The characters of a raid, in the order they stand; character is the first of them.</summary>
     public List<GameCharacter> party;
-    /// <summary>How long the party of a raid takes to arrive, then to celebrate its victory.</summary>
+    /// <summary>How long the party of a raid takes to arrive.</summary>
     public float raidIntroSeconds = RaidTimingAPI.DEFAULT_INTRO_MS / 1000f;
-    public float raidEndSeconds = RaidTimingAPI.DEFAULT_END_MS / 1000f;
     /// <summary>How long ago the raid started, when it is shown again after a restart; 0 for one that just left.</summary>
     public float raidElapsedSeconds;
 
@@ -320,7 +321,6 @@ public class SendRaidResponse
 public class RaidTimingAPI
 {
     public const int DEFAULT_INTRO_MS = 3000;
-    public const int DEFAULT_END_MS = 2500;
 
     public int introMs { get; set; }
     public int endMs { get; set; }

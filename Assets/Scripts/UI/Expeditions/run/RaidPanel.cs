@@ -22,6 +22,8 @@ public class RaidPanel : MonoBehaviour
 
     private const float fightSoundVolume = 0.5f;
     private const float deathPause = 1.6f;
+    /// <summary>How long the victory shows, once the boss is gone.</summary>
+    private const float victoryPause = 1f;
     private static readonly Color frameColor = new Color(0.16f, 0.12f, 0.1f, 1f);
     private static readonly Color caveColor = new Color(0.1f, 0.08f, 0.07f, 1f);
     private static readonly Color shadeColor = new Color(0f, 0f, 0f, 0.35f);
@@ -551,20 +553,18 @@ public class RaidPanel : MonoBehaviour
             expedition.floorsCompleted = expedition.nbTtotalFloor;
             SetBossHp(0);
             SoundManager.Play(Sfx.MonsterDown, 0.7f, 0.9f);
+            // the fight is over only once the boss is nothing but dust
+            yield return CrumbleBoss();
             Float(new Vector2(0f, 40f), L.T("raid.victory"), criticalColor, 64);
-            for (float time = 0f; time < 0.8f; time += Time.deltaTime)
+            for (float time = 0f; time < victoryPause; time += Time.deltaTime)
             {
-                bossGroup.alpha = 1f - time / 0.8f;
-                bossRoot.localScale = Vector3.one * (1f + 0.2f * time / 0.8f);
                 foreach (Hero hero in heroes)
                 {
                     if (!hero.down) hero.body.anchoredPosition = new Vector2(0f, Mathf.Abs(Mathf.Sin(time * 12f)) * 18f);
                 }
                 yield return null;
             }
-            bossGroup.alpha = 0f;
             foreach (Hero hero in heroes) if (!hero.down) hero.body.anchoredPosition = Vector2.zero;
-            yield return new WaitForSeconds(Mathf.Max(0f, expedition.raidEndSeconds - 0.8f));
         }
         else
         {
@@ -575,6 +575,27 @@ public class RaidPanel : MonoBehaviour
             yield return new WaitForSeconds(deathPause);
         }
         expedition.floorOver = true;
+    }
+
+    /// <summary>
+    /// The beaten boss crumbles to dust like the monsters of the mine, only slower (the settings are on the
+    /// ExpeditionManager of the scene).
+    /// </summary>
+    private IEnumerator CrumbleBoss()
+    {
+        ExpeditionManager settings = ExpeditionManager.instance;
+        // whatever it was doing, it stops there, hurt
+        if (bossPose != null) StopCoroutine(bossPose);
+        bossPose = null;
+        SetPose(BossArt.HURT);
+        bossImage.color = raging ? rageColor : Color.white;
+        bossBody.localScale = new Vector3(bossBody.localScale.x > 0 ? 1f : -1f, 1f, 1f);
+        bossBody.anchoredPosition = Vector2.zero;
+        DustEffect dust = DustEffect.PlayFor(bossImage, arena, settings.bossDustSeconds, settings.bossDustWind, settings.bossDustColor);
+        // in the place of the boss: behind the characters
+        if (dust != null) dust.transform.SetSiblingIndex(bossRoot.GetSiblingIndex() + 1);
+        bossGroup.alpha = 0f;
+        yield return new WaitForSeconds(settings.bossDustSeconds);
     }
 
     private IEnumerator Flee(Hero hero)

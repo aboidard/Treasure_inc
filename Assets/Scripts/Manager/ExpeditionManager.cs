@@ -16,6 +16,14 @@ public class ExpeditionManager : MonoBehaviour
     public GameObject LootButtonPrefab;
     public bool isSending;
 
+    [Header("Boss de raid vaincu : il tombe en poussière")]
+    [Tooltip("Durée de l'animation, en secondes : le combat se termine après elle")]
+    public float bossDustSeconds = 3f;
+    [Tooltip("Distance parcourue par les grains, en unités de l'écran")]
+    public Vector2 bossDustWind = new Vector2(280f, 170f);
+    [Tooltip("Teinte des grains à la fin de leur vol")]
+    public Color bossDustColor = new Color(0.85f, 0.8f, 0.75f);
+
     void Awake()
     {
         if (instance != null)
@@ -220,6 +228,7 @@ public class ExpeditionManager : MonoBehaviour
             // the characters of a raid share its expedition: they come back together
             List<GameCharacter> party = CharacterManager.Instance.characters.FindAll(c => c.expeditionId == character.expeditionId);
             if (party.Count > 1) lost.party = party;
+            lost.eventCode = ExpeditionProgress.Get(character.expeditionId)?.eventCode;
             lost.over = true;
             lost.readyAt = character.expeditionReadyAt;
             if (ServerTime.SecondsUntil(lost.readyAt) > 0f) waiting.Add(lost);
@@ -281,7 +290,7 @@ public class ExpeditionManager : MonoBehaviour
                 .Where(member => member != null).ToList();
             expedition.character = expedition.party.FirstOrDefault() ?? character;
             if (left.timing != null && left.timing.introMs > 0) expedition.raidIntroSeconds = left.timing.introMs / 1000f;
-            if (left.timing != null && left.timing.endMs > 0) expedition.raidEndSeconds = left.timing.endMs / 1000f;
+            expedition.eventCode = saved != null ? saved.eventCode : null;
             expedition.raidElapsedSeconds = (float)(now - startedAt).TotalSeconds;
         }
         else
@@ -679,11 +688,8 @@ public class ExpeditionManager : MonoBehaviour
         expedition.party = party;
         expedition.character = party.FirstOrDefault();
         expedition.raid = sent.raid;
-        if (sent.timing != null)
-        {
-            if (sent.timing.introMs > 0) expedition.raidIntroSeconds = sent.timing.introMs / 1000f;
-            if (sent.timing.endMs > 0) expedition.raidEndSeconds = sent.timing.endMs / 1000f;
-        }
+        expedition.eventCode = ev.code;
+        if (sent.timing != null && sent.timing.introMs > 0) expedition.raidIntroSeconds = sent.timing.introMs / 1000f;
         expedition.readyAt = ServerTime.Parse(sent.readyAt);
         foreach (GameCharacter member in party)
         {

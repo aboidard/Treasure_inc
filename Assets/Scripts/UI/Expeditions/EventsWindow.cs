@@ -120,6 +120,23 @@ public class EventsWindow : MonoBehaviour
     {
         Clear();
         status.text = L.T("common.loading");
+        List<GameEventAPI> events = null;
+        yield return Read(read => events = read);
+        if (events == null)
+        {
+            status.text = L.T("events.error.load");
+            yield break;
+        }
+        status.text = events.Count == 0 ? L.T("events.none") : "";
+        foreach (GameEventAPI ev in events)
+        {
+            Add(ev);
+        }
+    }
+
+    /// <summary>The events open now, with what the player may still do there today; null when they cannot be read.</summary>
+    public static IEnumerator Read(Action<List<GameEventAPI>> onRead)
+    {
         long code = 0;
         string response = null;
         yield return NetworkManager.Instance.GetJson(NetworkManager.eventsEndPoint, (c, text) =>
@@ -129,16 +146,11 @@ public class EventsWindow : MonoBehaviour
         });
         if (code != 200)
         {
-            status.text = L.T("events.error.load");
+            onRead(null);
             yield break;
         }
         GameEventsAPI read = JsonConvert.DeserializeObject<GameEventsAPI>(response);
-        List<GameEventAPI> events = read?.events ?? new List<GameEventAPI>();
-        status.text = events.Count == 0 ? L.T("events.none") : "";
-        foreach (GameEventAPI ev in events)
-        {
-            Add(ev);
-        }
+        onRead(read?.events ?? new List<GameEventAPI>());
     }
 
     private void Clear()

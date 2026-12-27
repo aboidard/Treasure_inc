@@ -23,12 +23,17 @@ public class LootPanel : MonoBehaviour
     private readonly List<XpGainView> xpViews = new List<XpGainView>();
     // the gems and the money won, above the items
     private RectTransform gainsRow;
-    // sends the character back to the case it returns from: the object ResendButton of the scene
+    // sends the character back to the case it returns from, or the party back to its raid: the object ResendButton of the scene
     private Button resendButton;
     private Text resendLabel;
     private Location resendLocation;
     private int resendCase;
     private GameCharacter resendCharacter;
+    // the raid to send the party back to; null for an expedition of the story
+    private GameEventAPI resendRaid;
+    private List<GameCharacter> resendParty;
+    /// <summary>The expedition whose chest is on the panel; null for a reward.</summary>
+    private string shownExpedition;
 
     void Awake()
     {
@@ -48,6 +53,7 @@ public class LootPanel : MonoBehaviour
     public void ShowLoot(string expeditionId, string title, Expedition expedition = null)
     {
         lootTitle.text = title;
+        shownExpedition = expeditionId;
         InitPanel();
         OpenPanel();
         StartCoroutine(OpenChest(expeditionId, expedition));
@@ -57,6 +63,7 @@ public class LootPanel : MonoBehaviour
     public void ShowItems(string title, List<Item> received, int gems = 0, int money = 0)
     {
         lootTitle.text = title;
+        shownExpedition = null;
         InitPanel();
         OpenPanel();
         ShowGains(gems, money);
@@ -164,6 +171,7 @@ public class LootPanel : MonoBehaviour
         if (TeamPanel.instance != null) TeamPanel.instance.RenderIfOpen();
         bool rare = this.items.Exists(item => item.rarity == Rarity.Epic || item.rarity == Rarity.Legendary);
         SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
+        if (raid) yield return ShowResendRaid(chest, expeditionId, expedition);
     }
 
     /// <summary>
@@ -245,6 +253,7 @@ public class LootPanel : MonoBehaviour
             resendCharacter = CharacterManager.Instance.Get(expedition.character.num);
         }
         if (resendLocation == null || resendCharacter == null) return;
+        resendRaid = null;
 
         Button button = ResendButton();
         int cost = ExpeditionManager.instance.ComputeCost(SendExpeditionPanel.Floors, resendLocation);
@@ -255,6 +264,39 @@ public class LootPanel : MonoBehaviour
                 (cost == 0 ? L.T("expedition.free") : "- " + Coins.Amount(cost)).Replace(' ', '\u00a0')));
         }
         button.interactable = true;
+        button.gameObject.SetActive(true);
+    }
+
+    /// <summary>
+    /// The button that sends the same party back to its raid, for free. The events are read again: nothing when the raid
+    /// is closed or asks for another party, a greyed button when the player may not go there any more today.
+    /// </summary>
+    private IEnumerator ShowResendRaid(OpenChestResponse chest, string expeditionId, Expedition expedition)
+    {
+        if (TutorialManager.IsRunning) yield break;
+        List<GameCharacter> party = (chest.characters ?? chest.xps.Select(gain => gain.character).ToList())
+            .Select(num => CharacterManager.Instance.Get(num)).Where(member => member != null).ToList();
+        string code = expedition != null ? expedition.eventCode : null;
+        string boss = expedition != null && expedition.raid != null && expedition.raid.boss != null ? expedition.raid.boss.kind : null;
+
+        List<GameEventAPI> events = null;
+        yield return EventsWindow.Read(read => events = read);
+        // another chest was opened meanwhile
+        if (events == null || shownExpedition != expeditionId) yield break;
+        // the code is not known after a restart on another device: the boss tells the raid
+        GameEventAPI ev = events.FirstOrDefault(e => e.IsRaid
+            && (string.IsNullOrEmpty(code) ? boss != null && e.boss == boss : e.code == code));
+        if (ev == null || party.Count != Mathf.Max(1, ev.partySize)) yield break;
+
+        resendRaid = ev;
+        resendParty = party;
+        Button button = ResendButton();
+        bool done = ev.remainingToday.HasValue && ev.remainingToday.Value <= 0;
+        if (resendLabel != null)
+        {
+            Coins.Write(resendLabel, done ? L.T("events.tomorrow") : L.F("loot.resend", L.T("expedition.free")));
+        }
+        button.interactable = !done;
         button.gameObject.SetActive(true);
     }
 
@@ -279,6 +321,16 @@ public class LootPanel : MonoBehaviour
     {
         ExpeditionManager manager = ExpeditionManager.instance;
         if (manager.isSending || !resendButton.gameObject.activeSelf) return;
+        if (resendRaid != null)
+        {
+            if (resendParty.Exists(member => !member.IsAvailable))
+            {
+                MessagePanel.instance.DisplayMessage(L.T("character.away"), L.T("raid.error.away"));
+                return;
+            }
+            if (manager.CheckRoom(ExpeditionGridPanel.SIZE_M)) manager.SendRaid(resendRaid, resendParty, ClosePanel);
+            return;
+        }
         if (!resendCharacter.IsAvailable)
         {
             MessagePanel.instance.DisplayMessage(L.T("character.away"),
