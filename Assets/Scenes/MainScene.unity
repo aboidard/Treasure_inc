@@ -10588,11 +10588,11 @@ RectTransform:
   - {fileID: 2030879781}
   m_Father: {fileID: 1179274892}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 875}
+  m_AnchorMin: {x: 1, y: 0.1}
+  m_AnchorMax: {x: 1, y: 0.1}
+  m_AnchoredPosition: {x: 0, y: 16}
   m_SizeDelta: {x: 180, y: 128}
-  m_Pivot: {x: 1, y: 0.5}
+  m_Pivot: {x: 1, y: 0}
 --- !u!114 &909012552
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11286,11 +11286,11 @@ RectTransform:
   - {fileID: 1411167903}
   m_Father: {fileID: 2109263958}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 8, y: -28}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 8, y: 0}
   m_SizeDelta: {x: 96, y: 128}
-  m_Pivot: {x: 1, y: 1}
+  m_Pivot: {x: 1, y: 0}
 --- !u!114 &992151901
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21065,7 +21065,7 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1640446699}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 0.1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
@@ -21772,7 +21772,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 235225515}
-  - {fileID: 1179274892}
   - {fileID: 69021463}
   - {fileID: 2094470061}
   - {fileID: 2009044101}
@@ -21780,6 +21779,7 @@ RectTransform:
   - {fileID: 1814739734}
   - {fileID: 138721762}
   - {fileID: 857876594}
+  - {fileID: 1179274892}
   - {fileID: 953784394}
   - {fileID: 2083243625}
   - {fileID: 1166465382}
@@ -29478,11 +29478,11 @@ RectTransform:
   - {fileID: 1954958186}
   m_Father: {fileID: 1640446699}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0.5}
-  m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 955}
+  m_AnchorMin: {x: 1, y: 0.1}
+  m_AnchorMax: {x: 1, y: 0.1}
+  m_AnchoredPosition: {x: 0, y: 16}
   m_SizeDelta: {x: 564, y: 850}
-  m_Pivot: {x: 1, y: 1}
+  m_Pivot: {x: 1, y: 0}
 --- !u!114 &2109263959
 MonoBehaviour:
   m_ObjectHideFlags: 0

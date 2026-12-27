@@ -26,6 +26,8 @@ public class UIManager : MonoBehaviour
         }
         // the report of an expedition is not a Panel: it goes away when another menu opens
         if (LootPanel.instance != null) LootPanel.instance.ClosePanel();
+        // neither is the drawer of the chests, which is in front of the panels
+        if (ChestDrawer.instance != null) ChestDrawer.instance.Hide();
     }
 
     public void setCameraPosition(int position)
