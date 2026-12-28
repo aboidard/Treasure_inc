@@ -156,11 +156,11 @@ Contenu (`NewsContent`, lu de la même façon par l'aperçu de TreasureIncWeb) :
 
 ## Skins de l'interface
 
-Un skin est une feuille `UISkin` de `Resources/Skins` (`coffre`, le skin par défaut, et `bleu`, l'ancien, réservé à
-l'éditeur et aux builds de développement) : ses images, par rôle (panneau, bouton, onglet, ligne, cadre de rareté,
+Un skin est une feuille `UISkin` de `Resources/Skins` (`coffre`, le skin par défaut, `temple`, `dossier`, et `bleu`,
+l'ancien, réservé à l'éditeur et aux builds de développement) : ses images, par rôle (panneau, bouton, onglet, ligne, cadre de rareté,
 décor…), et ses couleurs, par rôle aussi (texte sur panneau, sur bouton, fonds, raretés…). `UISkins` connaît le skin
 choisi, gardé sur l'appareil (`PlayerPrefs`), et prévient quand il change : l'écran suit aussitôt. Le joueur en change
-dans Configuration, bouton « Style de l'interface », caché tant qu'un seul skin lui est proposé.
+dans Configuration, bouton « Style de l'interface », qui passe au suivant (caché si un seul skin est proposé).
 
 **Règle : une couleur de texte ou de fond d'interface vient de la feuille, pas d'un script**, et une image de skin est un
 PNG du projet, jamais dessinée par code. Les effets, les monstres, les objets et les tuiles de la mine n'en font pas
@@ -171,8 +171,17 @@ partie.
   réglables dans l'éditeur.
 - Par code : `UIBuilder.Panel`, `UIBuilder.Skinned`, `UIBuilder.Button`, `SkinText.Set`, ou `UISkins.Current.<couleur>`
   pour une couleur recalculée à chaque affichage.
-- Le décor d'un grand panneau (plaque du titre, yeux, dents) est le prefab `Resources/Prefabs/System/PanelDecor`, placé
-  dans chaque panneau ; un skin sans image pour un décor ne l'affiche pas.
+- Le décor d'un grand panneau est le prefab `Resources/Prefabs/System/PanelDecor`, placé dans chaque panneau : plaque du
+  titre, un décor de chaque côté (`deco eye` : yeux du coffre, torches du temple), bandes du haut et du bas, et un décor
+  posé sur le bord du haut à gauche et à droite (`deco top left`, `deco top right` : trombone et perroquet du dossier).
+  Un skin sans image pour un décor ne l'affiche pas. `SkinImage.pictureSize` donne au décor la taille de son image.
+- **Un skin peut être clair** (`dossier`) : aucun texte blanc ou clair en dur. Sur une boîte sombre ou une jauge, `Shade`
+  et `TextOnShade` ; sur le ciel de l'accueil, `TextOnSky` ; sur la barre d'une expédition, `TextOnTitleBar` ; le fond
+  d'une jauge posée sur un panneau, `Groove`. Une ombre ou un contour de texte passe par `SkinShadow`, qui l'enlève
+  quand le skin n'a pas d'ombre (`textShadow` transparent).
+- Les rôles sont enregistrés par numéro : en ajouter à la fin de `SkinSprite` ou `SkinColor`, jamais au milieu.
+- Une couleur posée par code sur un objet qui reste en place se remet à jour sur `UISkins.Changed` (voir
+  `CharacterFilterBar`), sinon elle garde l'ancien skin après un changement.
 
 Ajouter un skin :
 
