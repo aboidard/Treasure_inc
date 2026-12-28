@@ -101,7 +101,7 @@ scene.press_start,tap to start,appuyer pour commencer
 scene.sell_all,Sell all,Tout vendre
 scene.auto_select,Auto select,Selection automatique
 scene.send,Send!,Envoyer !
-scene.team,team,equipe
+scene.team,Team,Équipe
 common.loading,Loading...,Chargement...
 error.title,Error!,Erreur !
 count.coin.one,{0} coin,{0} pièce
