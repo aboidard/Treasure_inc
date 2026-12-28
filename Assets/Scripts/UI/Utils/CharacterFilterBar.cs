@@ -87,6 +87,18 @@ public class CharacterFilterBar : MonoBehaviour
         return bar;
     }
 
+    // the colors of the ranks come from the skin
+    private void OnEnable()
+    {
+        UISkins.Changed += Refresh;
+        if (options != null) Refresh();
+    }
+
+    private void OnDisable()
+    {
+        UISkins.Changed -= Refresh;
+    }
+
     private void Build(bool withAvailability)
     {
         // the share of the width of each button
@@ -129,9 +141,7 @@ public class CharacterFilterBar : MonoBehaviour
             string toggled = rank;
             Button button = UIBuilder.Button(cells[cell++], rank, 30, () => Change(() => options.ToggleRank(toggled)));
             Text label = button.GetComponentInChildren<Text>();
-            Outline outline = label.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(0f, 0f, 0f, 0.85f);
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
+            SkinShadow.Outline(label, 1.5f);
             SkinButton.Set(button, true);
             rankButtons[rank] = button.GetComponent<Image>();
             rankLabels[rank] = label;
@@ -168,7 +178,7 @@ public class CharacterFilterBar : MonoBehaviour
         {
             bool shown = options.ShowsRank(rank);
             rankButtons[rank].color = shown ? buttonColor : buttonColor * offTint;
-            Color color = CharacterRank.Color(rank);
+            Color color = CharacterRank.TextColor(rank);
             rankLabels[rank].color = shown ? color : color * offTint;
         }
     }

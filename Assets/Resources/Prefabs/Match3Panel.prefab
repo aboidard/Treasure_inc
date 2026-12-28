@@ -925,6 +925,7 @@ GameObject:
   - component: {fileID: 3256051873618934748}
   - component: {fileID: 3943835491283483367}
   - component: {fileID: 6852423167947337370}
+  - component: {fileID: 3549705909294454232}
   m_Layer: 0
   m_Name: Left
   m_TagString: Untagged
@@ -1022,6 +1023,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 8
   painted: {r: 1, g: 0.8235294, b: 0.34117648, a: 1}
+--- !u!114 &3549705909294454232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1062058620580133831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 742e44dc9dd1ccf4ebee33571149f63f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1311522880074744711
 GameObject:
   m_ObjectHideFlags: 0
@@ -1918,6 +1931,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 8
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2019275335462413387
 GameObject:
@@ -2344,6 +2358,7 @@ GameObject:
   - component: {fileID: 7125132052900469078}
   - component: {fileID: 2191807222358311602}
   - component: {fileID: 3903568883863717837}
+  - component: {fileID: 7796842737928294385}
   m_Layer: 0
   m_Name: Nothing
   m_TagString: Untagged
@@ -2391,7 +2406,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.9137255, b: 0.72156864, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2412,6 +2427,20 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 
+--- !u!114 &7796842737928294385
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2479320056564796764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85959e36c6febe74f8ed0c8274325cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  role: 15
+  painted: {r: 1, g: 0.9137255, b: 0.72156864, a: 1}
 --- !u!1 &2546383312810774543
 GameObject:
   m_ObjectHideFlags: 0
@@ -3616,6 +3645,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 0
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &6034660661936709906
 GameObject:

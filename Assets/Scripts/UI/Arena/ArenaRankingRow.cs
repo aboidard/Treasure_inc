@@ -19,6 +19,6 @@ public class ArenaRankingRow : MonoBehaviour
         if (player.rank <= 3) SkinText.Set(rank, SkinColor.Highlight);
         if (!player.me) return;
         SkinImage.Set(frame, SkinSprite.TitlePlate);
-        foreach (Text text in new[] { rank, title, points }) SkinText.Set(text, SkinColor.TextOnTitlePlate);
+        foreach (Text text in new[] { rank, title, points }) SkinText.Set(text, SkinColor.TextOnTitleBar);
     }
 }

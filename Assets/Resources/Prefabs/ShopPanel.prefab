@@ -462,6 +462,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 0
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &853241080975226795
 GameObject:
@@ -649,6 +650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 9
   keepColor: 1
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1597122737031300455
 GameObject:
@@ -740,6 +742,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 8
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1677200949256686428
 GameObject:
@@ -1053,6 +1056,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 0
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2446207342052158551
 GameObject:
@@ -1146,6 +1150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 9
   keepColor: 1
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2566284134657770596
 GameObject:
@@ -1368,6 +1373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 8
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &2906481327537882369
 GameObject:
@@ -1459,6 +1465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 8
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &3019154089941306778
 GameObject:
@@ -1597,6 +1604,7 @@ MonoBehaviour:
   secondary: 0
   labels:
   - {fileID: 4803282895401459945}
+  painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &3506095529659350022
 GameObject:
   m_ObjectHideFlags: 0
@@ -1734,6 +1742,7 @@ MonoBehaviour:
   secondary: 1
   labels:
   - {fileID: 813188850839758515}
+  painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &3532140288976091166
 GameObject:
   m_ObjectHideFlags: 0
@@ -2142,6 +2151,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 7
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &4244057033213154252
 GameObject:
@@ -3262,6 +3272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 7
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &5463476908239150682
 GameObject:
@@ -4051,6 +4062,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 9
   keepColor: 1
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &6400679638419081353
 GameObject:
@@ -4997,6 +5009,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 7
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &7422047875038053825
 GameObject:
@@ -5088,6 +5101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 8
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &7422624530041558327
 GameObject:
@@ -5236,11 +5250,11 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 9e6c6593e998f8e2fe33b018047c03f8, type: 3}
-    m_FontSize: 73
+    m_FontSize: 64
     m_FontStyle: 0
     m_BestFit: 1
     m_MinSize: 10
-    m_MaxSize: 73
+    m_MaxSize: 64
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -5919,6 +5933,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 7
   keepColor: 0
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &8276109715847870197
 GameObject:
@@ -6181,6 +6196,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   role: 9
   keepColor: 1
+  pictureSize: 0
   painted: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1001 &3526725901333060372
 PrefabInstance:

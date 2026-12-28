@@ -742,6 +742,8 @@ public class Match3Panel : MonoBehaviour
         recapRow.offsetMin = Vector2.zero;
         recapRow.offsetMax = Vector2.zero;
         Text[] counts = recapRow.GetComponentsInChildren<Text>();
+        // on the panel, no longer on the sky of the game
+        foreach (Text count in counts) SkinText.Set(count, SkinColor.TextOnPanel);
         if (counts.Length >= 5) SetCounts(counts[0], counts[1], counts[2], counts[3], counts[4], game.plants, game.ore, game.potions, game.monsters, game.chests);
     }
 

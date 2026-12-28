@@ -102,6 +102,14 @@ public static class CharacterRank
         return Color(Tier(rank));
     }
 
+    /// <summary>The color of a rank written on a panel of the interface.</summary>
+    public static Color TextColor(string rank)
+    {
+        Color[] texts = UISkins.Current.rankText;
+        int tier = Tier(rank);
+        return tier < texts.Length ? texts[tier] : colors[tier];
+    }
+
     public static Color Color(int tier)
     {
         return colors[Mathf.Clamp(tier, 0, TIER_MAX)];
@@ -116,7 +124,7 @@ public static class CharacterRank
     /// <summary>The rank as a rich text in its color, e.g. for a description.</summary>
     public static string Colored(string rank)
     {
-        return "<color=#" + ColorUtility.ToHtmlStringRGB(Color(rank)) + ">" + rank + "</color>";
+        return "<color=#" + ColorUtility.ToHtmlStringRGB(TextColor(rank)) + ">" + rank + "</color>";
     }
 }
 

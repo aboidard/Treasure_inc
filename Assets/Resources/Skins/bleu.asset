@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: bleu
   nameKey: skin.bleu
-  order: 1
+  order: 3
   developmentOnly: 1
   sprites:
   - role: 0
@@ -90,12 +90,19 @@ MonoBehaviour:
   textOnTabOpen: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   textOnTabClosed: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   textOnTitlePlate: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  textOnTitleBar: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   highlight: {r: 1, g: 0.8352941, b: 0.2901961, a: 1}
   good: {r: 0.11764706, g: 0.47843137, b: 0.17254902, a: 1}
   error: {r: 0.78431374, g: 0.13333334, b: 0.16862746, a: 1}
   textShadow: {r: 0, g: 0, b: 0, a: 1}
+  textOnSky: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  textOnShade: {r: 1, g: 1, b: 1, a: 1}
+  gem: {r: 1, g: 0.45, b: 0.45, a: 1}
   row: {r: 0.07058824, g: 0.3529412, b: 0.47843137, a: 1}
   inset: {r: 0.047058824, g: 0.23921569, b: 0.32941177, a: 1}
+  groove: {r: 0.047058824, g: 0.23921569, b: 0.32941177, a: 1}
+  shade: {r: 0, g: 0, b: 0, a: 0.45}
+  banner: {r: 0.42, g: 0.2, b: 0.02, a: 0.55}
   sky: {r: 0.192, g: 0.302, b: 0.475, a: 1}
   rarityText:
     common: {r: 1, g: 1, b: 1, a: 1}
@@ -109,3 +116,11 @@ MonoBehaviour:
     rare: {r: 0, g: 0, b: 1, a: 1}
     epic: {r: 1, g: 0, b: 1, a: 1}
     legendary: {r: 1, g: 0, b: 0, a: 1}
+  rankText:
+  - {r: 0.66, g: 0.68, b: 0.72, a: 1}
+  - {r: 0.38, g: 0.85, b: 0.45, a: 1}
+  - {r: 0.32, g: 0.62, b: 1, a: 1}
+  - {r: 0.74, g: 0.45, b: 1, a: 1}
+  - {r: 1, g: 0.82, b: 0.25, a: 1}
+  - {r: 1, g: 0.42, b: 0.2, a: 1}
+  - {r: 1, g: 0.3, b: 0.75, a: 1}

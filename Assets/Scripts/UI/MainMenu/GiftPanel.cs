@@ -73,7 +73,7 @@ public class GiftPanel : Panel
         Text model = UIBuilder.ModelText;
 
         Text title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, L.T("gift.title"), 73, TextAnchor.MiddleCenter);
+            model, L.T("gift.title"), 64, TextAnchor.MiddleCenter);
         UIBuilder.Decorate((RectTransform)root, title);
         subtitle = UIBuilder.Text(UIBuilder.Child("Subtitle", root, new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.92f)),
             model, "", 40, TextAnchor.MiddleCenter);
