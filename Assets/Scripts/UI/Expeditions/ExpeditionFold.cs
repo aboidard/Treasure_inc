@@ -41,7 +41,10 @@ public class ExpeditionFold : MonoBehaviour
     private static readonly Vector3[] corners = new Vector3[4];
 
     /// <summary>True while the expeditions are not seen: they are silent. Marius shows one in his tutorial.</summary>
-    public static bool IsFolded => instance != null && instance.folded && !TutorialManager.IsRunning;
+    public static bool IsFolded => instance != null && instance.folded && !IsShowing;
+
+    /// <summary>Marius may be showing an expedition: they are all unfolded meanwhile.</summary>
+    private static bool IsShowing => TutorialManager.IsRunning || JournalGuide.IsRunning;
 
     /// <summary>A sound of an expedition under way: not heard while the expeditions are folded.</summary>
     public static void Play(Sfx sfx, float pitch = 1f, float volume = 1f)
@@ -70,7 +73,7 @@ public class ExpeditionFold : MonoBehaviour
     private void Toggle()
     {
         // the tutorial shows its expedition
-        if (TutorialManager.IsRunning) return;
+        if (IsShowing) return;
         folded = !folded;
         PlayerPrefs.SetInt(FoldedPref, folded ? 1 : 0);
         PlayerPrefs.Save();

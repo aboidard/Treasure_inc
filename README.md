@@ -31,7 +31,7 @@ son panneau ne s'ouvre pas.
 La barre `ExpeditionFoldBar` de `MainScene` (`ExpeditionFold`) est visible dès qu'une expédition est en cours : têtes des
 personnages partis, total de coffres, flèche. Un appui replie ou déplie toutes les expéditions ; le choix est gardé sur
 l'appareil. Repliées, elles continuent (`CanvasGroup` transparent, jamais désactivées), sans leurs sons :
-un son d'expédition passe par `ExpeditionFold.Play`. Le tutoriel les déplie.
+un son d'expédition passe par `ExpeditionFold.Play`. Le tutoriel et les guides de Marius les déplient.
 
 ## Équipements des personnages
 
