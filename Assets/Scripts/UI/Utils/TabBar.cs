@@ -17,11 +17,7 @@ public class TabBar : MonoBehaviour
     }
 
     public Tab[] tabs;
-    [Header("Look of the open tab, and of the others")]
-    public Sprite openSprite;
-    public Color openColor = Color.white;
-    public Sprite closedSprite;
-    public Color closedColor = Color.white;
+    [Header("The other tabs than the open one; their pictures come from the skin")]
     [Range(0f, 1f)] public float closedIconAlpha = 0.65f;
     [Tooltip("The tab open at first, from 0")]
     public int firstTab;
@@ -63,9 +59,11 @@ public class TabBar : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
         {
             bool open = i == Index;
-            Image image = tabs[i].button.GetComponent<Image>();
-            image.sprite = open ? openSprite : closedSprite;
-            image.color = open ? openColor : closedColor;
+            SkinImage.Set(tabs[i].button.GetComponent<Image>(), open ? SkinSprite.Button : SkinSprite.TabClosed);
+            foreach (Text text in tabs[i].button.GetComponentsInChildren<Text>(true))
+            {
+                SkinText.Set(text, open ? SkinColor.TextOnTabOpen : SkinColor.TextOnTabClosed);
+            }
             tabs[i].icon.color = new Color(1f, 1f, 1f, open ? 1f : closedIconAlpha);
         }
     }

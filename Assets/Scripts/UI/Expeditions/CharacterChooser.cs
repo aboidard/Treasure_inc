@@ -118,8 +118,7 @@ public class CharacterChooser : MonoBehaviour
         GetComponent<Button>().transition = Selectable.Transition.None;
 
         window = UIBuilder.Child("Window", transform, new Vector2(0.5f, 0.5f), Vector2.zero, windowSize);
-        Image windowImage = UIBuilder.Image(window, background, Color.white, true);
-        windowImage.type = Image.Type.Sliced;
+        Image windowImage = UIBuilder.Panel(window, true);
         // a click on the window itself must not reach the button behind it, which closes everything
         window.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
 
@@ -230,7 +229,7 @@ public class CharacterChooser : MonoBehaviour
             });
 
             string label = character.DisplayName + "\n" + CharacterRank.Colored(character.rank) + "   " + L.F("character.lv", character.level)
-                + (character.IsAvailable ? "" : "\n<color=red>" + character.AwayText + "</color>");
+                + (character.IsAvailable ? "" : "\n<color=" + UISkin.Hex(UISkins.Current.error) + ">" + character.AwayText + "</color>");
             UIBuilder.Text(UIBuilder.Child("Name", entry, new Vector2(0.5f, 0f), new Vector2(0f, -65f * scale), new Vector2(280f, 120f) * scale),
                 model, label, 34, TextAnchor.UpperCenter);
         }

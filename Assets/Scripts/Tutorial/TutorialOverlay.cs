@@ -57,6 +57,8 @@ public class TutorialOverlay : MonoBehaviour
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 500;
         CanvasScaler scaler = go.AddComponent<CanvasScaler>();
+        // as the canvas of the scenes: the pixels of the pictures of the skin keep one size
+        scaler.referencePixelsPerUnit = 300f;
         CanvasScaler model = UIBuilder.ModelText.canvas.rootCanvas.GetComponent<CanvasScaler>();
         if (model != null)
         {
@@ -120,8 +122,7 @@ public class TutorialOverlay : MonoBehaviour
     {
         dialog = UIBuilder.Child("Dialog", content.transform, new Vector2(0f, 0f), new Vector2(1f, 0f));
         dialog.pivot = new Vector2(0.5f, 0f);
-        Image frame = UIBuilder.Image(dialog, UIBuilder.ModelPanel.sprite, Color.white, true);
-        frame.type = UIBuilder.ModelPanel.type;
+        Image frame = UIBuilder.Panel(dialog, true);
         // a touch on the box goes on too, while Marius talks
         Button tap = dialog.gameObject.AddComponent<Button>();
         tap.targetGraphic = frame;
@@ -139,7 +140,7 @@ public class TutorialOverlay : MonoBehaviour
         nameRect.offsetMin = new Vector2(0f, -(textTop - 5f));
         nameRect.offsetMax = new Vector2(0f, -25f);
         Text name = UIBuilder.Text(nameRect, UIBuilder.ModelText, "Marius", 52, TextAnchor.MiddleLeft);
-        name.color = arrowColor;
+        SkinText.Set(name, SkinColor.Highlight);
         RectTransform speechRect = UIBuilder.Child("Speech", dialog, new Vector2(0.33f, 0f), new Vector2(0.96f, 1f));
         speechRect.offsetMin = new Vector2(0f, textBottom);
         speechRect.offsetMax = new Vector2(0f, -textTop);

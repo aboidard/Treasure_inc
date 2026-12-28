@@ -11,29 +11,23 @@ using UnityEngine.UI;
 /// </summary>
 public class EquipTooltip
 {
-    private static readonly Color goodColor = new Color(0.35f, 0.9f, 0.4f);
-    private static readonly Color badColor = new Color(1f, 0.35f, 0.35f);
-    private static readonly Color backgroundColor = new Color(0.06f, 0.08f, 0.14f, 0.96f);
-    private static readonly Color secondaryColor = new Color(0.8f, 0.8f, 0.8f);
+    private static Color GoodColor => UISkins.Current.good;
+    private static Color BadColor => UISkins.Current.error;
+    private static Color SecondaryColor => UISkins.Current.textSecondary;
 
     private static Sprite chevronUp, chevronDown, check, cross;
 
     private readonly RectTransform parent;
     private readonly Text textModel;
-    private readonly Image buttonModel;
-    private readonly Color buttonTextColor;
     private GameObject root;
     private Item shown;
 
     /// <param name="parent">the panel the tooltip is placed in</param>
     /// <param name="textModel">gives the font of the texts</param>
-    /// <param name="buttonModel">gives the look of the "Équiper" button</param>
-    public EquipTooltip(RectTransform parent, Text textModel, Image buttonModel, Color buttonTextColor)
+    public EquipTooltip(RectTransform parent, Text textModel)
     {
         this.parent = parent;
         this.textModel = textModel;
-        this.buttonModel = buttonModel;
-        this.buttonTextColor = buttonTextColor;
     }
 
     /// <summary>The whole tooltip; null while it is hidden.</summary>
@@ -76,9 +70,9 @@ public class EquipTooltip
         root = rect.gameObject;
         shown = item;
 
-        UIBuilder.Image(rect, null, backgroundColor, true);
+        UIBuilder.Skinned(rect, SkinSprite.Inset, true);
         Outline outline = root.AddComponent<Outline>();
-        outline.effectColor = Item.getRarityColor(item.rarity);
+        outline.effectColor = Item.getRarityFrameColor(item.rarity);
         outline.effectDistance = new Vector2(3, -3);
         // a click outside of the button closes the tooltip
         root.AddComponent<Button>().onClick.AddListener(Hide);
@@ -86,16 +80,15 @@ public class EquipTooltip
         float y = pad;
         Text title = UIBuilder.Text(Row(rect, "Title", ref y, titleHeight, pad, width, height),
             textModel, item.DisplayName, FontSize(titleHeight), TextAnchor.MiddleLeft);
-        title.color = Color.white;
         Text subtitle = UIBuilder.Text(Row(rect, "Subtitle", ref y, subtitleHeight, pad, width, height),
             textModel, current != null ? L.F("equip.instead", current.DisplayName) : L.T("equip.empty_slot"), FontSize(subtitleHeight), TextAnchor.MiddleLeft);
-        subtitle.color = secondaryColor;
+        subtitle.color = SecondaryColor;
 
         float iconSize = line * 0.6f;
         foreach (Equipment.Change change in changes)
         {
             float rowHeight = RowHeight(change, line);
-            Color color = change.IsGood ? goodColor : badColor;
+            Color color = change.IsGood ? GoodColor : BadColor;
             RectTransform icon = UIBuilder.Child("Icon", rect, new Vector2(0f, 1f),
                 new Vector2(pad + iconSize / 2, -(y + rowHeight / 2)), new Vector2(iconSize, iconSize));
             UIBuilder.Image(icon, Icon(change.kind), color, false).preserveAspect = true;
@@ -107,7 +100,7 @@ public class EquipTooltip
         {
             Text none = UIBuilder.Text(Row(rect, "NoChange", ref y, line, pad, width, height),
                 textModel, L.T("equip.no_change"), FontSize(line), TextAnchor.MiddleLeft);
-            none.color = secondaryColor;
+            none.color = SecondaryColor;
         }
 
         y += pad;
@@ -115,25 +108,20 @@ public class EquipTooltip
         {
             Text worn = UIBuilder.Text(Row(rect, "Wearer", ref y, buttonHeight, pad, width, height),
                 textModel, L.F("equip.worn_by", wearer.DisplayName), FontSize(line), TextAnchor.MiddleCenter);
-            worn.color = secondaryColor;
+            worn.color = SecondaryColor;
             y += pad;
             if (!wearer.IsAvailable)
             {
                 // the server refuses to take what a character has with them on an expedition
                 Text away = UIBuilder.Text(Row(rect, "WearerAway", ref y, buttonHeight, pad, width, height),
                     textModel, wearer.AwayText, FontSize(line), TextAnchor.MiddleCenter);
-                away.color = badColor;
+                away.color = BadColor;
                 return;
             }
         }
         RectTransform buttonRect = UIBuilder.Child("EquipButton", rect,
             new Vector2(0.2f, 1 - (y + buttonHeight) / height), new Vector2(0.8f, 1 - y / height));
-        Image buttonImage = UIBuilder.Image(buttonRect, buttonModel.sprite, buttonModel.color, true);
-        buttonImage.type = buttonModel.type;
-        buttonRect.gameObject.AddComponent<Button>().onClick.AddListener(() => onEquip());
-        Text label = UIBuilder.Text(UIBuilder.Child("Text", buttonRect, new Vector2(0.08f, 0.15f), new Vector2(0.92f, 0.85f)),
-            textModel, L.T("equip.button"), FontSize(buttonHeight), TextAnchor.MiddleCenter);
-        label.color = buttonTextColor;
+        UIBuilder.Button(buttonRect, L.T("equip.button"), FontSize(buttonHeight), () => onEquip());
     }
 
     // the description of a skill is a sentence: it needs two lines

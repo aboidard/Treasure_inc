@@ -128,29 +128,13 @@ public class Item : ScriptableObject
         return item;
     }
 
-    public static string getRarityColorString(Rarity rarity)
-    {
-        string rarityColor;
-        switch (rarity)
-        {
-            case Rarity.Uncommon:
-                rarityColor = "green";
-                break;
-            case Rarity.Rare:
-                rarityColor = "blue";
-                break;
-            case Rarity.Epic:
-                rarityColor = "purple";
-                break;
-            case Rarity.Legendary:
-                rarityColor = "orange";
-                break;
-            default:
-                rarityColor = "white";
-                break;
-        }
-        return rarityColor;
-    }
+    /// <summary>The color of the name of a rarity in the current skin, for the rich texts.</summary>
+    public static string getRarityColorString(Rarity rarity) => UISkin.Hex(UISkins.Current.rarityText.Of(rarity));
+
+    /// <summary>The color of the frame of an item in the current skin.</summary>
+    public static Color getRarityFrameColor(Rarity rarity) => UISkins.Current.rarityFrame.Of(rarity);
+
+    /// <summary>The bright color of a rarity, for the glows and the drawings: the same in every skin.</summary>
     public static Color getRarityColor(Rarity rarity)
     {
         Color rarityColor;

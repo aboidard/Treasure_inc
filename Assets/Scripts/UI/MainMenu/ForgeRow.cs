@@ -27,23 +27,22 @@ public class ForgeRow : MonoBehaviour
     public Button makeButton;
     /// <summary>Makes as many as possible; none on the line of an item.</summary>
     public Button makeAllButton;
-    [Header("What the user has enough of, and what is missing")]
-    public Color enoughColor = new Color(1f, 0.88f, 0.45f);
-    public Color missingColor = new Color(1f, 0.45f, 0.4f);
+
+    /// <summary>What the user has enough of, and what is missing.</summary>
+    private static Color CostColor(bool enough) => enough ? UISkins.Current.highlight : UISkins.Current.error;
 
     public void Show(Sprite sprite, string name, string subtitle, Rarity rarity)
     {
         icon.sprite = sprite;
         title.text = name;
         detail.text = subtitle;
-        Color color = Item.getRarityColor(rarity);
-        frame.color = new Color(color.r, color.g, color.b, frame.color.a);
+        frame.color = Item.getRarityFrameColor(rarity);
     }
 
     public void ShowCost(string text, bool enough)
     {
         Coins.Write(cost, text);
-        cost.color = enough ? enoughColor : missingColor;
+        cost.color = CostColor(enough);
     }
 
     /// <summary>The materials it takes: how many the user has, out of how many are needed.</summary>
@@ -58,7 +57,7 @@ public class ForgeRow : MonoBehaviour
             slot.root.SetActive(true);
             slot.icon.sprite = RawMaterial.SpriteOf(material.Key);
             slot.count.text = UIBuilder.Number(owned) + " / " + UIBuilder.Number(material.Value);
-            slot.count.color = owned >= material.Value ? enoughColor : missingColor;
+            slot.count.color = CostColor(owned >= material.Value);
         }
         for (; shown < ingredients.Length; shown++) ingredients[shown].root.SetActive(false);
     }

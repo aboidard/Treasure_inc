@@ -40,7 +40,9 @@ public class TeamPanel : Panel
         new KeyValuePair<string, int>("GameObject_8", Equipment.SLOT_TALISMAN), // small, top right
     };
 
-    private static readonly Color selectedColor = new Color(1f, 0.75f, 0f);
+    private static Color SelectedColor => UISkins.Current.highlight;
+    /// <summary>The frame of a character that is not the selected one, and of an empty slot.</summary>
+    private static Color FrameColor => UISkins.Current.rarityFrame.common;
     private static readonly Color awayColor = new Color(1f, 1f, 1f, 0.35f);
 
     private class SlotView
@@ -49,7 +51,6 @@ public class TeamPanel : Panel
         public Image image;
         public Image border;
         public Text label;
-        public Color emptyBorderColor;
     }
 
     private class CrewView
@@ -69,7 +70,6 @@ public class TeamPanel : Panel
     private readonly List<CrewView> crew = new List<CrewView>();
     private Transform listCrew;
     private GameObject crewModel;
-    private Color crewBorderColor;
     private Image photo;
     private Image photoBackground;
     private Text description;
@@ -121,7 +121,6 @@ public class TeamPanel : Panel
                 image = UIBuilder.Find(slot, "Image").GetComponent<Image>(),
                 border = UIBuilder.Find(slot, "Border").GetComponent<Image>(),
             };
-            view.emptyBorderColor = view.border.color;
             // the name of the slot, shown while it is empty
             view.label = UIBuilder.Text(UIBuilder.Child("Label", slot, new Vector2(0.08f, 0.3f), new Vector2(0.92f, 0.7f)),
                 description, Equipment.SlotName(view.slot), 40, TextAnchor.MiddleCenter);
@@ -138,7 +137,6 @@ public class TeamPanel : Panel
         }
         // the list is filled again from its first portrait, with the characters the user really has
         crewModel = listCrew.GetChild(0).gameObject;
-        crewBorderColor = UIBuilder.Find(crewModel.transform, "Image").GetComponent<Image>().color;
         for (int i = listCrew.childCount - 1; i >= 1; i--)
         {
             Destroy(listCrew.GetChild(i).gameObject);
@@ -340,7 +338,7 @@ public class TeamPanel : Panel
         foreach (CrewView view in crew)
         {
             GameCharacter member = CharacterManager.Instance.Get(view.num);
-            view.border.color = view.num == selected ? selectedColor : crewBorderColor;
+            view.border.color = view.num == selected ? SelectedColor : FrameColor;
             view.portrait.color = member != null && !member.IsAvailable ? awayColor : Color.white;
         }
 
@@ -358,11 +356,11 @@ public class TeamPanel : Panel
             if (item != null)
             {
                 view.image.sprite = item.graphics;
-                view.border.color = Item.getRarityColor(item.rarity);
+                view.border.color = Item.getRarityFrameColor(item.rarity);
             }
             else
             {
-                view.border.color = view.emptyBorderColor;
+                view.border.color = FrameColor;
             }
         }
 
@@ -444,7 +442,7 @@ public class TeamPanel : Panel
         text += "\n" + character.LevelText;
         if (!character.IsAvailable)
         {
-            text += "\n<color=red>" + character.AwayText + "</color>";
+            text += "\n<color=" + UISkin.Hex(UISkins.Current.error) + ">" + character.AwayText + "</color>";
         }
         return text;
     }

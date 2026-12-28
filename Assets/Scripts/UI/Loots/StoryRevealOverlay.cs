@@ -28,6 +28,8 @@ public class StoryRevealOverlay : MonoBehaviour
         // above the tutorial (500): it can be closed while Marius guides
         canvas.sortingOrder = 600;
         CanvasScaler scaler = go.AddComponent<CanvasScaler>();
+        // as the canvas of the scenes: the pixels of the pictures of the skin keep one size
+        scaler.referencePixelsPerUnit = 300f;
         CanvasScaler model = UIBuilder.ModelText.canvas.rootCanvas.GetComponent<CanvasScaler>();
         if (model != null)
         {
@@ -96,8 +98,7 @@ public class StoryRevealOverlay : MonoBehaviour
 
         // the map and its texts in a blue panel, like the other screens of the game
         RectTransform box = UIBuilder.Child("Panel", root, new Vector2(0.03f, 0.32f), new Vector2(0.97f, 0.68f));
-        Image panel = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, false);
-        panel.type = UIBuilder.ModelPanel.type;
+        Image panel = UIBuilder.Panel(box, false);
 
         UIBuilder.Text(UIBuilder.Child("Title", box, new Vector2(0.06f, 0.8f), new Vector2(0.94f, 0.95f)),
             UIBuilder.ModelText, L.T("story.reveal.title"), 64, TextAnchor.MiddleCenter);

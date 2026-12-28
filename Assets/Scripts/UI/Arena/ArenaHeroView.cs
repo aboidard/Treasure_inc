@@ -12,8 +12,8 @@ public class ArenaHeroView : MonoBehaviour
     public GameObject picked;
     public Button button;
 
-    private static readonly Color chosenColor = new Color32(0xFF, 0xD5, 0x4A, 0xFF);
-    private static readonly Color missingColor = new Color32(0x0C, 0x3D, 0x54, 0xFF);
+    private static Color ChosenColor => UISkins.Current.highlight;
+    private static Color MissingColor => UISkins.Current.inset;
 
     /// <param name="character">null for an empty place</param>
     public void Show(GameCharacter character, int skillCount, bool isPicked)
@@ -24,7 +24,7 @@ public class ArenaHeroView : MonoBehaviour
         for (int i = 0; i < skills.Length; i++)
         {
             skills[i].enabled = character != null;
-            skills[i].color = i < skillCount ? chosenColor : missingColor;
+            skills[i].color = i < skillCount ? ChosenColor : MissingColor;
         }
         if (picked != null) picked.SetActive(isPicked);
     }

@@ -17,9 +17,6 @@ public class GiftPanel : Panel
     private const float rowHeight = 230f;
     private const float rowGap = 12f;
     private const float timerPeriod = 1f;
-    private static readonly Color rowColor = new Color(0f, 0f, 0f, 0.3f);
-    private static readonly Color rewardColor = new Color(1f, 0.88f, 0.45f);
-    private static readonly Color expiryColor = new Color(1f, 0.6f, 0.4f);
 
     private Text subtitle;
     private RectTransform viewport;
@@ -47,9 +44,7 @@ public class GiftPanel : Panel
         rect.anchoredPosition = source.anchoredPosition;
         rect.SetSiblingIndex(source.GetSiblingIndex() + 1);
 
-        Image frame = crewPanel.GetComponent<Image>();
-        Image image = UIBuilder.Image(rect, frame.sprite, frame.color, true);
-        image.type = frame.type;
+        UIBuilder.Panel(rect, true);
 
         GiftPanel gifts = created.AddComponent<GiftPanel>();
         gifts.panel = created;
@@ -77,8 +72,9 @@ public class GiftPanel : Panel
         Transform root = panel.transform;
         Text model = UIBuilder.ModelText;
 
-        UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
+        Text title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
             model, L.T("gift.title"), 73, TextAnchor.MiddleCenter);
+        UIBuilder.Decorate((RectTransform)root, title);
         subtitle = UIBuilder.Text(UIBuilder.Child("Subtitle", root, new Vector2(0.05f, 0.875f), new Vector2(0.95f, 0.92f)),
             model, "", 40, TextAnchor.MiddleCenter);
 
@@ -108,7 +104,7 @@ public class GiftPanel : Panel
         empty = UIBuilder.Text(UIBuilder.Child("Empty", root, new Vector2(0.1f, 0.4f), new Vector2(0.9f, 0.6f)),
             model, "", 44, TextAnchor.MiddleCenter);
 
-        UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.025f), new Vector2(0.95f, 0.075f)),
+        UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.085f)),
             model, L.T("gift.subtitle"), 30, TextAnchor.MiddleCenter);
 
         manager = GiftManager.Instance;
@@ -182,21 +178,20 @@ public class GiftPanel : Panel
     /// <summary>A gift: what it is for and what it gives at its left, its chest at its right.</summary>
     private void FillRow(RectTransform row, GiftAPI gift)
     {
-        UIBuilder.Image(row, null, rowColor, false);
+        UIBuilder.Skinned(row, SkinSprite.Row, false);
         Text model = UIBuilder.ModelText;
 
         Text title = UIBuilder.Text(UIBuilder.Child("Title", row, new Vector2(0.03f, 0.5f), new Vector2(0.75f, 0.95f)),
             model, L.Admin(gift.title, gift.titleEn), 40, TextAnchor.MiddleLeft);
-        title.color = Color.white;
 
         Text reward = UIBuilder.Text(UIBuilder.Child("Reward", row, new Vector2(0.03f, 0.25f), new Vector2(0.75f, 0.5f)),
             model, Gift.Reward(gift.reward), 32, TextAnchor.MiddleLeft);
         CoinIcons.Show(reward);
-        reward.color = gift.reward != null && gift.reward.gems > 0 ? Gems.TextColor : rewardColor;
+        reward.color = gift.reward != null && gift.reward.gems > 0 ? Gems.TextColor : UISkins.Current.highlight;
 
         Text expiry = UIBuilder.Text(UIBuilder.Child("Expiry", row, new Vector2(0.03f, 0.04f), new Vector2(0.75f, 0.25f)),
             model, Gift.Expiry(gift) ?? "", 26, TextAnchor.MiddleLeft);
-        expiry.color = expiryColor;
+        SkinText.Set(expiry, SkinColor.TextSecondary);
         expiries.Add(new KeyValuePair<Text, GiftAPI>(expiry, gift));
 
         // the whole corner of the row takes the click on the treasure chest

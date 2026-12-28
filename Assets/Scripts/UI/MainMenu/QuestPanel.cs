@@ -19,11 +19,10 @@ public class QuestPanel : Panel
     // a board holds this many quests, or more: fewer of them keep the size of their row
     private const int minRows = 3;
     private const float timerPeriod = 0.5f;
-    private static readonly Color rowColor = new Color(0f, 0f, 0f, 0.3f);
     private static readonly Color barBackColor = new Color(0f, 0f, 0f, 0.45f);
     private static readonly Color barColor = new Color(1f, 0.75f, 0f);
-    private static readonly Color doneColor = new Color(0.4f, 0.9f, 0.4f);
-    private static readonly Color rewardColor = new Color(1f, 0.88f, 0.45f);
+    private static Color DoneColor => UISkins.Current.good;
+    private static Color RewardColor => UISkins.Current.highlight;
     public static readonly Color chestColor = new Color(1f, 0.72f, 0.1f);
     public static readonly Color chestDetailColor = new Color(0.36f, 0.2f, 0.04f);
     private static readonly Color lockedChestColor = new Color(1f, 1f, 1f, 0.28f);
@@ -34,7 +33,7 @@ public class QuestPanel : Panel
     private static Sprite check;
 
     private static readonly Color bonusBackColor = new Color(0.42f, 0.2f, 0.02f, 0.55f);
-    private static readonly Color bonusTitleColor = new Color(1f, 0.82f, 0.25f);
+    private static Color BonusTitleColor => UISkins.Current.highlight;
     private static readonly Color bonusRewardColor = new Color(1f, 0.93f, 0.6f);
     private static readonly Color pipOffColor = new Color(0f, 0f, 0f, 0.55f);
     // how long a gem of the counter takes to settle when it lights up
@@ -77,9 +76,7 @@ public class QuestPanel : Panel
         rect.anchoredPosition = source.anchoredPosition;
         rect.SetSiblingIndex(source.GetSiblingIndex() + 1);
 
-        Image frame = crewPanel.GetComponent<Image>();
-        Image image = UIBuilder.Image(rect, frame.sprite, frame.color, true);
-        image.type = frame.type;
+        UIBuilder.Panel(rect, true);
 
         QuestPanel quests = created.AddComponent<QuestPanel>();
         quests.panel = created;
@@ -109,8 +106,9 @@ public class QuestPanel : Panel
         Transform root = panel.transform;
         Text model = UIBuilder.ModelText;
 
-        UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
+        Text title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
             model, L.T("quest.title"), 73, TextAnchor.MiddleCenter);
+        UIBuilder.Decorate((RectTransform)root, title);
 
         UIBuilder.Text(UIBuilder.Child("DailyTitle", root, new Vector2(0.05f, 0.87f), new Vector2(0.5f, 0.915f)),
             model, L.T("quest.daily"), 46, TextAnchor.MiddleLeft);
@@ -124,9 +122,9 @@ public class QuestPanel : Panel
             model, L.T("quest.weekly"), 46, TextAnchor.MiddleLeft);
         weeklyTimer = UIBuilder.Text(UIBuilder.Child("WeeklyTimer", root, new Vector2(0.5f, 0.445f), new Vector2(0.95f, 0.49f)),
             model, "", 32, TextAnchor.MiddleRight);
-        weeklyList = UIBuilder.Child("Weekly", root, new Vector2(0.04f, 0.08f), new Vector2(0.96f, 0.44f));
+        weeklyList = UIBuilder.Child("Weekly", root, new Vector2(0.04f, 0.085f), new Vector2(0.96f, 0.44f));
 
-        UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.05f, 0.025f), new Vector2(0.95f, 0.07f)),
+        UIBuilder.Text(UIBuilder.Child("Hint", root, new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.08f)),
             model, L.T("quest.hint"), 30, TextAnchor.MiddleCenter);
 
         manager = QuestManager.Instance;
@@ -214,11 +212,10 @@ public class QuestPanel : Panel
         Text model = UIBuilder.ModelText;
         Text title = UIBuilder.Text(UIBuilder.Child("Title", bonusRecap, new Vector2(0.03f, 0.66f), new Vector2(0.62f, 0.97f)),
             model, L.T("quest.bonus.title"), 40, TextAnchor.MiddleLeft);
-        title.color = bonusTitleColor;
+        title.color = BonusTitleColor;
         AddShadow(title);
         Text mood = UIBuilder.Text(UIBuilder.Child("Mood", bonusRecap, new Vector2(0.03f, 0.42f), new Vector2(0.62f, 0.66f)),
             model, BonusMood(bonus), 28, TextAnchor.MiddleLeft);
-        mood.color = Color.white;
 
         // the counter: one gem for each daily quest to complete, lit when it is
         int goal = Mathf.Max(1, bonus.goal);
@@ -232,7 +229,7 @@ public class QuestPanel : Panel
         }
         Text count = UIBuilder.Text(UIBuilder.Child("Count", bonusRecap, new Vector2(0.39f, 0.02f), new Vector2(0.62f, 0.44f)),
             model, bonus.progress + " / " + goal, 52, TextAnchor.MiddleCenter);
-        count.color = bonus.completed ? doneColor : Color.white;
+        count.color = bonus.completed ? DoneColor : Color.white;
         AddShadow(count);
 
         // the reward, in the spotlight
@@ -249,7 +246,7 @@ public class QuestPanel : Panel
         if (bonus.claimed)
         {
             Image done = UIBuilder.Image(UIBuilder.Child("Check", claim, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(88f, 56f)),
-                Check, doneColor, false);
+                Check, DoneColor, false);
             done.preserveAspect = true;
         }
         else
@@ -320,6 +317,8 @@ public class QuestPanel : Panel
         }
     }
 
+    private static Color Faded(Color color, float alpha) => new Color(color.r, color.g, color.b, alpha);
+
     private static void AddShadow(Text text)
     {
         Shadow shadow = text.gameObject.AddComponent<Shadow>();
@@ -367,18 +366,18 @@ public class QuestPanel : Panel
     /// <summary>A quest: its sentence, its progress on a bar, its reward and its chest.</summary>
     private void FillRow(RectTransform row, QuestAPI quest)
     {
-        UIBuilder.Image(row, null, rowColor, false);
+        UIBuilder.Skinned(row, SkinSprite.Row, false);
         Text model = UIBuilder.ModelText;
         float alpha = quest.claimed ? 0.55f : 1f;
 
         Text label = UIBuilder.Text(UIBuilder.Child("Label", row, new Vector2(0.03f, 0.54f), new Vector2(0.75f, 0.95f)),
             model, Quest.Describe(quest), 40, TextAnchor.MiddleLeft);
-        label.color = new Color(1f, 1f, 1f, alpha);
+        if (quest.claimed) label.color = Faded(label.color, alpha);
 
         RectTransform bar = UIBuilder.Child("Bar", row, new Vector2(0.03f, 0.3f), new Vector2(0.75f, 0.5f));
         UIBuilder.Image(bar, null, barBackColor, false);
         float ratio = quest.goal > 0 ? Mathf.Clamp01(quest.progress / (float)quest.goal) : 1f;
-        Color fillColor = quest.completed ? doneColor : barColor;
+        Color fillColor = quest.completed ? DoneColor : barColor;
         UIBuilder.Image(UIBuilder.Child("Fill", bar, Vector2.zero, new Vector2(ratio, 1f)),
             null, new Color(fillColor.r, fillColor.g, fillColor.b, alpha), false);
         Text progress = UIBuilder.Text(UIBuilder.Child("Progress", bar, Vector2.zero, Vector2.one), model,
@@ -392,13 +391,13 @@ public class QuestPanel : Panel
         Text reward = UIBuilder.Text(UIBuilder.Child("Reward", row, new Vector2(0.03f, 0.05f), new Vector2(0.75f, 0.27f)),
             model, state, 30, TextAnchor.MiddleLeft);
         CoinIcons.Show(reward);
-        reward.color = new Color(rewardColor.r, rewardColor.g, rewardColor.b, alpha);
+        reward.color = new Color(RewardColor.r, RewardColor.g, RewardColor.b, alpha);
 
         RectTransform claim = UIBuilder.Child("Claim", row, new Vector2(0.77f, 0.06f), new Vector2(0.985f, 0.94f));
         if (quest.claimed)
         {
             Image done = UIBuilder.Image(UIBuilder.Child("Check", claim, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(110f, 70f)),
-                Check, doneColor, false);
+                Check, DoneColor, false);
             done.preserveAspect = true;
             return;
         }

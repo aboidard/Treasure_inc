@@ -87,8 +87,7 @@ public class EventsWindow : MonoBehaviour
         close.onClick.AddListener(Close);
 
         RectTransform window = UIBuilder.Child("Window", transform, new Vector2(0.5f, 0.5f), Vector2.zero, windowSize);
-        Image windowImage = UIBuilder.Image(window, background, Color.white, true);
-        windowImage.type = Image.Type.Sliced;
+        Image windowImage = UIBuilder.Panel(window, true);
         window.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
 
         UIBuilder.Text(UIBuilder.Child("Title", window, new Vector2(0.06f, 0.9f), new Vector2(0.94f, 0.97f)),
@@ -194,7 +193,7 @@ public class EventsWindow : MonoBehaviour
         Text description = Part<Text>(entry, "Description");
         description.text = ev.DisplayDescription ?? "";
         description.gameObject.SetActive(!string.IsNullOrEmpty(ev.DisplayDescription));
-        Part<Text>(entry, "Rewards").text = Rewards(ev.rewards);
+        Coins.Write(Part<Text>(entry, "Rewards"), Rewards(ev.rewards));
 
         bool done = ev.remainingToday.HasValue && ev.remainingToday.Value <= 0;
         Button go = Part<Button>(entry, "Go");
@@ -208,8 +207,7 @@ public class EventsWindow : MonoBehaviour
     {
         RectTransform entry = UIBuilder.Child("Event_" + ev.code, list, new Vector2(0f, 1f), new Vector2(1f, 1f));
         entry.sizeDelta = new Vector2(0f, entryHeight);
-        Image frame = UIBuilder.Image(entry, background, new Color(1f, 1f, 1f, 0.9f), false);
-        frame.type = Image.Type.Sliced;
+        UIBuilder.Skinned(entry, SkinSprite.Row, false);
         Text model = UIBuilder.ModelText;
 
         Sprite fallback = ev.IsRaid && string.IsNullOrEmpty(ev.image) ? BossArt.Portrait(ev.boss) : FallbackPicture();

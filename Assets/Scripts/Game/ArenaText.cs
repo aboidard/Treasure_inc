@@ -6,6 +6,7 @@ public static class ArenaText
 {
     public static readonly string[] Levels = { "easy", "balanced", "hard" };
 
+    // the background of a tag, under a white text: the same in every skin
     private static readonly Color[] levelColors =
     {
         new Color32(0x2E, 0x8B, 0x37, 0xFF), new Color32(0xC4, 0x7A, 0x12, 0xFF), new Color32(0xC8, 0x22, 0x2B, 0xFF),
