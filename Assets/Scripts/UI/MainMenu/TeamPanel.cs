@@ -170,6 +170,7 @@ public class TeamPanel : Panel
         QuestPanel.Create(panel);
         GiftPanel.Create(panel);
         JournalPanel.Create(panel);
+        ShowcasePanel.Create(panel);
         Match3Panel.Create(panel);
 
         CharacterManager.Instance.SetPortraits(portraits);

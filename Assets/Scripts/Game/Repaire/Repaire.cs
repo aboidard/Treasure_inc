@@ -123,6 +123,8 @@ public class Repaire : MonoBehaviour
     private readonly HashSet<int> home = new HashSet<int>();
     private readonly List<int> arrivals = new List<int>();
     private bool filled;
+    /// <summary>The list of the last tick: the server gives another one, maybe without some of them.</summary>
+    private List<GameCharacter> lastCrew;
 
     private void UpdateCrew()
     {
@@ -134,6 +136,11 @@ public class Repaire : MonoBehaviour
         }
         arrivals.Clear();
         List<GameCharacter> characters = manager.characters;
+        if (characters != lastCrew)
+        {
+            lastCrew = characters;
+            home.RemoveWhere(num => !IsHome(manager, num));
+        }
         for (int i = 0; i < characters.Count; i++)
         {
             int num = characters[i].num;

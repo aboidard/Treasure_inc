@@ -89,6 +89,10 @@ public class NetworkManager : MonoBehaviour
     public static string tutorialEndPoint = "/V1/user/{0}/tutorial";
     public static string tutorialStepEndPoint = "/V1/user/{0}/tutorial/step";
     public static string tutorialExpeditionEndPoint = "/V1/user/{0}/tutorial/expedition";
+    /// <summary>The showcase; its two changes take the place (1 to 10).</summary>
+    public static string showcaseEndPoint = "/V1/user/{0}/showcase/";
+    public static string exposeItemEndPoint = "/V1/user/{0}/showcase/{1}/expose/";
+    public static string removeShownItemEndPoint = "/V1/user/{0}/showcase/{1}/remove/";
     public static string journalsEndPoint = "/V1/user/{0}/journals/";
     /// <summary>POST: takes the reward of a step ({2}) of a journal ({1}).</summary>
     public static string claimJournalStepEndPoint = "/V1/user/{0}/journals/{1}/steps/{2}/claim/";
