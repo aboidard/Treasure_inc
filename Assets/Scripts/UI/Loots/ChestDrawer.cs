@@ -4,6 +4,7 @@ using UnityEngine.UI;
 /// <summary>
 /// The drawer of the chests of the expeditions back home, on the right of the screen: a tab with their number, which
 /// slides the drawer out. The tab is hidden while no chest waits.
+/// It is in front of the panels, at the bottom of the screen near the menu: opening it closes the panel under way.
 /// <para>
 /// Everything is laid out in the scene (object "ChestDrawer" of the canvas); the code only opens, closes and counts.
 /// The drawer is hidden by its CanvasGroup rather than deactivated: the chests stay active, so that they can still
@@ -63,6 +64,7 @@ public class ChestDrawer : MonoBehaviour
     public void Open()
     {
         if (IsOpen || chests.childCount == 0) return;
+        UIManager.instance.CloseAllPanel();
         IsOpen = true;
         SoundManager.Play(Sfx.PanelOpen);
     }
@@ -70,8 +72,14 @@ public class ChestDrawer : MonoBehaviour
     public void Close()
     {
         if (!IsOpen) return;
-        IsOpen = false;
+        Hide();
         SoundManager.Play(Sfx.PanelClose);
+    }
+
+    /// <summary>Closes the drawer without a sound: another panel opens, with its own.</summary>
+    public void Hide()
+    {
+        IsOpen = false;
     }
 
     /// <summary>What to touch to reach a chest: the tab while the drawer is closed.</summary>
