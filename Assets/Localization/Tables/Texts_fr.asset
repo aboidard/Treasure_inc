@@ -4664,6 +4664,722 @@ MonoBehaviour:
     m_Localized: Poule-Phoque
     m_Metadata:
       m_Items: []
+  - m_Id: 7243013250220032
+    m_Localized: "Ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013279580160
+    m_Localized: "bless\xE9, une attaque rend en PV <y>1 %</y> des d\xE9g\xE2ts inflig\xE9s,
+      toutes les <y>6 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774464
+    m_Localized: "L'ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774465
+    m_Localized: Fin de la semaine dans {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774466
+    m_Localized: <y>{0}</y> point
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774467
+    m_Localized: <y>{0}</y> points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774468
+    m_Localized: '{0} point'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774469
+    m_Localized: '{0} points'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774470
+    m_Localized: '{0} sur {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774471
+    m_Localized: "Encore {0} attaque pour \xEAtre class\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774472
+    m_Localized: "Encore {0} attaques pour \xEAtre class\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774473
+    m_Localized: '{0}er'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774474
+    m_Localized: '{0}e'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774475
+    m_Localized: '{0}e'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774476
+    m_Localized: '{0}e'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774477
+    m_Localized: Choisissez un adversaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774478
+    m_Localized: Attaques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774479
+    m_Localized: Facile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774480
+    m_Localized: "\xC9quilibr\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774481
+    m_Localized: Difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774482
+    m_Localized: Attaquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774483
+    m_Localized: "\xC9quipe de Marius"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774484
+    m_Localized: 'Plus d''attaque aujourd''hui.
+
+      Revenez dans {0} !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774485
+    m_Localized: "S'entra\xEEner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774486
+    m_Localized: "Mon \xE9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774487
+    m_Localized: Journal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774488
+    m_Localized: Classement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774489
+    m_Localized: Retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774490
+    m_Localized: Valider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774491
+    m_Localized: Nv {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774492
+    m_Localized: "\xC0 choisir une fois pour la semaine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774493
+    m_Localized: "Inscrite jusqu'\xE0 lundi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774494
+    m_Localized: "Celle de la semaine derni\xE8re combat, en attendant"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774495
+    m_Localized: "Vos 5 h\xE9ros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774496
+    m_Localized: "Derri\xE8re"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774497
+    m_Localized: Devant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774498
+    m_Localized: "Touchez un h\xE9ros pour choisir ses <y>2 comp\xE9tences</y>. Ceux
+      de devant prennent les coups en premier."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774499
+    m_Localized: "Touchez la place \xE0 donner \xE0 <y>{0}</y>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774500
+    m_Localized: "Cette \xE9quipe attaque et vous d\xE9fend. Touchez un h\xE9ros
+      pour voir ses comp\xE9tences."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774501
+    m_Localized: "L'ar\xE8ne demande <y>5 personnages</y>, vous en avez {0}. Recrutez-en
+      d'autres !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774502
+    m_Localized: Vos autres personnages
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774503
+    m_Localized: Essayer sur des mannequins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774504
+    m_Localized: "Elle attaque et vous d\xE9fend. Vous ne pourrez plus la changer
+      avant lundi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774505
+    m_Localized: "Inscrire mon \xE9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774506
+    m_Localized: "Inscrire cette \xE9quipe ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774507
+    m_Localized: "Vos h\xE9ros, leurs places et leurs comp\xE9tences seront fix\xE9s
+      jusqu'\xE0 lundi. Leurs niveaux et leur \xE9quipement continueront de progresser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774508
+    m_Localized: "Attaquer avec cette \xE9quipe ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774509
+    m_Localized: "C'est votre \xE9quipe de la semaine derni\xE8re. Apr\xE8s cette
+      attaque, vous ne pourrez plus la changer avant lundi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774510
+    m_Localized: "\xC9quipe d'essai"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774511
+    m_Localized: Seulement pour les mannequins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774512
+    m_Localized: "Choisissez 2 comp\xE9tences"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774513
+    m_Localized: Perso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774514
+    m_Localized: Objet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774515
+    m_Localized: "Ce personnage n'a pas encore de comp\xE9tence. Certains \xE9quipements
+      en apportent."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774516
+    m_Localized: "Aucune comp\xE9tence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774517
+    m_Localized: "D\xE9placer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774518
+    m_Localized: Choisissez vos mannequins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774519
+    m_Localized: Mannequins de paille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774520
+    m_Localized: Mannequins de cuir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774521
+    m_Localized: Mannequins de fer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774522
+    m_Localized: Mannequins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774523
+    m_Localized: Un mannequin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774524
+    m_Localized: Modifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774525
+    m_Localized: "Changer l'\xE9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774526
+    m_Localized: Recommencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774527
+    m_Localized: Vous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774528
+    m_Localized: Vitesse x2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774529
+    m_Localized: Vitesse x1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774530
+    m_Localized: Passer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774531
+    m_Localized: Critique !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774532
+    m_Localized: Hors combat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774533
+    m_Localized: "Temps \xE9coul\xE9 : l'\xE9quipe qui a perdu le moins de vie gagne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774534
+    m_Localized: <y>{0} !</y> {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774535
+    m_Localized: "Ses comp\xE9tences en d\xE9fense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774536
+    m_Localized: contre {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774537
+    m_Localized: Vous ne perdez aucun point
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774538
+    m_Localized: "Coffre {0} gagn\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774539
+    m_Localized: "Coffre de l'ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774540
+    m_Localized: Ouvrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774541
+    m_Localized: Continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774542
+    m_Localized: "Ce qui s'est pass\xE9 en votre absence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774543
+    m_Localized: "Personne ne vous a encore attaqu\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774544
+    m_Localized: "Votre d\xE9fense a tenu <y>{0} fois sur {1}</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774545
+    m_Localized: "Repouss\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774546
+    m_Localized: Battu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774547
+    m_Localized: "Voir mon \xE9quipe"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774548
+    m_Localized: il y a {0} min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774549
+    m_Localized: il y a {0} h
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774550
+    m_Localized: il y a {0} j
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774551
+    m_Localized: "\xC0 gagner lundi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774552
+    m_Localized: Top {0} %
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774553
+    m_Localized: "Personne n'est encore class\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774554
+    m_Localized: "L'ar\xE8ne est ferm\xE9e pour le moment, revenez plus tard !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774555
+    m_Localized: "Votre \xE9quipe est d\xE9j\xE0 inscrite jusqu'\xE0 lundi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774556
+    m_Localized: "Cet adversaire n'est plus l\xE0, en voici d'autres !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774557
+    m_Localized: Plus d'attaque aujourd'hui, revenez demain !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774558
+    m_Localized: "Cette \xE9quipe ne peut pas combattre : v\xE9rifiez ses h\xE9ros
+      et leurs comp\xE9tences."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774559
+    m_Localized: "Les mannequins reprennent leur souffle, r\xE9essayez dans un instant
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774560
+    m_Localized: "L'ar\xE8ne ne r\xE9pond pas, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774561
+    m_Localized: "<y>1</y> fois par combat, sur un ennemi sous <y>40 %</y> de vie
+      : critique assur\xE9 \xE0 <y>6x</y> d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774562
+    m_Localized: "<y>1</y> fois par combat, sur un ennemi sous <y>40 %</y> de vie
+      : critique assur\xE9 \xE0 <y>5x</y> d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774563
+    m_Localized: "D\xE9fense <y>+80 %</y> les <y>8</y> premi\xE8res secondes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774564
+    m_Localized: "D\xE9fense <y>+60 %</y> les <y>8</y> premi\xE8res secondes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774565
+    m_Localized: "<y>1</y> fois par combat, sous <y>30 %</y> de vie : r\xE9cup\xE8re
+      <y>25 %</y> de sa vie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774566
+    m_Localized: "<y>1</y> fois par combat, sous <y>30 %</y> de vie : r\xE9cup\xE8re
+      <y>20 %</y> de sa vie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774567
+    m_Localized: '<y>1</y> fois par combat, sous <y>50 %</y> de vie : attaque <y>2,4x</y>
+      plus vite pendant <y>6 s</y>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774568
+    m_Localized: '<y>1</y> fois par combat, sous <y>50 %</y> de vie : attaque <y>2,1x</y>
+      plus vite pendant <y>6 s</y>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774569
+    m_Localized: "<y>30 %</y> de chance de rendre un coup, \xE0 <y>100 %</y> des
+      d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774570
+    m_Localized: "<y>30 %</y> de chance de rendre un coup, \xE0 <y>75 %</y> des d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774571
+    m_Localized: "<y>25 %</y> de chance d'\xE9tourdir l'ennemi <y>2,5 s</y>, toutes
+      les <y>8 s</y> au plus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774572
+    m_Localized: "<y>25 %</y> de chance d'\xE9tourdir l'ennemi <y>2 s</y>, toutes
+      les <y>8 s</y> au plus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774573
+    m_Localized: "Une attaque sur <y>3</y> frappe deux fois, la seconde \xE0 <y>100
+      %</y> des d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774574
+    m_Localized: "Une attaque sur <y>3</y> frappe deux fois, la seconde \xE0 <y>75
+      %</y> des d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774575
+    m_Localized: "Ouvre le combat sur un ennemi de derri\xE8re, \xE0 <y>7x</y> d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774576
+    m_Localized: "Ouvre le combat sur un ennemi de derri\xE8re, \xE0 <y>5,5x</y>
+      d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774577
+    m_Localized: "Toutes les <y>10 s</y>, empoisonne un ennemi <y>5 s</y> : <y>30
+      %</y> de l'attaque par seconde, malgr\xE9 la d\xE9fense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774578
+    m_Localized: "Toutes les <y>10 s</y>, empoisonne un ennemi <y>5 s</y> : <y>24
+      %</y> de l'attaque par seconde, malgr\xE9 la d\xE9fense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774579
+    m_Localized: "<y>1</y> fois par combat, survit \xE0 un coup fatal, puis intouchable
+      <y>3 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774580
+    m_Localized: "<y>1</y> fois par combat, survit \xE0 un coup fatal, puis intouchable
+      <y>2 s</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774581
+    m_Localized: "Attaque de toute l'\xE9quipe ennemie <y>-20 %</y> les <y>6</y>
+      premi\xE8res secondes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774582
+    m_Localized: "Attaque de toute l'\xE9quipe ennemie <y>-15 %</y> les <y>6</y>
+      premi\xE8res secondes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774583
+    m_Localized: "Bless\xE9, toutes les <y>3 s</y>, une attaque rend en vie <y>150
+      %</y> de ses d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774584
+    m_Localized: "Bless\xE9, toutes les <y>3 s</y>, une attaque rend en vie <y>110
+      %</y> de ses d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774585
+    m_Localized: "Toutes les <y>8 s</y>, soigne toute l'\xE9quipe de <y>5 %</y> de
+      sa vie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774586
+    m_Localized: Vie <y>+22 %</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774587
+    m_Localized: Vie <y>+17 %</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774588
+    m_Localized: Attaque <y>+35 %</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774589
+    m_Localized: Attaque <y>+27 %</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774590
+    m_Localized: Vitesse d'attaque <y>+35 %</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774591
+    m_Localized: Vitesse d'attaque <y>+27 %</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774592
+    m_Localized: "D\xE9fense <y>+35 %</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774593
+    m_Localized: "D\xE9fense <y>+27 %</y>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774594
+    m_Localized: "Chance de critique <y>+25 %</y>, critiques \xE0 <y>2x</y> d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774595
+    m_Localized: "Chance de critique <y>+20 %</y>, critiques \xE0 <y>1,8x</y> d\xE9g\xE2ts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774596
+    m_Localized: "Ignore <y>40 %</y> de la d\xE9fense ennemie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774597
+    m_Localized: "Ignore <y>30 %</y> de la d\xE9fense ennemie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774598
+    m_Localized: "Toutes les <y>5 s</y>, r\xE9cup\xE8re <y>8 %</y> de sa vie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774599
+    m_Localized: "Toutes les <y>5 s</y>, r\xE9cup\xE8re <y>6 %</y> de sa vie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774600
+    m_Localized: "Renvoie <y>30 %</y> des d\xE9g\xE2ts re\xE7us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774601
+    m_Localized: "Renvoie <y>23 %</y> des d\xE9g\xE2ts re\xE7us"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774602
+    m_Localized: "Attaque <y>+150 %</y> par ennemi mis hors combat, jusqu'\xE0 la
+      fin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774603
+    m_Localized: "Attaque <y>+120 %</y> par ennemi mis hors combat, jusqu'\xE0 la
+      fin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774604
+    m_Localized: <y>22 %</y> de chance d'esquiver un coup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774605
+    m_Localized: <y>17 %</y> de chance d'esquiver un coup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774606
+    m_Localized: "<y>70 %</y> de chance de changer un critique re\xE7u en coup normal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774607
+    m_Localized: "{0} ach\xE8ve un ennemi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774608
+    m_Localized: "{0} l\xE8ve sa garde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774609
+    m_Localized: '{0} reprend des forces.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774610
+    m_Localized: '{0} attaque plus vite.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774611
+    m_Localized: '{0} rend le coup.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774612
+    m_Localized: "{0} \xE9tourdit un ennemi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774613
+    m_Localized: '{0} frappe deux fois.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774614
+    m_Localized: "{0} frappe la ligne de derri\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774615
+    m_Localized: '{0} empoisonne un ennemi.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774616
+    m_Localized: '{0} refuse de tomber.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774617
+    m_Localized: '{0} effraie les ennemis.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774618
+    m_Localized: '{0} vole de la vie.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774619
+    m_Localized: "{0} soigne l'\xE9quipe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774620
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774621
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774622
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968768
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968769
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968770
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968771
+    m_Localized: "{0} se r\xE9g\xE9n\xE8re."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968772
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968773
+    m_Localized: '{0} gagne en force.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968774
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968775
+    m_Localized: '{0} a de la chance.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7244194542387200
+    m_Localized: "contre l'\xE9quipe de Marius"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

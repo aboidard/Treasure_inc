@@ -4596,6 +4596,710 @@ MonoBehaviour:
     m_Localized: Chicken-Seal
     m_Metadata:
       m_Items: []
+  - m_Id: 7243013250220032
+    m_Localized: Arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013279580160
+    m_Localized: when wounded, an attack restores <y>1%</y> of the damage dealt as
+      HP, every <y>6 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774464
+    m_Localized: The arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774465
+    m_Localized: The week ends in {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774466
+    m_Localized: <y>{0}</y> point
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774467
+    m_Localized: <y>{0}</y> points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774468
+    m_Localized: '{0} point'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774469
+    m_Localized: '{0} points'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774470
+    m_Localized: '{0} of {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774471
+    m_Localized: '{0} more attack to be ranked'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774472
+    m_Localized: '{0} more attacks to be ranked'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774473
+    m_Localized: '{0}st'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774474
+    m_Localized: '{0}nd'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774475
+    m_Localized: '{0}rd'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774476
+    m_Localized: '{0}th'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774477
+    m_Localized: Choose an opponent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774478
+    m_Localized: Attacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774479
+    m_Localized: Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774480
+    m_Localized: Balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774481
+    m_Localized: Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774482
+    m_Localized: Attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774483
+    m_Localized: Marius's team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774484
+    m_Localized: 'No attacks left today.
+
+      Come back in {0}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774485
+    m_Localized: Train
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774486
+    m_Localized: My team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774487
+    m_Localized: Log
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774488
+    m_Localized: Ranking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774489
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774490
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774491
+    m_Localized: Lv {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774492
+    m_Localized: Chosen once for the week
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774493
+    m_Localized: Entered until Monday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774494
+    m_Localized: Last week's team fights until you enter another
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774495
+    m_Localized: Your 5 heroes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774496
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774497
+    m_Localized: Front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774498
+    m_Localized: Tap a hero to choose its <y>2 skills</y>. Those in front take the
+      hits first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774499
+    m_Localized: Tap the place to give to <y>{0}</y>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774500
+    m_Localized: This team attacks and defends for you. Tap a hero to see its skills.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774501
+    m_Localized: The arena takes <y>5 characters</y>, you have {0}. Recruit some
+      more!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774502
+    m_Localized: Your other characters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774503
+    m_Localized: Try it on dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774504
+    m_Localized: It attacks and defends for you. You will not be able to change it
+      before Monday.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774505
+    m_Localized: Enter my team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774506
+    m_Localized: Enter this team?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774507
+    m_Localized: Your heroes, their places and their skills are settled until Monday.
+      Their levels and their equipment still count as they improve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774508
+    m_Localized: Attack with this team?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774509
+    m_Localized: This is your team of last week. After this attack, you will not
+      be able to change it before Monday.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774510
+    m_Localized: Trial team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774511
+    m_Localized: Only for the dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774512
+    m_Localized: Choose 2 skills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774513
+    m_Localized: Own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774514
+    m_Localized: Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774515
+    m_Localized: This character has no skill yet. Some equipment brings one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774516
+    m_Localized: No skill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774517
+    m_Localized: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774518
+    m_Localized: Choose your dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774519
+    m_Localized: Straw dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774520
+    m_Localized: Leather dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774521
+    m_Localized: Iron dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774522
+    m_Localized: Dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774523
+    m_Localized: A dummy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774524
+    m_Localized: Change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774525
+    m_Localized: Change team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774526
+    m_Localized: Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774527
+    m_Localized: You
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774528
+    m_Localized: Speed x2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774529
+    m_Localized: Speed x1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774530
+    m_Localized: Skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774531
+    m_Localized: Critical!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774532
+    m_Localized: Out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774533
+    m_Localized: 'Time is up: the team that lost the least life wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774534
+    m_Localized: <y>{0}!</y> {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774535
+    m_Localized: Their skills in defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774536
+    m_Localized: against {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774537
+    m_Localized: You lose no points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774538
+    m_Localized: 'Won: {0} chest'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774539
+    m_Localized: Arena chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774540
+    m_Localized: Open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774541
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774542
+    m_Localized: What happened while you were away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774543
+    m_Localized: Nobody attacked you yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774544
+    m_Localized: Your defense held <y>{0} times out of {1}</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774545
+    m_Localized: Repelled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774546
+    m_Localized: Beaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774547
+    m_Localized: See my team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774548
+    m_Localized: '{0} min ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774549
+    m_Localized: '{0} h ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774550
+    m_Localized: '{0} d ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774551
+    m_Localized: To win on Monday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774552
+    m_Localized: Top {0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774553
+    m_Localized: Nobody is ranked yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774554
+    m_Localized: The arena is closed for now, come back later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774555
+    m_Localized: Your team is already entered until Monday.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774556
+    m_Localized: This opponent is gone, here are others!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774557
+    m_Localized: No attacks left today, come back tomorrow!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774558
+    m_Localized: 'This team cannot fight: check its heroes and their skills.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774559
+    m_Localized: The dummies are catching their breath, try again in a moment!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774560
+    m_Localized: The arena does not answer, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774561
+    m_Localized: 'Once per fight, against an enemy below <y>40%</y> HP: a sure critical
+      at <y>6x</y> damage'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774562
+    m_Localized: 'Once per fight, against an enemy below <y>40%</y> HP: a sure critical
+      at <y>5x</y> damage'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774563
+    m_Localized: Defense <y>+80%</y> for the first <y>8 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774564
+    m_Localized: Defense <y>+60%</y> for the first <y>8 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774565
+    m_Localized: 'Once per fight, below <y>30%</y> HP: recovers <y>25%</y> HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774566
+    m_Localized: 'Once per fight, below <y>30%</y> HP: recovers <y>20%</y> HP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774567
+    m_Localized: 'Once per fight, below <y>50%</y> HP: attacks <y>2.4x</y> faster
+      for <y>6 s</y>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774568
+    m_Localized: 'Once per fight, below <y>50%</y> HP: attacks <y>2.1x</y> faster
+      for <y>6 s</y>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774569
+    m_Localized: <y>30%</y> chance to return a hit at <y>100%</y> damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774570
+    m_Localized: <y>30%</y> chance to return a hit at <y>75%</y> damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774571
+    m_Localized: <y>25%</y> chance to stun the enemy for <y>2.5 s</y>, every <y>8
+      s</y> at most
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774572
+    m_Localized: <y>25%</y> chance to stun the enemy for <y>2 s</y>, every <y>8 s</y>
+      at most
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774573
+    m_Localized: One attack in <y>3</y> hits twice, the second time at <y>100%</y>
+      damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774574
+    m_Localized: One attack in <y>3</y> hits twice, the second time at <y>75%</y>
+      damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774575
+    m_Localized: Opens the fight on an enemy at the back, at <y>7x</y> damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774576
+    m_Localized: Opens the fight on an enemy at the back, at <y>5.5x</y> damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774577
+    m_Localized: 'Every <y>10 s</y>, poisons an enemy for <y>5 s</y>: <y>30%</y>
+      of attack per second, whatever its defense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774578
+    m_Localized: 'Every <y>10 s</y>, poisons an enemy for <y>5 s</y>: <y>24%</y>
+      of attack per second, whatever its defense'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774579
+    m_Localized: Once per fight, survives a fatal blow, then untouchable for <y>3
+      s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774580
+    m_Localized: Once per fight, survives a fatal blow, then untouchable for <y>2
+      s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774581
+    m_Localized: Attack of the whole enemy team <y>-20%</y> for the first <y>6 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774582
+    m_Localized: Attack of the whole enemy team <y>-15%</y> for the first <y>6 s</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774583
+    m_Localized: When wounded, every <y>3 s</y>, an attack restores <y>150%</y> of
+      its damage as HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774584
+    m_Localized: When wounded, every <y>3 s</y>, an attack restores <y>110%</y> of
+      its damage as HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774585
+    m_Localized: Every <y>8 s</y>, heals the whole team by <y>5%</y> HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774586
+    m_Localized: HP <y>+22%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774587
+    m_Localized: HP <y>+17%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774588
+    m_Localized: Attack <y>+35%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774589
+    m_Localized: Attack <y>+27%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774590
+    m_Localized: Attack speed <y>+35%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774591
+    m_Localized: Attack speed <y>+27%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774592
+    m_Localized: Defense <y>+35%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774593
+    m_Localized: Defense <y>+27%</y>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774594
+    m_Localized: Critical chance <y>+25%</y>, critical hits at <y>2x</y> damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774595
+    m_Localized: Critical chance <y>+20%</y>, critical hits at <y>1.8x</y> damage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774596
+    m_Localized: Ignores <y>40%</y> of the enemy defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774597
+    m_Localized: Ignores <y>30%</y> of the enemy defense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774598
+    m_Localized: Every <y>5 s</y>, recovers <y>8%</y> HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774599
+    m_Localized: Every <y>5 s</y>, recovers <y>6%</y> HP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774600
+    m_Localized: Returns <y>30%</y> of the damage taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774601
+    m_Localized: Returns <y>23%</y> of the damage taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774602
+    m_Localized: Attack <y>+150%</y> for each enemy it knocks out, until the end
+      of the fight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774603
+    m_Localized: Attack <y>+120%</y> for each enemy it knocks out, until the end
+      of the fight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774604
+    m_Localized: <y>22%</y> chance to dodge a hit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774605
+    m_Localized: <y>17%</y> chance to dodge a hit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774606
+    m_Localized: <y>70%</y> chance to turn a critical hit taken into a normal one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774607
+    m_Localized: '{0} finishes an enemy off.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774608
+    m_Localized: '{0} raises its guard.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774609
+    m_Localized: '{0} gets back on its feet.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774610
+    m_Localized: '{0} attacks faster.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774611
+    m_Localized: '{0} strikes back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774612
+    m_Localized: '{0} stuns an enemy.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774613
+    m_Localized: '{0} hits twice.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774614
+    m_Localized: '{0} strikes the back row.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774615
+    m_Localized: '{0} poisons an enemy.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774616
+    m_Localized: '{0} refuses to fall.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774617
+    m_Localized: '{0} frightens the enemies.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774618
+    m_Localized: '{0} drains life.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774619
+    m_Localized: '{0} heals the team.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774620
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774621
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774622
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968768
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968769
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968770
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968771
+    m_Localized: '{0} recovers.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968772
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968773
+    m_Localized: '{0} is getting stronger.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968774
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968775
+    m_Localized: '{0} is lucky.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7244194542387200
+    m_Localized: against Marius's team
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

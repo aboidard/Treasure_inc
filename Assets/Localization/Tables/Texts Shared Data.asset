@@ -31,6 +31,10 @@ MonoBehaviour:
     m_Key: menu.shop
     m_Metadata:
       m_Items: []
+  - m_Id: 7243013250220032
+    m_Key: menu.arena
+    m_Metadata:
+      m_Items: []
   - m_Id: 1556205569
     m_Key: inventory.title
     m_Metadata:
@@ -273,6 +277,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2550965291380753
     m_Key: skill.drain_1.effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013279580160
+    m_Key: skill.drain_1.effect_item
     m_Metadata:
       m_Items: []
   - m_Id: 2550965291380754
@@ -3649,6 +3657,678 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5952501522558978
     m_Key: news.category.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774464
+    m_Key: arena.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774465
+    m_Key: arena.week_ends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774466
+    m_Key: arena.points.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774467
+    m_Key: arena.points.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774468
+    m_Key: arena.won.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774469
+    m_Key: arena.won.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774470
+    m_Key: arena.rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774471
+    m_Key: arena.to_rank.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774472
+    m_Key: arena.to_rank.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774473
+    m_Key: arena.ordinal.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774474
+    m_Key: arena.ordinal.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774475
+    m_Key: arena.ordinal.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774476
+    m_Key: arena.ordinal.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774477
+    m_Key: arena.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774478
+    m_Key: arena.attacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774479
+    m_Key: arena.level.easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774480
+    m_Key: arena.level.balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774481
+    m_Key: arena.level.hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774482
+    m_Key: arena.attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774483
+    m_Key: arena.marius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774484
+    m_Key: arena.no_attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774485
+    m_Key: arena.train
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774486
+    m_Key: arena.my_team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774487
+    m_Key: arena.journal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774488
+    m_Key: arena.ranking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774489
+    m_Key: arena.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774490
+    m_Key: arena.ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774491
+    m_Key: arena.level_short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774492
+    m_Key: arena.team.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774493
+    m_Key: arena.team.enrolled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774494
+    m_Key: arena.team.previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774495
+    m_Key: arena.team.heroes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774496
+    m_Key: arena.team.behind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774497
+    m_Key: arena.team.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774498
+    m_Key: arena.team.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774499
+    m_Key: arena.team.place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774500
+    m_Key: arena.team.look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774501
+    m_Key: arena.team.few
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774502
+    m_Key: arena.team.others
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774503
+    m_Key: arena.team.try
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774504
+    m_Key: arena.team.warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774505
+    m_Key: arena.enrol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774506
+    m_Key: arena.enrol.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774507
+    m_Key: arena.enrol.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774508
+    m_Key: arena.first.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774509
+    m_Key: arena.first.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774510
+    m_Key: arena.trial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774511
+    m_Key: arena.trial.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774512
+    m_Key: arena.skills.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774513
+    m_Key: arena.skills.own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774514
+    m_Key: arena.skills.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774515
+    m_Key: arena.skills.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774516
+    m_Key: arena.skills.nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774517
+    m_Key: arena.skills.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774518
+    m_Key: arena.dummies.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774519
+    m_Key: arena.dummies.easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774520
+    m_Key: arena.dummies.balanced
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774521
+    m_Key: arena.dummies.hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774522
+    m_Key: arena.dummies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774523
+    m_Key: arena.dummy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774524
+    m_Key: arena.change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774525
+    m_Key: arena.change_team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774526
+    m_Key: arena.again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774527
+    m_Key: arena.you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774528
+    m_Key: arena.speed.fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774529
+    m_Key: arena.speed.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774530
+    m_Key: arena.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774531
+    m_Key: arena.critical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774532
+    m_Key: arena.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774533
+    m_Key: arena.time_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774534
+    m_Key: arena.uses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774535
+    m_Key: arena.study
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774536
+    m_Key: arena.against
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7244194542387200
+    m_Key: arena.against_marius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774537
+    m_Key: arena.lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774538
+    m_Key: arena.chest_won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774539
+    m_Key: arena.chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774540
+    m_Key: arena.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774541
+    m_Key: arena.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774542
+    m_Key: arena.journal.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774543
+    m_Key: arena.journal.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774544
+    m_Key: arena.journal.held
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774545
+    m_Key: arena.journal.repelled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774546
+    m_Key: arena.journal.beaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774547
+    m_Key: arena.journal.team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774548
+    m_Key: arena.ago.m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774549
+    m_Key: arena.ago.h
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774550
+    m_Key: arena.ago.d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774551
+    m_Key: arena.prizes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774552
+    m_Key: arena.top
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774553
+    m_Key: arena.ranking.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774554
+    m_Key: arena.error.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774555
+    m_Key: arena.error.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774556
+    m_Key: arena.error.stale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774557
+    m_Key: arena.error.none_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774558
+    m_Key: arena.error.team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774559
+    m_Key: arena.error.too_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774560
+    m_Key: arena.error.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774561
+    m_Key: skill.finish_him_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774562
+    m_Key: skill.finish_him_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774563
+    m_Key: skill.engagement_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774564
+    m_Key: skill.engagement_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774565
+    m_Key: skill.second_wind_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774566
+    m_Key: skill.second_wind_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774567
+    m_Key: skill.berserk_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774568
+    m_Key: skill.berserk_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774569
+    m_Key: skill.riposte_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774570
+    m_Key: skill.riposte_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774571
+    m_Key: skill.shield_bash_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774572
+    m_Key: skill.shield_bash_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774573
+    m_Key: skill.double_strike_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774574
+    m_Key: skill.double_strike_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774575
+    m_Key: skill.ambush_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774576
+    m_Key: skill.ambush_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774577
+    m_Key: skill.poison_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774578
+    m_Key: skill.poison_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774579
+    m_Key: skill.last_stand_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774580
+    m_Key: skill.last_stand_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774581
+    m_Key: skill.war_cry_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774582
+    m_Key: skill.war_cry_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774583
+    m_Key: skill.drain_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774584
+    m_Key: skill.drain_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774585
+    m_Key: skill.healing_aura_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774586
+    m_Key: skill.tough_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774587
+    m_Key: skill.tough_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774588
+    m_Key: skill.sharp_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774589
+    m_Key: skill.sharp_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774590
+    m_Key: skill.swift_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774591
+    m_Key: skill.swift_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774592
+    m_Key: skill.thick_skin_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774593
+    m_Key: skill.thick_skin_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774594
+    m_Key: skill.keen_eye_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774595
+    m_Key: skill.keen_eye_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774596
+    m_Key: skill.demolisher_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774597
+    m_Key: skill.demolisher_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774598
+    m_Key: skill.regeneration_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774599
+    m_Key: skill.regeneration_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774600
+    m_Key: skill.thorns_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774601
+    m_Key: skill.thorns_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774602
+    m_Key: skill.looter_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774603
+    m_Key: skill.looter_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774604
+    m_Key: skill.dodge_1.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774605
+    m_Key: skill.dodge_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774606
+    m_Key: skill.luck_charm_1.arena_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774607
+    m_Key: skill.finish_him.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774608
+    m_Key: skill.engagement.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774609
+    m_Key: skill.second_wind.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774610
+    m_Key: skill.berserk.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774611
+    m_Key: skill.riposte.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774612
+    m_Key: skill.shield_bash.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774613
+    m_Key: skill.double_strike.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774614
+    m_Key: skill.ambush.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774615
+    m_Key: skill.poison.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774616
+    m_Key: skill.last_stand.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774617
+    m_Key: skill.war_cry.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774618
+    m_Key: skill.drain.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774619
+    m_Key: skill.healing_aura.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774620
+    m_Key: skill.tough.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774621
+    m_Key: skill.sharp.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013283774622
+    m_Key: skill.swift.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968768
+    m_Key: skill.thick_skin.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968769
+    m_Key: skill.keen_eye.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968770
+    m_Key: skill.demolisher.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968771
+    m_Key: skill.regeneration.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968772
+    m_Key: skill.thorns.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968773
+    m_Key: skill.looter.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968774
+    m_Key: skill.dodge.arena_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7243013287968775
+    m_Key: skill.luck_charm.arena_use
     m_Metadata:
       m_Items: []
   - m_Id: 7239636416069632
