@@ -80,10 +80,10 @@ public class GiftButton : MonoBehaviour
 
     private void Build(RectTransform rect)
     {
-        UIBuilder.Button(rect, "", 10, () => GiftPanel.instance.Show());
+        Button button = UIBuilder.Button(rect, "", 10, () => GiftPanel.instance.Show());
 
         icon = UIBuilder.Child("Icon", rect, new Vector2(0.24f, 0.24f), new Vector2(0.76f, 0.76f));
-        Image image = UIBuilder.Image(icon, Present, UIBuilder.ButtonTextColor, false);
+        Image image = UIBuilder.ButtonIcon(button, icon, Present);
         image.preserveAspect = true;
 
         badge = UIBuilder.Child("Badge", rect, new Vector2(1f, 1f), new Vector2(-10f, -10f), new Vector2(62f, 62f));

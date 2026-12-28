@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90e2a222dccec214dad9be965f7f2459, type: 3}
+  m_Name: bleu
+  m_EditorClassIdentifier: 
+  id: bleu
+  nameKey: skin.bleu
+  order: 1
+  developmentOnly: 1
+  sprites:
+  - role: 0
+    sprite: {fileID: 21300000, guid: 6de1879a18b31ea4bbbf19b4d3c43afc, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 1
+    sprite: {fileID: 21300000, guid: 3f85b543a8bee224889f4bbfd99413e0, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 3
+    sprite: {fileID: 21300000, guid: 3f85b543a8bee224889f4bbfd99413e0, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 4
+    sprite: {fileID: 21300000, guid: f7db029df1b347f448a4e549ccd23e34, type: 3}
+    type: 1
+    tint: {r: 0.7490196, g: 0.8509804, b: 0.9490196, a: 1}
+  - role: 5
+    sprite: {fileID: 21300000, guid: 2ee3ced02b1b4e24ab339db9845b3ae8, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 6
+    sprite: {fileID: 21300000, guid: d181ed3fafee2ca43b260d84f1f019d0, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 7
+    sprite: {fileID: 0}
+    type: 0
+    tint: {r: 0, g: 0, b: 0, a: 0.4}
+  - role: 8
+    sprite: {fileID: 0}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 0.3}
+  - role: 9
+    sprite: {fileID: 21300000, guid: 3675940804477f547ae1a6c0fbf82977, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 10
+    sprite: {fileID: 21300000, guid: e4c219d117a1efe4ebae07cf1d359acf, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 11
+    sprite: {fileID: 21300000, guid: df31dd9233e29ca42958c51b15ccfa15, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 12
+    sprite: {fileID: 21300000, guid: 8d9165b638db71b4d8059e56d87e0612, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 13
+    sprite: {fileID: 21300000, guid: d091abc92df7a664883cb4c2e6840a7c, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 14
+    sprite: {fileID: 21300000, guid: 25a26ebf0ca05eb449cef0b485d5573a, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 15
+    sprite: {fileID: 21300000, guid: edd90bd31c2b16e4c98e0c46128c8f9a, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 16
+    sprite: {fileID: 21300000, guid: 6de1879a18b31ea4bbbf19b4d3c43afc, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  textOnPanel: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  textOnRow: {r: 1, g: 1, b: 1, a: 1}
+  textSecondary: {r: 0.07058824, g: 0.23529412, b: 0.3137255, a: 1}
+  textOnButton: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  textOnButtonSecondary: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  textOnButtonDisabled: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 0.45}
+  textOnTabOpen: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  textOnTabClosed: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  textOnTitlePlate: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  highlight: {r: 1, g: 0.8352941, b: 0.2901961, a: 1}
+  good: {r: 0.11764706, g: 0.47843137, b: 0.17254902, a: 1}
+  error: {r: 0.78431374, g: 0.13333334, b: 0.16862746, a: 1}
+  textShadow: {r: 0, g: 0, b: 0, a: 1}
+  row: {r: 0.07058824, g: 0.3529412, b: 0.47843137, a: 1}
+  inset: {r: 0.047058824, g: 0.23921569, b: 0.32941177, a: 1}
+  sky: {r: 0.192, g: 0.302, b: 0.475, a: 1}
+  rarityText:
+    common: {r: 1, g: 1, b: 1, a: 1}
+    uncommon: {r: 0, g: 0.5019608, b: 0, a: 1}
+    rare: {r: 0, g: 0, b: 1, a: 1}
+    epic: {r: 0.5019608, g: 0, b: 0.5019608, a: 1}
+    legendary: {r: 1, g: 0.64705884, b: 0, a: 1}
+  rarityFrame:
+    common: {r: 1, g: 1, b: 1, a: 1}
+    uncommon: {r: 0, g: 1, b: 0, a: 1}
+    rare: {r: 0, g: 0, b: 1, a: 1}
+    epic: {r: 1, g: 0, b: 1, a: 1}
+    legendary: {r: 1, g: 0, b: 0, a: 1}

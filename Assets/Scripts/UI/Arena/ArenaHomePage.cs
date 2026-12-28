@@ -18,8 +18,8 @@ public class ArenaHomePage : ArenaPage
     public Text badgeText;
     public Button rankingButton;
 
-    private static readonly Color leftColor = new Color32(0xFF, 0xD5, 0x4A, 0xFF);
-    private static readonly Color usedColor = new Color32(0x0C, 0x3D, 0x54, 0xFF);
+    private static Color LeftColor => UISkins.Current.highlight;
+    private static Color UsedColor => UISkins.Current.inset;
 
     private bool loading;
 
@@ -40,7 +40,7 @@ public class ArenaHomePage : ArenaPage
         for (int i = 0; i < attacks.Length; i++)
         {
             attacks[i].gameObject.SetActive(i < State.attacksPerDay);
-            attacks[i].color = i < State.attacksLeft ? leftColor : usedColor;
+            attacks[i].color = i < State.attacksLeft ? LeftColor : UsedColor;
         }
         for (int i = 0; i < opponents.Length; i++)
         {

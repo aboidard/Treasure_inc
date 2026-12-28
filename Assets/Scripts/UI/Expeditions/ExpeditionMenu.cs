@@ -11,7 +11,7 @@ public class ExpeditionMenu : MonoBehaviour
 {
     private static ExpeditionMenu instance;
 
-    private static readonly Vector2 boxSize = new Vector2(460f, 420f);
+    private static readonly Vector2 boxSize = new Vector2(500f, 492f);
     private const float margin = 16f;
 
     private RectTransform box;
@@ -64,14 +64,13 @@ public class ExpeditionMenu : MonoBehaviour
         outside.onClick.AddListener(Close);
 
         box = UIBuilder.Child("Box", transform, new Vector2(0.5f, 0.5f), Vector2.zero, boxSize);
-        Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
-        frame.type = UIBuilder.ModelPanel.type;
+        Image frame = UIBuilder.Panel(box, true);
 
-        UIBuilder.Button(UIBuilder.Child("Story", box, new Vector2(0.08f, 0.67f), new Vector2(0.92f, 0.92f)),
+        UIBuilder.Button(UIBuilder.Child("Story", box, new Vector2(0.12f, 0.66f), new Vector2(0.88f, 0.87f)),
             L.T("expedition.story"), 52, () => Choose(onStory));
-        UIBuilder.Button(UIBuilder.Child("Mine", box, new Vector2(0.08f, 0.375f), new Vector2(0.92f, 0.625f)),
+        UIBuilder.Button(UIBuilder.Child("Mine", box, new Vector2(0.12f, 0.395f), new Vector2(0.88f, 0.605f)),
             L.T("expedition.mine"), 52, () => Choose(onMine));
-        UIBuilder.Button(UIBuilder.Child("Events", box, new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.33f)),
+        UIBuilder.Button(UIBuilder.Child("Events", box, new Vector2(0.12f, 0.13f), new Vector2(0.88f, 0.34f)),
             L.T("events.title"), 52, () => Choose(onEvents));
     }
 

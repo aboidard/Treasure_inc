@@ -177,9 +177,7 @@ public class InventoryPanel : Panel
         Item item = objectPanel.item;
         if (tooltip == null)
         {
-            Text[] buttonTexts = autoSelectButton.GetComponentsInChildren<Text>(true);
-            tooltip = new EquipTooltip(panel.GetComponent<RectTransform>(), title, autoSelectButton.GetComponent<Image>(),
-                buttonTexts.Length > 0 ? buttonTexts[0].color : Color.black);
+            tooltip = new EquipTooltip(panel.GetComponent<RectTransform>(), UIBuilder.ModelText);
             // the tooltip is not in the list: it would stay where it is while its item moves
             ScrollRect scroll = listObject.GetComponentInParent<ScrollRect>();
             if (scroll != null) scroll.onValueChanged.AddListener(position => tooltip.Hide());
@@ -349,7 +347,14 @@ public class InventoryPanel : Panel
                 RectTransform textRect = text.rectTransform;
                 textRect.sizeDelta = new Vector2(Mathf.Max(textRect.sizeDelta.x, ((RectTransform)bestChoiceButton.transform).rect.width * 0.9f), textRect.sizeDelta.y);
                 if (texts.Length > 1) UIBuilder.FitOneLine(text);
-                else { text.resizeTextForBestFit = true; text.resizeTextMinSize = 8; text.resizeTextMaxSize = Mathf.Max(text.fontSize, 8); }
+                else
+                {
+                    // the best fit would cut a word rather than write it smaller
+                    text.resizeTextForBestFit = false;
+                    text.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    float width = ((RectTransform)bestChoiceButton.transform).rect.width * 0.84f;
+                    if (text.preferredWidth > width) text.fontSize = Mathf.Max(8, Mathf.FloorToInt(text.fontSize * width / text.preferredWidth));
+                }
             }
         }
         bestChoiceButton.SetActive(needed);
@@ -413,8 +418,6 @@ public class InventoryPanel : Panel
         if (cancelButton == null)
         {
             if (!IsEquipMode) return;
-            Text[] texts = autoSelectButton.GetComponentsInChildren<Text>(true);
-            Color iconColor = texts.Length > 0 ? texts[0].color : Color.black;
             // same look as the other buttons of the panel, with an arrow instead of the texts
             cancelButton = Instantiate(autoSelectButton, panel.transform);
             cancelButton.name = "CancelEquipButton";
@@ -437,8 +440,8 @@ public class InventoryPanel : Panel
                 "......##.",
                 "..#####..");
             RectTransform icon = UIBuilder.Child("Arrow", rect, new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.8f));
-            UIBuilder.Image(icon, arrow, iconColor, false).preserveAspect = true;
             Button button = cancelButton.GetComponent<Button>();
+            UIBuilder.ButtonIcon(button, icon, arrow);
             // the copy must not open the auto select panel
             button.onClick = new Button.ButtonClickedEvent();
             button.onClick.AddListener(CancelEquip);

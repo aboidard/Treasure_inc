@@ -1919,6 +1919,18 @@ MonoBehaviour:
     m_Key: settings.sound_on
     m_Metadata:
       m_Items: []
+  - m_Id: 7304725869494272
+    m_Key: settings.skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304725907243008
+    m_Key: skin.coffre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304725907243009
+    m_Key: skin.bleu
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039531
     m_Key: team.stats
     m_Metadata:

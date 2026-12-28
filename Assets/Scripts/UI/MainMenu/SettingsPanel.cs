@@ -10,6 +10,9 @@ public class SettingsPanel : Panel
     [Header("Sounds")]
     public Button soundButton;
 
+    [Header("Style of the interface: shown when there is a choice")]
+    public Button skinButton;
+
     [Header("Nickname")]
     public GameObject nicknameBox;
     public Text nicknameLabel;
@@ -50,6 +53,13 @@ public class SettingsPanel : Panel
         soundLabel = soundButton.GetComponentInChildren<Text>(true);
         UpdateSoundLabel();
 
+        if (skinButton != null)
+        {
+            skinButton.gameObject.SetActive(UISkins.HasChoice);
+            skinButton.onClick.AddListener(ChangeSkin);
+            UpdateSkinLabel();
+        }
+
         nicknameLabel.text = L.T("nickname.yours");
         nicknameButton.GetComponentInChildren<Text>(true).text = L.T("nickname.change");
         nicknameButton.onClick.AddListener(() => Ask(NetworkManager.drawNicknameEndPoint, new { }));
@@ -66,6 +76,18 @@ public class SettingsPanel : Panel
         UpdateSoundLabel();
         // heard at once when the sounds come back
         SoundManager.Play(Sfx.Coins);
+    }
+
+    private void ChangeSkin()
+    {
+        UISkins.ChooseNext();
+        UpdateSkinLabel();
+        SoundManager.Play(Sfx.Tick);
+    }
+
+    private void UpdateSkinLabel()
+    {
+        skinButton.GetComponentInChildren<Text>(true).text = L.F("settings.skin", L.T(UISkins.Current.nameKey));
     }
 
     private void UpdateSoundLabel()
@@ -101,7 +123,6 @@ public class SettingsPanel : Panel
         nickname.text = current;
         nicknameLeft.text = left > 0 ? L.N("nickname.left", left) : L.T("nickname.left.none");
         nicknameButton.interactable = left > 0;
-        nicknameButton.GetComponentInChildren<Text>(true).color = UIBuilder.ButtonTextColor * new Color(1f, 1f, 1f, left > 0 ? 1f : 0.45f);
 
         dialogNickname.text = Nickname.Display(Nickname.Proposal);
         keepButton.GetComponentInChildren<Text>(true).text = L.F("nickname.keep", current);

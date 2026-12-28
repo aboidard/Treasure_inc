@@ -9,12 +9,6 @@ using UnityEngine.UI;
 /// </summary>
 public class SkillBox : MonoBehaviour
 {
-    private static readonly Color borderColor = new Color(0.04f, 0.05f, 0.09f);
-    private static readonly Color headerColor = new Color(0.2f, 0.26f, 0.42f);
-    private static readonly Color bodyColor = new Color(0.1f, 0.13f, 0.22f);
-    private static readonly Color titleColor = new Color(1f, 0.93f, 0.65f);
-    private static readonly Color textColor = new Color(0.9f, 0.92f, 0.96f);
-
     private static Sprite foldIcon, unfoldIcon;
 
     private GameObject body;
@@ -31,13 +25,13 @@ public class SkillBox : MonoBehaviour
 
         // the frame: its color shows around and between the header and the body
         RectTransform root = UIBuilder.Child("SkillBox", parent, Vector2.zero, Vector2.one);
-        UIBuilder.Image(root, null, borderColor, false);
+        UIBuilder.Image(root, null, UISkins.Current.textShadow, false);
         VerticalLayoutGroup frame = Vertical(root.gameObject, border, border);
         frame.spacing = border;
         SkillBox box = root.gameObject.AddComponent<SkillBox>();
 
         RectTransform header = UIBuilder.Child("Header", root, Vector2.zero, Vector2.one);
-        Image headerImage = UIBuilder.Image(header, null, headerColor, true);
+        Image headerImage = UIBuilder.Image(header, null, UISkins.Current.row, true);
         header.gameObject.AddComponent<LayoutElement>().preferredHeight = headerHeight;
         Button button = header.gameObject.AddComponent<Button>();
         button.targetGraphic = headerImage;
@@ -46,22 +40,22 @@ public class SkillBox : MonoBehaviour
         RectTransform title = UIBuilder.Child("Name", header, Vector2.zero, Vector2.one);
         title.offsetMin = new Vector2(pad, 0f);
         title.offsetMax = new Vector2(-headerHeight, 0f);
-        UIBuilder.Text(title, model, name, Mathf.RoundToInt(textSize * 1.1f), TextAnchor.MiddleLeft).color = titleColor;
+        SkinText.Set(UIBuilder.Text(title, model, name, Mathf.RoundToInt(textSize * 1.1f), TextAnchor.MiddleLeft), SkinColor.Highlight);
 
         float arrowSize = headerHeight * 0.62f;
         RectTransform arrowRect = UIBuilder.Child("Arrow", header, new Vector2(1f, 0.5f),
             new Vector2(-headerHeight / 2f, 0f), new Vector2(arrowSize, arrowSize));
-        box.arrow = UIBuilder.Image(arrowRect, foldIcon, titleColor, false);
+        box.arrow = UIBuilder.Image(arrowRect, foldIcon, UISkins.Current.highlight, false);
         box.arrow.preserveAspect = true;
 
         RectTransform bodyRect = UIBuilder.Child("Body", root, Vector2.zero, Vector2.one);
-        UIBuilder.Image(bodyRect, null, bodyColor, false);
+        UIBuilder.Image(bodyRect, null, UISkins.Current.inset, false);
         Vertical(bodyRect.gameObject, pad, pad * 2 / 3);
         box.body = bodyRect.gameObject;
 
         Text text = UIBuilder.Text(UIBuilder.Child("Text", bodyRect, Vector2.zero, Vector2.one),
             model, description, textSize, TextAnchor.UpperLeft);
-        text.color = textColor;
+        SkinText.Set(text, SkinColor.TextOnPanel);
         // the text keeps its size and takes the lines it needs: the box grows with it
         text.resizeTextForBestFit = false;
         text.horizontalOverflow = HorizontalWrapMode.Wrap;

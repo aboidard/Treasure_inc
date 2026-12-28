@@ -18,7 +18,7 @@ public class XpGainView : MonoBehaviour
     private const int maxLevelsShown = 4;
     private static readonly Color barBackColor = new Color(0f, 0f, 0f, 0.35f);
     private static readonly Color barColor = new Color(1f, 0.75f, 0f);
-    private const string goodColor = "#1E7B1E";
+    private static string GoodColor => UISkin.Hex(UISkins.Current.good);
 
     private RectTransform fill;
     private float startRatio;
@@ -65,7 +65,7 @@ public class XpGainView : MonoBehaviour
 
         string name = before != null ? before.DisplayName : L.F("character.unnamed", gain.character);
         string level = levelUp
-            ? L.F("character.level", gain.levelBefore) + " > <color=" + goodColor + ">" + gain.level + L.Bang + "</color>"
+            ? L.F("character.level", gain.levelBefore) + " > <color=" + GoodColor + ">" + gain.level + L.Bang + "</color>"
             : L.F("character.level", gain.level);
         UIBuilder.Text(UIBuilder.Child("Name", rect, new Vector2(0.3f, 0.6f), new Vector2(0.98f, 0.93f)),
             model, name + "\n" + level, 46, TextAnchor.MiddleLeft);
@@ -87,7 +87,7 @@ public class XpGainView : MonoBehaviour
         if (stats.Count > 0)
         {
             UIBuilder.Text(UIBuilder.Child("Stats", rect, new Vector2(0.3f, 0.05f), new Vector2(0.98f, 0.27f)),
-                model, "<color=" + goodColor + ">" + string.Join("   ", stats) + "</color>", 36, TextAnchor.MiddleLeft);
+                model, "<color=" + GoodColor + ">" + string.Join("   ", stats) + "</color>", 36, TextAnchor.MiddleLeft);
         }
 
         // OnEnable came before the bar existed

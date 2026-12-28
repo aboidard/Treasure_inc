@@ -395,8 +395,7 @@ public class ForgePanel : Panel
         RectTransform root = UIBuilder.Child("ForgePanel", source.parent, source.anchorMin, source.anchorMax);
         root.pivot = source.pivot;
         root.sizeDelta = source.sizeDelta;
-        Image crewFrame = crewPanel.GetComponent<Image>();
-        UIBuilder.Image(root, crewFrame.sprite, crewFrame.color, true).type = crewFrame.type;
+        UIBuilder.Panel(root, true);
         ForgePanel forge = root.gameObject.AddComponent<ForgePanel>();
         forge.panel = root.gameObject;
         forge.BuildLayout(root);
@@ -418,10 +417,6 @@ public class ForgePanel : Panel
         InventoryTabs copied = bar.GetComponent<InventoryTabs>();
         tabs = bar.AddComponent<TabBar>();
         tabs.tabs = copied.tabs;
-        tabs.openSprite = copied.openSprite;
-        tabs.openColor = copied.openColor;
-        tabs.closedSprite = copied.closedSprite;
-        tabs.closedColor = copied.closedColor;
         tabs.closedIconAlpha = copied.closedIconAlpha;
         tabs.firstTab = (int)Tab.Items;
         DestroyImmediate(copied);
@@ -473,15 +468,15 @@ public class ForgePanel : Panel
     {
         RectTransform rect = UIBuilder.Child(name, content, Vector2.zero, Vector2.one);
         rect.gameObject.AddComponent<LayoutElement>().preferredHeight = 240f;
-        UIBuilder.Image(rect, null, new Color(0f, 0f, 0f, 0.3f), false);
+        UIBuilder.Skinned(rect, SkinSprite.Row, false);
         ForgeRow row = rect.gameObject.AddComponent<ForgeRow>();
         RectTransform frame = UIBuilder.Child("Frame", rect, new Vector2(0.015f, 0.12f), new Vector2(0.2f, 0.88f));
-        row.frame = UIBuilder.Image(frame, null, new Color(1f, 1f, 1f, 0.35f), false);
+        row.frame = UIBuilder.Image(frame, null, Color.white, false);
+        SkinImage.Set(row.frame, SkinSprite.RarityFrame, true);
         row.icon = UIBuilder.Image(UIBuilder.Child("Icon", frame, new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.9f)), null, Color.white, false);
         row.icon.preserveAspect = true;
         row.title = Label("Title", rect, new Vector2(0.22f, 0.73f), new Vector2(0.73f, 0.97f), 40, TextAnchor.MiddleLeft);
         row.detail = Label("Detail", rect, new Vector2(0.22f, 0.54f), new Vector2(0.73f, 0.73f), 30, TextAnchor.MiddleLeft);
-        row.detail.color = Color.white;
         row.cost = Label("Cost", rect, new Vector2(0.22f, 0.34f), new Vector2(0.73f, 0.54f), 32, TextAnchor.MiddleLeft);
         row.ingredients = new ForgeRow.Ingredient[refining ? 1 : 2];
         for (int i = 0; i < row.ingredients.Length; i++)
@@ -511,7 +506,7 @@ public class ForgePanel : Panel
         // dark, and it takes every click made outside of its box
         UIBuilder.Image(overlay, null, new Color(0f, 0f, 0f, 0.7f), true);
         RectTransform box = UIBuilder.Child("Box", overlay, new Vector2(0.06f, 0.28f), new Vector2(0.94f, 0.72f));
-        UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true).type = UIBuilder.ModelPanel.type;
+        UIBuilder.Panel(box, true);
         overlayTitle = Label("Title", box, new Vector2(0.06f, 0.82f), new Vector2(0.94f, 0.96f), 52, TextAnchor.MiddleCenter);
         // the item on the fire of the forge
         RectTransform fire = UIBuilder.Child("Fire", box, new Vector2(0.5f, 0.64f), Vector2.zero, new Vector2(300f, 300f));

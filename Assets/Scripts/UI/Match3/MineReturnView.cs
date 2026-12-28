@@ -262,8 +262,7 @@ public class MineReturnView : MonoBehaviour
     {
         Text model = UIBuilder.ModelText;
         MineReturnView view = root.gameObject.AddComponent<MineReturnView>();
-        Image panel = UIBuilder.ModelPanel;
-        UIBuilder.Image(root, panel.sprite, panel.color, true).type = panel.type;
+        UIBuilder.Panel(root, true);
 
         view.title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.915f), new Vector2(0.94f, 0.965f)), model, "", 72, TextAnchor.MiddleCenter);
         view.counters = UIBuilder.Child("Counters", root, new Vector2(0.06f, 0.85f), new Vector2(0.94f, 0.91f));

@@ -41,7 +41,10 @@ public static class UIBuilder
         Text text = rect.gameObject.AddComponent<Text>();
         text.font = model.font;
         text.fontStyle = model.fontStyle;
-        text.color = model.color;
+        // the texts are written on a panel unless their caller says otherwise; those of a text of the skin follow it
+        SkinText skinned = model.GetComponent<SkinText>();
+        if (skinned != null) SkinText.Set(text, skinned.Role == SkinColor.TextOnTitlePlate ? SkinColor.TextOnPanel : skinned.Role);
+        else text.color = model.color;
         text.text = content;
         text.alignment = alignment;
         text.supportRichText = true;
@@ -53,38 +56,62 @@ public static class UIBuilder
         return text;
     }
 
-    // The look of what is built by code comes from the inventory panel of the scene: its font, its buttons, its frame.
+    // The look of what is built by code comes from the skin (UISkins), and its font from the inventory panel of the scene.
 
     /// <summary>A text of the scene whose font and style are used for the texts built by code.</summary>
     public static Text ModelText => InventoryPanel.instance.title;
 
-    /// <summary>The frame of the panels of the scene.</summary>
-    public static Image ModelPanel => InventoryPanel.instance.panel.GetComponent<Image>();
+    /// <summary>An image of the skin: a panel, the background of a line...</summary>
+    public static Image Skinned(RectTransform rect, SkinSprite role, bool raycastTarget)
+    {
+        Image image = Image(rect, null, Color.white, raycastTarget);
+        SkinImage.Set(image, role);
+        return image;
+    }
 
-    private static Image ModelButton => InventoryPanel.instance.autoSelectButton.GetComponent<Image>();
+    /// <summary>The frame of a window.</summary>
+    public static Image Panel(RectTransform rect, bool raycastTarget) => Skinned(rect, SkinSprite.Panel, raycastTarget);
+
+    private static PanelDecor decorModel;
+
+    /// <summary>
+    /// The decoration of a big panel built by code (Resources/Prefabs/System/PanelDecor), behind what it holds, and its
+    /// title on the plate. The panels of the scene and of the prefabs hold their own copy.
+    /// </summary>
+    public static void Decorate(RectTransform panel, Text title)
+    {
+        if (decorModel == null) decorModel = Resources.Load<PanelDecor>("Prefabs/System/PanelDecor");
+        if (decorModel == null) return;
+        PanelDecor decor = Object.Instantiate(decorModel, panel, false);
+        decor.name = "PanelDecor";
+        decor.transform.SetAsFirstSibling();
+        decor.PutUnder(title);
+    }
 
     /// <summary>The color of the texts written on a button.</summary>
-    public static Color ButtonTextColor
-    {
-        get
-        {
-            Text[] texts = InventoryPanel.instance.autoSelectButton.GetComponentsInChildren<Text>(true);
-            return texts.Length > 0 ? texts[0].color : Color.black;
-        }
-    }
+    public static Color ButtonTextColor => UISkins.Current.textOnButton;
 
     /// <summary>A button with the look of those of the scene; its label may hold several lines.</summary>
     public static Button Button(RectTransform rect, string label, int maxSize, UnityEngine.Events.UnityAction onClick)
     {
-        Image image = Image(rect, ModelButton.sprite, ModelButton.color, true);
-        image.type = ModelButton.type;
+        Image image = Image(rect, null, Color.white, true);
         Button button = rect.gameObject.AddComponent<Button>();
         button.targetGraphic = image;
         button.onClick.AddListener(onClick);
         Text text = Text(Child("Text", rect, new Vector2(0.06f, 0.12f), new Vector2(0.94f, 0.88f)),
             ModelText, label, maxSize, TextAnchor.MiddleCenter);
-        text.color = ButtonTextColor;
+        SkinText.Set(text, SkinColor.TextOnButton);
+        SkinButton.Set(button, false, text);
         return button;
+    }
+
+    /// <summary>A small icon of one color drawn on a button built by code: it follows the texts of the button.</summary>
+    public static Image ButtonIcon(Button button, RectTransform rect, Sprite sprite)
+    {
+        Image icon = Image(rect, sprite, ButtonTextColor, false);
+        icon.preserveAspect = true;
+        SkinButton.AddLabel(button, icon);
+        return icon;
     }
 
     /// <summary>A number with its thousands separated by a space, as the money is shown.</summary>

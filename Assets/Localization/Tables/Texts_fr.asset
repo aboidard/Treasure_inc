@@ -5380,6 +5380,18 @@ MonoBehaviour:
     m_Localized: "contre l'\xE9quipe de Marius"
     m_Metadata:
       m_Items: []
+  - m_Id: 7304725869494272
+    m_Localized: 'Style de l''interface : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304725907243008
+    m_Localized: Coffre maudit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304725907243009
+    m_Localized: Bleu (ancien)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

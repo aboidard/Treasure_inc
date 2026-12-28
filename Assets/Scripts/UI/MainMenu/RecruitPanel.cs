@@ -69,9 +69,7 @@ public class RecruitPanel : Panel
         rect.anchoredPosition = source.anchoredPosition;
         rect.SetSiblingIndex(source.GetSiblingIndex() + 1);
 
-        Image frame = crewPanel.GetComponent<Image>();
-        Image image = UIBuilder.Image(rect, frame.sprite, frame.color, true);
-        image.type = frame.type;
+        UIBuilder.Panel(rect, true);
 
         RecruitPanel recruit = created.AddComponent<RecruitPanel>();
         recruit.panel = created;
@@ -97,8 +95,9 @@ public class RecruitPanel : Panel
         Transform root = panel.transform;
         Text model = UIBuilder.ModelText;
 
-        UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
+        Text title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
             model, L.T("menu.recruit"), 73, TextAnchor.MiddleCenter);
+        UIBuilder.Decorate((RectTransform)root, title);
 
         // the portal: its picture, or two rings turning around a light when it has none
         RectTransform visual = UIBuilder.Child("Portal", root, new Vector2(0.25f, 0.765f), Vector2.zero, new Vector2(400f, 400f));
@@ -156,7 +155,7 @@ public class RecruitPanel : Panel
         options = CharacterListOptions.For("recruit", CharacterSort.Rank, true);
         CharacterFilterBar.Create(UIBuilder.Child("Filters", root, new Vector2(0.04f, 0.422f), new Vector2(0.96f, 0.458f)),
             options, false, Render);
-        collection = UIBuilder.Child("Collection", root, new Vector2(0.04f, 0.02f), new Vector2(0.96f, 0.414f));
+        collection = UIBuilder.Child("Collection", root, new Vector2(0.04f, 0.045f), new Vector2(0.96f, 0.414f));
     }
 
     /// <summary>

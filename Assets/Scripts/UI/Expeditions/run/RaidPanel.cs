@@ -24,7 +24,6 @@ public class RaidPanel : MonoBehaviour
     private const float deathPause = 1.6f;
     /// <summary>How long the victory shows, once the boss is gone.</summary>
     private const float victoryPause = 1f;
-    private static readonly Color frameColor = new Color(0.16f, 0.12f, 0.1f, 1f);
     private static readonly Color caveColor = new Color(0.1f, 0.08f, 0.07f, 1f);
     private static readonly Color shadeColor = new Color(0f, 0f, 0f, 0.35f);
     private static readonly Color barBackColor = new Color(0f, 0f, 0f, 0.6f);
@@ -156,8 +155,7 @@ public class RaidPanel : MonoBehaviour
         bossKind = raid != null && raid.boss != null ? raid.boss.kind : null;
         bossMaxHp = raid != null && raid.boss != null ? Mathf.Max(1, raid.boss.hp) : 1;
 
-        Image frame = UIBuilder.Image(rect, UIBuilder.ModelPanel != null ? UIBuilder.ModelPanel.sprite : null, frameColor, false);
-        frame.type = Image.Type.Sliced;
+        UIBuilder.Panel(rect, false);
         arena = UIBuilder.Child("Arena", rect, Vector2.zero, Vector2.one);
         arena.offsetMin = new Vector2(10f, 10f);
         arena.offsetMax = new Vector2(-10f, -10f);

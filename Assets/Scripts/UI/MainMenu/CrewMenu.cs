@@ -10,10 +10,10 @@ public class CrewMenu : MonoBehaviour
 {
     private static CrewMenu instance;
 
-    private const float boxWidth = 460f;
+    private const float boxWidth = 500f;
     private const float buttonHeight = 102f;
     private const float buttonSpacing = 29f;
-    private const float boxPadding = 27.5f;
+    private const float boxPadding = 64f;
     private const float margin = 16f;
 
     private RectTransform box;
@@ -72,8 +72,7 @@ public class CrewMenu : MonoBehaviour
         outside.onClick.AddListener(Close);
 
         box = UIBuilder.Child("Box", transform, new Vector2(0.5f, 0.5f), Vector2.zero, boxSize);
-        Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
-        frame.type = UIBuilder.ModelPanel.type;
+        Image frame = UIBuilder.Panel(box, true);
 
         Add("Team", "menu.team", () => TeamPanel.instance.OpenTeam());
         Add("Recruit", "menu.recruit", () => RecruitPanel.instance.OpenRecruit());
@@ -86,7 +85,7 @@ public class CrewMenu : MonoBehaviour
     private void Add(string name, string key, System.Action onClick)
     {
         float y = -boxPadding - buttonHeight / 2f - buttons++ * (buttonHeight + buttonSpacing);
-        UIBuilder.Button(UIBuilder.Child(name, box, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(boxWidth * 0.84f, buttonHeight)),
+        UIBuilder.Button(UIBuilder.Child(name, box, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(boxWidth * 0.76f, buttonHeight)),
             L.T(key), 52, () =>
             {
                 Close();

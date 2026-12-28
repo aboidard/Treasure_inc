@@ -28,9 +28,7 @@ public class NewsWindow : MonoBehaviour
     private const int bodySize = 40;
     private const int headingSize = 54;
     private const int captionSize = 30;
-    private static readonly Color headingColor = new Color32(0x0B, 0x3F, 0x7A, 0xFF);
-    private const string boldColor = "#0B3F7A";
-    private static readonly Color captionColor = new Color32(0x32, 0x32, 0x32, 0xD0);
+    private static string BoldColor => UISkin.Hex(UISkins.Current.highlight);
 
     [SerializeField] private Text title;
     [SerializeField] private Text status;
@@ -268,7 +266,6 @@ public class NewsWindow : MonoBehaviour
         back.gameObject.SetActive(true);
 
         Text heading = Plain(Line("Title", articleView.content, NewsContent.Glue(article.DisplayTitle), headingSize + 10));
-        heading.color = Color.black;
         foreach (NewsContent.Block block in NewsContent.Parse(article.DisplayBody)) AddBlock(block);
         // under the last line, so that it does not touch the edge
         UIBuilder.Child("End", articleView.content, Vector2.zero, Vector2.one).gameObject.AddComponent<LayoutElement>().preferredHeight = 20f;
@@ -282,7 +279,7 @@ public class NewsWindow : MonoBehaviour
         switch (block.type)
         {
             case NewsContent.BlockType.Heading:
-                Line("Heading", articleView.content, NewsContent.Rich(block.text, boldColor), headingSize).color = headingColor;
+                SkinText.Set(Line("Heading", articleView.content, NewsContent.Rich(block.text, BoldColor), headingSize), SkinColor.Highlight);
                 break;
             case NewsContent.BlockType.Bullet:
                 AddBullet(block.text);
@@ -291,7 +288,7 @@ public class NewsWindow : MonoBehaviour
                 AddPicture(block);
                 break;
             default:
-                Line("Text", articleView.content, NewsContent.Rich(block.text, boldColor), bodySize);
+                Line("Text", articleView.content, NewsContent.Rich(block.text, BoldColor), bodySize);
                 break;
         }
     }
@@ -318,7 +315,7 @@ public class NewsWindow : MonoBehaviour
         LayoutElement dot = Line("Dot", row, "•", bodySize).gameObject.AddComponent<LayoutElement>();
         dot.minWidth = 44f;
         dot.preferredWidth = 44f;
-        LayoutElement text = Line("Text", row, NewsContent.Rich(content, boldColor), bodySize).gameObject.AddComponent<LayoutElement>();
+        LayoutElement text = Line("Text", row, NewsContent.Rich(content, BoldColor), bodySize).gameObject.AddComponent<LayoutElement>();
         text.preferredWidth = 0f;
         text.flexibleWidth = 1f;
     }
@@ -337,7 +334,7 @@ public class NewsWindow : MonoBehaviour
         {
             caption = Plain(Line("Caption", articleView.content, block.text, captionSize));
             caption.alignment = TextAnchor.UpperCenter;
-            caption.color = captionColor;
+            SkinText.Set(caption, SkinColor.TextSecondary);
             caption.gameObject.SetActive(false);
         }
         StartCoroutine(pictures.Load(block.image, sprite =>
@@ -372,8 +369,7 @@ public class NewsWindow : MonoBehaviour
         around.transition = Selectable.Transition.None;
 
         RectTransform window = UIBuilder.Child("Window", transform, new Vector2(0.5f, 0.5f), Vector2.zero, windowSize);
-        Image frame = UIBuilder.Image(window, UIBuilder.ModelPanel.sprite, Color.white, true);
-        frame.type = Image.Type.Sliced;
+        Image frame = UIBuilder.Panel(window, true);
         // a click in the window does not reach the blocker
         window.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
 
@@ -394,8 +390,9 @@ public class NewsWindow : MonoBehaviour
     private static ScrollRect BuildView(string name, Transform window, float spacing, int margin)
     {
         RectTransform viewport = UIBuilder.Child(name, window, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.91f));
-        // an article is read on a light background
-        UIBuilder.Image(viewport, null, new Color(1f, 1f, 1f, margin > 0 ? 0.85f : 0.01f), true);
+        // an article is read on a plain background
+        if (margin > 0) UIBuilder.Skinned(viewport, SkinSprite.Inset, true);
+        else UIBuilder.Image(viewport, null, new Color(1f, 1f, 1f, 0.01f), true);
         viewport.gameObject.AddComponent<RectMask2D>();
         RectTransform content = UIBuilder.Child("Content", viewport, new Vector2(0f, 1f), new Vector2(1f, 1f));
         content.pivot = new Vector2(0.5f, 1f);
@@ -422,7 +419,7 @@ public class NewsWindow : MonoBehaviour
         LayoutElement size = entry.gameObject.AddComponent<LayoutElement>();
         size.minHeight = entryHeight;
         size.preferredHeight = entryHeight;
-        UIBuilder.Image(entry, UIBuilder.ModelPanel.sprite, new Color(1f, 1f, 1f, 0.9f), false).type = Image.Type.Sliced;
+        UIBuilder.Skinned(entry, SkinSprite.Row, false);
 
         RectTransform frame = UIBuilder.Child("Frame", entry, new Vector2(0.03f, 0.08f), new Vector2(0.35f, 0.92f));
         UIBuilder.Image(frame, null, new Color(0f, 0f, 0f, 0.25f), false);
@@ -437,7 +434,7 @@ public class NewsWindow : MonoBehaviour
         UIBuilder.Text(UIBuilder.Child("Date", entry, new Vector2(0.67f, 0.81f), new Vector2(0.97f, 0.92f)),
             model, "25/12/2026", 28, TextAnchor.MiddleRight);
         UIBuilder.Text(UIBuilder.Child("Title", entry, new Vector2(0.38f, 0.56f), new Vector2(0.97f, 0.79f)),
-            model, "Titre de l'article", 46, TextAnchor.MiddleLeft).color = Color.black;
+            model, "Titre de l'article", 46, TextAnchor.MiddleLeft);
         UIBuilder.Text(UIBuilder.Child("Summary", entry, new Vector2(0.38f, 0.27f), new Vector2(0.97f, 0.55f)),
             model, "Résumé de l'article, sur quelques lignes.", 32, TextAnchor.UpperLeft);
         UIBuilder.Button(UIBuilder.Child("More", entry, new Vector2(0.55f, 0.07f), new Vector2(0.97f, 0.24f)),

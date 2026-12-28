@@ -115,6 +115,8 @@ public class CharacterFilterBar : MonoBehaviour
         Button favorites = UIBuilder.Button(cells[cell++], "", 30, () => Change(options.ToggleFavoritesOnly));
         favoritesButton = favorites.GetComponent<Image>();
         favoritesIcon = Icon(favorites, Star);
+        // the star and the ranks keep their own colors: they are read on the darker button
+        SkinButton.Set(favorites, true);
 
         if (withAvailability)
         {
@@ -130,6 +132,7 @@ public class CharacterFilterBar : MonoBehaviour
             Outline outline = label.gameObject.AddComponent<Outline>();
             outline.effectColor = new Color(0f, 0f, 0f, 0.85f);
             outline.effectDistance = new Vector2(1.5f, -1.5f);
+            SkinButton.Set(button, true);
             rankButtons[rank] = button.GetComponent<Image>();
             rankLabels[rank] = label;
         }
@@ -137,10 +140,8 @@ public class CharacterFilterBar : MonoBehaviour
 
     private static Image Icon(Button button, Sprite sprite)
     {
-        Image icon = UIBuilder.Image(UIBuilder.Child("Icon", button.transform, new Vector2(0.2f, 0.18f), new Vector2(0.8f, 0.82f)),
-            sprite, UIBuilder.ButtonTextColor, false);
-        icon.preserveAspect = true;
-        return icon;
+        return UIBuilder.ButtonIcon(button,
+            UIBuilder.Child("Icon", button.transform, new Vector2(0.2f, 0.18f), new Vector2(0.8f, 0.82f)), sprite);
     }
 
     private void Change(Action change)
@@ -158,7 +159,7 @@ public class CharacterFilterBar : MonoBehaviour
         directionIcon.localScale = new Vector3(1f, options.Descending ? 1f : -1f, 1f);
 
         favoritesButton.color = options.FavoritesOnly ? buttonColor : buttonColor * offTint;
-        favoritesIcon.color = options.FavoritesOnly ? FavoriteColor : UIBuilder.ButtonTextColor;
+        favoritesIcon.color = options.FavoritesOnly ? FavoriteColor : UISkins.Current.textOnButtonSecondary * offTint;
         if (availableButton != null)
         {
             availableButton.color = options.AvailableOnly ? buttonColor : buttonColor * offTint;

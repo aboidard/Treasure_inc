@@ -5300,6 +5300,18 @@ MonoBehaviour:
     m_Localized: against Marius's team
     m_Metadata:
       m_Items: []
+  - m_Id: 7304725869494272
+    m_Localized: 'Interface style: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304725907243008
+    m_Localized: Cursed chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7304725907243009
+    m_Localized: Blue (old)
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

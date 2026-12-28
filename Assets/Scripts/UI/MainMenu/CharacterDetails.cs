@@ -46,8 +46,7 @@ public class CharacterDetails : MonoBehaviour
         outside.onClick.AddListener(Close);
 
         RectTransform box = UIBuilder.Child("Box", transform, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.9f));
-        Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
-        frame.type = UIBuilder.ModelPanel.type;
+        Image frame = UIBuilder.Panel(box, true);
 
         Text model = UIBuilder.ModelText;
         title = UIBuilder.Text(UIBuilder.Child("Title", box, new Vector2(0.06f, 0.9f), new Vector2(0.94f, 0.975f)),
@@ -115,7 +114,7 @@ public class CharacterDetails : MonoBehaviour
         if (character.copies > 1) rank += "   x" + character.copies;
         lines.Add(rank);
         lines.Add(character.LevelText);
-        if (!character.IsAvailable) lines.Add("<color=red>" + character.AwayText + "</color>");
+        if (!character.IsAvailable) lines.Add("<color=" + UISkin.Hex(UISkins.Current.error) + ">" + character.AwayText + "</color>");
 
         if (character.combat != null)
         {

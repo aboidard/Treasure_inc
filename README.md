@@ -154,6 +154,34 @@ Contenu (`NewsContent`, lu de la même façon par l'aperçu de TreasureIncWeb) :
 `![légende](image)` seule sur sa ligne. Une image est `upload:<id>` (servie par l'API), une adresse https ou un sprite de
 `Resources/Sprites` ; absente, l'article se lit sans elle.
 
+## Skins de l'interface
+
+Un skin est une feuille `UISkin` de `Resources/Skins` (`coffre`, le skin par défaut, et `bleu`, l'ancien, réservé à
+l'éditeur et aux builds de développement) : ses images, par rôle (panneau, bouton, onglet, ligne, cadre de rareté,
+décor…), et ses couleurs, par rôle aussi (texte sur panneau, sur bouton, fonds, raretés…). `UISkins` connaît le skin
+choisi, gardé sur l'appareil (`PlayerPrefs`), et prévient quand il change : l'écran suit aussitôt. Le joueur en change
+dans Configuration, bouton « Style de l'interface », caché tant qu'un seul skin lui est proposé.
+
+**Règle : une couleur de texte ou de fond d'interface vient de la feuille, pas d'un script**, et une image de skin est un
+PNG du projet, jamais dessinée par code. Les effets, les monstres, les objets et les tuiles de la mine n'en font pas
+partie.
+
+- Dans une scène ou un prefab : `SkinImage` (rôle d'une image), `SkinText` (rôle d'un texte ou d'une icône d'une seule
+  couleur), `SkinButton` (bouton principal ou secondaire, et ce qui est écrit dessus). Leur place et leur taille restent
+  réglables dans l'éditeur.
+- Par code : `UIBuilder.Panel`, `UIBuilder.Skinned`, `UIBuilder.Button`, `SkinText.Set`, ou `UISkins.Current.<couleur>`
+  pour une couleur recalculée à chaque affichage.
+- Le décor d'un grand panneau (plaque du titre, yeux, dents) est le prefab `Resources/Prefabs/System/PanelDecor`, placé
+  dans chaque panneau ; un skin sans image pour un décor ne l'affiche pas.
+
+Ajouter un skin :
+
+1. Mettre ses PNG dans `Assets/Skins/<Nom>`, importés comme ceux de `Assets/Skins/Coffre` : 60 pixels par unité (le
+   canvas est à 300 : un pixel de l'image fait 5 unités à l'écran), filtre Point, sans compression, bords de découpe.
+2. Dupliquer `Resources/Skins/coffre`, puis changer `id` (unique, ne plus y toucher ensuite), `nameKey`, `order`, les
+   images et les couleurs.
+3. Ajouter le nom (`skin.<id>`) dans `strings.csv` et importer les textes. Aucun script à modifier.
+
 ## Forge
 
 La forge rend équipable un objet ordinaire de l'inventaire, contre beaucoup d'or. Les règles (prix, caractéristiques)

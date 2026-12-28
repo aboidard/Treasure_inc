@@ -9,8 +9,6 @@ using UnityEngine.UI;
 /// </summary>
 public class ShopCard : MonoBehaviour
 {
-    private static readonly Color priceColor = new Color(1f, 0.88f, 0.45f);
-    private static readonly Color tooDearColor = new Color(1f, 0.45f, 0.4f);
 
     [Tooltip("Tinted with the color of the rarity")]
     public Image glow;
@@ -28,12 +26,11 @@ public class ShopCard : MonoBehaviour
 
     public void Fill(Sprite picture, string name, Rarity rarity, int cost, string currency, UnityAction onClick)
     {
-        Color color = Item.getRarityColor(rarity);
-        glow.color = new Color(color.r, color.g, color.b, glow.color.a);
+        glow.color = Item.getRarityFrameColor(rarity);
         icon.sprite = picture;
         title.text = name;
         price.text = UIBuilder.Number(cost);
-        price.color = ShopManager.Balance(currency) >= cost ? priceColor : tooDearColor;
+        price.color = ShopManager.Balance(currency) >= cost ? UISkins.Current.highlight : UISkins.Current.error;
         gem.gameObject.SetActive(true);
         gem.sprite = ShopManager.IsGems(currency) ? Gems.Icon : Coins.Icon;
         button.onClick.RemoveAllListeners();

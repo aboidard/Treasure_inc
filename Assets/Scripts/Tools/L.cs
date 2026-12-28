@@ -28,7 +28,7 @@ public static class L
     /// The numbers that matter of a text are between <y> and </y> in strings.csv: they become yellow (rich text).
     /// </summary>
     public static string Highlight(string text) =>
-        string.IsNullOrEmpty(text) ? text : text.Replace("<y>", "<color=#FFD54A>").Replace("</y>", "</color>");
+        string.IsNullOrEmpty(text) ? text : text.Replace("<y>", "<color=" + UISkin.Hex(UISkins.Current.highlight) + ">").Replace("</y>", "</color>");
 
     /// <summary>The text of a key with its {0}, {1}... replaced.</summary>
     public static string F(string key, params object[] args) => string.Format(T(key), args);

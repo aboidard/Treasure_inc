@@ -18,8 +18,9 @@ public class ObjectPanel : MonoBehaviour
     {
         this.item = item;
         itemName.text = item.DisplayName;
+        itemName.color = UISkins.Current.rarityText.Of(item.rarity);
         itemImage.sprite = item.graphics;
-        itemBorder.color = Item.getRarityColor(item.rarity);
+        itemBorder.color = Item.getRarityFrameColor(item.rarity);
         ShowGear(item.IsEquipable);
         ShowQuantity(item.quantity);
     }
