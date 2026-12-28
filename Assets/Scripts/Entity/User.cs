@@ -1,7 +1,8 @@
 using Newtonsoft.Json;
 
+/// <summary>The user, with its nickname (see NicknameAPI; null from an older server).</summary>
 [System.Serializable]
-public class User
+public class User : NicknameAPI
 {
     public int id { get; set; }
     [JsonProperty("public_key")]

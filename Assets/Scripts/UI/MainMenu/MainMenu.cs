@@ -220,6 +220,7 @@ public class MainMenu : MonoBehaviour
                     Inventory.Instance.CurrentGems = user.gems;
                     ExpeditionManager.underWay = user.expeditions ?? new List<UnderWayAPI>();
                     XpBoost.Apply(user.xpBoost);
+                    Nickname.Apply(user);
                     Inventory.Instance.Materials = user.materials;
                     NetworkManager.logedIn = true;
                     // shown in the main scene, once per login

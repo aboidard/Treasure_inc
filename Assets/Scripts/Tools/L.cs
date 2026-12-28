@@ -145,7 +145,7 @@ public static class L
             string key = table.SharedData.GetKey(entry.KeyId);
             string text = entry.Value.Trim();
             // the words of the names are not whole texts: "rare" is also a rarity
-            if (!key.StartsWith("noun.") && !key.StartsWith("adj.")
+            if (!key.StartsWith("nickname.") && !key.StartsWith("noun.") && !key.StartsWith("adj.")
                 && !key.StartsWith("expedition.noun.") && !key.StartsWith("expedition.adj.")) keys[text] = key;
         }
         return keys;

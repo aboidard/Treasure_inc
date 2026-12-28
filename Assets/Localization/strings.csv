@@ -495,7 +495,7 @@ difficulty.hard,Hard,Difficile
 scene.settings,Settings,Configuration
 scene.connecting,Connecting...,Connexion...
 scene.go,GO!,GO !
-scene.web_chest,Visit www.treasure-inc.fr/chest to see your inventory!,Rendez vous sur www.treasure-inc.fr/chest pour voir votre inventaire !
+scene.web_chest,Visit www.treasure-inc.fr/chest to see your inventory!,Rendez-vous sur www.treasure-inc.fr/chest pour voir votre inventaire !
 scene.common,Common,Commun
 scene.rare,Rare,Rare
 scene.legendary,Legendary,Légendaire
@@ -908,3 +908,217 @@ news.error.load,"Could not load the news, please try again later!","Impossible d
 news.category.update,Update,Mise à jour
 news.category.event,Event,Évènement
 news.category.tip,Tip,Conseil
+nickname.yours,Your nickname,Votre pseudo
+nickname.change,Change nickname,Changer de pseudo
+nickname.left.one,{0} change left,Encore {0} changement
+nickname.left.other,{0} changes left,Encore {0} changements
+nickname.left.none,No change left,Plus de changement possible
+nickname.new,New nickname,Nouveau pseudo
+nickname.take,Take this nickname,Prendre ce pseudo
+nickname.keep,Keep {0},Garder {0}
+nickname.either.one,Either way you will have {0} change left.,"Dans les deux cas, il vous restera {0} changement."
+nickname.either.other,Either way you will have {0} changes left.,"Dans les deux cas, il vous restera {0} changements."
+nickname.either.none,This was your last change.,C'était votre dernier changement.
+nickname.error,"Could not change your nickname, please try again later!","Impossible de changer de pseudo, veuillez réessayer ultérieurement !"
+nickname.unknown,Adventurer,Aventurier
+nickname.title.comtesse,Countess,Comtesse
+nickname.title.comte,Count,Comte
+nickname.title.baronne,Baroness,Baronne
+nickname.title.baron,Baron,Baron
+nickname.title.duchesse,Duchess,Duchesse
+nickname.title.duc,Duke,Duc
+nickname.title.marquise,Marchioness,Marquise
+nickname.title.marquis,Marquis,Marquis
+nickname.title.princesse,Princess,Princesse
+nickname.title.prince,Prince,Prince
+nickname.title.reine,Queen,Reine
+nickname.title.roi,King,Roi
+nickname.title.dame,Lady,Dame
+nickname.title.sire,Sire,Sire
+nickname.title.capitaine,Captain,Capitaine
+nickname.title.amiral,Admiral,Amiral
+nickname.title.general,General,Général
+nickname.title.colonel,Colonel,Colonel
+nickname.title.sergent,Sergeant,Sergent
+nickname.title.caporal,Corporal,Caporal
+nickname.title.chevalier,Knight,Chevalier
+nickname.title.docteur,Doctor,Docteur
+nickname.title.professeur,Professor,Professeur
+nickname.title.maestro,Maestro,Maestro
+nickname.title.pirate,Pirate,Pirate
+nickname.title.corsaire,Corsair,Corsaire
+nickname.title.sherif,Sheriff,Shérif
+nickname.title.ninja,Ninja,Ninja
+nickname.title.druide,Druid,Druide
+nickname.title.sorciere,Witch,Sorcière
+nickname.title.empereur,Emperor,Empereur
+nickname.title.imperatrice,Empress,Impératrice
+nickname.title.sultan,Sultan,Sultan
+nickname.title.sultane,Sultana,Sultane
+nickname.title.vizir,Vizier,Vizir
+nickname.title.pharaon,Pharaoh,Pharaon
+nickname.title.tsar,Tsar,Tsar
+nickname.title.tsarine,Tsarina,Tsarine
+nickname.title.vicomte,Viscount,Vicomte
+nickname.title.vicomtesse,Viscountess,Vicomtesse
+nickname.title.archiduc,Archduke,Archiduc
+nickname.title.archiduchesse,Archduchess,Archiduchesse
+nickname.title.seigneur,Lord,Seigneur
+nickname.title.regente,Regent,Régente
+nickname.title.chancelier,Chancellor,Chancelier
+nickname.title.ministre,Minister,Ministre
+nickname.title.president,President,Président
+nickname.title.presidente,Madam President,Présidente
+nickname.title.ambassadeur,Ambassador,Ambassadeur
+nickname.title.consul,Consul,Consul
+nickname.title.maire,Mayor,Maire
+nickname.title.juge,Judge,Juge
+nickname.title.marechal,Marshal,Maréchal
+nickname.title.commandant,Commander,Commandant
+nickname.title.major,Major,Major
+nickname.title.lieutenant,Lieutenant,Lieutenant
+nickname.title.brigadier,Brigadier,Brigadier
+nickname.title.cadet,Cadet,Cadet
+nickname.title.moussaillon,Cabin Boy,Moussaillon
+nickname.title.matelot,Sailor,Matelot
+nickname.title.flibustier,Buccaneer,Flibustier
+nickname.title.pilote,Pilot,Pilote
+nickname.title.astronaute,Astronaut,Astronaute
+nickname.title.explorateur,Explorer,Explorateur
+nickname.title.exploratrice,Trailblazer,Exploratrice
+nickname.title.ecuyer,Squire,Écuyer
+nickname.title.paladin,Paladin,Paladin
+nickname.title.archer,Archer,Archer
+nickname.title.gladiateur,Gladiator,Gladiateur
+nickname.title.viking,Viking,Viking
+nickname.title.samourai,Samurai,Samouraï
+nickname.title.barbare,Barbarian,Barbare
+nickname.title.mousquetaire,Musketeer,Mousquetaire
+nickname.title.sentinelle,Sentinel,Sentinelle
+nickname.title.gardien,Guardian,Gardien
+nickname.title.champion,Champion,Champion
+nickname.title.championne,Heroine,Championne
+nickname.title.magicien,Magician,Magicien
+nickname.title.magicienne,Enchantress,Magicienne
+nickname.title.mage,Mage,Mage
+nickname.title.sorcier,Wizard,Sorcier
+nickname.title.alchimiste,Alchemist,Alchimiste
+nickname.title.oracle,Oracle,Oracle
+nickname.title.fee,Fairy,Fée
+nickname.title.barde,Bard,Barde
+nickname.title.troubadour,Troubadour,Troubadour
+nickname.title.bouffon,Jester,Bouffon
+nickname.title.clown,Clown,Clown
+nickname.title.forgeron,Blacksmith,Forgeron
+nickname.title.bucheron,Lumberjack,Bûcheron
+nickname.title.boulangere,Baker,Boulangère
+nickname.title.chef,Chef,Chef
+nickname.title.meunier,Miller,Meunier
+nickname.title.facteur,Postman,Facteur
+nickname.title.detective,Detective,Détective
+nickname.title.inspecteur,Inspector,Inspecteur
+nickname.title.agent,Agent,Agent
+nickname.title.maitre,Master,Maître
+nickname.title.madame,Madam,Madame
+nickname.title.monsieur,Mister,Monsieur
+nickname.word.radis,Radish,Radis
+nickname.word.navet,Turnip,Navet
+nickname.word.poireau,Leek,Poireau
+nickname.word.cornichon,Pickle,Cornichon
+nickname.word.chou,Cabbage,Chou
+nickname.word.brocoli,Broccoli,Brocoli
+nickname.word.artichaut,Artichoke,Artichaut
+nickname.word.citrouille,Pumpkin,Citrouille
+nickname.word.potiron,Squash,Potiron
+nickname.word.lentille,Lentil,Lentille
+nickname.word.haricot,Bean,Haricot
+nickname.word.epinard,Spinach,Épinard
+nickname.word.betterave,Beetroot,Betterave
+nickname.word.fenouil,Fennel,Fenouil
+nickname.word.celeri,Celery,Céleri
+nickname.word.oignon,Onion,Oignon
+nickname.word.echalote,Shallot,Échalote
+nickname.word.patate,Potato,Patate
+nickname.word.champignon,Mushroom,Champignon
+nickname.word.truffe,Truffle,Truffe
+nickname.word.mirabelle,Plum,Mirabelle
+nickname.word.cerise,Cherry,Cerise
+nickname.word.myrtille,Blueberry,Myrtille
+nickname.word.groseille,Currant,Groseille
+nickname.word.framboise,Raspberry,Framboise
+nickname.word.ananas,Pineapple,Ananas
+nickname.word.kiwi,Kiwi,Kiwi
+nickname.word.mangue,Mango,Mangue
+nickname.word.citron,Lemon,Citron
+nickname.word.clementine,Clementine,Clémentine
+nickname.word.noisette,Hazelnut,Noisette
+nickname.word.chataigne,Chestnut,Châtaigne
+nickname.word.pistache,Pistachio,Pistache
+nickname.word.cacahuete,Peanut,Cacahuète
+nickname.word.tartine,Toast,Tartine
+nickname.word.brioche,Brioche,Brioche
+nickname.word.croissant,Croissant,Croissant
+nickname.word.crepe,Pancake,Crêpe
+nickname.word.gaufre,Waffle,Gaufre
+nickname.word.biscuit,Biscuit,Biscuit
+nickname.word.nougat,Nougat,Nougat
+nickname.word.caramel,Caramel,Caramel
+nickname.word.reglisse,Liquorice,Réglisse
+nickname.word.guimauve,Marshmallow,Guimauve
+nickname.word.praline,Praline,Praline
+nickname.word.meringue,Meringue,Meringue
+nickname.word.camembert,Camembert,Camembert
+nickname.word.raclette,Raclette,Raclette
+nickname.word.roquefort,Roquefort,Roquefort
+nickname.word.moutarde,Mustard,Moutarde
+nickname.word.ketchup,Ketchup,Ketchup
+nickname.word.paprika,Paprika,Paprika
+nickname.word.cannelle,Cinnamon,Cannelle
+nickname.word.vanille,Vanilla,Vanille
+nickname.word.muscade,Nutmeg,Muscade
+nickname.word.ravioli,Ravioli,Ravioli
+nickname.word.macaroni,Macaroni,Macaroni
+nickname.word.omelette,Omelette,Omelette
+nickname.word.chaussette,Sock,Chaussette
+nickname.word.pantoufle,Slipper,Pantoufle
+nickname.word.moufle,Mitten,Moufle
+nickname.word.echarpe,Scarf,Écharpe
+nickname.word.bouton,Button,Bouton
+nickname.word.parapluie,Umbrella,Parapluie
+nickname.word.casserole,Saucepan,Casserole
+nickname.word.louche,Ladle,Louche
+nickname.word.theiere,Teapot,Théière
+nickname.word.fourchette,Fork,Fourchette
+nickname.word.passoire,Colander,Passoire
+nickname.word.tabouret,Stool,Tabouret
+nickname.word.coussin,Cushion,Coussin
+nickname.word.chandelle,Candle,Chandelle
+nickname.word.brouette,Wheelbarrow,Brouette
+nickname.word.arrosoir,Watering Can,Arrosoir
+nickname.word.trompette,Trumpet,Trompette
+nickname.word.tambour,Drum,Tambour
+nickname.word.accordeon,Accordion,Accordéon
+nickname.word.confetti,Confetti,Confetti
+nickname.word.toupie,Spinning Top,Toupie
+nickname.word.domino,Domino,Domino
+nickname.word.pingouin,Penguin,Pingouin
+nickname.word.herisson,Hedgehog,Hérisson
+nickname.word.marmotte,Marmot,Marmotte
+nickname.word.loutre,Otter,Loutre
+nickname.word.raton,Raccoon,Raton
+nickname.word.hibou,Owl,Hibou
+nickname.word.canard,Duck,Canard
+nickname.word.pelican,Pelican,Pélican
+nickname.word.homard,Lobster,Homard
+nickname.word.crevette,Shrimp,Crevette
+nickname.word.escargot,Snail,Escargot
+nickname.word.libellule,Dragonfly,Libellule
+nickname.word.coccinelle,Ladybug,Coccinelle
+nickname.word.grenouille,Frog,Grenouille
+nickname.word.blaireau,Badger,Blaireau
+nickname.word.lama,Llama,Lama
+nickname.word.koala,Koala,Koala
+nickname.word.tonnerre,Thunder,Tonnerre
+nickname.word.tempete,Storm,Tempête
+nickname.word.pepite,Nugget,Pépite
+nickname.word.poulephoque,Chicken-Seal,Poule-Phoque

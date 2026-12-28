@@ -71,6 +71,10 @@ public class NetworkManager : MonoBehaviour
     public static string mineEndPoint = "/V1/user/{0}/mine/";
     /// <summary>{1}: the id of the game; what was collected goes in the body.</summary>
     public static string finishMineEndPoint = "/V1/user/{0}/mine/{1}/finish/";
+    /// <summary>POST: draws another nickname, answers like the login (see NicknameAPI).</summary>
+    public static string drawNicknameEndPoint = "/V1/user/{0}/nickname/draw/";
+    /// <summary>POST {take}: takes the nickname drawn, or keeps the other one; same answer.</summary>
+    public static string chooseNicknameEndPoint = "/V1/user/{0}/nickname/choose/";
     public static string giftsEndPoint = "/V1/user/{0}/gifts";
     // {1} is the id of the gift
     public static string claimGiftEndPoint = "/V1/user/{0}/gifts/{1}/claim";
