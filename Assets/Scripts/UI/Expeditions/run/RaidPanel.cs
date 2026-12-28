@@ -25,7 +25,6 @@ public class RaidPanel : MonoBehaviour
     /// <summary>How long the victory shows, once the boss is gone.</summary>
     private const float victoryPause = 1f;
     private static readonly Color caveColor = new Color(0.1f, 0.08f, 0.07f, 1f);
-    private static readonly Color shadeColor = new Color(0f, 0f, 0f, 0.35f);
     private static readonly Color barBackColor = new Color(0f, 0f, 0f, 0.6f);
     private static readonly Color bossBarColor = new Color(0.85f, 0.2f, 0.2f);
     private static readonly Color heroBarColor = new Color(0.3f, 0.85f, 0.35f);
@@ -69,7 +68,6 @@ public class RaidPanel : MonoBehaviour
     private RectTransform bossFill;
     private Text bossHpText;
     private CanvasGroup bossGroup;
-    private Text title;
     private Text model;
     private RaidAPI raid;
     private string bossKind;
@@ -166,15 +164,6 @@ public class RaidPanel : MonoBehaviour
         BuildCave(stage);
         arena = stage;
 
-        // the title, over a shade
-        RectTransform band = UIBuilder.Child("TitleBand", rect, new Vector2(0f, 1f), new Vector2(1f, 1f));
-        band.offsetMin = new Vector2(10f, -62f);
-        band.offsetMax = new Vector2(-10f, -10f);
-        UIBuilder.Image(band, null, shadeColor, false);
-        title = UIBuilder.Text(UIBuilder.Child("Title", band, new Vector2(0.02f, 0f), new Vector2(0.98f, 1f)),
-            model, expedition.expeditionName, 36, TextAnchor.MiddleLeft);
-        title.color = Color.white;
-
         BuildBoss();
         BuildParty();
         StartCoroutine(Play());
@@ -209,16 +198,16 @@ public class RaidPanel : MonoBehaviour
 
         // its name and its life, at the top right
         RectTransform bar = UIBuilder.Child("BossBar", rect, new Vector2(0.5f, 1f), new Vector2(0.97f, 1f));
-        bar.offsetMin = new Vector2(0f, -108f);
-        bar.offsetMax = new Vector2(0f, -78f);
+        bar.offsetMin = new Vector2(0f, -68f);
+        bar.offsetMax = new Vector2(0f, -38f);
         UIBuilder.Image(bar, null, barBackColor, false);
         bossFill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
         UIBuilder.Image(bossFill, null, bossBarColor, false);
         bossHpText = UIBuilder.Text(UIBuilder.Child("Hp", bar, Vector2.zero, Vector2.one), model, "", 22, TextAnchor.MiddleCenter);
         bossHpText.color = Color.white;
         RectTransform nameRect = UIBuilder.Child("BossName", rect, new Vector2(0.5f, 1f), new Vector2(0.97f, 1f));
-        nameRect.offsetMin = new Vector2(0f, -78f);
-        nameRect.offsetMax = new Vector2(0f, -62f);
+        nameRect.offsetMin = new Vector2(0f, -38f);
+        nameRect.offsetMax = new Vector2(0f, -12f);
         Text name = UIBuilder.Text(nameRect, model, BossName(), 24, TextAnchor.LowerRight);
         name.color = new Color(1f, 0.85f, 0.6f);
         Outline outline = name.gameObject.AddComponent<Outline>();
@@ -311,7 +300,7 @@ public class RaidPanel : MonoBehaviour
         float start = -(rect.sizeDelta.x * 0.3f + 150f);
         foreach (Hero hero in heroes) hero.root.anchoredPosition = new Vector2(start, 0f);
         bossGroup.alpha = 0f;
-        SoundManager.Play(Sfx.Step, 0.8f, 0.7f);
+        ExpeditionFold.Play(Sfx.Step, 0.8f, 0.7f);
         float walk = duration * 0.75f;
         for (float time = 0f; time < duration; time += Time.deltaTime)
         {
@@ -330,7 +319,7 @@ public class RaidPanel : MonoBehaviour
         foreach (Hero hero in heroes) hero.root.anchoredPosition = Vector2.zero;
         bossGroup.alpha = 1f;
         Float(new Vector2(0f, 20f), L.T("raid.fight"), criticalColor, 56);
-        SoundManager.Play(Sfx.EventReach, 0.8f, 0.8f);
+        ExpeditionFold.Play(Sfx.EventReach, 0.8f, 0.8f);
     }
 
     /// <summary>An event that happened while the game was closed: only what is left of it shows.</summary>
@@ -374,7 +363,7 @@ public class RaidPanel : MonoBehaviour
                     if (e.crit) Hurt();
                     Float(BossPosition() + spread, "-" + e.amount + (e.crit ? " !" : ""),
                         e.skill == "poison" ? poisonColor : e.crit ? criticalColor : damageColor, e.crit ? 44 : 34);
-                    SoundManager.Play(e.crit ? Sfx.CriticalHit : Sfx.Hit, indirect ? 1.4f : 1f, fightSoundVolume);
+                    ExpeditionFold.Play(e.crit ? Sfx.CriticalHit : Sfx.Hit, indirect ? 1.4f : 1f, fightSoundVolume);
                 }
                 else
                 {
@@ -383,7 +372,7 @@ public class RaidPanel : MonoBehaviour
                     if (!smashed) Strike(false);
                     if (hero != null) Punch(hero.body, new Vector2(smashed ? -24f : -10f, 0f), 0.15f);
                     Float(at + spread, "-" + e.amount, hurtColor, smashed ? 40 : 34);
-                    SoundManager.Play(Sfx.Hurt, 1f, fightSoundVolume);
+                    ExpeditionFold.Play(Sfx.Hurt, 1f, fightSoundVolume);
                 }
                 break;
             case RaidEventAPI.HEAL:
@@ -402,14 +391,14 @@ public class RaidPanel : MonoBehaviour
                 smashAt = e.t;
                 Strike(true);
                 Float(BossPosition() + new Vector2(-60f, 60f), L.T("raid.smash"), chargeColor, 48);
-                SoundManager.Play(Sfx.CriticalHit, 0.6f, 0.9f);
+                ExpeditionFold.Play(Sfx.CriticalHit, 0.6f, 0.9f);
                 Punch(arena, new Vector2(0f, -14f), 0.3f);
                 break;
             case RaidEventAPI.RAGE:
                 raging = true;
                 bossImage.color = rageColor;
                 Float(BossPosition() + new Vector2(0f, 90f), L.T("raid.rage"), chargeColor, 56);
-                SoundManager.Play(Sfx.SkillUse, 0.5f, 0.9f);
+                ExpeditionFold.Play(Sfx.SkillUse, 0.5f, 0.9f);
                 Punch(bossRoot, new Vector2(0f, 20f), 0.3f);
                 break;
             case RaidEventAPI.FETTER:
@@ -422,7 +411,7 @@ public class RaidPanel : MonoBehaviour
         if (named && hero != null)
         {
             Float(HeroPosition(hero) + new Vector2(0f, 95f), Equipment.SkillName(e.skill), skillColor, 28);
-            SoundManager.Play(Sfx.SkillUse, 1f, fightSoundVolume);
+            ExpeditionFold.Play(Sfx.SkillUse, 1f, fightSoundVolume);
         }
         if (hero != null && e.hp.HasValue) SetHp(hero, e.hp.Value);
         SetBossHp(e.bossHp);
@@ -435,7 +424,7 @@ public class RaidPanel : MonoBehaviour
         SetPose(BossArt.WINDUP);
         Float(BossPosition() + new Vector2(0f, 110f), "!", chargeColor, 64);
         Float(BossPosition() + new Vector2(-40f, 40f), L.T("raid.charge"), chargeColor, 30);
-        SoundManager.Play(Sfx.SkillUse, 0.6f, 0.7f);
+        ExpeditionFold.Play(Sfx.SkillUse, 0.6f, 0.7f);
         Color rest = raging ? rageColor : Color.white;
         float limit = Mathf.Max(0.3f, duration) + 0.5f;
         for (float time = 0f; charging && time < limit; time += Time.deltaTime)
@@ -499,7 +488,7 @@ public class RaidPanel : MonoBehaviour
     {
         Punch(bossBody, new Vector2(-18f, 0f), 0.2f);
         Float(HeroPosition(hero) + new Vector2(0f, 70f), L.T("raid.fetter"), fetterColor, 34);
-        SoundManager.Play(Sfx.SkillUse, 0.8f, 0.8f);
+        ExpeditionFold.Play(Sfx.SkillUse, 0.8f, 0.8f);
         hero.fetteredUntil = Time.time + duration;
         if (hero.chains == null)
         {
@@ -530,7 +519,7 @@ public class RaidPanel : MonoBehaviour
         hero.down = true;
         SetHp(hero, 0);
         Float(HeroPosition(hero) + new Vector2(0f, 60f), "K.O.", hurtColor, 44);
-        SoundManager.Play(Sfx.Hurt, 0.6f, 0.8f);
+        ExpeditionFold.Play(Sfx.Hurt, 0.6f, 0.8f);
         for (float time = 0f; time < 0.4f; time += Time.deltaTime)
         {
             hero.body.localRotation = Quaternion.Euler(0f, 0f, 90f * time / 0.4f);
@@ -550,7 +539,7 @@ public class RaidPanel : MonoBehaviour
         {
             expedition.floorsCompleted = expedition.nbTtotalFloor;
             SetBossHp(0);
-            SoundManager.Play(Sfx.MonsterDown, 0.7f, 0.9f);
+            ExpeditionFold.Play(Sfx.MonsterDown, 0.7f, 0.9f);
             // the fight is over only once the boss is nothing but dust
             yield return CrumbleBoss();
             Float(new Vector2(0f, 40f), L.T("raid.victory"), criticalColor, 64);

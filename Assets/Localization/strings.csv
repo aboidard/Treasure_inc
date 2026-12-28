@@ -408,7 +408,6 @@ error.nobody,All your characters are on expeditions. Open the chest of a returne
 dig.error.failed,"Could not dig, please try again later!","Impossible de creuser, veuillez réessayer ultérieurement !"
 run.barricade,Barricade,Barricade
 run.healed,+{0} HP,+{0} PV
-run.floor,floor {0}/{1},étage {0}/{1}
 run.untouchable,Untouchable,Intouchable
 run.dodge,Dodge,Esquive
 autoselect.equipable,equipment,équipables
