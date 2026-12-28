@@ -3740,6 +3740,862 @@ MonoBehaviour:
     m_Localized: Tip
     m_Metadata:
       m_Items: []
+  - m_Id: 7239636416069632
+    m_Localized: Your nickname
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429760
+    m_Localized: Change nickname
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429761
+    m_Localized: '{0} change left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429762
+    m_Localized: '{0} changes left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429763
+    m_Localized: No change left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429764
+    m_Localized: New nickname
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429765
+    m_Localized: Take this nickname
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429766
+    m_Localized: Keep {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429767
+    m_Localized: Either way you will have {0} change left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429768
+    m_Localized: Either way you will have {0} changes left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429769
+    m_Localized: This was your last change.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429770
+    m_Localized: Could not change your nickname, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429771
+    m_Localized: Adventurer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429772
+    m_Localized: Countess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429773
+    m_Localized: Count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429774
+    m_Localized: Baroness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429775
+    m_Localized: Baron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429776
+    m_Localized: Duchess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429777
+    m_Localized: Duke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429778
+    m_Localized: Marchioness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429779
+    m_Localized: Marquis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429780
+    m_Localized: Princess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429781
+    m_Localized: Prince
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429782
+    m_Localized: Queen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429783
+    m_Localized: King
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429784
+    m_Localized: Lady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429785
+    m_Localized: Sire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429786
+    m_Localized: Captain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429787
+    m_Localized: Admiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429788
+    m_Localized: General
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429789
+    m_Localized: Colonel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429790
+    m_Localized: Sergeant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429791
+    m_Localized: Corporal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429792
+    m_Localized: Knight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429793
+    m_Localized: Doctor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429794
+    m_Localized: Professor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429795
+    m_Localized: Maestro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429796
+    m_Localized: Pirate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429797
+    m_Localized: Corsair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429798
+    m_Localized: Sheriff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429799
+    m_Localized: Ninja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429800
+    m_Localized: Druid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429801
+    m_Localized: Witch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429802
+    m_Localized: Emperor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429803
+    m_Localized: Empress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429804
+    m_Localized: Sultan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429805
+    m_Localized: Sultana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429806
+    m_Localized: Vizier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429807
+    m_Localized: Pharaoh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429808
+    m_Localized: Tsar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429809
+    m_Localized: Tsarina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429810
+    m_Localized: Viscount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429811
+    m_Localized: Viscountess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429812
+    m_Localized: Archduke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429813
+    m_Localized: Archduchess
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429814
+    m_Localized: Lord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429815
+    m_Localized: Regent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429816
+    m_Localized: Chancellor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429817
+    m_Localized: Minister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429818
+    m_Localized: President
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429819
+    m_Localized: Madam President
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429820
+    m_Localized: Ambassador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429821
+    m_Localized: Consul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429822
+    m_Localized: Mayor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429823
+    m_Localized: Judge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429824
+    m_Localized: Marshal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429825
+    m_Localized: Commander
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429826
+    m_Localized: Major
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429827
+    m_Localized: Lieutenant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429828
+    m_Localized: Brigadier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429829
+    m_Localized: Cadet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429830
+    m_Localized: Cabin Boy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429831
+    m_Localized: Sailor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429832
+    m_Localized: Buccaneer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429833
+    m_Localized: Pilot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429834
+    m_Localized: Astronaut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429835
+    m_Localized: Explorer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429836
+    m_Localized: Trailblazer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429837
+    m_Localized: Squire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429838
+    m_Localized: Paladin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429839
+    m_Localized: Archer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429840
+    m_Localized: Gladiator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429841
+    m_Localized: Viking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429842
+    m_Localized: Samurai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429843
+    m_Localized: Barbarian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429844
+    m_Localized: Musketeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429845
+    m_Localized: Sentinel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429846
+    m_Localized: Guardian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429847
+    m_Localized: Champion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429848
+    m_Localized: Heroine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429849
+    m_Localized: Magician
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429850
+    m_Localized: Enchantress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429851
+    m_Localized: Mage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429852
+    m_Localized: Wizard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429853
+    m_Localized: Alchemist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429854
+    m_Localized: Oracle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429855
+    m_Localized: Fairy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429856
+    m_Localized: Bard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429857
+    m_Localized: Troubadour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429858
+    m_Localized: Jester
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429859
+    m_Localized: Clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429860
+    m_Localized: Blacksmith
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429861
+    m_Localized: Lumberjack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429862
+    m_Localized: Baker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429863
+    m_Localized: Chef
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429864
+    m_Localized: Miller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429865
+    m_Localized: Postman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429866
+    m_Localized: Detective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429867
+    m_Localized: Inspector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429868
+    m_Localized: Agent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429869
+    m_Localized: Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429870
+    m_Localized: Madam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429871
+    m_Localized: Mister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429872
+    m_Localized: Radish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429873
+    m_Localized: Turnip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429874
+    m_Localized: Leek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429875
+    m_Localized: Pickle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429876
+    m_Localized: Cabbage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429877
+    m_Localized: Broccoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429878
+    m_Localized: Artichoke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429879
+    m_Localized: Pumpkin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429880
+    m_Localized: Squash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429881
+    m_Localized: Lentil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429882
+    m_Localized: Bean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429883
+    m_Localized: Spinach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429884
+    m_Localized: Beetroot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429885
+    m_Localized: Fennel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429886
+    m_Localized: Celery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429887
+    m_Localized: Onion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429888
+    m_Localized: Shallot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429889
+    m_Localized: Potato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429890
+    m_Localized: Mushroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429891
+    m_Localized: Truffle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429892
+    m_Localized: Plum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429893
+    m_Localized: Cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429894
+    m_Localized: Blueberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429895
+    m_Localized: Currant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429896
+    m_Localized: Raspberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429897
+    m_Localized: Pineapple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429898
+    m_Localized: Kiwi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429899
+    m_Localized: Mango
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429900
+    m_Localized: Lemon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429901
+    m_Localized: Clementine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429902
+    m_Localized: Hazelnut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429903
+    m_Localized: Chestnut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429904
+    m_Localized: Pistachio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429905
+    m_Localized: Peanut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429906
+    m_Localized: Toast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429907
+    m_Localized: Brioche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429908
+    m_Localized: Croissant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429909
+    m_Localized: Pancake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429910
+    m_Localized: Waffle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429911
+    m_Localized: Biscuit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429912
+    m_Localized: Nougat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429913
+    m_Localized: Caramel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429914
+    m_Localized: Liquorice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429915
+    m_Localized: Marshmallow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429916
+    m_Localized: Praline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429917
+    m_Localized: Meringue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429918
+    m_Localized: Camembert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429919
+    m_Localized: Raclette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429920
+    m_Localized: Roquefort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429921
+    m_Localized: Mustard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429922
+    m_Localized: Ketchup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429923
+    m_Localized: Paprika
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429924
+    m_Localized: Cinnamon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429925
+    m_Localized: Vanilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429926
+    m_Localized: Nutmeg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429927
+    m_Localized: Ravioli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429928
+    m_Localized: Macaroni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429929
+    m_Localized: Omelette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429930
+    m_Localized: Sock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429931
+    m_Localized: Slipper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429932
+    m_Localized: Mitten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429933
+    m_Localized: Scarf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429934
+    m_Localized: Button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429935
+    m_Localized: Umbrella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429936
+    m_Localized: Saucepan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429937
+    m_Localized: Ladle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429938
+    m_Localized: Teapot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429939
+    m_Localized: Fork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429940
+    m_Localized: Colander
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429941
+    m_Localized: Stool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429942
+    m_Localized: Cushion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429943
+    m_Localized: Candle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429944
+    m_Localized: Wheelbarrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429945
+    m_Localized: Watering Can
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429946
+    m_Localized: Trumpet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429947
+    m_Localized: Drum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429948
+    m_Localized: Accordion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429949
+    m_Localized: Confetti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429950
+    m_Localized: Spinning Top
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429951
+    m_Localized: Domino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429952
+    m_Localized: Penguin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429953
+    m_Localized: Hedgehog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429954
+    m_Localized: Marmot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429955
+    m_Localized: Otter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429956
+    m_Localized: Raccoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429957
+    m_Localized: Owl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429958
+    m_Localized: Duck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429959
+    m_Localized: Pelican
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429960
+    m_Localized: Lobster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429961
+    m_Localized: Shrimp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429962
+    m_Localized: Snail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429963
+    m_Localized: Dragonfly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429964
+    m_Localized: Ladybug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429965
+    m_Localized: Frog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429966
+    m_Localized: Badger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429967
+    m_Localized: Llama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429968
+    m_Localized: Koala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429969
+    m_Localized: Thunder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429970
+    m_Localized: Storm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429971
+    m_Localized: Nugget
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7239636445429972
+    m_Localized: Chicken-Seal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
