@@ -101,7 +101,7 @@ scene.press_start,tap to start,appuyer pour commencer
 scene.sell_all,Sell all,Tout vendre
 scene.auto_select,Auto select,Selection automatique
 scene.send,Send!,Envoyer !
-scene.team,team,equipe
+scene.team,Team,Équipe
 common.loading,Loading...,Chargement...
 error.title,Error!,Erreur !
 count.coin.one,{0} coin,{0} pièce
@@ -477,6 +477,8 @@ settings.sound_off,Sound: off,Sons : coupés
 settings.sound_on,Sound: on,Sons : activés
 settings.skin,Interface style: {0},Style de l'interface : {0}
 skin.coffre,Cursed chest,Coffre maudit
+skin.temple,Temple of Mordak,Temple de Mordak
+skin.dossier,Marius's file,Dossier de Marius
 skin.bleu,Blue (old),Bleu (ancien)
 team.stats,Stats,Stats
 team.busy,{0} is on an expedition: their equipment cannot be changed before they return.,{0} est en expédition : son équipement ne peut pas être changé avant son retour.

@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90e2a222dccec214dad9be965f7f2459, type: 3}
+  m_Name: dossier
+  m_EditorClassIdentifier: 
+  id: dossier
+  nameKey: skin.dossier
+  order: 2
+  developmentOnly: 0
+  sprites:
+  - role: 0
+    sprite: {fileID: 21300000, guid: eb7e4c3f89e83034d915bbe925fcd336, type: 3}
+    type: 2
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 1
+    sprite: {fileID: 21300000, guid: 59119f08ee0ec6f4889c9250a275de9b, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 2
+    sprite: {fileID: 21300000, guid: f9352a009777fa144bb7101938ce4b33, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 3
+    sprite: {fileID: 21300000, guid: da1925735c897de45806f5bba687e8f4, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 4
+    sprite: {fileID: 21300000, guid: 1ca41ab0d9a353b4aa8829815052452c, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 5
+    sprite: {fileID: 21300000, guid: 07c5d5ff154ac4f46a38864e3d5e3aac, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 6
+    sprite: {fileID: 21300000, guid: 104c39b700050b74ab7d26b0413c79fd, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 7
+    sprite: {fileID: 21300000, guid: f764a745378b7bf49a9baf1225d486e7, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 8
+    sprite: {fileID: 21300000, guid: af8be87bb5b31ec4c9e1873e91634fc6, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 9
+    sprite: {fileID: 21300000, guid: b6aed9a985b672e478a8c82a285162ff, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 10
+    sprite: {fileID: 21300000, guid: 899d6a2329916a446b299b4bb9a24df9, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 11
+    sprite: {fileID: 21300000, guid: 6ce6502169ba60243bb9ceb7af26a2f4, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 12
+    sprite: {fileID: 21300000, guid: 93c272db0ce90474098f79c18da05451, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 13
+    sprite: {fileID: 21300000, guid: 2e3a8b2700c437745a51455443c9149e, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 14
+    sprite: {fileID: 21300000, guid: 6b61130831b0afe488a6f2913d563df9, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 15
+    sprite: {fileID: 21300000, guid: bd6400c63cd13bb4b95fcc37715d4cc8, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 16
+    sprite: {fileID: 21300000, guid: 05d81b82434968d458bf568aed25acd8, type: 3}
+    type: 2
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 17
+    sprite: {fileID: 21300000, guid: 1ea6578633bace94681c03840c7a8c77, type: 3}
+    type: 1
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 21
+    sprite: {fileID: 21300000, guid: 1812407af8a18354bb3829266b4dd30b, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  - role: 22
+    sprite: {fileID: 21300000, guid: 5033a679ea343f14882a2511348e4271, type: 3}
+    type: 0
+    tint: {r: 1, g: 1, b: 1, a: 1}
+  textOnPanel: {r: 0.22745098, g: 0.14117648, b: 0.09411765, a: 1}
+  textOnRow: {r: 0.22745098, g: 0.14117648, b: 0.09411765, a: 1}
+  textSecondary: {r: 0.42745098, g: 0.29803923, b: 0.2, a: 1}
+  textOnButton: {r: 1, g: 0.94509804, b: 0.8392157, a: 1}
+  textOnButtonSecondary: {r: 0.22745098, g: 0.14117648, b: 0.09411765, a: 1}
+  textOnButtonDisabled: {r: 0.41568628, g: 0.32941177, b: 0.21960784, a: 1}
+  textOnTabOpen: {r: 1, g: 0.94509804, b: 0.8392157, a: 1}
+  textOnTabClosed: {r: 0.17254902, g: 0.09411765, b: 0.07058824, a: 1}
+  textOnTitlePlate: {r: 0.22745098, g: 0.14117648, b: 0.09411765, a: 1}
+  textOnTitleBar: {r: 0.22745098, g: 0.14117648, b: 0.09411765, a: 1}
+  highlight: {r: 0.5411765, g: 0.29411766, b: 0, a: 1}
+  good: {r: 0.15686275, g: 0.4392157, b: 0.12156863, a: 1}
+  error: {r: 0.7019608, g: 0.1254902, b: 0.101960786, a: 1}
+  textShadow: {r: 0, g: 0, b: 0, a: 0}
+  textOnSky: {r: 1, g: 0.94509804, b: 0.8392157, a: 1}
+  textOnShade: {r: 1, g: 0.94509804, b: 0.8392157, a: 1}
+  gem: {r: 0.7019608, g: 0.1254902, b: 0.101960786, a: 1}
+  row: {r: 0.99215686, g: 0.9607843, b: 0.8784314, a: 1}
+  inset: {r: 1, g: 0.98039216, b: 0.91764706, a: 1}
+  groove: {r: 0.8509804, g: 0.7647059, b: 0.6039216, a: 1}
+  shade: {r: 0.22745098, g: 0.14117648, b: 0.09411765, a: 0.84705883}
+  banner: {r: 0.9529412, g: 0.83137256, b: 0.56078434, a: 1}
+  sky: {r: 0.29411766, g: 0.19607843, b: 0.14901961, a: 1}
+  rarityText:
+    common: {r: 0.35686275, g: 0.2901961, b: 0.23529412, a: 1}
+    uncommon: {r: 0.15686275, g: 0.4392157, b: 0.12156863, a: 1}
+    rare: {r: 0.11372549, g: 0.33333334, b: 0.65882355, a: 1}
+    epic: {r: 0.47843137, g: 0.16470589, b: 0.61960787, a: 1}
+    legendary: {r: 0.65882355, g: 0.29803923, b: 0, a: 1}
+  rarityFrame:
+    common: {r: 0.7176471, g: 0.6313726, b: 0.5176471, a: 1}
+    uncommon: {r: 0.49803922, g: 0.68235296, b: 0.36078432, a: 1}
+    rare: {r: 0.48235294, g: 0.6392157, b: 0.8392157, a: 1}
+    epic: {r: 0.7058824, g: 0.5294118, b: 0.8117647, a: 1}
+    legendary: {r: 0.9019608, g: 0.627451, b: 0.2509804, a: 1}
+  rankText:
+  - {r: 0.35686275, g: 0.3764706, b: 0.40784314, a: 1}
+  - {r: 0.15686275, g: 0.4392157, b: 0.12156863, a: 1}
+  - {r: 0.11372549, g: 0.33333334, b: 0.65882355, a: 1}
+  - {r: 0.47843137, g: 0.16470589, b: 0.61960787, a: 1}
+  - {r: 0.5411765, g: 0.3529412, b: 0, a: 1}
+  - {r: 0.6901961, g: 0.22745098, b: 0.03137255, a: 1}
+  - {r: 0.6901961, g: 0.101960786, b: 0.47058824, a: 1}

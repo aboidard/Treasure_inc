@@ -30,6 +30,9 @@ public enum SkinSprite
     DecoEye = 18,
     DecoTeethTop = 19,
     DecoTeethBottom = 20,
+    /// <summary>What sits on the top edge of a big panel, on its left and on its right.</summary>
+    DecoTopLeft = 21,
+    DecoTopRight = 22,
 }
 
 /// <summary>What a color of the interface is for. Saved as numbers in the scenes: only add at the end.</summary>
@@ -53,6 +56,19 @@ public enum SkinColor
     Good = 14,
     /// <summary>What is written on a SkinSprite.Row.</summary>
     TextOnRow = 15,
+    /// <summary>A dark box over a panel, the back of a gauge: dark in every skin, for light texts.</summary>
+    Shade = 16,
+    TextOnShade = 17,
+    /// <summary>A band that stands out in a list; its texts are those of a row.</summary>
+    Banner = 18,
+    /// <summary>What speaks of gems.</summary>
+    Gem = 19,
+    /// <summary>On the picture TitlePlate, which may differ from the plate of the decoration (DecoTitlePlate).</summary>
+    TextOnTitleBar = 20,
+    /// <summary>Straight on the sky, on the start screen.</summary>
+    TextOnSky = 21,
+    /// <summary>The empty part of a gauge drawn on a panel, a square that is not filled.</summary>
+    Groove = 22,
 }
 
 /// <summary>
@@ -113,20 +129,43 @@ public class UISkin : ScriptableObject
     public Color textOnTabOpen = Color.black;
     public Color textOnTabClosed = Color.white;
     public Color textOnTitlePlate = Color.black;
+    [Tooltip("On the picture TitlePlate: the name of an expedition, the player in a ranking")]
+    public Color textOnTitleBar = Color.black;
     public Color highlight = Color.yellow;
     public Color good = Color.green;
     public Color error = Color.red;
+    [Tooltip("Transparent: no shadow under the texts, for a light skin")]
     public Color textShadow = Color.black;
+    [Tooltip("Straight on the sky, on the start screen")]
+    public Color textOnSky = Color.white;
+    [Tooltip("On a dark box or a gauge")]
+    public Color textOnShade = Color.white;
+    [Tooltip("The amounts of gems")]
+    public Color gem = new Color(1f, 0.45f, 0.45f);
 
     [Header("Backgrounds")]
     public Color row = Color.gray;
     public Color inset = Color.black;
+    [Tooltip("The empty part of a gauge drawn on a panel")]
+    public Color groove = Color.black;
+    [Tooltip("A dark box over a panel, the back of a gauge: dark in every skin")]
+    public Color shade = new Color(0f, 0f, 0f, 0.45f);
+    [Tooltip("A band that stands out in a list")]
+    public Color banner = new Color(0.42f, 0.2f, 0.02f, 0.55f);
     [Tooltip("The background of the scene, behind everything")]
     public Color sky = Color.black;
 
     [Header("Rarities")]
     public RarityColors rarityText = new RarityColors();
     public RarityColors rarityFrame = new RarityColors();
+
+    [Header("Ranks of the characters, written on a panel")]
+    [Tooltip("D, C, B, A, S, SS, SSS")]
+    public Color[] rankText =
+    {
+        new Color(0.66f, 0.68f, 0.72f), new Color(0.38f, 0.85f, 0.45f), new Color(0.32f, 0.62f, 1f), new Color(0.74f, 0.45f, 1f),
+        new Color(1f, 0.82f, 0.25f), new Color(1f, 0.42f, 0.2f), new Color(1f, 0.3f, 0.75f),
+    };
 
     /// <summary>The picture of a role; null when the skin has none (a decoration it does without).</summary>
     public Entry Find(SkinSprite role)
@@ -150,6 +189,7 @@ public class UISkin : ScriptableObject
             case SkinColor.TextOnTabOpen: return textOnTabOpen;
             case SkinColor.TextOnTabClosed: return textOnTabClosed;
             case SkinColor.TextOnTitlePlate: return textOnTitlePlate;
+            case SkinColor.TextOnTitleBar: return textOnTitleBar;
             case SkinColor.Highlight: return highlight;
             case SkinColor.Good: return good;
             case SkinColor.Error: return error;
@@ -157,6 +197,12 @@ public class UISkin : ScriptableObject
             case SkinColor.Inset: return inset;
             case SkinColor.TextShadow: return textShadow;
             case SkinColor.Sky: return sky;
+            case SkinColor.Shade: return shade;
+            case SkinColor.TextOnSky: return textOnSky;
+            case SkinColor.Groove: return groove;
+            case SkinColor.TextOnShade: return textOnShade;
+            case SkinColor.Banner: return banner;
+            case SkinColor.Gem: return gem;
             default: return textOnPanel;
         }
     }

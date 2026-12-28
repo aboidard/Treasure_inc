@@ -19,7 +19,7 @@ public class ArenaHomePage : ArenaPage
     public Button rankingButton;
 
     private static Color LeftColor => UISkins.Current.highlight;
-    private static Color UsedColor => UISkins.Current.inset;
+    private static Color UsedColor => UISkins.Current.groove;
 
     private bool loading;
 

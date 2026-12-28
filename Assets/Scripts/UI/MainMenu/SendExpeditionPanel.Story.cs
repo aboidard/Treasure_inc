@@ -321,21 +321,21 @@ public partial class SendExpeditionPanel
         caseInfo.offsetMin = new Vector2(0f, -6f - height);
         caseInfo.offsetMax = new Vector2(0f, -6f);
         caseInfo.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-        UIBuilder.Image(caseInfo, null, new Color(0f, 0f, 0f, 0.45f), false);
+        SkinText.Set(UIBuilder.Image(caseInfo, null, Color.white, false), SkinColor.Shade);
 
         Text label = UIBuilder.Text(UIBuilder.Child("Label", caseInfo, new Vector2(0.02f, 0.52f), new Vector2(0.3f, 0.98f)),
             UIBuilder.ModelText, "", 26, TextAnchor.MiddleLeft);
-        label.color = Color.white;
+        SkinText.Set(label, SkinColor.TextOnShade);
         RectTransform bar = UIBuilder.Child("Bar", caseInfo, new Vector2(0.31f, 0.6f), new Vector2(0.97f, 0.9f));
         UIBuilder.Image(bar, null, new Color(0.15f, 0.12f, 0.1f, 1f), false);
         RectTransform fill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
         UIBuilder.Image(fill, null, new Color(1f, 0.82f, 0.2f), false);
         Text details = UIBuilder.Text(UIBuilder.Child("Details", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.5f)),
             UIBuilder.ModelText, "", 24, TextAnchor.MiddleLeft);
-        details.color = Color.white;
+        SkinText.Set(details, SkinColor.TextOnShade);
         Text prompt = UIBuilder.Text(UIBuilder.Child("Prompt", caseInfo, new Vector2(0.02f, 0.04f), new Vector2(0.98f, 0.96f)),
             UIBuilder.ModelText, "", 28, TextAnchor.MiddleCenter);
-        prompt.color = Color.white;
+        SkinText.Set(prompt, SkinColor.TextOnShade);
         return caseInfo;
     }
 

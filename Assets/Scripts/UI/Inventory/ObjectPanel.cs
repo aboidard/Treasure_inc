@@ -136,9 +136,6 @@ public class ObjectPanel : MonoBehaviour
     public const string CompareArrowName = "CompareArrow";
     private Image compareArrow;
     private static Sprite[] compareSprites;
-    private static readonly Color compareUpColor = new Color(0.35f, 0.9f, 0.4f);
-    private static readonly Color compareDownColor = new Color(1f, 0.35f, 0.35f);
-    private static readonly Color compareEqualColor = new Color(0.7f, 0.7f, 0.7f);
 
     /// <summary>
     /// The arrow of the object CompareArrow of the prefab ObjectPanel: green and up when the item is better than the
@@ -167,7 +164,7 @@ public class ObjectPanel : MonoBehaviour
         }
         int index = verdict.Value + 1;
         compareArrow.sprite = compareSprites[index];
-        compareArrow.color = index == 2 ? compareUpColor : index == 0 ? compareDownColor : compareEqualColor;
+        compareArrow.color = index == 2 ? UISkins.Current.good : index == 0 ? UISkins.Current.error : UISkins.Current.textSecondary;
         compareArrow.transform.SetAsLastSibling();
     }
 

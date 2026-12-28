@@ -299,14 +299,12 @@ public class MineReturnView : MonoBehaviour
         view.itemsScroll.horizontal = false;
         view.itemsScroll.movementType = ScrollRect.MovementType.Clamped;
         view.nothing = UIBuilder.Text(UIBuilder.Child("Nothing", viewport, new Vector2(0.08f, 0.1f), new Vector2(0.92f, 0.9f)), model, "", 50, TextAnchor.MiddleCenter);
-        view.nothing.color = Color.white;
+        SkinText.Set(view.nothing, SkinColor.TextOnRow);
         view.left = UIBuilder.Text(UIBuilder.Child("Left", content, Vector2.zero, Vector2.one), model, "", 40, TextAnchor.MiddleLeft);
         // as tall as the text
         view.left.resizeTextForBestFit = false;
-        view.left.color = new Color(1f, 0.93f, 0.55f);
-        Shadow shadow = view.left.gameObject.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
-        shadow.effectDistance = new Vector2(2f, -2f);
+        SkinText.Set(view.left, SkinColor.Highlight);
+        SkinShadow.Add(view.left, 2f);
 
         view.billTitle = Line("BillTitle", content, model, 48, 60f);
         view.bill = UIBuilder.Child("Bill", content, Vector2.zero, Vector2.one);

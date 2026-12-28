@@ -32,7 +32,8 @@ Les noms d'objets, descriptions, monstres et personnages du moteur y sont écrit
   du mode histoire, sous `LocationGridPanel` de `MainScene` (`SendExpeditionPanel.BuildStoryLayout`).
   Police : `UIBuilder.ModelText`, `Assets/Font/Jersey15-Regular.ttf`.
 - Skins : une couleur de texte ou de fond d'interface vient de la feuille du skin (`UISkins.Current`, `SkinImage`,
-  `SkinText`, `SkinButton`), pas d'un script ; les images d'un skin sont des PNG. Voir « Skins de l'interface » du README.
+  `SkinText`, `SkinButton`, `SkinShadow`), pas d'un script ; les images d'un skin sont des PNG. Le skin `dossier` est
+  clair : pas de texte blanc en dur. Voir « Skins de l'interface » du README.
 - Numéros partagés avec le moteur (emplacements 1–9, `graphics` = rang dans `ItemManager.sprites`, skins `ItemArt`) :
   ne jamais réordonner ; n'ajouter qu'en accord avec le moteur.
 - Les textes des compétences (`spe1`, `spe2`…) sont dans `Equipment.cs`.

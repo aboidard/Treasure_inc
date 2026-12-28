@@ -18,6 +18,8 @@ public class InventoryPanel : Panel
     public GameObject autoSelectButton;
     /// <summary>"Meilleur choix", shown while a slot is being filled: equips the item with the best score (see Equipment.Score).</summary>
     public GameObject bestChoiceButton;
+    /// <summary>The arrow back to the crew, shown while a slot is being filled.</summary>
+    public GameObject cancelButton;
     /// <summary>The tabs of the categories (object "CategoryTabs" of the panel); without them, every item is listed.</summary>
     public InventoryTabs tabs;
     /// <summary>What goes up to the top of the tabs while they are hidden: the list and its scrollbar.</summary>
@@ -28,7 +30,6 @@ public class InventoryPanel : Panel
     private int equipSlot;
     private bool equipRequested;
     private GameObject unequipButton;
-    private GameObject cancelButton;
     private EquipTooltip tooltip;
     private int listPaddingBottom = -1;
 
@@ -153,7 +154,7 @@ public class InventoryPanel : Panel
     /// Opens the inventory on the items that fit a slot of a character: a click on one of them shows what it
     /// changes compared to the item of the slot (see EquipTooltip), a second click or the button of the tooltip
     /// equips it (only the button for an item another character wears: it is taken from them). The item already in the slot can be taken off with the "Retirer" button, and the arrow at the
-    /// bottom right goes back to the crew without changing anything.
+    /// bottom goes back to the crew without changing anything.
     /// </summary>
     public void ShowForEquip(GameCharacter character, int slot)
     {
@@ -405,47 +406,16 @@ public class InventoryPanel : Panel
     }
 
     /// <summary>
-    /// The arrow at the bottom right of the panel, shown while a slot is being filled: back to the crew without
-    /// any change. The list keeps some room below its last row, so that the button never hides an item.
+    /// The arrow at the bottom of the panel (object "CancelEquipButton" of the scene, left of the tab of the chests),
+    /// shown while a slot is being filled: back to the crew without any change. The list keeps some room below its last
+    /// row, so that the button never hides an item.
     /// </summary>
     private void UpdateCancelButton()
     {
         GridLayoutGroup grid = listObject.GetComponent<GridLayoutGroup>();
         if (listPaddingBottom < 0) listPaddingBottom = grid.padding.bottom;
-        float side = sellModeButton.GetComponent<RectTransform>().rect.height * 1.4f;
+        float side = cancelButton.GetComponent<RectTransform>().rect.height;
         grid.padding.bottom = listPaddingBottom + (IsEquipMode ? Mathf.CeilToInt(side * 1.2f) : 0);
-
-        if (cancelButton == null)
-        {
-            if (!IsEquipMode) return;
-            // same look as the other buttons of the panel, with an arrow instead of the texts
-            cancelButton = Instantiate(autoSelectButton, panel.transform);
-            cancelButton.name = "CancelEquipButton";
-            foreach (Text text in cancelButton.GetComponentsInChildren<Text>(true))
-            {
-                Destroy(text.gameObject);
-            }
-            RectTransform rect = cancelButton.GetComponent<RectTransform>();
-            // bottom right, left of the scrollbar
-            rect.anchorMin = rect.anchorMax = new Vector2(0.95f, 0.03f);
-            rect.pivot = new Vector2(1f, 0f);
-            rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = new Vector2(side, side);
-            Sprite arrow = UIBuilder.PixelSprite(
-                "..#......",
-                ".##......",
-                "#######..",
-                ".##...##.",
-                "..#....##",
-                "......##.",
-                "..#####..");
-            RectTransform icon = UIBuilder.Child("Arrow", rect, new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.8f));
-            Button button = cancelButton.GetComponent<Button>();
-            UIBuilder.ButtonIcon(button, icon, arrow);
-            // the copy must not open the auto select panel
-            button.onClick = new Button.ButtonClickedEvent();
-            button.onClick.AddListener(CancelEquip);
-        }
         cancelButton.transform.SetAsLastSibling();
         cancelButton.SetActive(IsEquipMode);
     }

@@ -8,7 +8,12 @@ public class SkinImage : SkinElement
     [SerializeField] private SkinSprite role;
     [Tooltip("The color stays the one of the Image: a frame tinted by the code, a transparency")]
     [SerializeField] private bool keepColor;
+    [Tooltip("The size follows the picture, whose shape changes with the skin: a decoration")]
+    [SerializeField] private bool pictureSize;
     [SerializeField, HideInInspector] private Color painted = Color.white;
+
+    // the "reference pixels per unit" of the canvases of the game
+    private const float CanvasPixelsPerUnit = 300f;
 
     public SkinSprite Role => role;
 
@@ -32,6 +37,10 @@ public class SkinImage : SkinElement
         if (entry == null) return;
         image.sprite = entry.sprite;
         image.type = entry.type;
+        if (pictureSize && entry.sprite != null)
+        {
+            image.rectTransform.sizeDelta = entry.sprite.rect.size * CanvasPixelsPerUnit / entry.sprite.pixelsPerUnit;
+        }
         if (!keepColor) image.color = Follow(image.color, ref painted, entry.tint);
     }
 }

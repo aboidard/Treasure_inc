@@ -11,7 +11,7 @@ public static class Gems
     public const int SpriteId = 42;
 
     /// <summary>The red of the gem, for the texts that speak of gems.</summary>
-    public static readonly Color TextColor = new Color(1f, 0.45f, 0.45f);
+    public static Color TextColor => UISkins.Current.gem;
 
     public static Sprite Icon => ItemManager.instance != null ? ItemManager.instance.PickSprite(SpriteId) : null;
 

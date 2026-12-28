@@ -96,7 +96,7 @@ public class RecruitPanel : Panel
         Text model = UIBuilder.ModelText;
 
         Text title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, L.T("menu.recruit"), 73, TextAnchor.MiddleCenter);
+            model, L.T("menu.recruit"), 64, TextAnchor.MiddleCenter);
         UIBuilder.Decorate((RectTransform)root, title);
 
         // the portal: its picture, or two rings turning around a light when it has none
@@ -128,15 +128,14 @@ public class RecruitPanel : Panel
             model, "", 52, TextAnchor.MiddleLeft);
         portalContent = UIBuilder.Text(UIBuilder.Child("PortalContent", root, new Vector2(0.48f, 0.825f), new Vector2(0.95f, 0.86f)),
             model, "", 38, TextAnchor.MiddleLeft);
-        // the chances on a dark box, the rank in its color and its percent in white, both outlined: the colors of
-        // the ranks are too light to be read on the panel itself
+        // the chances in a hollow box: the rank in its color and its percent
         RectTransform ratesBox = UIBuilder.Child("Rates", root, new Vector2(0.48f, 0.615f), new Vector2(0.95f, 0.82f));
-        UIBuilder.Image(ratesBox, null, new Color(0f, 0f, 0f, 0.35f), false);
+        UIBuilder.Skinned(ratesBox, SkinSprite.Inset, false);
         rateRanks = UIBuilder.Text(UIBuilder.Child("Ranks", ratesBox, new Vector2(0.08f, 0.04f), new Vector2(0.45f, 0.96f)),
             model, "", 44, TextAnchor.MiddleLeft);
         rates = UIBuilder.Text(UIBuilder.Child("Percents", ratesBox, new Vector2(0.45f, 0.04f), new Vector2(0.92f, 0.96f)),
             model, "", 44, TextAnchor.MiddleRight);
-        rates.color = Color.white;
+        SkinText.Set(rates, SkinColor.TextOnRow);
         Readable(rateRanks);
         Readable(rates);
 
@@ -164,9 +163,7 @@ public class RecruitPanel : Panel
     /// </summary>
     private static void Readable(Text text)
     {
-        Shadow shadow = text.gameObject.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0f, 0f, 0f, 0.75f);
-        shadow.effectDistance = new Vector2(2f, -2f);
+        SkinShadow.Add(text, 2f);
     }
 
     /// <summary>
@@ -199,7 +196,7 @@ public class RecruitPanel : Panel
         cost.fontSize = 34;
         cost.horizontalOverflow = HorizontalWrapMode.Overflow;
         cost.verticalOverflow = VerticalWrapMode.Overflow;
-        cost.color = label.color;
+        SkinButton.AddLabel(button, cost);
         icon = Gems.AddIcon(row, Vector2.zero, Vector2.one);
         LayoutElement iconSize = icon.gameObject.AddComponent<LayoutElement>();
         iconSize.preferredWidth = 46f;
@@ -431,20 +428,21 @@ public class RecruitPanel : Panel
 
         Text rank = UIBuilder.Text(UIBuilder.Child("Rank", frame, new Vector2(0.05f, 0.01f), new Vector2(0.6f, 0.21f)),
             UIBuilder.ModelText, character.rank, 34, TextAnchor.MiddleLeft);
-        rank.color = rankColor;
+        rank.color = CharacterRank.TextColor(character.rank);
         Readable(rank);
         if (owned == null)
         {
             Text unknown = UIBuilder.Text(UIBuilder.Child("Unknown", frame, new Vector2(0.2f, 0.35f), new Vector2(0.8f, 0.85f)),
                 UIBuilder.ModelText, "?", 90, TextAnchor.MiddleCenter);
-            unknown.color = new Color(1f, 1f, 1f, 0.7f);
+            Color text = UISkins.Current.textOnPanel;
+            unknown.color = new Color(text.r, text.g, text.b, 0.7f);
         }
         else
         {
             string state = L.F("character.lv", owned.level) + (owned.copies > 1 ? "  x" + owned.copies : "");
             Text level = UIBuilder.Text(UIBuilder.Child("Level", frame, new Vector2(0.4f, 0.01f), new Vector2(0.95f, 0.21f)),
                 UIBuilder.ModelText, state, 30, TextAnchor.MiddleRight);
-            level.color = Color.white;
+            level.color = UISkins.Current.textOnPanel;
             Readable(level);
             if (owned.IsFavorite)
             {

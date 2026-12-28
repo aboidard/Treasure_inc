@@ -13,7 +13,7 @@ public class ArenaHeroView : MonoBehaviour
     public Button button;
 
     private static Color ChosenColor => UISkins.Current.highlight;
-    private static Color MissingColor => UISkins.Current.inset;
+    private static Color MissingColor => UISkins.Current.groove;
 
     /// <param name="character">null for an empty place</param>
     public void Show(GameCharacter character, int skillCount, bool isPicked)

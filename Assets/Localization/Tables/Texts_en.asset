@@ -231,7 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1556205644
-    m_Localized: team
+    m_Localized: Team
     m_Metadata:
       m_Items: []
   - m_Id: 1556205645
@@ -5310,6 +5310,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7304725907243009
     m_Localized: Blue (old)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318412873302016
+    m_Localized: Temple of Mordak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318412902662144
+    m_Localized: Marius's file
     m_Metadata:
       m_Items: []
   references:

@@ -231,7 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1556205644
-    m_Localized: equipe
+    m_Localized: "\xC9quipe"
     m_Metadata:
       m_Items: []
   - m_Id: 1556205645
@@ -5390,6 +5390,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7304725907243009
     m_Localized: Bleu (ancien)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318412873302016
+    m_Localized: Temple de Mordak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318412902662144
+    m_Localized: Dossier de Marius
     m_Metadata:
       m_Items: []
   references:

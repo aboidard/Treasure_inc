@@ -19,22 +19,20 @@ public class QuestPanel : Panel
     // a board holds this many quests, or more: fewer of them keep the size of their row
     private const int minRows = 3;
     private const float timerPeriod = 0.5f;
-    private static readonly Color barBackColor = new Color(0f, 0f, 0f, 0.45f);
+    private static Color BarBackColor => UISkins.Current.shade;
     private static readonly Color barColor = new Color(1f, 0.75f, 0f);
     private static Color DoneColor => UISkins.Current.good;
     private static Color RewardColor => UISkins.Current.highlight;
     public static readonly Color chestColor = new Color(1f, 0.72f, 0.1f);
     public static readonly Color chestDetailColor = new Color(0.36f, 0.2f, 0.04f);
-    private static readonly Color lockedChestColor = new Color(1f, 1f, 1f, 0.28f);
+    private static Color LockedChestColor => Faded(UISkins.Current.textOnRow, 0.28f);
     private static readonly Color lockedDetailColor = new Color(0f, 0f, 0f, 0.3f);
 
     private static Sprite chestBody;
     private static Sprite chestDetail;
     private static Sprite check;
 
-    private static readonly Color bonusBackColor = new Color(0.42f, 0.2f, 0.02f, 0.55f);
     private static Color BonusTitleColor => UISkins.Current.highlight;
-    private static readonly Color bonusRewardColor = new Color(1f, 0.93f, 0.6f);
     private static readonly Color pipOffColor = new Color(0f, 0f, 0f, 0.55f);
     // how long a gem of the counter takes to settle when it lights up
     private const float popDuration = 0.45f;
@@ -107,7 +105,7 @@ public class QuestPanel : Panel
         Text model = UIBuilder.ModelText;
 
         Text title = UIBuilder.Text(UIBuilder.Child("Title", root, new Vector2(0.06f, 0.925f), new Vector2(0.94f, 0.985f)),
-            model, L.T("quest.title"), 73, TextAnchor.MiddleCenter);
+            model, L.T("quest.title"), 64, TextAnchor.MiddleCenter);
         UIBuilder.Decorate((RectTransform)root, title);
 
         UIBuilder.Text(UIBuilder.Child("DailyTitle", root, new Vector2(0.05f, 0.87f), new Vector2(0.5f, 0.915f)),
@@ -204,7 +202,8 @@ public class QuestPanel : Panel
         bonusWaiting = false;
         bonusFull = false;
         Image back = bonusRecap.GetComponent<Image>();
-        if (back == null) back = UIBuilder.Image(bonusRecap, null, bonusBackColor, false);
+        if (back == null) back = UIBuilder.Image(bonusRecap, null, Color.white, false);
+        back.color = UISkins.Current.banner;
         QuestAPI bonus = daily != null ? daily.bonus : null;
         back.enabled = bonus != null;
         if (bonus == null) return;
@@ -229,14 +228,14 @@ public class QuestPanel : Panel
         }
         Text count = UIBuilder.Text(UIBuilder.Child("Count", bonusRecap, new Vector2(0.39f, 0.02f), new Vector2(0.62f, 0.44f)),
             model, bonus.progress + " / " + goal, 52, TextAnchor.MiddleCenter);
-        count.color = bonus.completed ? DoneColor : Color.white;
+        count.color = bonus.completed ? DoneColor : UISkins.Current.textOnRow;
         AddShadow(count);
 
         // the reward, in the spotlight
         bonusReward = UIBuilder.Child("Reward", bonusRecap, new Vector2(0.63f, 0.5f), new Vector2(0.85f, 0.97f));
         int gems = bonus.reward != null ? bonus.reward.gems : 0;
         Text reward = UIBuilder.Text(bonusReward, model, "+" + UIBuilder.Number(gems), 60, TextAnchor.MiddleRight);
-        reward.color = bonus.claimed ? new Color(1f, 1f, 1f, 0.5f) : bonusRewardColor;
+        reward.color = bonus.claimed ? Faded(RewardColor, 0.5f) : RewardColor;
         AddShadow(reward);
         Image icon = Gems.AddIcon(bonusRecap, new Vector2(0.86f, 0.52f), new Vector2(0.985f, 0.95f));
         bonusGem = icon.rectTransform;
@@ -254,7 +253,7 @@ public class QuestPanel : Panel
             bool claimable = bonus.IsClaimable;
             Image hit = UIBuilder.Image(claim, null, new Color(0f, 0f, 0f, 0f), claimable);
             bonusChest = UIBuilder.Child("Chest", claim, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(112f, 84f));
-            UIBuilder.Image(bonusChest, ChestBody, claimable ? chestColor : lockedChestColor, false);
+            UIBuilder.Image(bonusChest, ChestBody, claimable ? chestColor : LockedChestColor, false);
             UIBuilder.Image(UIBuilder.Child("Detail", bonusChest, Vector2.zero, Vector2.one),
                 ChestDetail, claimable ? chestDetailColor : lockedDetailColor, false);
             if (claimable)
@@ -321,9 +320,7 @@ public class QuestPanel : Panel
 
     private static void AddShadow(Text text)
     {
-        Shadow shadow = text.gameObject.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
-        shadow.effectDistance = new Vector2(2f, -2f);
+        SkinShadow.Add(text, 2f);
     }
 
     private void RenderTimers()
@@ -375,14 +372,14 @@ public class QuestPanel : Panel
         if (quest.claimed) label.color = Faded(label.color, alpha);
 
         RectTransform bar = UIBuilder.Child("Bar", row, new Vector2(0.03f, 0.3f), new Vector2(0.75f, 0.5f));
-        UIBuilder.Image(bar, null, barBackColor, false);
+        UIBuilder.Image(bar, null, BarBackColor, false);
         float ratio = quest.goal > 0 ? Mathf.Clamp01(quest.progress / (float)quest.goal) : 1f;
         Color fillColor = quest.completed ? DoneColor : barColor;
         UIBuilder.Image(UIBuilder.Child("Fill", bar, Vector2.zero, new Vector2(ratio, 1f)),
             null, new Color(fillColor.r, fillColor.g, fillColor.b, alpha), false);
         Text progress = UIBuilder.Text(UIBuilder.Child("Progress", bar, Vector2.zero, Vector2.one), model,
             UIBuilder.Number(quest.progress) + " / " + UIBuilder.Number(quest.goal), 30, TextAnchor.MiddleCenter);
-        progress.color = Color.white;
+        progress.color = UISkins.Current.textOnShade;
         Shadow shadow = progress.gameObject.AddComponent<Shadow>();
         shadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
         shadow.effectDistance = new Vector2(2f, -2f);
@@ -406,7 +403,7 @@ public class QuestPanel : Panel
         // invisible, but the whole corner of the row takes the click
         Image hit = UIBuilder.Image(claim, null, new Color(0f, 0f, 0f, 0f), claimable);
         RectTransform chest = UIBuilder.Child("Chest", claim, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(144f, 108f));
-        UIBuilder.Image(chest, ChestBody, claimable ? chestColor : lockedChestColor, false);
+        UIBuilder.Image(chest, ChestBody, claimable ? chestColor : LockedChestColor, false);
         UIBuilder.Image(UIBuilder.Child("Detail", chest, Vector2.zero, Vector2.one),
             ChestDetail, claimable ? chestDetailColor : lockedDetailColor, false);
         if (!claimable) return;
