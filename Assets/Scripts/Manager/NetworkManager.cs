@@ -89,7 +89,11 @@ public class NetworkManager : MonoBehaviour
     public static string tutorialEndPoint = "/V1/user/{0}/tutorial";
     public static string tutorialStepEndPoint = "/V1/user/{0}/tutorial/step";
     public static string tutorialExpeditionEndPoint = "/V1/user/{0}/tutorial/expedition";
-    public static string tutorialRecruitEndPoint = "/V1/user/{0}/tutorial/recruit";
+    public static string journalsEndPoint = "/V1/user/{0}/journals/";
+    /// <summary>POST: takes the reward of a step ({2}) of a journal ({1}).</summary>
+    public static string claimJournalStepEndPoint = "/V1/user/{0}/journals/{1}/steps/{2}/claim/";
+    /// <summary>POST: the journal ({1}) was shown to the player.</summary>
+    public static string journalPresentedEndPoint = "/V1/user/{0}/journals/{1}/presented/";
 
     public static NetworkManager Instance
     {

@@ -168,6 +168,7 @@ public class MineManager : MonoBehaviour
             // sent again after a new login, the items are already there
             if (!Inventory.Instance.Items.Exists(owned => owned.id == item.id)) Inventory.Instance.AddItem(Item.CreateItemAPI(item));
         }
+        PlayerActions.Counted();
         onDone?.Invoke(result, false);
     }
 }

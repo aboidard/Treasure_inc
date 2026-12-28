@@ -84,7 +84,7 @@ public class NewsWindow : MonoBehaviour
     /// <summary>Whether the player is busy with a window, whichever it is.</summary>
     private static bool SomethingOpen()
     {
-        return TutorialManager.IsRunning
+        return TutorialManager.IsRunning || JournalGuide.IsRunning
             || Loader.instance != null && Loader.instance.loading
             || UIManager.instance.panels.Any(panel => panel != null && panel.IsShown)
             || LootPanel.instance != null && LootPanel.instance.lootPanel.activeInHierarchy

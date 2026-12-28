@@ -106,8 +106,8 @@ public class LootPanel : MonoBehaviour
 
         // the chest is opened: the character of the expedition is available again
         CharacterManager.Instance.MarkFree(expeditionId);
-        // an opened chest counts for the quests
-        QuestManager.Instance.Refresh();
+        // an opened chest counts
+        PlayerActions.Counted();
 
         // an API older than the levels answers the items alone, as a list
         OpenChestResponse chest = response.TrimStart().StartsWith("[")

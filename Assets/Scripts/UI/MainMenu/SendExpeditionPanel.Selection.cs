@@ -155,8 +155,8 @@ public partial class SendExpeditionPanel
             if (mine == scouting) RefreshControls();
             if (!found) break;
         }
-        // the cases dug count for the quests
-        if (any) QuestManager.Instance.Refresh();
+        // the cases dug count
+        if (any) PlayerActions.Counted();
         if (mine != scouting) yield break;
         isDiging = false;
         ScoutTried = true;

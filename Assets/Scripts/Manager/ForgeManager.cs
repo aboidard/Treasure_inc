@@ -48,6 +48,9 @@ public class ForgeManager : MonoBehaviour
         return costs.TryGetValue(RarityKey(item.rarity), out int cost) ? cost : -1;
     }
 
+    /// <summary>The kind of equipment ("helmet", "shield"...) the item shows; null when it is not known.</summary>
+    public string KindOf(Item item) => item != null && kinds != null && kinds.TryGetValue(item.graphicsId, out string kind) ? kind : null;
+
     /// <summary>The ingots and the cloth asked to forge the item, by key; empty when the server asks for none.</summary>
     public Dictionary<string, int> RecipeOf(Item item)
     {
@@ -167,6 +170,7 @@ public class ForgeManager : MonoBehaviour
         int index = inventory.FindIndex(owned => owned.id == item.id);
         if (index >= 0) inventory[index] = made;
         else inventory.Add(made);
+        PlayerActions.Counted();
         onDone?.Invoke(made);
     }
 

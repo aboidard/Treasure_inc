@@ -222,6 +222,7 @@ public class MainMenu : MonoBehaviour
                     XpBoost.Apply(user.xpBoost);
                     Nickname.Apply(user);
                     ArenaManager.Apply(user);
+                    JournalManager.Forget();
                     Inventory.Instance.Materials = user.materials;
                     NetworkManager.logedIn = true;
                     // shown in the main scene, once per login
