@@ -175,3 +175,26 @@ L'écran et le bouton sont construits par code (`UIBuilder`), sans rien changer 
 `ForgePanel.Create` est appelé par `TeamPanel`, dont il reprend le cadre.
 
 © 2021 Arnaud Boidard
+
+## Arène
+
+Cinq personnages contre cinq, une équipe par semaine. Toutes les règles (combat, adversaires, points, coffres,
+classement) sont dans le moteur : voir « Arène » dans son README. Le client affiche et rejoue ce qu'il répond ; il ne
+reçoit jamais la puissance d'une équipe et n'annonce aucune chance de gagner.
+
+- **Accès** : cinquième bouton du menu de l'équipe (`CrewMenu`), absent quand la connexion dit que l'arène est fermée
+  (`User.arena`, `ArenaManager.IsOpen`).
+- **Écran** : le prefab `Resources/Prefabs/ArenaPanel`, à régler dans l'éditeur. `ArenaPanel` montre une page à la fois
+  (`ArenaHomePage`, `ArenaTeamPage`, `ArenaTrainingPage`, `ArenaFightPage`, `ArenaJournalPage`, `ArenaRankingPage`) et ses
+  fenêtres (`ArenaSkillsWindow`, `ArenaStudyWindow`, `ArenaResultWindow`, `ArenaConfirmWindow`). Le code remplit les
+  objets du prefab ; il ne crée que les lignes des listes, copies d'un modèle caché. Les textes français du prefab sont
+  traduits à l'ouverture (`L.FromSource`) : les garder identiques à ceux de `strings.csv`.
+- **Équipe** : `ArenaDraft` garde sur l'appareil l'équipe en cours de choix, qui sert aussi aux mannequins. Les deux
+  premiers sont devant. Elle propose les cinq plus forts et leurs premières compétences.
+- **Combat** : `ArenaFightPage` rejoue les évènements du moteur à leur heure (`by` et `target` : 0 à 4 pour l'attaque,
+  5 à 9 pour la défense). Quitter l'écran ne change rien, le résultat est déjà compté.
+- **Images** : `Assets/import/arena`. Les combattants de profil sont `CharacterPortraits.profiles`, du personnage 1 au
+  dernier, tournés vers la droite ; la défense est retournée par l'échelle de son objet `Body`. Un nouveau personnage a
+  besoin de son profil dans cette liste.
+- **Compétences** : leurs effets en arène diffèrent des expéditions. Textes `skill.<famille>_<niveau>.arena`
+  (`.arena_item` pour celle d'un objet) et `skill.<famille>.arena_use`, à tenir égaux aux valeurs du moteur.
