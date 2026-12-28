@@ -5392,6 +5392,14 @@ MonoBehaviour:
     m_Localized: Bleu (ancien)
     m_Metadata:
       m_Items: []
+  - m_Id: 7318412873302016
+    m_Localized: Temple de Mordak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318412902662144
+    m_Localized: Dossier de Marius
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

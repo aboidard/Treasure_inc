@@ -1927,6 +1927,14 @@ MonoBehaviour:
     m_Key: skin.coffre
     m_Metadata:
       m_Items: []
+  - m_Id: 7318412873302016
+    m_Key: skin.temple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7318412902662144
+    m_Key: skin.dossier
+    m_Metadata:
+      m_Items: []
   - m_Id: 7304725907243009
     m_Key: skin.bleu
     m_Metadata:
