@@ -3,6 +3,7 @@ menu.team,Team,Équipe
 menu.recruit,Recruit,Recrutement
 menu.forge,Forge,Forge
 menu.shop,Shop,Boutique
+menu.arena,Arena,Arène
 inventory.title,Inventory,Inventaire
 inventory.sell,Sell,Vendre
 inventory.tab.consumable,Resources,Ressources
@@ -64,6 +65,7 @@ skill.war_cry.name,War cry,Cri de guerre
 skill.war_cry_1.effect,"at the start of a fight, enemy attack <y>-10%</y> for <y>6 s</y>","au début du combat, attaque de l'ennemi <y>-10%</y> pendant <y>6 s</y>"
 skill.drain.name,Life drain,Drain de vie
 skill.drain_1.effect,"when wounded, an attack restores <y>2%</y> of the damage dealt as HP, every <y>6 s</y>","blessé, une attaque rend en PV <y>2 %</y> des dégâts infligés, toutes les <y>6 s</y>"
+skill.drain_1.effect_item,"when wounded, an attack restores <y>1%</y> of the damage dealt as HP, every <y>6 s</y>","blessé, une attaque rend en PV <y>1 %</y> des dégâts infligés, toutes les <y>6 s</y>"
 skill.healing_aura.name,Healing aura,Aura de soin
 skill.healing_aura_1.effect,"every <y>15 s</y>, heals the party by <y>3%</y> of max HP","toutes les <y>15 s</y>, soigne le groupe de <y>3 %</y> des PV max"
 skill.tough.name,Tough,Robuste
@@ -908,6 +910,176 @@ news.error.load,"Could not load the news, please try again later!","Impossible d
 news.category.update,Update,Mise à jour
 news.category.event,Event,Évènement
 news.category.tip,Tip,Conseil
+arena.title,The arena,L'arène
+arena.week_ends,The week ends in {0},Fin de la semaine dans {0}
+arena.points.one,<y>{0}</y> point,<y>{0}</y> point
+arena.points.other,<y>{0}</y> points,<y>{0}</y> points
+arena.won.one,{0} point,{0} point
+arena.won.other,{0} points,{0} points
+arena.rank,{0} of {1},{0} sur {1}
+arena.to_rank.one,{0} more attack to be ranked,Encore {0} attaque pour être classé
+arena.to_rank.other,{0} more attacks to be ranked,Encore {0} attaques pour être classé
+arena.ordinal.1,{0}st,{0}er
+arena.ordinal.2,{0}nd,{0}e
+arena.ordinal.3,{0}rd,{0}e
+arena.ordinal.other,{0}th,{0}e
+arena.choose,Choose an opponent,Choisissez un adversaire
+arena.attacks,Attacks,Attaques
+arena.level.easy,Easy,Facile
+arena.level.balanced,Balanced,Équilibré
+arena.level.hard,Hard,Difficile
+arena.attack,Attack,Attaquer
+arena.marius,Marius's team,Équipe de Marius
+arena.no_attack,"No attacks left today.
+Come back in {0}!","Plus d'attaque aujourd'hui.
+Revenez dans {0} !"
+arena.train,Train,S'entraîner
+arena.my_team,My team,Mon équipe
+arena.journal,Log,Journal
+arena.ranking,Ranking,Classement
+arena.back,Back,Retour
+arena.ok,Confirm,Valider
+arena.level_short,Lv {0},Nv {0}
+arena.team.subtitle,Chosen once for the week,À choisir une fois pour la semaine
+arena.team.enrolled,Entered until Monday,Inscrite jusqu'à lundi
+arena.team.previous,Last week's team fights until you enter another,"Celle de la semaine dernière combat, en attendant"
+arena.team.heroes,Your 5 heroes,Vos 5 héros
+arena.team.behind,Back,Derrière
+arena.team.front,Front,Devant
+arena.team.hint,Tap a hero to choose its <y>2 skills</y>. Those in front take the hits first.,Touchez un héros pour choisir ses <y>2 compétences</y>. Ceux de devant prennent les coups en premier.
+arena.team.place,Tap the place to give to <y>{0}</y>.,Touchez la place à donner à <y>{0}</y>.
+arena.team.look,This team attacks and defends for you. Tap a hero to see its skills.,Cette équipe attaque et vous défend. Touchez un héros pour voir ses compétences.
+arena.team.few,"The arena takes <y>5 characters</y>, you have {0}. Recruit some more!","L'arène demande <y>5 personnages</y>, vous en avez {0}. Recrutez-en d'autres !"
+arena.team.others,Your other characters,Vos autres personnages
+arena.team.try,Try it on dummies,Essayer sur des mannequins
+arena.team.warning,It attacks and defends for you. You will not be able to change it before Monday.,Elle attaque et vous défend. Vous ne pourrez plus la changer avant lundi.
+arena.enrol,Enter my team,Inscrire mon équipe
+arena.enrol.title,Enter this team?,Inscrire cette équipe ?
+arena.enrol.text,"Your heroes, their places and their skills are settled until Monday. Their levels and their equipment still count as they improve.","Vos héros, leurs places et leurs compétences seront fixés jusqu'à lundi. Leurs niveaux et leur équipement continueront de progresser."
+arena.first.title,Attack with this team?,Attaquer avec cette équipe ?
+arena.first.text,"This is your team of last week. After this attack, you will not be able to change it before Monday.","C'est votre équipe de la semaine dernière. Après cette attaque, vous ne pourrez plus la changer avant lundi."
+arena.trial,Trial team,Équipe d'essai
+arena.trial.subtitle,Only for the dummies,Seulement pour les mannequins
+arena.skills.choose,Choose 2 skills,Choisissez 2 compétences
+arena.skills.own,Own,Perso
+arena.skills.item,Item,Objet
+arena.skills.none,This character has no skill yet. Some equipment brings one.,Ce personnage n'a pas encore de compétence. Certains équipements en apportent.
+arena.skills.nothing,No skill,Aucune compétence
+arena.skills.move,Move,Déplacer
+arena.dummies.choose,Choose your dummies,Choisissez vos mannequins
+arena.dummies.easy,Straw dummies,Mannequins de paille
+arena.dummies.balanced,Leather dummies,Mannequins de cuir
+arena.dummies.hard,Iron dummies,Mannequins de fer
+arena.dummies,Dummies,Mannequins
+arena.dummy,A dummy,Un mannequin
+arena.change,Change,Modifier
+arena.change_team,Change team,Changer l'équipe
+arena.again,Again,Recommencer
+arena.you,You,Vous
+arena.speed.fast,Speed x2,Vitesse x2
+arena.speed.normal,Speed x1,Vitesse x1
+arena.skip,Skip,Passer
+arena.critical,Critical!,Critique !
+arena.down,Out,Hors combat
+arena.time_up,Time is up: the team that lost the least life wins.,Temps écoulé : l'équipe qui a perdu le moins de vie gagne.
+arena.uses,<y>{0}!</y> {1},<y>{0} !</y> {1}
+arena.study,Their skills in defense,Ses compétences en défense
+arena.against,against {0},contre {0}
+arena.against_marius,against Marius's team,contre l'équipe de Marius
+arena.lost,You lose no points,Vous ne perdez aucun point
+arena.chest_won,Won: {0} chest,Coffre {0} gagné
+arena.chest,Arena chest,Coffre de l'arène
+arena.open,Open,Ouvrir
+arena.continue,Continue,Continuer
+arena.journal.subtitle,What happened while you were away,Ce qui s'est passé en votre absence
+arena.journal.empty,Nobody attacked you yet.,Personne ne vous a encore attaqué.
+arena.journal.held,Your defense held <y>{0} times out of {1}</y>,Votre défense a tenu <y>{0} fois sur {1}</y>
+arena.journal.repelled,Repelled,Repoussé
+arena.journal.beaten,Beaten,Battu
+arena.journal.team,See my team,Voir mon équipe
+arena.ago.m,{0} min ago,il y a {0} min
+arena.ago.h,{0} h ago,il y a {0} h
+arena.ago.d,{0} d ago,il y a {0} j
+arena.prizes,To win on Monday,À gagner lundi
+arena.top,Top {0}%,Top {0} %
+arena.ranking.empty,Nobody is ranked yet.,Personne n'est encore classé.
+arena.error.closed,"The arena is closed for now, come back later!","L'arène est fermée pour le moment, revenez plus tard !"
+arena.error.locked,Your team is already entered until Monday.,Votre équipe est déjà inscrite jusqu'à lundi.
+arena.error.stale,"This opponent is gone, here are others!","Cet adversaire n'est plus là, en voici d'autres !"
+arena.error.none_left,"No attacks left today, come back tomorrow!","Plus d'attaque aujourd'hui, revenez demain !"
+arena.error.team,This team cannot fight: check its heroes and their skills.,Cette équipe ne peut pas combattre : vérifiez ses héros et leurs compétences.
+arena.error.too_many,"The dummies are catching their breath, try again in a moment!","Les mannequins reprennent leur souffle, réessayez dans un instant !"
+arena.error.failed,"The arena does not answer, please try again later!","L'arène ne répond pas, veuillez réessayer ultérieurement !"
+skill.finish_him_1.arena,"Once per fight, against an enemy below <y>40%</y> HP: a sure critical at <y>6x</y> damage","<y>1</y> fois par combat, sur un ennemi sous <y>40 %</y> de vie : critique assuré à <y>6x</y> dégâts"
+skill.finish_him_1.arena_item,"Once per fight, against an enemy below <y>40%</y> HP: a sure critical at <y>5x</y> damage","<y>1</y> fois par combat, sur un ennemi sous <y>40 %</y> de vie : critique assuré à <y>5x</y> dégâts"
+skill.engagement_1.arena,Defense <y>+80%</y> for the first <y>8 s</y>,Défense <y>+80 %</y> les <y>8</y> premières secondes
+skill.engagement_1.arena_item,Defense <y>+60%</y> for the first <y>8 s</y>,Défense <y>+60 %</y> les <y>8</y> premières secondes
+skill.second_wind_1.arena,"Once per fight, below <y>30%</y> HP: recovers <y>25%</y> HP","<y>1</y> fois par combat, sous <y>30 %</y> de vie : récupère <y>25 %</y> de sa vie"
+skill.second_wind_1.arena_item,"Once per fight, below <y>30%</y> HP: recovers <y>20%</y> HP","<y>1</y> fois par combat, sous <y>30 %</y> de vie : récupère <y>20 %</y> de sa vie"
+skill.berserk_1.arena,"Once per fight, below <y>50%</y> HP: attacks <y>2.4x</y> faster for <y>6 s</y>","<y>1</y> fois par combat, sous <y>50 %</y> de vie : attaque <y>2,4x</y> plus vite pendant <y>6 s</y>"
+skill.berserk_1.arena_item,"Once per fight, below <y>50%</y> HP: attacks <y>2.1x</y> faster for <y>6 s</y>","<y>1</y> fois par combat, sous <y>50 %</y> de vie : attaque <y>2,1x</y> plus vite pendant <y>6 s</y>"
+skill.riposte_1.arena,<y>30%</y> chance to return a hit at <y>100%</y> damage,"<y>30 %</y> de chance de rendre un coup, à <y>100 %</y> des dégâts"
+skill.riposte_1.arena_item,<y>30%</y> chance to return a hit at <y>75%</y> damage,"<y>30 %</y> de chance de rendre un coup, à <y>75 %</y> des dégâts"
+skill.shield_bash_1.arena,"<y>25%</y> chance to stun the enemy for <y>2.5 s</y>, every <y>8 s</y> at most","<y>25 %</y> de chance d'étourdir l'ennemi <y>2,5 s</y>, toutes les <y>8 s</y> au plus"
+skill.shield_bash_1.arena_item,"<y>25%</y> chance to stun the enemy for <y>2 s</y>, every <y>8 s</y> at most","<y>25 %</y> de chance d'étourdir l'ennemi <y>2 s</y>, toutes les <y>8 s</y> au plus"
+skill.double_strike_1.arena,"One attack in <y>3</y> hits twice, the second time at <y>100%</y> damage","Une attaque sur <y>3</y> frappe deux fois, la seconde à <y>100 %</y> des dégâts"
+skill.double_strike_1.arena_item,"One attack in <y>3</y> hits twice, the second time at <y>75%</y> damage","Une attaque sur <y>3</y> frappe deux fois, la seconde à <y>75 %</y> des dégâts"
+skill.ambush_1.arena,"Opens the fight on an enemy at the back, at <y>7x</y> damage","Ouvre le combat sur un ennemi de derrière, à <y>7x</y> dégâts"
+skill.ambush_1.arena_item,"Opens the fight on an enemy at the back, at <y>5.5x</y> damage","Ouvre le combat sur un ennemi de derrière, à <y>5,5x</y> dégâts"
+skill.poison_1.arena,"Every <y>10 s</y>, poisons an enemy for <y>5 s</y>: <y>30%</y> of attack per second, whatever its defense","Toutes les <y>10 s</y>, empoisonne un ennemi <y>5 s</y> : <y>30 %</y> de l'attaque par seconde, malgré la défense"
+skill.poison_1.arena_item,"Every <y>10 s</y>, poisons an enemy for <y>5 s</y>: <y>24%</y> of attack per second, whatever its defense","Toutes les <y>10 s</y>, empoisonne un ennemi <y>5 s</y> : <y>24 %</y> de l'attaque par seconde, malgré la défense"
+skill.last_stand_1.arena,"Once per fight, survives a fatal blow, then untouchable for <y>3 s</y>","<y>1</y> fois par combat, survit à un coup fatal, puis intouchable <y>3 s</y>"
+skill.last_stand_1.arena_item,"Once per fight, survives a fatal blow, then untouchable for <y>2 s</y>","<y>1</y> fois par combat, survit à un coup fatal, puis intouchable <y>2 s</y>"
+skill.war_cry_1.arena,Attack of the whole enemy team <y>-20%</y> for the first <y>6 s</y>,Attaque de toute l'équipe ennemie <y>-20 %</y> les <y>6</y> premières secondes
+skill.war_cry_1.arena_item,Attack of the whole enemy team <y>-15%</y> for the first <y>6 s</y>,Attaque de toute l'équipe ennemie <y>-15 %</y> les <y>6</y> premières secondes
+skill.drain_1.arena,"When wounded, every <y>3 s</y>, an attack restores <y>150%</y> of its damage as HP","Blessé, toutes les <y>3 s</y>, une attaque rend en vie <y>150 %</y> de ses dégâts"
+skill.drain_1.arena_item,"When wounded, every <y>3 s</y>, an attack restores <y>110%</y> of its damage as HP","Blessé, toutes les <y>3 s</y>, une attaque rend en vie <y>110 %</y> de ses dégâts"
+skill.healing_aura_1.arena,"Every <y>8 s</y>, heals the whole team by <y>5%</y> HP","Toutes les <y>8 s</y>, soigne toute l'équipe de <y>5 %</y> de sa vie"
+skill.tough_1.arena,HP <y>+22%</y>,Vie <y>+22 %</y>
+skill.tough_1.arena_item,HP <y>+17%</y>,Vie <y>+17 %</y>
+skill.sharp_1.arena,Attack <y>+35%</y>,Attaque <y>+35 %</y>
+skill.sharp_1.arena_item,Attack <y>+27%</y>,Attaque <y>+27 %</y>
+skill.swift_1.arena,Attack speed <y>+35%</y>,Vitesse d'attaque <y>+35 %</y>
+skill.swift_1.arena_item,Attack speed <y>+27%</y>,Vitesse d'attaque <y>+27 %</y>
+skill.thick_skin_1.arena,Defense <y>+35%</y>,Défense <y>+35 %</y>
+skill.thick_skin_1.arena_item,Defense <y>+27%</y>,Défense <y>+27 %</y>
+skill.keen_eye_1.arena,"Critical chance <y>+25%</y>, critical hits at <y>2x</y> damage","Chance de critique <y>+25 %</y>, critiques à <y>2x</y> dégâts"
+skill.keen_eye_1.arena_item,"Critical chance <y>+20%</y>, critical hits at <y>1.8x</y> damage","Chance de critique <y>+20 %</y>, critiques à <y>1,8x</y> dégâts"
+skill.demolisher_1.arena,Ignores <y>40%</y> of the enemy defense,Ignore <y>40 %</y> de la défense ennemie
+skill.demolisher_1.arena_item,Ignores <y>30%</y> of the enemy defense,Ignore <y>30 %</y> de la défense ennemie
+skill.regeneration_1.arena,"Every <y>5 s</y>, recovers <y>8%</y> HP","Toutes les <y>5 s</y>, récupère <y>8 %</y> de sa vie"
+skill.regeneration_1.arena_item,"Every <y>5 s</y>, recovers <y>6%</y> HP","Toutes les <y>5 s</y>, récupère <y>6 %</y> de sa vie"
+skill.thorns_1.arena,Returns <y>30%</y> of the damage taken,Renvoie <y>30 %</y> des dégâts reçus
+skill.thorns_1.arena_item,Returns <y>23%</y> of the damage taken,Renvoie <y>23 %</y> des dégâts reçus
+skill.looter_1.arena,"Attack <y>+150%</y> for each enemy it knocks out, until the end of the fight","Attaque <y>+150 %</y> par ennemi mis hors combat, jusqu'à la fin"
+skill.looter_1.arena_item,"Attack <y>+120%</y> for each enemy it knocks out, until the end of the fight","Attaque <y>+120 %</y> par ennemi mis hors combat, jusqu'à la fin"
+skill.dodge_1.arena,<y>22%</y> chance to dodge a hit,<y>22 %</y> de chance d'esquiver un coup
+skill.dodge_1.arena_item,<y>17%</y> chance to dodge a hit,<y>17 %</y> de chance d'esquiver un coup
+skill.luck_charm_1.arena_item,<y>70%</y> chance to turn a critical hit taken into a normal one,<y>70 %</y> de chance de changer un critique reçu en coup normal
+skill.finish_him.arena_use,{0} finishes an enemy off.,{0} achève un ennemi.
+skill.engagement.arena_use,{0} raises its guard.,{0} lève sa garde.
+skill.second_wind.arena_use,{0} gets back on its feet.,{0} reprend des forces.
+skill.berserk.arena_use,{0} attacks faster.,{0} attaque plus vite.
+skill.riposte.arena_use,{0} strikes back.,{0} rend le coup.
+skill.shield_bash.arena_use,{0} stuns an enemy.,{0} étourdit un ennemi.
+skill.double_strike.arena_use,{0} hits twice.,{0} frappe deux fois.
+skill.ambush.arena_use,{0} strikes the back row.,{0} frappe la ligne de derrière.
+skill.poison.arena_use,{0} poisons an enemy.,{0} empoisonne un ennemi.
+skill.last_stand.arena_use,{0} refuses to fall.,{0} refuse de tomber.
+skill.war_cry.arena_use,{0} frightens the enemies.,{0} effraie les ennemis.
+skill.drain.arena_use,{0} drains life.,{0} vole de la vie.
+skill.healing_aura.arena_use,{0} heals the team.,{0} soigne l'équipe.
+skill.tough.arena_use,{0},{0}
+skill.sharp.arena_use,{0},{0}
+skill.swift.arena_use,{0},{0}
+skill.thick_skin.arena_use,{0},{0}
+skill.keen_eye.arena_use,{0},{0}
+skill.demolisher.arena_use,{0},{0}
+skill.regeneration.arena_use,{0} recovers.,{0} se régénère.
+skill.thorns.arena_use,{0},{0}
+skill.looter.arena_use,{0} is getting stronger.,{0} gagne en force.
+skill.dodge.arena_use,{0},{0}
+skill.luck_charm.arena_use,{0} is lucky.,{0} a de la chance.
 nickname.yours,Your nickname,Votre pseudo
 nickname.change,Change nickname,Changer de pseudo
 nickname.left.one,{0} change left,Encore {0} changement

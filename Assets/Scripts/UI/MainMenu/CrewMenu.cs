@@ -3,17 +3,23 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The small menu opened by the "équipe" button of the main menu: the crew (TeamPanel), the recruitment
-/// (RecruitPanel), the forge (ForgePanel) or the shop (ShopPanel). It is built by code above the button, on top of
-/// the canvas; a click anywhere else closes it.
+/// (RecruitPanel), the forge (ForgePanel), the shop (ShopPanel) or the arena (ArenaPanel), which is not in the menu when
+/// the server closed it. It is built by code above the button, on top of the canvas; a click anywhere else closes it.
 /// </summary>
 public class CrewMenu : MonoBehaviour
 {
     private static CrewMenu instance;
 
-    private static readonly Vector2 boxSize = new Vector2(460f, 550f);
+    private const float boxWidth = 460f;
+    private const float buttonHeight = 102f;
+    private const float buttonSpacing = 29f;
+    private const float boxPadding = 27.5f;
     private const float margin = 16f;
 
     private RectTransform box;
+    private Vector2 boxSize;
+    private int buttons;
+    private bool withArena;
 
     /// <summary>Whether the menu is on the screen.</summary>
     public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
@@ -30,6 +36,12 @@ public class CrewMenu : MonoBehaviour
             instance.Close();
             return;
         }
+        // the arena opened or closed since the menu was built
+        if (instance != null && instance.withArena != HasArena)
+        {
+            Destroy(instance.gameObject);
+            instance = null;
+        }
         if (instance == null)
         {
             Canvas canvas = button.GetComponentInParent<Canvas>().rootCanvas;
@@ -45,8 +57,13 @@ public class CrewMenu : MonoBehaviour
         SoundManager.Play(Sfx.PanelOpen, 1.3f);
     }
 
+    private static bool HasArena => ArenaManager.IsOpen && ArenaPanel.instance != null;
+
     private void Build()
     {
+        withArena = HasArena;
+        int count = withArena ? 5 : 4;
+        boxSize = new Vector2(boxWidth, 2f * boxPadding + count * buttonHeight + (count - 1) * buttonSpacing);
         // invisible, but it takes the clicks made outside of the menu
         Image blocker = UIBuilder.Image(GetComponent<RectTransform>(), null, new Color(0f, 0f, 0f, 0f), true);
         Button outside = gameObject.AddComponent<Button>();
@@ -58,29 +75,22 @@ public class CrewMenu : MonoBehaviour
         Image frame = UIBuilder.Image(box, UIBuilder.ModelPanel.sprite, Color.white, true);
         frame.type = UIBuilder.ModelPanel.type;
 
-        UIBuilder.Button(UIBuilder.Child("Team", box, new Vector2(0.08f, 0.765f), new Vector2(0.92f, 0.95f)),
-            L.T("menu.team"), 52, () =>
+        Add("Team", "menu.team", () => TeamPanel.instance.OpenTeam());
+        Add("Recruit", "menu.recruit", () => RecruitPanel.instance.OpenRecruit());
+        Add("Forge", "menu.forge", () => ForgePanel.instance.OpenForge());
+        Add("Shop", "menu.shop", () => ShopPanel.instance.OpenShop());
+        if (withArena) Add("Arena", "menu.arena", () => ArenaPanel.instance.OpenArena());
+    }
+
+    /// <summary>One more button, below the others.</summary>
+    private void Add(string name, string key, System.Action onClick)
+    {
+        float y = -boxPadding - buttonHeight / 2f - buttons++ * (buttonHeight + buttonSpacing);
+        UIBuilder.Button(UIBuilder.Child(name, box, new Vector2(0.5f, 1f), new Vector2(0f, y), new Vector2(boxWidth * 0.84f, buttonHeight)),
+            L.T(key), 52, () =>
             {
                 Close();
-                TeamPanel.instance.OpenTeam();
-            });
-        UIBuilder.Button(UIBuilder.Child("Recruit", box, new Vector2(0.08f, 0.527f), new Vector2(0.92f, 0.712f)),
-            L.T("menu.recruit"), 52, () =>
-            {
-                Close();
-                RecruitPanel.instance.OpenRecruit();
-            });
-        UIBuilder.Button(UIBuilder.Child("Forge", box, new Vector2(0.08f, 0.288f), new Vector2(0.92f, 0.473f)),
-            L.T("menu.forge"), 52, () =>
-            {
-                Close();
-                ForgePanel.instance.OpenForge();
-            });
-        UIBuilder.Button(UIBuilder.Child("Shop", box, new Vector2(0.08f, 0.05f), new Vector2(0.92f, 0.235f)),
-            L.T("menu.shop"), 52, () =>
-            {
-                Close();
-                ShopPanel.instance.OpenShop();
+                onClick();
             });
     }
 

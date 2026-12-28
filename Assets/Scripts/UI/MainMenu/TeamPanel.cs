@@ -18,9 +18,9 @@ using UnityEngine.UI;
 /// which makes the selected character a favorite, and the "Stats" button of the description, which opens the
 /// stats and the skills of the selected character in their own screen (CharacterDetails).
 /// The "équipe" button of the main menu opens a menu (CrewMenu) leading here, to the recruitment (RecruitPanel), to
-/// the forge (ForgePanel) or to the shop (ShopPanel).
+/// the forge (ForgePanel), to the shop (ShopPanel) or to the arena (ArenaPanel).
 /// The panels built by code with the frame of this one are created here: RecruitPanel, ForgePanel, QuestPanel and
-/// GiftPanel; so is the shop, from its prefab.
+/// GiftPanel; so are the shop and the arena, from their prefabs.
 /// </summary>
 public class TeamPanel : Panel
 {
@@ -168,6 +168,7 @@ public class TeamPanel : Panel
         RecruitPanel.Create(panel);
         ForgePanel.Create(panel);
         ShopPanel.Create(panel);
+        ArenaPanel.Create(panel);
         QuestPanel.Create(panel);
         GiftPanel.Create(panel);
         Match3Panel.Create(panel);

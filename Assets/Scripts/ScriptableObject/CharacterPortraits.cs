@@ -9,4 +9,6 @@ using UnityEngine;
 public class CharacterPortraits : ScriptableObject
 {
     public Sprite[] portraits;
+    [Tooltip("The same characters seen from the side, looking to the right, from the character 1")]
+    public Sprite[] profiles;
 }

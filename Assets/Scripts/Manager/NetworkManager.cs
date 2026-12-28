@@ -65,6 +65,14 @@ public class NetworkManager : MonoBehaviour
     public static string refineEndPoint = "/V1/user/{0}/materials/refine";
     public static string shopEndPoint = "/V1/user/{0}/shop";
     public static string shopBuyEndPoint = "/V1/user/{0}/shop/buy";
+    public static string arenaEndPoint = "/V1/user/{0}/arena/";
+    public static string arenaTeamEndPoint = "/V1/user/{0}/arena/team/";
+    public static string arenaOpponentEndPoint = "/V1/user/{0}/arena/opponent/{1}/";
+    public static string arenaAttackEndPoint = "/V1/user/{0}/arena/opponent/{1}/attack/";
+    public static string arenaTrainingEndPoint = "/V1/user/{0}/arena/training/";
+    public static string arenaChestEndPoint = "/V1/user/{0}/arena/chest/{1}/open/";
+    public static string arenaJournalEndPoint = "/V1/user/{0}/arena/journal/";
+    public static string arenaRankingEndPoint = "/V1/user/{0}/arena/ranking/";
     // POST: uses an item of the inventory (a potion of experience), answers {item, xpBoost}
     public static string useItemEndPoint = "/V1/user/{0}/items/{1}/use";
     /// <summary>POST: opens a game of the mine with a character.</summary>

@@ -24,5 +24,7 @@ public class User : NicknameAPI
     public XpBoostAPI xpBoost { get; set; }
     /// <summary>The ore and the plants; null from an older server, or for a new player.</summary>
     public MaterialsAPI materials { get; set; }
+    /// <summary>The arena is open; false from an older server.</summary>
+    public bool arena { get; set; }
 
 }
