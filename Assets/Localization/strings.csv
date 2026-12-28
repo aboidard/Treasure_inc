@@ -475,6 +475,9 @@ expedition.free,Free!,Gratuit !
 error.characters,"The characters could not be loaded, please try again later!","Les personnages n'ont pas pu être chargés, veuillez réessayer ultérieurement !"
 settings.sound_off,Sound: off,Sons : coupés
 settings.sound_on,Sound: on,Sons : activés
+settings.skin,Interface style: {0},Style de l'interface : {0}
+skin.coffre,Cursed chest,Coffre maudit
+skin.bleu,Blue (old),Bleu (ancien)
 team.stats,Stats,Stats
 team.busy,{0} is on an expedition: their equipment cannot be changed before they return.,{0} est en expédition : son équipement ne peut pas être changé avant son retour.
 summon.skip,Skip,Passer
