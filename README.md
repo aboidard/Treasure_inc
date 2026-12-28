@@ -2,6 +2,37 @@
 
 www.treasure-inc.fr
 
+## Le repaire (décor de l'écran principal)
+
+Derrière l'interface de `MainScene`, le prefab `Prefabs/Repaire/Repaire` (images : `Sprites/Repaire`) : une maison en
+coupe où vivent les personnages qui ne sont pas partis. Un centième d'unité = un pixel du dessin (428 x 926), l'origine
+du prefab est son coin en haut à gauche.
+
+- **Cadrage** (`Repaire.Frame`) : la caméra bouge, pas le dessin. Il remplit la largeur, le sol de la mine touche le haut
+  du menu ; sur un écran court il rapetisse et le fond se prolonge sur les côtés.
+- **Personnages** : 13 postes (`RepairePost`), remplis dans l'ordre de `Repaire.posts`, l'équipage étant tiré au sort à
+  chaque ouverture. Qui part libère son poste, qui rentre prend le premier libre. Les planches sont dans
+  `Sprites/Repaire/RepaireCrew.asset`, retrouvées par le nom du portrait : un nouveau personnage y ajoute la sienne et son
+  dormeur ; sans planche, il n'est pas montré.
+- **Mouvements** : `RepaireMover` (boucles, étincelles, ronflements), tous sur l'horloge de `Repaire` (0,12 s, 48 temps) ;
+  arrêtés pendant la mine et les invocations.
+- **Pièces à toucher** (`RepaireRooms`) : trophées → Vitrine, dortoir → Équipe, cantine → Recrutement, forge → Forge, salle
+  d'armes → Arène (si elle est ouverte), mine → La mine. Rien sous l'interface, un panneau, un guide ou le tutoriel.
+
+### Vitrine
+
+Dix places où exposer équipements et trésors (`ShowcaseManager`, règles et requêtes dans le README du moteur). Un objet
+exposé quitte l'inventaire, comme un objet équipé. Panneau : prefab `Resources/Prefabs/ShowcasePanel`. Dans le décor :
+`RepaireShowcase`, objet entouré de la couleur de sa rareté. Avec un serveur qui ne la connaît pas, elle reste vide et
+son panneau ne s'ouvre pas.
+
+### Expéditions repliées
+
+La barre `ExpeditionFoldBar` de `MainScene` (`ExpeditionFold`) est visible dès qu'une expédition est en cours : têtes des
+personnages partis, total de coffres, flèche. Un appui replie ou déplie toutes les expéditions ; le choix est gardé sur
+l'appareil. Repliées, elles continuent (`CanvasGroup` transparent, jamais désactivées), sans leurs sons :
+un son d'expédition passe par `ExpeditionFold.Play`. Le tutoriel les déplie.
+
 ## Équipements des personnages
 
 Les règles (génération des objets équipables, caractéristiques, compétences) sont dans le moteur : voir la section
