@@ -166,7 +166,6 @@ equip.error.busy_worn,{0} or {1} is on an expedition: this item cannot change ha
 error.item_gone,This item is no longer in your inventory.,Cet objet n'est plus dans votre inventaire.
 equip.error.slot,This item does not fit this slot.,Cet objet ne va pas à cet emplacement.
 equip.error.failed,"Could not change the equipment, please try again later!","Impossible de changer l'équipement, veuillez réessayer ultérieurement !"
-recruit.error.tutorial,The summon offered by Marius has already been made.,L'invocation offerte par Marius a déjà été faite.
 recruit.error.gold,You do not have enough gold for this summon.,Vous n'avez pas assez d'or pour cette invocation.
 recruit.error.gems,You do not have enough gems for this summon.,Vous n'avez pas assez de gemmes pour cette invocation.
 recruit.error.portal,This portal no longer exists.,Ce portail n'existe plus.
@@ -235,28 +234,21 @@ tuto.33,"Tap the weapon slot, on the left.","Touchez l'emplacement de l'arme, à
 tuto.34,"""Team"".",« Équipe ».
 tuto.35,Tap the team button.,Touchez le bouton de l'équipe.
 tuto.36,"Superb! With this, he cuts butter with rare conviction. His stats go up, and he hits harder.","Superbe ! Avec ça, il coupe le beurre avec une conviction rare. Ses caractéristiques montent, et il frappe plus fort."
-tuto.37,"Now, the trinkets. A treasure is useless in a cupboard: it belongs in a bank account.","Maintenant, les babioles. Un trésor ne sert à rien dans un placard : il sert sur un compte en banque."
+tuto.37,A treasure is useless in a cupboard: it belongs in a bank account.,Un trésor ne sert à rien dans un placard : il sert sur un compte en banque.
 tuto.treasure_tab,"Open the ""Treasures"" tab.",Ouvrez l'onglet « Trésors ».
 tuto.38,"Tap ""Sell"".",Touchez « Vendre ».
-tuto.39,Tick the four trinkets. All of them. Even Gérard.,Cochez les quatre babioles. Toutes. Même Gérard.
-tuto.40,"Tap ""Yes"". Farewell, Gérard.","Touchez « Oui ». Adieu, Gérard."
 tuto.41,Open the inventory.,Ouvrez l'inventaire.
-tuto.42,And there's enough for a summon! The museum would have paid double. But the museum asks questions.,Et voilà de quoi payer une invocation ! Le musée en aurait offert le double. Mais le musée pose des questions.
 tuto.43,"""Recruit"".",« Recrutement ».
-tuto.44,"To recruit, it's the team button again.","Pour recruter, c'est encore le bouton de l'équipe."
 tuto.45,"The Portal! I found it in a cellar in Carcassonne. You throw gold in, adventurers come out.","Le Portail ! Je l'ai trouvé dans une cave à Carcassonne. On y jette de l'or, il en sort des aventuriers."
 tuto.46,"Where do they come from? Nobody knows. And frankly, nobody asks.","D'où ils viennent ? Personne ne sait. Et franchement, personne ne demande."
 tuto.47,The Portal is waking up. One moment…,Le Portail se réveille. Un instant…
-tuto.48,"Tap ""Summon x1"". The sale pays for it, exactly what it takes. What a coincidence.","Touchez « Invoquer x1 ». C'est payé avec la vente, pile ce qu'il faut. Le hasard fait bien les choses."
 tuto.49,"The team button, then ""Recruit"".","Le bouton de l'équipe, puis « Recrutement »."
 tuto.50,Welcome aboard! Don't touch anything golden during your first week.,Bienvenue à bord ! Ne touchez à rien de doré pendant votre première semaine.
-tuto.mine.1,"One last thing, and not the least: the mine. It belongs to us. Well, nobody ever came to say otherwise.","Une dernière chose, et pas la moindre : la mine. Elle est à nous. Enfin, personne n'est jamais venu dire le contraire."
+tuto.mine.1,"The mine! It belongs to us. Well, nobody ever came to say otherwise.","La mine ! Elle est à nous. Enfin, personne n'est jamais venu dire le contraire."
 tuto.mine.2,"No map down there, no scout. One adventurer, one pickaxe, and a lot of dust.","Là-dessous, pas de carte, pas d'éclaireur. Un aventurier, une pioche, et beaucoup de poussière."
 tuto.mine.button,"The ""Expedition"" button. Yes, still the big one.","Le bouton « Expédition ». Oui, toujours le gros."
 tuto.mine.menu,"""The mine"". This time, you're allowed.","« La mine ». Cette fois, vous avez le droit."
-tuto.mine.choose,Who's going down? The new recruit looks in great shape. It won't last.,Qui descend ? La nouvelle recrue a l'air en pleine forme. Ça lui passera.
-tuto.mine.back,Back in one piece! Keep the ore and the plants for the forge: they make better things than a blunt machete.,"Revenus en un seul morceau ! Le minerai et les plantes, gardez-les pour la forge : on y fabrique mieux qu'une machette émoussée."
-tuto.mine.closed,"The mine is closed today… A cave-in, or a Monday. You'll go later, from the ""Expedition"" button.","La mine est fermée aujourd'hui… Un éboulement, ou un lundi. Vous irez plus tard, par le bouton « Expédition »."
+tuto.mine.choose,Who's going down? This one looks in great shape. It won't last.,Qui descend ? Celui-là a l'air en pleine forme. Ça lui passera.
 tuto.51,"There, you know everything. Well, everything I remember.","Voilà, vous savez tout. Enfin, tout ce dont je me souviens."
 tuto.52,"Explore, dig, sell, recruit, equip. And open chests carefully: look where it got your predecessor.","Explorez, creusez, revendez, recrutez, équipez. Et ouvrez les coffres avec prudence : regardez où ça a mené votre prédécesseur."
 tuto.53,I'm off for a nap in the office sarcophagus. If there's a problem… don't wake me.,"Moi, je vais faire la sieste dans le sarcophage du bureau. En cas de problème… ne me réveillez pas."
@@ -267,6 +259,69 @@ tuto.map.3,Tap the village to choose it.,Touchez le village pour le choisir.
 tuto.scout.1,"Before sending anyone, a scout can tell you what an area hides. One per area and per expedition, at the price of a dig.","Avant d'envoyer qui que ce soit, un éclaireur peut vous dire ce que cache une case. Un par case et par expédition, au prix d'une fouille."
 tuto.scout.2,"Tap ""Send a scout"".",Touchez « Envoyer un éclaireur ».
 tuto.scout.3,"The color of the area tells its rarity. Pretty, isn't it? And if you find a treasure map, give it to the expedition: it brings back an item of its rarity.","La couleur de la case indique sa rareté. Joli, non ? Et si vous trouvez une carte au trésor, confiez-la à l'expédition : elle rapporte un objet de sa rareté."
+journal.done,Done,Fait
+journal.claim,Claim,Récupérer
+journal.go,Take me there,M'y emmener
+journal.leave,I'll manage,Je me débrouille
+journal.reward,Reward,Récompense
+journal.count,{0} steps out of {1},{0} étapes sur {1}
+journal.step_done,Step completed,Étape validée
+journal.over,All done!,Terminé !
+journal.open_chest,Open the chest,Ouvrir le coffre
+journal.at_least,at least,au moins
+journal.gift.equipment,1 {0} piece of equipment,1 équipement {0}
+journal.gift.treasure_map,1 {0} treasure map,1 carte au trésor ({0})
+journal.gift.xp_potion,1 experience potion,1 potion d'expérience
+journal.gift.shield,1 {0} shield,1 bouclier {0}
+journal.error.claimed,"This step is not completed, or its reward has already been claimed.","Cette étape n'est pas terminée, ou sa récompense a déjà été récupérée."
+journal.tutorial.title,Journal,Journal
+journal.tutorial.chapter.beginnings,Getting started,Les débuts
+journal.tutorial.chapter.workshop,The workshop,L'atelier
+journal.tutorial.chapter.glory,Glory,La gloire
+journal.tutorial.chest,Open a first chest,Ouvrir un premier coffre
+journal.tutorial.chest.text,"Send an expedition, then open the chest it brings back.","Envoyez une expédition, puis ouvrez le coffre qu'elle rapporte."
+journal.tutorial.equip,Equip an adventurer,Équiper un aventurier
+journal.tutorial.equip.text,An unarmed adventurer is a tourist. Give one a piece of equipment.,"Un aventurier désarmé, c'est un touriste. Donnez un équipement à l'un d'eux."
+journal.tutorial.sell,Sell a treasure,Vendre un trésor
+journal.tutorial.sell.text,A treasure is useless in a cupboard. Sell one from the inventory.,Un trésor ne sert à rien dans un placard. Vendez-en un dans l'inventaire.
+journal.tutorial.summon,Summon an adventurer,Invoquer un aventurier
+journal.tutorial.summon.text,Throw something shiny into the Portal: somebody always comes out.,Jetez de quoi briller dans le Portail : il en sort toujours quelqu'un.
+journal.tutorial.mine,Go down the mine,Descendre à la mine
+journal.tutorial.mine.text,"One adventurer, one pickaxe, and ore for the forge. Come back with your haul.","Un aventurier, une pioche, et du minerai pour la forge. Revenez avec votre butin."
+journal.tutorial.forge,Forge a piece of equipment,Forger un équipement
+journal.tutorial.forge.text,"The forge turns an ordinary item into equipment, for some gold and some ingots.","La forge transforme un objet ordinaire en équipement, contre de l'or et des lingots."
+journal.tutorial.explore,Explore 3 new areas,Explorer 3 nouvelles cases
+journal.tutorial.explore.text,"On an expedition, choose an area you have never visited and go all the way to the last floor.","Dans l'expédition, choisissez une case jamais visitée et allez jusqu'au dernier étage."
+journal.tutorial.raid,Take part in a raid,Participer à un raid
+journal.tutorial.raid.text,"Several adventurers against one boss. Raids are among the events, when one is open.","Plusieurs aventuriers contre un seul boss. Les raids sont dans les évènements, quand il y en a un d'ouvert."
+journal.tutorial.arena,Enter the arena,Entrer dans l'arène
+journal.tutorial.arena.text,Put a team together and enter it in the arena.,Composez une équipe et inscrivez-la dans l'arène.
+journal.tutorial.fin,The CEO's chest,Le coffre du PDG
+journal.tutorial.fin.text,My predecessor never got this far.,Mon prédécesseur n'est jamais arrivé jusque-là.
+journal.tutorial.fin.gems,enough to summon 10 times,de quoi invoquer 10 fois
+journal.tutorial.hello.new,"There, you know the essentials. The rest you will learn at your own pace, and my knee will thank you.","Voilà, vous savez l'essentiel. Le reste, vous l'apprendrez à votre rythme, et mon genou vous en remercie."
+journal.tutorial.hello.back,"Ah, there you are! I tidied up the office. Well, I found a notebook under the parrot.","Ah, vous revoilà ! J'ai rangé le bureau. Enfin, j'ai retrouvé un carnet sous le perroquet."
+journal.tutorial.hello,"That button, up there, is your journal. Everything you still have to learn is in it. I'll open it for you, and I'm off for my nap.","Ce bouton, là-haut, c'est votre journal. Tout ce qu'il vous reste à apprendre est dedans. Je vous l'ouvre, et je file à la sieste."
+journal.tutorial.nobody,"Everyone is out, or in no state to go. Come back when someone is available.","Tout le monde est sorti, ou hors d'état de partir. Revenez quand quelqu'un sera disponible."
+journal.tutorial.sell.none,"Not a single treasure in the cupboard! Send an expedition, it will bring some back.","Pas le moindre trésor dans le placard ! Envoyez une expédition, elle en rapportera."
+journal.tutorial.sell.pick,"Tick a treasure. Don't get attached, it's bad for business.","Cochez un trésor. Ne vous attachez pas, c'est mauvais pour les affaires."
+journal.tutorial.sell.yes,"Tap ""Yes"". The museum would have paid double. But the museum asks questions.",Touchez « Oui ». Le musée en aurait offert le double. Mais le musée pose des questions.
+journal.tutorial.summon.draw,"Tap ""Summon x1"". And stand back a little.",Touchez « Invoquer x1 ». Et reculez un peu.
+journal.tutorial.summon.poor,"The Portal gives no credit, I tried. Come back when you can pay for a summon.","Le Portail ne fait pas crédit, j'ai essayé. Revenez quand vous aurez de quoi payer une invocation."
+journal.tutorial.forge.gift,"The forge! Your two ingots and this old shield will do. My doctor calls that ""a good idea"".",La forge ! Vos deux lingots et ce vieux bouclier suffisent. C'est ce que mon médecin appelle « une bonne idée ».
+journal.tutorial.forge.menu,"The forge! It's hot, it's loud, and nobody has lost a finger this week.","La forge ! Il y fait chaud, c'est bruyant, et personne n'y a perdu de doigt cette semaine."
+journal.tutorial.forge.tab,The items to forge are in this tab.,Les objets à forger sont dans cet onglet.
+journal.tutorial.forge.list,"Choose an item, check what it asks for, and forge it. Mind your eyebrows.","Choisissez un objet, regardez ce qu'il demande, et forgez-le. Attention à vos sourcils."
+journal.tutorial.forge.missing,"You are short of something: an ordinary item, ingots or gold. The mine and the expeditions will see to that.","Il vous manque quelque chose : un objet ordinaire, des lingots ou de l'or. La mine et les expéditions y pourvoiront."
+journal.tutorial.explore.1,The fog hides the areas we have not explored yet. Choose one that you have never finished.,Le brouillard cache ce que nous n'avons pas encore exploré. Choisissez une case que vous n'avez jamais terminée.
+journal.tutorial.explore.2,Then go all the way to the last floor. Turning back halfway is called a stroll.,"Puis allez jusqu'au dernier étage. Faire demi-tour en chemin, ça s'appelle une promenade."
+journal.tutorial.raid.closed,No raid is open at the moment. Even bosses take holidays. Come back later!,Aucun raid n'est ouvert en ce moment. Même les boss prennent des congés. Revenez plus tard !
+journal.tutorial.raid.menu,"""Events"": that is where the raids are.",« Évènements » : c'est là que se trouvent les raids.
+journal.tutorial.raid.here,Choose the raid. You need at least {0} available adventurers: a boss doesn't like to be kept waiting by one person.,"Choisissez le raid. Il vous faut au moins {0} aventuriers disponibles : un boss, ça n'aime pas se déranger pour une seule personne."
+journal.tutorial.arena.closed,The arena is closed at the moment. The sand is being changed. Come back later!,L'arène est fermée en ce moment. On change le sable. Revenez plus tard !
+journal.tutorial.arena.menu,"The arena. They fight there for glory, and for gems.","L'arène. On s'y bat pour la gloire, et pour des gemmes."
+journal.tutorial.arena.here,Put your team together and enter it. The others will come and hit it while you sleep.,Composez votre équipe et inscrivez-la. Les autres viendront taper dessus pendant que vous dormez.
+journal.tutorial.arena.few,It takes {0} adventurers to enter. Recruit a few more first!,Il faut {0} aventuriers pour s'inscrire. Recrutez-en d'abord quelques-uns !
 story.exploring,Exploring…,En exploration…
 story.vein,Dig progress,Avancée des fouilles
 story.passes,Passes: {0},Passages : {0}
@@ -465,7 +520,6 @@ recruit.none,No open portal,Aucun portail ouvert
 recruit.summon,Summon x{0},Invoquer x{0}
 recruit.portal_index,portal {0} / {1},portail {0} / {1}
 recruit.collection,Collection: {0} / {1},Collection : {0} / {1}
-recruit.tutorial_poor,This summon costs {0}: sell your trinkets first!,Il faut {0} pour cette invocation : vendez d'abord vos babioles !
 recruit.poor_gold,"This summon costs {0}, you only have {1}.","Il faut {0} pour cette invocation, vous n'en avez que {1}."
 recruit.poor_gold_hint,Go on expeditions and sell your items to earn some!,Partez en expédition et vendez vos objets pour en gagner !
 error.no_gems.title,Not enough gems,Pas assez de gemmes
