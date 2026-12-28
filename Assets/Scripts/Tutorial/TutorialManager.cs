@@ -157,7 +157,7 @@ public class TutorialManager : MariusScript
             UIManager.instance.CloseAllPanel();
             yield return Say(L.T(hello));
             JournalManager.Instance.Introduce(Journal);
-            yield return SayAbout(() => JournalButton.Shown, L.T("journal.tutorial.hello"));
+            yield return SayAbout(() => JournalButton.Shown(Journal), L.T("journal.tutorial.hello"));
             JournalManager.Instance.ConfirmPresented(Journal);
         }
         else if (journal == null)

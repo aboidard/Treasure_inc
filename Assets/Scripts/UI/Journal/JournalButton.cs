@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,9 +9,10 @@ using UnityEngine.UI;
 /// </summary>
 public class JournalButton : MonoBehaviour
 {
-    private const string Prefab = "Prefabs/JournalButton";
+    /// <summary>One button by journal, each with its place on the HUD.</summary>
+    private static readonly string[] prefabs = { "Prefabs/JournalButton" };
 
-    private static JournalButton instance;
+    private static readonly List<JournalButton> buttons = new List<JournalButton>();
 
     [Tooltip("The id of the journal, as the server knows it")]
     public string journalId = "tutorial";
@@ -24,26 +26,31 @@ public class JournalButton : MonoBehaviour
 
     private JournalManager manager;
 
-    /// <summary>The button on the screen; null while it is hidden.</summary>
-    public static RectTransform Shown => instance != null && instance.content.activeInHierarchy
-        ? instance.frame : null;
+    /// <summary>The button of a journal on the screen; null while it is hidden.</summary>
+    public static RectTransform Shown(string journal)
+    {
+        JournalButton found = buttons.Find(button => button.journalId == journal);
+        return found != null && found.content.activeInHierarchy ? found.frame : null;
+    }
 
     public static void Create(Canvas canvas)
     {
-        JournalButton model = Resources.Load<JournalButton>(Prefab);
         Transform hud = canvas.transform.Find("HUDPanel");
-        if (model == null || hud == null)
+        foreach (string prefab in prefabs)
         {
-            Debug.LogError("Resources/" + Prefab + " or HUDPanel not found : no button for the journal");
-            return;
+            JournalButton model = Resources.Load<JournalButton>(prefab);
+            if (model == null || hud == null)
+            {
+                Debug.LogError("Resources/" + prefab + " or HUDPanel not found : no button for the journal");
+                continue;
+            }
+            Instantiate(model, hud, false).name = model.name;
         }
-        JournalButton created = Instantiate(model, hud, false);
-        created.name = "JournalButton";
     }
 
     private void Awake()
     {
-        instance = this;
+        buttons.Add(this);
         button.onClick.AddListener(() => JournalPanel.Toggle(journalId));
         manager = JournalManager.Instance;
         manager.Changed += Render;
@@ -52,6 +59,7 @@ public class JournalButton : MonoBehaviour
 
     private void OnDestroy()
     {
+        buttons.Remove(this);
         // not through Instance, which would create a manager while the game is closing
         if (manager != null) manager.Changed -= Render;
     }

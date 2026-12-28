@@ -165,7 +165,8 @@ Ajouter un journal (des hauts faits, par exemple) :
 1. Le décrire dans le moteur : le client l'affiche par son identifiant.
 2. Ajouter ses textes dans `strings.csv` : `journal.<journal>.title`, `.chapter.<chapitre>`, `.<étape>`, `.<étape>.text`, et ses
    icônes dans `JournalTexts`.
-3. L'ouvrir par `JournalPanel.Open("<journal>")`, ou par un second bouton : une copie du prefab avec un autre `journalId`.
+3. L'ouvrir par `JournalPanel.Open("<journal>")`, ou par son bouton : une copie du prefab avec un autre `journalId` et une
+   autre place, ajoutée à la liste de `JournalButton`.
 4. Si besoin, ses guides dans la liste de `JournalGuide`.
 
 `NotificationBanner.Show` annonce n'importe quoi d'autre : un titre, un sous-titre, une icône, et une file d'attente.
