@@ -329,6 +329,5 @@ public partial class SendExpeditionPanel : Panel
             RefreshControls();
         }
         CreateGridLocation();
-        UIManager.instance.setCameraPosition(CameraMovement.POSITION_SEND);
     }
 }

@@ -5,8 +5,6 @@ public class UIManager : MonoBehaviour
 
     public Panel[] panels;
 
-    public GameObject mainCamera;
-
     public static UIManager instance;
     void Awake()
     {
@@ -28,10 +26,5 @@ public class UIManager : MonoBehaviour
         if (LootPanel.instance != null) LootPanel.instance.ClosePanel();
         // neither is the drawer of the chests, which is in front of the panels
         if (ChestDrawer.instance != null) ChestDrawer.instance.Hide();
-    }
-
-    public void setCameraPosition(int position)
-    {
-        mainCamera.GetComponent<CameraMovement>().currentPosition = position;
     }
 }

@@ -123,7 +123,6 @@ public class ShopPanel : Panel
 
     protected override void WillShow()
     {
-        UIManager.instance.setCameraPosition(CameraMovement.POSITION_CREW);
         // a purchase interrupted by another panel: the item is already in the inventory
         StopAllCoroutines();
         CloseOverlay();

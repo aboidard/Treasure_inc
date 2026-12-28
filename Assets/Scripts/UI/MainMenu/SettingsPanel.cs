@@ -99,8 +99,6 @@ public class SettingsPanel : Panel
     {
         idUtilisateur.text = NetworkManager.Instance.publicKey;
         RenderNickname();
-
-        UIManager.instance.setCameraPosition(CameraMovement.POSITION_SETTINGS);
     }
 
     public void OnClickSite()
