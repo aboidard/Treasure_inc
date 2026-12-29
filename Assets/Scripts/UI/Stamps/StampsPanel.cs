@@ -308,6 +308,8 @@ public class StampsPanel : Panel
             // closed while the server answered: what is given is already with the user
             if (claimed == null || !IsOpen()) return;
             playing = true;
+            // the HUD must not tell the lot before the animation does
+            Inventory.Instance.HoldGain(claimed.reward?.money ?? 0, claimed.reward?.gems ?? 0);
             action.interactable = false;
             bool last = claimed.stamp == cells.Length;
             StampLotAPI lot = last && claimed.won.HasValue ? claimed.wheel[claimed.won.Value] : claimed.lots[claimed.stamp - 1];
@@ -381,6 +383,7 @@ public class StampsPanel : Panel
     private void Finish(StampLotAPI lot)
     {
         playing = false;
+        Inventory.Instance.ShowGain();
         Render();
         bool great = lot.rarity == "epic" || lot.rarity == "legendary";
         SoundManager.Play(great ? Sfx.RareItem : lot.kind == "money" || lot.kind == "gems" ? Sfx.Coins : Sfx.ItemsFound);
@@ -389,6 +392,7 @@ public class StampsPanel : Panel
     private void OnDisable()
     {
         // closed while the wheel turned, or while a stamp fell
+        if (playing) Inventory.Instance.ShowGain();
         playing = false;
     }
 }

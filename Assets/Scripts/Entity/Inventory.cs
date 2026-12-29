@@ -21,6 +21,9 @@ public class Inventory : MonoBehaviour
     [SerializeField]
     private int currentGems = 0;
     private Text gemsText;
+    // what the HUD does not show yet: see HoldGain
+    private int heldMoney;
+    private int heldGems;
 
     public static Inventory Instance
     {
@@ -57,7 +60,7 @@ public class Inventory : MonoBehaviour
         {
             moneyText = FindCounter("MoneyText", true);
         }
-        moneyText.text = currentMoney.ToString("#,0", nfi);
+        moneyText.text = (currentMoney - heldMoney).ToString("#,0", nfi);
     }
 
     /// <summary>Shows the gems in the counter of the HUD under the money (the red gem), when the scene has one.</summary>
@@ -67,7 +70,29 @@ public class Inventory : MonoBehaviour
         {
             gemsText = FindCounter("DiamondsText", false);
         }
-        if (gemsText != null) gemsText.text = UIBuilder.Number(currentGems);
+        if (gemsText != null) gemsText.text = UIBuilder.Number(currentGems - heldGems);
+    }
+
+    /// <summary>
+    /// The HUD leaves out a gain until ShowGain: the user already has it, but an animation has yet to reveal it. What
+    /// else changes the money or the gems meanwhile is shown at once.
+    /// </summary>
+    public void HoldGain(int money, int gems)
+    {
+        heldMoney = money;
+        heldGems = gems;
+        UpdateMoneyUI();
+        UpdateGemsUI();
+    }
+
+    /// <summary>The HUD shows everything the user has.</summary>
+    public void ShowGain()
+    {
+        if (heldMoney == 0 && heldGems == 0) return;
+        heldMoney = heldGems = 0;
+        // the scene may be closing, and its counters with it
+        if (moneyText != null) UpdateMoneyUI();
+        if (gemsText != null) UpdateGemsUI();
     }
 
     /// <summary>
