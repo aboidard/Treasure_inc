@@ -27,4 +27,7 @@ public static class EditorLanguage
 
     [MenuItem("Treasure Inc/Langue en jeu/Français")]
     private static void French() => EditorPrefs.SetString(EditorLocaleSelector.PREF, "fr");
+
+    [MenuItem("Treasure Inc/Langue en jeu/Português")]
+    private static void Portuguese() => EditorPrefs.SetString(EditorLocaleSelector.PREF, "pt");
 }

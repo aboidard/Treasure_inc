@@ -229,6 +229,7 @@ public class CharacterManager : MonoBehaviour
                 num = api.num,
                 name = string.IsNullOrEmpty(api.name) ? L.F("character.unnamed", api.num) : api.name,
                 nameEn = api.nameEn,
+                namePt = api.namePt,
                 rank = string.IsNullOrEmpty(api.rank) ? "D" : api.rank,
                 copies = Mathf.Max(1, api.copies),
                 level = Mathf.Max(1, api.level),

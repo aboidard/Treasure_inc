@@ -36,9 +36,10 @@ public class ArenaHeroAPI
     public int num { get; set; }
     public string name { get; set; }
     public string nameEn { get; set; }
+    public string namePt { get; set; }
     public int level { get; set; }
 
-    public string DisplayName => L.CharacterName(num, name, nameEn);
+    public string DisplayName => L.CharacterName(num, name, nameEn, namePt);
 }
 
 /// <summary>A character of the team of the player, with the skills it was given.</summary>

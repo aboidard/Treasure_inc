@@ -21,6 +21,8 @@ public class GiftAPI
     public string title { get; set; }
     /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
     public string titleEn { get; set; }
+    /// <summary>The Portuguese one, likewise.</summary>
+    public string titlePt { get; set; }
     public GiftRewardAPI reward { get; set; }
     public string createdAt { get; set; }
     /// <summary>When the gift can no longer be taken (ISO-8601); null when it never expires.</summary>

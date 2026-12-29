@@ -57,13 +57,15 @@ public class MaintenanceInfos
     public string reason { get; set; }
     /// <summary>The reason in English, written in the administration; null when none.</summary>
     public string reasonEn { get; set; }
+    /// <summary>The Portuguese one, likewise.</summary>
+    public string reasonPt { get; set; }
     public string start { get; set; }
     public string end { get; set; }
 
     public bool IsOn => status == "on";
 
-    /// <summary>The reason in the language of the game (the French one when there is no English one); null when none.</summary>
-    public string DisplayReason => string.IsNullOrEmpty(reason) ? null : L.Admin(reason, reasonEn);
+    /// <summary>The reason in the language of the game (see L.Admin when it is missing); null when none.</summary>
+    public string DisplayReason => string.IsNullOrEmpty(reason) ? null : L.Admin(reason, reasonEn, reasonPt);
 
     /// <summary>The planned end in the local time of the phone, null when none is planned.</summary>
     public DateTime? LocalEnd
