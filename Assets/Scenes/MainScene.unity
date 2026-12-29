@@ -3864,10 +3864,10 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 1
   m_Spacing: 0
   m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
   m_ChildControlHeight: 0
   m_ChildScaleWidth: 0
@@ -13817,7 +13817,7 @@ MonoBehaviour:
   - {fileID: 582210459}
   - {fileID: 1922617005}
   - {fileID: 1823543016}
-  gap: 8
+  gap: 0
   heads: {fileID: 1930095149}
   chestCount: {fileID: 1419878636}
   arrow: {fileID: 77116650}

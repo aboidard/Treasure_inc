@@ -153,7 +153,8 @@ public class RaidPanel : MonoBehaviour
         bossKind = raid != null && raid.boss != null ? raid.boss.kind : null;
         bossMaxHp = raid != null && raid.boss != null ? Mathf.Max(1, raid.boss.hp) : 1;
 
-        UIBuilder.Panel(rect, false);
+        // it stops the touches: the hideout is behind
+        UIBuilder.Panel(rect, true);
         arena = UIBuilder.Child("Arena", rect, Vector2.zero, Vector2.one);
         arena.offsetMin = new Vector2(10f, 10f);
         arena.offsetMax = new Vector2(-10f, -10f);
