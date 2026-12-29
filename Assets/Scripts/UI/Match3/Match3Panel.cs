@@ -255,6 +255,10 @@ public class Match3Panel : MonoBehaviour
 
     // ---------------------------------------------------------------- the game
 
+    /// <summary>Whether Choose asks who goes: no game waits for its end, and somebody is there.</summary>
+    public static bool CanChoose => !MineManager.Instance.isBusy && MineManager.Instance.Pending == null
+        && CharacterManager.Instance.characters.Exists(character => character.IsAvailable);
+
     /// <summary>
     /// "La mine": the window of the expeditions asks which character goes (only those that are not away can be chosen),
     /// the server opens the game, then it starts. A game whose end could not be told to the server is settled first.

@@ -127,12 +127,16 @@ public class ArenaPanel : Panel
 
     private static bool HasTeam => ArenaManager.Instance.state.team != null;
 
+    private int reloads;
+
     /// <summary>Reads the arena again, and the characters the first time, then calls next if the panel is still open.</summary>
     public void Reload(System.Action next)
     {
+        int asked = ++reloads;
         ArenaManager.Instance.Load(ok =>
         {
-            if (!IsOpen()) return;
+            // closed, or closed and opened again: only the last answer counts
+            if (!IsOpen() || asked != reloads) return;
             if (!ok || !ArenaManager.Instance.state.open)
             {
                 ShowPage(null);
@@ -142,7 +146,7 @@ public class ArenaPanel : Panel
             if (CharacterManager.Instance.loaded) Ready(next);
             else CharacterManager.Instance.Refresh(read =>
             {
-                if (IsOpen() && read) Ready(next);
+                if (IsOpen() && asked == reloads && read) Ready(next);
             });
         });
     }

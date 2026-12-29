@@ -4,8 +4,14 @@ www.treasure-inc.fr
 
 ## Navigation
 `Navigation` (objet du même nom dans `MainScene`) est le seul à savoir quel écran et quelles fenêtres sont ouverts.
-- **Barre** (`MenuPanel`) : cinq onglets, toujours visibles. Le premier écran d'une famille s'ouvre, les autres sont dans
-  la rangée `SubTabs`, sous les boutons du haut. Retoucher l'onglet ouvert ramène au repaire.
+- **Barre** (`MenuPanel`) : cinq onglets, toujours visibles ; les écrans d'une famille sont aussi dans la rangée `SubTabs`,
+  sous les boutons du haut.
+  - Le premier appui ouvre le dernier écran consulté de la famille (`Tab.seen`, oublié à la fermeture du jeu) ; le premier
+    de la liste pendant le tutoriel et les guides.
+  - Chaque appui suivant passe au suivant, puis revient au premier. Il saute les écrans absents, et La mine quand elle
+    afficherait un message ou reprendrait une partie (`Match3Panel.CanChoose`). Il ne fait rien pendant un message, une
+    question, un chargement, le tutoriel ou un guide. Depuis le choix d'un équipement, il revient d'abord à l'équipe.
+  - Les points sous l'icône (`Dots`) : un par écran, plein pour celui qui est ouvert, ou que l'onglet ouvrira.
 
   | Onglet | Écrans |
   |---|---|
