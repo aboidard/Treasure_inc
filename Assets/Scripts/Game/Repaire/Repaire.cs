@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The hideout of the company, behind the interface of the main scene: a treasure room, a dormitory, a canteen, a forge,
-/// an armory and a mine, where the characters who are not away get on with their lives.
+/// The hideout of the company, behind the interface of the main scene: a trophy room, a dormitory, a canteen, a forge,
+/// an armory, a treasure room and a mine, where the characters who are not away get on with their lives.
 /// <para>
 /// Everything is laid out in the prefab Repaire: one hundredth of a unit is a pixel of the drawing, whose top left corner
 /// is the origin of the prefab. The code frames it (Frame), gives the posts their characters (RepairePost) and is the only

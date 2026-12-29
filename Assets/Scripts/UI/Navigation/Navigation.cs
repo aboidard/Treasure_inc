@@ -175,6 +175,13 @@ public class Navigation : MonoBehaviour
         }
     }
 
+    /// <summary>Opens the inventory on a category, instead of the last one that was looked at.</summary>
+    public static void OpenInventory(ItemCategory category)
+    {
+        Open(GameScreen.Inventory);
+        if (InventoryPanel.instance.tabs != null) InventoryPanel.instance.tabs.Select(category);
+    }
+
     private static bool Exists(GameScreen screen)
     {
         switch (screen)

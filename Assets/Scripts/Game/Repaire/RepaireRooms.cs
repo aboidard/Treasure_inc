@@ -9,7 +9,8 @@ using UnityEngine.EventSystems;
 /// </summary>
 public class RepaireRooms : MonoBehaviour
 {
-    public enum Screen { Showcase, Forge, Mine, Arena, Team, Recruit }
+    /// <summary>The numbers are in the prefab: a new one goes at the end.</summary>
+    public enum Screen { Showcase, Forge, Mine, Arena, Team, Recruit, Treasure }
 
     [Serializable]
     public class Room
@@ -73,6 +74,9 @@ public class RepaireRooms : MonoBehaviour
                 break;
             case Screen.Recruit:
                 Navigation.Open(GameScreen.Recruit);
+                break;
+            case Screen.Treasure:
+                Navigation.OpenInventory(ItemCategory.Treasure);
                 break;
         }
     }
