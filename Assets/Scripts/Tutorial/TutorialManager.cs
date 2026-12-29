@@ -185,6 +185,7 @@ public class TutorialManager : MariusScript
         // before the news, which wait until no window is open
         if (present) JournalPanel.Open(Journal);
         NewsWindow.OnTutorialOver();
+        StampsPanel.OnTutorialOver();
     }
 
     private void Close()

@@ -5519,6 +5519,126 @@ MonoBehaviour:
     m_Key: showcase.error.failed
     m_Metadata:
       m_Items: []
+  - m_Id: 7568143205662720
+    m_Key: stamps.map.mordak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022848
+    m_Key: stamps.map.gardakan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022849
+    m_Key: stamps.map.ondrakar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022850
+    m_Key: stamps.wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022851
+    m_Key: stamps.wheel.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022852
+    m_Key: stamps.day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022853
+    m_Key: stamps.take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022854
+    m_Key: stamps.spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022855
+    m_Key: stamps.next_in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022856
+    m_Key: stamps.tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022857
+    m_Key: stamps.chances
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022858
+    m_Key: stamps.chances.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022859
+    m_Key: stamps.chances.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022860
+    m_Key: stamps.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022861
+    m_Key: stamps.percent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022862
+    m_Key: stamps.short.xp_potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022863
+    m_Key: stamps.short.treasure_map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022864
+    m_Key: stamps.short.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022865
+    m_Key: stamps.lot.ore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022866
+    m_Key: stamps.lot.potions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022867
+    m_Key: stamps.lot.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022868
+    m_Key: stamps.word.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022869
+    m_Key: stamps.word.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022870
+    m_Key: stamps.word.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022871
+    m_Key: stamps.word.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022872
+    m_Key: stamps.word.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022873
+    m_Key: stamps.word.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022874
+    m_Key: stamps.word.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022875
+    m_Key: stamps.error.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022876
+    m_Key: stamps.error.failed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

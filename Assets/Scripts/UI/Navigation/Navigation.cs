@@ -36,6 +36,8 @@ public class Navigation : MonoBehaviour
     [Tooltip("How much higher the open tab is")]
     public float openRise = 34f;
     [Range(0f, 1f)] public float closedIconAlpha = 1f;
+    [Tooltip("On the tab of the hideout, while the stamp of the day is to take")]
+    public GameObject hideoutMark;
 
     [Header("The screens of the open tab, under the buttons of the top")]
     public RectTransform subTabs;
@@ -218,7 +220,12 @@ public class Navigation : MonoBehaviour
             Open(tab.screens[0]);
             return;
         }
-        if (AtHome) return;
+        if (AtHome)
+        {
+            // the board of the hideout may be hidden by the expeditions: the marked tab leads to it too
+            if (StampsManager.ToTake && !IsBusy) StampsPanel.Open();
+            return;
+        }
         CloseAll();
         SoundManager.Play(Sfx.PanelClose);
     }
@@ -314,6 +321,7 @@ public class Navigation : MonoBehaviour
         Show(screenShade, screen != null);
         Show(windowShade, window != null);
         if (window != null) PutUnder(windowShade.transform, RootOf(window));
+        if (hideoutMark != null) Show(hideoutMark, StampsManager.ToTake);
 
         // painted again only when something changed
         bool fighting = IsFighting;

@@ -5649,6 +5649,126 @@ MonoBehaviour:
     m_Localized: 'This is only training: nothing is lost.'
     m_Metadata:
       m_Items: []
+  - m_Id: 7568143205662720
+    m_Localized: Mordak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022848
+    m_Localized: Gardakan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022849
+    m_Localized: Ondrakar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022850
+    m_Localized: Big wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022851
+    m_Localized: Seven stamps, one fine prize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022852
+    m_Localized: 'Day {0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022853
+    m_Localized: Stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022854
+    m_Localized: Spin the big wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022855
+    m_Localized: Next stamp in {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022856
+    m_Localized: 'Tomorrow: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022857
+    m_Localized: Chances
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022858
+    m_Localized: The chances
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022859
+    m_Localized: What the big wheel gives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022860
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022861
+    m_Localized: '{0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022862
+    m_Localized: Potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022863
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022864
+    m_Localized: Item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022865
+    m_Localized: '{0} ores'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022866
+    m_Localized: '{0} XP potions'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022867
+    m_Localized: 1 {0} piece of equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022868
+    m_Localized: SEEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022869
+    m_Localized: PAID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022870
+    m_Localized: LOOTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022871
+    m_Localized: DUG UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022872
+    m_Localized: PACKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022873
+    m_Localized: RESOLD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022874
+    m_Localized: FILED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022875
+    m_Localized: This stamp is already there. The path is up to date.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022876
+    m_Localized: The stamp could not be taken. Try again.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

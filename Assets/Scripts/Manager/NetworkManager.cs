@@ -98,6 +98,9 @@ public class NetworkManager : MonoBehaviour
     public static string claimJournalStepEndPoint = "/V1/user/{0}/journals/{1}/steps/{2}/claim/";
     /// <summary>POST: the journal ({1}) was shown to the player.</summary>
     public static string journalPresentedEndPoint = "/V1/user/{0}/journals/{1}/presented/";
+    /// <summary>The path of stamps, one per day.</summary>
+    public static string stampsEndPoint = "/V1/user/{0}/stamps/";
+    public static string claimStampEndPoint = "/V1/user/{0}/stamps/claim/";
 
     public static NetworkManager Instance
     {

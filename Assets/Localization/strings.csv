@@ -1377,3 +1377,33 @@ showcase.none.equipment,No equipment in your inventory.,Aucun équipement dans v
 showcase.none.treasure,No treasure in your inventory.,Aucun trésor dans votre inventaire.
 showcase.error.kind,Only equipment and treasures can be displayed.,Seuls les équipements et les trésors peuvent être exposés.
 showcase.error.failed,The showcase could not be changed. Try again.,La vitrine n'a pas pu être modifiée. Réessayez.
+stamps.map.mordak,Mordak,Mordak
+stamps.map.gardakan,Gardakan,Gardakan
+stamps.map.ondrakar,Ondrakar,Ondrakar
+stamps.wheel,Big wheel,Grande roue
+stamps.wheel.subtitle,"Seven stamps, one fine prize","Sept tampons, un beau lot"
+stamps.day,Day {0}: {1},Jour {0} : {1}
+stamps.take,Stamp,Tamponner
+stamps.spin,Spin the big wheel,Lancer la grande roue
+stamps.next_in,Next stamp in {0},Prochain tampon dans {0}
+stamps.tomorrow,Tomorrow: {0},Demain : {0}
+stamps.chances,Chances,Chances
+stamps.chances.title,The chances,Les chances
+stamps.chances.hint,What the big wheel gives,Ce que donne la grande roue
+stamps.back,Back,Retour
+stamps.percent,{0}%,{0} %
+stamps.short.xp_potion,Potion,Potion
+stamps.short.treasure_map,Map,Carte
+stamps.short.equipment,Item,Objet
+stamps.lot.ore,{0} ores,{0} minerais
+stamps.lot.potions,{0} XP potions,{0} potions d'XP
+stamps.lot.equipment,1 {0} piece of equipment,1 équipement {0}
+stamps.word.1,SEEN,VU
+stamps.word.2,PAID,PAYÉ
+stamps.word.3,LOOTED,PILLÉ
+stamps.word.4,DUG UP,CREUSÉ
+stamps.word.5,PACKED,EMBALLÉ
+stamps.word.6,RESOLD,REVENDU
+stamps.word.7,FILED,CLASSÉ
+stamps.error.done,"This stamp is already there. The path is up to date.","Ce tampon est déjà posé. Le chemin est à jour."
+stamps.error.failed,The stamp could not be taken. Try again.,Le tampon n'a pas pu être posé. Réessayez.

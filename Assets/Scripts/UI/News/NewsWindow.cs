@@ -20,6 +20,9 @@ public class NewsWindow : Panel
     /// <summary>The player has just logged in: the news are still to be shown.</summary>
     private static bool pending;
 
+    /// <summary>The news are about to open by themselves: another window that does it waits for its turn.</summary>
+    public static bool IsExpected { get; private set; }
+
     private const float entryHeight = 460f;
     private const float maxPictureHeight = 700f;
     // a sprite of the game is small: it is shown at this height
@@ -57,8 +60,10 @@ public class NewsWindow : Panel
     /// <summary>The tutorial is over, long ago or just now: shows the news if they were not since the login.</summary>
     public static void OnTutorialOver()
     {
+        IsExpected = false;
         if (!pending || Navigation.instance == null) return;
         pending = false;
+        IsExpected = true;
         Navigation.instance.StartCoroutine(OpenAlone());
     }
 
@@ -67,7 +72,11 @@ public class NewsWindow : Panel
     {
         List<NewsArticleAPI> news = null;
         yield return Read(read => news = read);
-        if (news == null || news.Count == 0) yield break;
+        if (news == null || news.Count == 0)
+        {
+            IsExpected = false;
+            yield break;
+        }
         // a screen that closes to open another one must not let the news in between
         float free = 0f;
         while (free < 0.5f)
@@ -75,6 +84,7 @@ public class NewsWindow : Panel
             free = Navigation.IsBusy ? 0f : free + Time.unscaledDeltaTime;
             yield return null;
         }
+        IsExpected = false;
         instance.Show();
         instance.StopAllCoroutines();
         instance.status.text = "";
