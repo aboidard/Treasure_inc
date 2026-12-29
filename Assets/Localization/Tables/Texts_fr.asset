@@ -5677,6 +5677,14 @@ MonoBehaviour:
     m_Localized: "La vitrine n'a pas pu \xEAtre modifi\xE9e. R\xE9essayez."
     m_Metadata:
       m_Items: []
+  - m_Id: 7418702846885888
+    m_Localized: "Cochez les quatre babioles. Toutes. M\xEAme G\xE9rard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7418702880440320
+    m_Localized: "Touchez \xAB Oui \xBB. Adieu, G\xE9rard."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

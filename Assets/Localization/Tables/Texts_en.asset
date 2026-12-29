@@ -5590,6 +5590,14 @@ MonoBehaviour:
     m_Localized: The showcase could not be changed. Try again.
     m_Metadata:
       m_Items: []
+  - m_Id: 7418702846885888
+    m_Localized: "Tick the four trinkets. All of them. Even G\xE9rard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7418702880440320
+    m_Localized: "Tap \"Yes\". Farewell, G\xE9rard."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

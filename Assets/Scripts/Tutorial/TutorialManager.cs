@@ -13,10 +13,12 @@ using UnityEngine.UI;
 ///   1 expedition  Kentucky Johanes leaves for 2 floors (the server always plans the same: a barricade, then a rat)
 ///   2 chest       the expedition is followed, the game pausing while Marius explains, then its chest is opened
 ///   3 equip       the machete of the chest goes to Kentucky
+///   4 sell        the four trinkets of the chest are sold, and nothing else: the step of the journal about a sale is
+///                 done with them, never with an item the player would rather keep
 ///   7 done
 /// Then he shows the button of the journal, opens it and leaves: what is left to learn is there, with its own guides
-/// (JournalPanel, JournalGuide). Steps 4 to 6 (a sale, a summon, the mine) are those of older versions of the game: a
-/// player left there goes straight to the journal. A player whose tutorial is over sees Marius once more, for the journal.
+/// (JournalPanel, JournalGuide). Steps 5 and 6 (a summon, the mine) are those of older versions of the game: a player
+/// left there goes straight to the journal. A player whose tutorial is over sees Marius once more, for the journal.
 /// The server keeps the step reached (it sets 2 when the expedition leaves, the client the others) and whether the
 /// journal was presented: a player who quits goes on from there. The numbers are those of the engine (Tutorial).
 /// </summary>
@@ -26,11 +28,24 @@ public class TutorialManager : MariusScript
     public const int EXPEDITION = 1;
     public const int CHEST = 2;
     public const int EQUIP = 3;
-    // 4, 5 and 6: the sale, the summon and the mine of the older versions
+    public const int SELL = 4;
+    // 5 and 6: the summon and the mine of the older versions
     public const int DONE = 7;
 
     /// <summary>The character of the expedition of the tutorial: Kentucky Johanes.</summary>
     public const int KENTUCKY = 1;
+
+    /// <summary>
+    /// The trinkets of the chest of the tutorial, those Marius has sold: their sprite and their price, as the engine
+    /// gives them (Tutorial). Not their names, which are texts or keys depending on the version of the server.
+    /// </summary>
+    private static readonly (int graphics, int price)[] trinkets =
+    {
+        (46, 1500),  // the coins
+        (48, 3200),  // the map
+        (153, 1100), // the worm
+        (142, 1200), // the scroll
+    };
 
     /// <summary>The journal Marius leaves to the player, as the server knows it.</summary>
     private const string Journal = "tutorial";
@@ -135,7 +150,9 @@ public class TutorialManager : MariusScript
         if (step <= EQUIP)
         {
             yield return Equip();
+            yield return SetStep(SELL);
         }
+        if (step <= SELL) yield return Sell();
         // before the farewell: a player who quits during it is only shown the journal
         yield return SetStep(DONE);
         yield return PresentJournal("journal.tutorial.hello.new", L.T("tuto.51"), L.T("tuto.52"), L.T("tuto.53"));
@@ -309,6 +326,31 @@ public class TutorialManager : MariusScript
         yield return Say(L.T("tuto.36"));
     }
 
+    /// <summary>
+    /// The four trinkets of the chest go, one tick after the other. Without them (the game was left right after the
+    /// sale), there is nothing to ask for.
+    /// </summary>
+    private IEnumerator Sell()
+    {
+        if (Trinkets().Count == 0) yield break;
+        yield return Say(L.T("tuto.37"));
+        InventoryPanel inventory = InventoryPanel.instance;
+        yield return Do(() =>
+        {
+            if (!inventory.IsShown || inventory.IsEquipMode) return Guide(L.T("tuto.41"), InventoryButton());
+            if (!inventory.IsListed(ItemCategory.Treasure))
+                return Guide(L.T("tuto.treasure_tab"), inventory.TabOf(ItemCategory.Treasure));
+            if (!inventory.sellMode) return Guide(L.T("tuto.38"), inventory.sellModeButton.GetComponent<RectTransform>());
+            Item toCheck = Trinkets().FirstOrDefault(item => !inventory.IsChecked(item));
+            if (toCheck != null) return Guide(L.T("tuto.39"), inventory.ToggleOf(toCheck));
+            return Guide(L.T("tuto.40"), inventory.sellYesButton.GetComponent<RectTransform>());
+        }, () => Trinkets().Count == 0);
+        // the message of the sale is closed by the player first; and the server must have counted the sale before the
+        // journal is read, or its step would be announced over Marius and the journal opened without it
+        overlay.Wait();
+        while (MessagePanel.instance.messagePanel.activeInHierarchy || Loader.instance.loading) yield return null;
+    }
+
     private IEnumerator SetStep(int step)
     {
         yield return NetworkManager.Instance.PostJson(NetworkManager.tutorialStepEndPoint, new TutorialStepRequest { step = step },
@@ -355,6 +397,10 @@ public class TutorialManager : MariusScript
         return Inventory.Instance.Items.FirstOrDefault(item => item.IsEquipable && item.Slot == Equipment.SLOT_WEAPON);
     }
 
+    private static List<Item> Trinkets()
+    {
+        return Inventory.Instance.Items.Where(item => !item.IsEquipable && trinkets.Contains((item.graphicsId, item.price))).ToList();
+    }
 }
 
 /// <summary>The step of the tutorial the player reached, as the server says (GET tutorial).</summary>

@@ -177,10 +177,11 @@ appelé par `TeamPanel`, dont il reprend le cadre.
 
 ## Journal
 
-Le journal de bord prend la suite du tutoriel : Marius n'impose plus que la première expédition, l'ouverture de son coffre
-et la machette, puis il montre le bouton du journal, l'ouvre et s'en va. Les étapes se cochent seules, dans n'importe quel
-ordre ; leur récompense se prend dans le journal, et la dernière est un coffre. Les étapes, ce qui les valide et leurs
-récompenses sont dans le moteur (« Journal » dans son README) : le client ne fait que les lire.
+Le journal de bord prend la suite du tutoriel : Marius impose la première expédition, l'ouverture de son coffre, la
+machette et la vente des quatre babioles de ce coffre (elles seules, jamais un autre objet du joueur), puis il montre le
+bouton du journal, l'ouvre et s'en va. Les étapes se cochent seules, dans n'importe quel ordre ; leur récompense se prend
+dans le journal, et la dernière est un coffre. Les étapes, ce qui les valide et leurs récompenses sont dans le moteur
+(« Journal » dans son README) : le client ne fait que les lire.
 
 - **Données** (`JournalManager`) : relues sans écran de chargement après une action que le serveur compte
   (`PlayerActions.Counted`, qui relit aussi les quêtes) ; une étape nouvellement validée fait passer un bandeau. Avec un
@@ -190,6 +191,8 @@ récompenses sont dans le moteur (« Journal » dans son README) : le client ne 
 - **« M'y emmener »** (`JournalGuide`) : Marius guide jusqu'au bon écran, et le joueur le quitte quand il veut. Une étape sans
   guide n'a pas de bouton. `MariusScript` contient ce que le tutoriel et ces guides ont en commun.
 - **Présentation** : le moteur retient si le journal a été présenté ; un ancien joueur voit donc Marius une fois.
+- **Point de départ** : 3/9 pour tous (coffre, machette, vente), trois récompenses à prendre. Pour un ancien joueur, c'est
+  le moteur qui le dit. Le guide de la vente ne sert plus qu'aux journaux ouverts à 2/9 avant cette règle.
 
 Ajouter un journal (des hauts faits, par exemple) :
 
