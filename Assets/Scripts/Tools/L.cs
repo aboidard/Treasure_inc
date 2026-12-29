@@ -14,6 +14,11 @@ public static class L
 
     // the language the server and the scenes are written in; FromSource looks the texts of the scenes up by it
     private const string SOURCE_LOCALE = "fr";
+    // the Portuguese of Brazil
+    private const string PORTUGUESE = "pt";
+    // see Agreed
+    private const char FORMS = '|';
+    private const string FEMININE = ".f";
 
     private static Dictionary<string, string> keysBySource;
 
@@ -42,7 +47,8 @@ public static class L
     public static string Language => LocalizationSettings.SelectedLocale.Identifier.Code;
 
     /// <summary>The culture of the language of the game, for the numbers and the dates.</summary>
-    public static CultureInfo Culture => CultureInfo.GetCultureInfo(Language == "fr" ? "fr-FR" : "en-US");
+    public static CultureInfo Culture =>
+        CultureInfo.GetCultureInfo(Language == "fr" ? "fr-FR" : Language == PORTUGUESE ? "pt-BR" : "en-US");
 
     /// <summary>The key of the form of a count: key + ".one" or ".other" (French counts 0 as one).</summary>
     public static string Plural(string key, int count)
@@ -72,21 +78,28 @@ public static class L
     }
 
     /// <summary>
-    /// A text written in the administration: its English version when the game is in English and there is one,
-    /// otherwise the French one. The French words are never used to find a translation: they change at any time.
+    /// A text written in the administration: in Portuguese, its Portuguese version, or else the English one, or else the
+    /// French one; in English, the English one or else the French one. The French words are never used to find a
+    /// translation: they change at any time.
     /// </summary>
-    public static string Admin(string french, string english) =>
-        Language != SOURCE_LOCALE && !string.IsNullOrWhiteSpace(english) ? english.Trim() : french;
-
-    /// <summary>
-    /// The name of a character. In French, the one of the administration. Otherwise its English name written there,
-    /// or else the one strings.csv has for its number: renaming it in French changes nothing in the other languages.
-    /// </summary>
-    public static string CharacterName(int num, string french, string english)
+    public static string Admin(string french, string english, string portuguese)
     {
         if (Language == SOURCE_LOCALE) return french;
-        if (!string.IsNullOrWhiteSpace(english)) return english.Trim();
-        return T("character." + num + ".name", french);
+        if (Language == PORTUGUESE && !string.IsNullOrWhiteSpace(portuguese)) return portuguese.Trim();
+        return string.IsNullOrWhiteSpace(english) ? french : english.Trim();
+    }
+
+    /// <summary>
+    /// The name of a character. In French, the one of the administration. Otherwise its name in the language of the game
+    /// written there, or else the one strings.csv has for its number: renaming it in French changes nothing in the other
+    /// languages. In Portuguese, a character strings.csv does not have is shown in English, or else in French.
+    /// </summary>
+    public static string CharacterName(int num, string french, string english, string portuguese)
+    {
+        if (Language == SOURCE_LOCALE) return french;
+        string own = Language == PORTUGUESE ? portuguese : english;
+        if (!string.IsNullOrWhiteSpace(own)) return own.Trim();
+        return T("character." + num + ".name", string.IsNullOrWhiteSpace(english) ? french : english.Trim());
     }
 
     /// <summary>
@@ -95,7 +108,30 @@ public static class L
     /// (key "item.name"); with no adjective, a whole name ("item.tutorial.map.name").
     /// </summary>
     public static string ItemName(string name, string adjective) =>
-        string.IsNullOrEmpty(adjective) ? T(name) : F("item.name", T(name), T(adjective));
+        string.IsNullOrEmpty(adjective) ? Form(T(name), false) : Agreed("item.name", name, adjective);
+
+    /// <summary>
+    /// A noun and its adjective, by their keys, put in the order of the language by a third one. The key of the adjective
+    /// ends with ".f" when the noun is feminine in French. A language where the noun may have another gender writes it in
+    /// strings.csv, after the noun ("espada|f", "escudo|m"), with the two forms of the adjective when they differ
+    /// ("opaco|opaca"): the adjective then agrees with that gender, whatever the French one.
+    /// </summary>
+    public static string Agreed(string order, string nounKey, string adjectiveKey)
+    {
+        string noun = T(nounKey);
+        int mark = noun.IndexOf(FORMS);
+        if (mark < 0) return F(order, noun, Form(T(adjectiveKey), adjectiveKey.EndsWith(FEMININE)));
+        if (adjectiveKey.EndsWith(FEMININE)) adjectiveKey = adjectiveKey.Substring(0, adjectiveKey.Length - FEMININE.Length);
+        return F(order, noun.Substring(0, mark), Form(T(adjectiveKey), noun.Substring(mark + 1).Trim() == "f"));
+    }
+
+    /// <summary>The masculine or the feminine of "opaco|opaca"; the whole text when it has only one form.</summary>
+    private static string Form(string text, bool feminine)
+    {
+        int mark = text.IndexOf(FORMS);
+        if (mark < 0) return text;
+        return feminine ? text.Substring(mark + 1) : text.Substring(0, mark);
+    }
 
     /// <summary>
     /// The name of a monster, found by its kind ("skeleton"): "Skeleton", or "Skeleton, guardian of the chest". The

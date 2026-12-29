@@ -1,15 +1,20 @@
 // Writes the engine catalog (item names, descriptions, monsters, characters) and the random expedition names of the
-// client into Assets/Localization/strings.csv, with the English below. The other keys of the file are kept.
+// client into Assets/Localization/strings.csv, with the English below and the Portuguese of tools/i18n-names-pt.json (by
+// key). The other keys of the file are kept.
 //   node tools/i18n-names.js           rewrites these keys (then menu Treasure Inc > Importer les textes in Unity)
-//   node tools/i18n-names.js --check   fails if the engine has a text without English, or the file is not up to date
+//   node tools/i18n-names.js --check   fails if the engine has a text without English or Portuguese, or the file is not
+//                                      up to date
 // The engine stores keys of strings.csv, never text (see ItemInfo): a new noun, adjective, description, monster or
-// character in its catalogue needs its English here, or the check fails. Never reorder the descriptions of the engine
+// character in its catalogue needs its English here and its Portuguese in the other file, or the check fails. In
+// Portuguese a noun is followed by its gender ("espada|f") and an adjective has its two forms when they differ
+// ("opaco|opaca"): see L.Agreed. Never reorder the descriptions of the engine
 // (their index is stored).
 const fs = require('fs');
 const path = require('path');
 const c = require('./i18n-engine-catalog.js');
 const CSV = path.join(__dirname, '..', 'Assets', 'Localization', 'strings.csv');
 const CHECK = process.argv.includes('--check');
+const PORTUGUESE = require('./i18n-names-pt.json');
 
 const NOUNS = {
   'babiole': 'trinket', 'breloque': 'charm', 'bibelot': 'knick-knack', 'broutille': 'trifle', 'bijou': 'jewel',
@@ -189,7 +194,10 @@ const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase
 const rows = [];
 const add = (key, en, fr) => {
   if (en === undefined) throw new Error('no English for ' + key + ' (' + fr + ')');
-  rows.push([key, en, fr]);
+  const pt = PORTUGUESE[key];
+  if (!pt) throw new Error('no Portuguese for ' + key + ' (' + fr + ') in tools/i18n-names-pt.json');
+  if (/^(expedition\.)?noun\./.test(key) && !/^[^|]+\|[mf]$/.test(pt)) throw new Error('no gender in the Portuguese of ' + key);
+  rows.push([key, en, fr, pt]);
 };
 
 // "{0}" the noun, "{1}" the adjective
@@ -216,7 +224,7 @@ for (const [id, m, f, en] of EXPEDITION_ADJECTIVES) {
   if (f) add('expedition.adj.' + id + '.f', en, f);
 }
 
-// --- strings.csv: the generated keys replace the previous ones, at the end
+// --- strings.csv: the generated keys replace the previous ones, where the first of them is (at the end when there is none)
 function parse(text) {
   const out = []; let row = [], field = '', q = false;
   for (let i = 0; i < text.length; i++) {
@@ -233,10 +241,15 @@ function parse(text) {
 const cell = s => /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 const generated = new Set(rows.map(r => r[0]));
 const GENERATED = /^(noun|adj|monster|item\.desc|item\.tutorial|expedition\.(noun|adj))\.|^(item\.name|expedition\.name|monster\.guardian)$|^character\.\d+\.name$/;
-const kept = parse(fs.readFileSync(CSV, 'utf8')).filter((r, i) => i === 0 || !(GENERATED.test(r[0]) || generated.has(r[0])));
+const isGenerated = (r, i) => i > 0 && (GENERATED.test(r[0]) || generated.has(r[0]));
+const before = parse(fs.readFileSync(CSV, 'utf8'));
+const kept = before.filter((r, i) => !isGenerated(r, i));
+const first = before.findIndex(isGenerated);
+const at = first < 0 ? kept.length : first;
+const all = [...kept.slice(0, at), ...rows, ...kept.slice(at)];
 const seen = new Set();
-for (const r of [...kept, ...rows]) { if (seen.has(r[0])) throw new Error('duplicate ' + r[0]); seen.add(r[0]); }
-const text = [...kept, ...rows].map(r => r.map(cell).join(',')).join('\n') + '\n';
+for (const r of all) { if (seen.has(r[0])) throw new Error('duplicate ' + r[0]); seen.add(r[0]); }
+const text = all.map(r => r.map(cell).join(',')).join('\n') + '\n';
 if (CHECK) {
   if (fs.readFileSync(CSV, 'utf8').replace(/\r/g, '') !== text) {
     console.error('strings.csv is not up to date with the engine: run node tools/i18n-names.js');

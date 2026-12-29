@@ -176,7 +176,7 @@ public class GiftPanel : Panel
         Text model = UIBuilder.ModelText;
 
         Text title = UIBuilder.Text(UIBuilder.Child("Title", row, new Vector2(0.03f, 0.5f), new Vector2(0.75f, 0.95f)),
-            model, L.Admin(gift.title, gift.titleEn), 40, TextAnchor.MiddleLeft);
+            model, L.Admin(gift.title, gift.titleEn, gift.titlePt), 40, TextAnchor.MiddleLeft);
 
         Text reward = UIBuilder.Text(UIBuilder.Child("Reward", row, new Vector2(0.03f, 0.25f), new Vector2(0.75f, 0.5f)),
             model, Gift.Reward(gift.reward), 32, TextAnchor.MiddleLeft);

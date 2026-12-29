@@ -259,12 +259,16 @@ public class GameEventAPI
     public string name { get; set; }
     /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
     public string nameEn { get; set; }
+    /// <summary>The Portuguese one, likewise.</summary>
+    public string namePt { get; set; }
     public string description { get; set; }
     /// <summary>The English text written in the administration; null when none (or from an older server).</summary>
     public string descriptionEn { get; set; }
+    /// <summary>The Portuguese one, likewise.</summary>
+    public string descriptionPt { get; set; }
     /// <summary>The name and the description in the language of the game.</summary>
-    public string DisplayName => L.Admin(name, nameEn);
-    public string DisplayDescription => L.Admin(description, descriptionEn);
+    public string DisplayName => L.Admin(name, nameEn, namePt);
+    public string DisplayDescription => L.Admin(description, descriptionEn, descriptionPt);
     /// <summary>A sprite of Resources/Events, or the URL of a picture.</summary>
     public string image { get; set; }
     /// <summary>The difficulty, from 1 (easy) to 3 (hard).</summary>

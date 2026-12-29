@@ -17,9 +17,10 @@ Vérifier la compilation (éditeur fermé) :
 & "C:\Program Files\Unity\Hub\Editor\2022.3.62f3\Editor\Unity.exe" -batchmode -quit -projectPath . -logFile -
 ```
 N'afficher que les lignes `error CS`.
-Textes : `Assets/Localization/strings.csv` (`key,en,fr`), importé par le menu Treasure Inc > Importer les textes.
+Textes : `Assets/Localization/strings.csv` (`key,en,fr,pt`, portugais du Brésil), importé par le menu Treasure Inc > Importer les textes.
 Les noms d'objets, descriptions, monstres et personnages du moteur y sont écrits par `node tools/i18n-names.js`
-(anglais dans ce script) ; `node tools/i18n-names.js --check` échoue si le moteur a un texte sans anglais.
+(anglais dans ce script, portugais dans `tools/i18n-names-pt.json`) ; `node tools/i18n-names.js --check` échoue si le moteur a un texte sans anglais ou sans portugais.
+En portugais, un nom porte son genre (`espada|f`) et un adjectif ses deux formes (`opaco|opaca`) : voir `L.Agreed`.
 
 ## Règles
 - Interface : priorité au WYSIWYG. Les éléments d'UI d'une fonctionnalité vivent dans la scène ou un prefab, avec des
