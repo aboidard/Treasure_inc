@@ -49,8 +49,11 @@ public class EncounterView : MonoBehaviour
         UIBuilder.Image(fill, null, encounter.IsBarricade ? barricadeBarColor : barColor, false);
 
         string name = encounter.IsBarricade || encounter.monster == null ? L.T("run.barricade") : L.MonsterName(encounter.monster.kind, encounter.IsGuardian, encounter.monster.name);
-        Text label = UIBuilder.Text(UIBuilder.Child("Name", rect, new Vector2(-0.6f, 1.16f), new Vector2(1.6f, 1.5f)),
-            model, name, 22, TextAnchor.LowerCenter);
+        // a guardian stands at the right end of the panel, and its name is long: it is written to the left of its bar's end
+        Vector2 left = new Vector2(encounter.IsGuardian ? -1.25f : -0.6f, 1.16f);
+        Vector2 right = new Vector2(encounter.IsGuardian ? 0.95f : 1.6f, 1.5f);
+        Text label = UIBuilder.Text(UIBuilder.Child("Name", rect, left, right), model, name, 22,
+            encounter.IsGuardian ? TextAnchor.LowerRight : TextAnchor.LowerCenter);
         label.color = Color.white;
         Outline outline = label.gameObject.AddComponent<Outline>();
         outline.effectColor = new Color(0f, 0f, 0f, 0.85f);

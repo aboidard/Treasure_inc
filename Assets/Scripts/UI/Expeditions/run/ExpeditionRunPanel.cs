@@ -33,8 +33,10 @@ public class ExpeditionRunPanel : MonoBehaviour
     public Event[] targetAvailableList;
     [Tooltip("Never shown: the font and the style of the texts of the fights")]
     public Text title;
-    [Tooltip("The chests found so far, at the top right")]
+    [Tooltip("The chests found so far, at the top left: the guardian of the floor and its name are on the right")]
     public Text lootNumberText;
+    [Tooltip("The floor under way out of all the floors, next to the chests")]
+    public Text floorText;
     public int size = ExpeditionGridPanel.SIZE_S;
 
     // what a touch adds to the speed of the character, and how fast it slows down again, per second
@@ -419,6 +421,7 @@ public class ExpeditionRunPanel : MonoBehaviour
     public void updateUI()
     {
         lootNumberText.text = expedition.LootFound().ToString();
+        floorText.text = expedition.currentFloor + "/" + expedition.nbTtotalFloor;
     }
 
     public void Touch()

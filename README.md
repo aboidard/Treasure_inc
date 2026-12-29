@@ -31,7 +31,12 @@ son panneau ne s'ouvre pas.
 La barre `ExpeditionFoldBar` de `MainScene` (`ExpeditionFold`) est visible dès qu'une expédition est en cours : têtes des
 personnages partis, total de coffres, flèche. Un appui replie ou déplie toutes les expéditions ; le choix est gardé sur
 l'appareil. Repliées, elles continuent (`CanvasGroup` transparent, jamais désactivées), sans leurs sons :
-un son d'expédition passe par `ExpeditionFold.Play`. Le tutoriel et les guides de Marius les déplient.
+un son d'expédition passe par `ExpeditionFold.Play`. Le tutoriel et les guides de Marius les déplient. Un envoi accepté
+par le serveur (expédition, groupe, évènement, raid, « Renvoyer ») les déplie aussi, et ce choix est gardé
+(`ExpeditionFold.Unfold`) ; reprendre une expédition à l'ouverture du jeu n'y change rien.
+
+En haut à gauche du panneau d'une expédition (`ExpeditionRunPanel.prefab`) : les coffres trouvés, puis l'étage en cours
+sur le total. Le gardien de fin d'étage et son nom sont à droite. Un raid n'a ni l'un ni l'autre.
 
 ## Équipements des personnages
 
