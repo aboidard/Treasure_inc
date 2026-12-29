@@ -31,7 +31,9 @@ public class ExpeditionRunPanel : MonoBehaviour
     private GameObject Background;
     private Event target;
     public Event[] targetAvailableList;
+    [Tooltip("Never shown: the font and the style of the texts of the fights")]
     public Text title;
+    [Tooltip("The chests found so far, at the top right")]
     public Text lootNumberText;
     public int size = ExpeditionGridPanel.SIZE_S;
 
@@ -222,7 +224,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         if (target is Chest chest && expedition.CurrentFloor != null) chest.SetContent(expedition.CurrentFloor.chest);
         target.Reach();
         // a chest plays its own sound when it opens, by what it holds
-        if (!(target is Chest)) SoundManager.Play(Sfx.EventReach, 1f, 0.6f);
+        if (!(target is Chest)) ExpeditionFold.Play(Sfx.EventReach, 1f, 0.6f);
         expedition.floorsCompleted++;
         endMiniGame = true;
         ExpeditionFloorAPI floor = expedition.CurrentFloor;
@@ -269,7 +271,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         }
         crewImage.anchoredPosition = Vector2.zero;
         group.alpha = 1f;
-        SoundManager.Play(Sfx.Step, 1f, 0.5f);
+        ExpeditionFold.Play(Sfx.Step, 1f, 0.5f);
         Dust();
         for (float time = 0f; time < squashSeconds; time += Time.deltaTime)
         {
@@ -317,7 +319,7 @@ public class ExpeditionRunPanel : MonoBehaviour
             yield return null;
         }
         group.alpha = 0f;
-        SoundManager.Play(Sfx.Step, 0.7f, 0.6f);
+        ExpeditionFold.Play(Sfx.Step, 0.7f, 0.6f);
         for (float time = 0f; time < 0.15f; time += Time.deltaTime)
         {
             rim.localScale = inside.localScale = new Vector3(1f - time / 0.15f, 1f, 1f);
@@ -416,7 +418,6 @@ public class ExpeditionRunPanel : MonoBehaviour
 
     public void updateUI()
     {
-        title.text = expedition.expeditionName + " - " + L.F("run.floor", expedition.currentFloor, expedition.nbTtotalFloor);
         lootNumberText.text = expedition.LootFound().ToString();
     }
 
@@ -424,7 +425,7 @@ public class ExpeditionRunPanel : MonoBehaviour
     {
         // touching does not hurry a barricade or a fight
         if (endMiniGame || stopped || landing) return;
-        SoundManager.Play(Sfx.Step, 1f, 0.7f);
+        ExpeditionFold.Play(Sfx.Step, 1f, 0.7f);
         float max = expedition != null ? Mathf.Max(1f, expedition.maxBoost) : ExpeditionTimingAPI.DEFAULT_MAX_BOOST;
         boost = Mathf.Min(max, boost + boostPerTouch);
     }
@@ -504,7 +505,7 @@ public class ExpeditionRunPanel : MonoBehaviour
             float stopX = Mathf.Lerp(startX, endX, at);
             float y = groundY + height * 0.5f;
             EncounterView view = EncounterView.Create(transform, new Vector2(stopX + obstacleGap, y), height, encounter, title);
-            // above the background, below the character and the title
+            // above the background, below the character
             view.transform.SetSiblingIndex(1);
             obstacles.Add(new Obstacle { encounter = encounter, at = at, view = view });
         }
@@ -567,11 +568,11 @@ public class ExpeditionRunPanel : MonoBehaviour
                 nextBlow += blow;
                 Lunge();
                 if (view != null) view.Shake();
-                SoundManager.Play(Sfx.Hit, 0.8f, fightSoundVolume);
+                ExpeditionFold.Play(Sfx.Hit, 0.8f, fightSoundVolume);
             }
             yield return null;
         }
-        SoundManager.Play(Sfx.BarricadeBreak, 1f, 0.7f);
+        ExpeditionFold.Play(Sfx.BarricadeBreak, 1f, 0.7f);
         if (view != null) yield return view.Vanish();
     }
 
@@ -596,7 +597,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         if (fight.win)
         {
             SetHealth(fight.hpEnd);
-            SoundManager.Play(Sfx.MonsterDown, 1f, 0.7f);
+            ExpeditionFold.Play(Sfx.MonsterDown, 1f, 0.7f);
             if (view != null) yield return view.Vanish();
         }
         else
@@ -626,14 +627,14 @@ public class ExpeditionRunPanel : MonoBehaviour
                     if (view != null) view.Shake(e.crit ? 16f : 8f);
                     Float(monster + spread, "-" + e.amount + (e.crit ? " !" : ""),
                         e.skill == "poison" ? poisonColor : e.crit ? criticalColor : damageColor, e.crit ? 44 : 34);
-                    SoundManager.Play(e.crit ? Sfx.CriticalHit : Sfx.Hit, indirect ? 1.4f : 1f, fightSoundVolume);
+                    ExpeditionFold.Play(e.crit ? Sfx.CriticalHit : Sfx.Hit, indirect ? 1.4f : 1f, fightSoundVolume);
                 }
                 else
                 {
                     if (view != null) view.Lunge();
                     if (crewImage != null) StartCoroutine(EncounterView.Punch(crewImage, new Vector2(-8f, 0f), 0.15f));
                     Float(crew + spread, "-" + e.amount, hurtColor, 34);
-                    SoundManager.Play(Sfx.Hurt, 1f, fightSoundVolume);
+                    ExpeditionFold.Play(Sfx.Hurt, 1f, fightSoundVolume);
                 }
                 break;
             case FightEventAPI.HEAL:
@@ -647,7 +648,7 @@ public class ExpeditionRunPanel : MonoBehaviour
         if (named)
         {
             Float(crew + new Vector2(0f, 45f), Equipment.SkillName(e.skill), skillColor, 30);
-            SoundManager.Play(Sfx.SkillUse, 1f, fightSoundVolume);
+            ExpeditionFold.Play(Sfx.SkillUse, 1f, fightSoundVolume);
         }
         SetHealth(e.hp);
         if (view != null) view.SetHp(e.monsterHp);

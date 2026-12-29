@@ -1,0 +1,315 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f9a9fb0cee6c44b96a10f4b4a42aa3, type: 3}
+  m_Name: RepaireCrew
+  m_EditorClassIdentifier: 
+  sheets:
+  - name: blordrough_corporal-SWEN
+    cells:
+    - {fileID: -7560874205935424311, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: 4164412875713704160, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: -6136912374836690018, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: 2775777310585777931, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: 8443645317231283792, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: -6453903019941778612, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: -1192442204751886760, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: 8681507921376626899, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: 488643087669588428, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: -4186592080042161962, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: 65457606443680613, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    - {fileID: -4704578053317605613, guid: a9e4d5194b238c1408536bb9404062f9, type: 3}
+    sleeper: {fileID: 21300000, guid: f5d371324af10b04c9b6194de75e7dc7, type: 3}
+  - name: blordrough_quartermaster-SWEN
+    cells:
+    - {fileID: 3935107370972781523, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: 3908535108974747555, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: -3387101433392412696, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: -4884603181424654060, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: -8417974523230942809, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: 2849750632183079670, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: 5498798943435888649, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: -5069335155891884404, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: -7752063941810775063, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: -2402319208844164854, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: -5798509851530057429, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    - {fileID: 3711974750925813044, guid: e2309364eb69827459aad3832f621eb4, type: 3}
+    sleeper: {fileID: 21300000, guid: 3e60e2c9622e34646bb74254ff439cba, type: 3}
+  - name: blordrough_storm_trooper-SWEN
+    cells:
+    - {fileID: -1613155349810477402, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: -8843543589058140558, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: 433630243251820265, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: -2797374560874556055, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: 1737007802450596589, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: 8925112747576406987, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: 8805093381177573802, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: -6364018173219672416, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: 3029781798596537180, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: 6408952844429440737, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: 6018003387082170204, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    - {fileID: -6420505749572222400, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
+    sleeper: {fileID: 21300000, guid: 5664dd001eb0f0e4eace3ddfd3ca9e94, type: 3}
+  - name: crew_blonde_knight
+    cells:
+    - {fileID: -611739210, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: -1982421420, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: -1729234153, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: -1093750887, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: -1724491925, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: 655317035, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: 520453987, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: 332335719, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: -11180880, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: 749176858, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: 224976298, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    - {fileID: -1633528412, guid: 967b2bbf814acfa489a7453dbd1e2c98, type: 3}
+    sleeper: {fileID: 21300000, guid: fa111a0e3e48d704990b35eaa8c08978, type: 3}
+  - name: crew_catfolk
+    cells:
+    - {fileID: 1579602526, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -1674881082, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: 1358727628, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -18844784, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -256958576, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: 2057711571, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -833467185, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -989338710, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: 736340526, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -515408206, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -983116404, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    - {fileID: -1584304898, guid: a72afc004d83d194d860f6024dd49bf1, type: 3}
+    sleeper: {fileID: 21300000, guid: 92d75d17493b90e4c9063bec970de3ea, type: 3}
+  - name: crew_clockwork_knight
+    cells:
+    - {fileID: 2110941462, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: -1549852661, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: 602184736, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: 1733280279, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: -250948543, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: 352077259, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: 1408680237, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: -1780861503, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: -2055048805, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: 487956113, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: -622011583, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    - {fileID: 598832835, guid: 398c6120b6bf554489ba7b2a04a1834f, type: 3}
+    sleeper: {fileID: 21300000, guid: 389795bde23abab45b6f8ad175835a55, type: 3}
+  - name: crew_copper_dwarf
+    cells:
+    - {fileID: -2131828862, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: 1567980126, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: -1289036849, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: -1710198548, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: 766602695, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: -486557215, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: 1449446478, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: -1983472100, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: -1446085059, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: 1152094301, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: 1464063807, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    - {fileID: 1993667080, guid: 92f6c870761d70941b56dbbc5a621c23, type: 3}
+    sleeper: {fileID: 21300000, guid: e5381cd0368d0f84a981e4b769c25678, type: 3}
+  - name: crew_crimson_elf
+    cells:
+    - {fileID: -1700279020, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: 564816012, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: 1185000125, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: 1805408644, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: -295204842, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: 1133064634, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: 417725780, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: 1330683441, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: -808032824, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: -62818288, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: 863271634, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    - {fileID: -2037968414, guid: f50359ae75e83d041a965368c1def8d8, type: 3}
+    sleeper: {fileID: 21300000, guid: c1093e34a004df24a92afec15ed6d9c5, type: 3}
+  - name: crew_desert_explorer
+    cells:
+    - {fileID: 1837431446, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -1796714413, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: 866126799, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -23625168, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -1866877563, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -1002257974, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -618378996, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: 1806137195, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -1522604389, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: 1576151478, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -1760093402, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    - {fileID: -1791521083, guid: 83f757c8896790d40977f27fe704995a, type: 3}
+    sleeper: {fileID: 21300000, guid: 2cd696c98e713b94c8ea5f37ccb3c89e, type: 3}
+  - name: crew_goblin
+    cells:
+    - {fileID: -1597570108, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: 1565937113, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: -1900716406, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: -1976666953, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: 1849095257, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: 1092245048, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: -1773596211, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: -631450037, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: -1484575236, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: 410216894, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: -854176773, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    - {fileID: 1691153130, guid: 8de08cb6eacd8d849ab73b754bfc76b1, type: 3}
+    sleeper: {fileID: 21300000, guid: 42787006331527d45ad6af76a4660f40, type: 3}
+  - name: crew_golden_warrior
+    cells:
+    - {fileID: 568233726, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: -269830944, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: -28051243, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: 448532377, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: 458965758, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: -745638549, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: -718896451, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: 2069140353, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: -1099166547, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: -207976548, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: -340455673, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    - {fileID: 566248196, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
+    sleeper: {fileID: 21300000, guid: d0430b0a54c12514897b0d4370ec5d9c, type: 3}
+  - name: crew_horned_adventurer
+    cells:
+    - {fileID: -1378811850, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: -1810571007, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: 1542175585, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: -1158402528, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: 2022249863, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: 1937371022, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: 203264529, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: 1091904955, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: 783599420, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: -2104897205, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: 645565973, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    - {fileID: -1420503617, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+    sleeper: {fileID: 21300000, guid: af86e7ba3ed191b429a3cd6b9308d550, type: 3}
+  - name: crew_northern_warrior
+    cells:
+    - {fileID: -1345511723, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: -461326254, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: -943779674, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: -971709537, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: -1396663286, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: -736792404, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: 1991830243, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: -53602660, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: 615565000, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: 1506245436, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: -1924129504, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    - {fileID: 14895929, guid: 8c1c7e8f05c106541b049460cc5144d7, type: 3}
+    sleeper: {fileID: 21300000, guid: ef503474c7541f14298ab5d7497d7c54, type: 3}
+  - name: crew_orc
+    cells:
+    - {fileID: -108725254, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: 1539413307, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: -1222794412, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: 1829754324, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: 1741141425, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: 2014220355, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: 687777995, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: -1232316636, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: -580354648, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: 1128142386, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: -1943980974, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    - {fileID: -62810514, guid: 9e06d80856cdb8149805f1bef8b9abed, type: 3}
+    sleeper: {fileID: 21300000, guid: e257016eaf9629848949a0e3490781a6, type: 3}
+  - name: crew_plumed_knight
+    cells:
+    - {fileID: 2012712642, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: 2146804465, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: -240840740, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: 608467073, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: 1026985530, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: 1982703538, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: -2107771199, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: -790530438, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: -1509021467, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: -1213605516, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: 119304966, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    - {fileID: -149513225, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
+    sleeper: {fileID: 21300000, guid: 106609f3f16e9834aa2717a61b53f243, type: 3}
+  - name: crew_turquoise_guardian
+    cells:
+    - {fileID: 1268884209, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: -788949651, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: 1514129628, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: 1375536417, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: 2092274503, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: -113662070, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: -758649113, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: 810961543, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: 772030859, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: 648322460, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: -1556006545, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    - {fileID: -899363145, guid: 8dd43f02ca2e13f4088e021d61b7b281, type: 3}
+    sleeper: {fileID: 21300000, guid: fd421c80079e62e44b590c31f4e9b956, type: 3}
+  - name: crew_veteran_paladin
+    cells:
+    - {fileID: -670409948, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: -482715205, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: -544510986, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: 958680897, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: -267322456, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: 25879565, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: 1929556353, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: -1403319446, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: -371667202, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: -1911359968, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: 451797373, guid: fe568946f4cc086469039b259950a592, type: 3}
+    - {fileID: 1875858140, guid: fe568946f4cc086469039b259950a592, type: 3}
+    sleeper: {fileID: 21300000, guid: b21b8d3af2466264da91ff3b4df75c88, type: 3}
+  - name: crew_white_elf
+    cells:
+    - {fileID: -894568393, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -709761870, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: 1777079126, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -1174611491, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -106903057, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -1157742564, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -922560800, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -1029428864, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -794915370, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -708428931, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -492334437, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    - {fileID: -1541946520, guid: 0424ed9689a04e54fa714d40649e6755, type: 3}
+    sleeper: {fileID: 21300000, guid: d91dd3ffb05c2484582b7220b2c5b7da, type: 3}
+  - name: expedition_dwarf
+    cells:
+    - {fileID: -1283178165, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: 217158209, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: 540083553, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -1981216981, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -1951148613, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -691972667, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: 2127535091, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -1330019053, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -525607486, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -779432719, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -883715493, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    - {fileID: -205828850, guid: e262c781b709d1b4dba4ab9c5fdfd7d0, type: 3}
+    sleeper: {fileID: 21300000, guid: 3e0ae2ff84f34ce4d924f9f748e7b65f, type: 3}
+  - name: expedition_knight
+    cells:
+    - {fileID: -797085865, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: 456732476, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: -2115691954, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: -56295638, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: -605243172, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: 32851300, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: -249853431, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: -1977589560, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: 1449005188, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: 1710972391, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: -1897955351, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    - {fileID: -837452103, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
+    sleeper: {fileID: 21300000, guid: cbb27a3073b1bc24aaded54266522969, type: 3}

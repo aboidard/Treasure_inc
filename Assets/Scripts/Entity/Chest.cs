@@ -33,7 +33,7 @@ public class Chest : Event
         // a chest whose content is not known (an older server) shows the content of the prefab
         if (contentKnown) ChestContent.Show(lootImage, contentSprites, content);
         else lootImage.enabled = true;
-        SoundManager.Play(contentKnown ? ChestContent.Sound(content) : Sfx.ChestOpen);
+        ExpeditionFold.Play(contentKnown ? ChestContent.Sound(content) : Sfx.ChestOpen);
         return true;
     }
 

@@ -272,9 +272,6 @@ public class InventoryPanel : Panel
         Vector2 newSize = new Vector2(width / 3, width / 3);
         listObject.GetComponent<GridLayoutGroup>().cellSize = newSize;
         FilterList();
-
-        // the choice of an equipment is a step of the crew screen: the camera stays on the crew
-        if (!IsEquipMode) UIManager.instance.setCameraPosition(CameraMovement.POSITION_INVENTORY);
     }
 
     /// <summary>Adds an item at the end of the list, unless it does not fit the slot being filled.</summary>

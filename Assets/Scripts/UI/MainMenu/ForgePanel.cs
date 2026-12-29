@@ -118,7 +118,6 @@ public class ForgePanel : Panel
 
     protected override void WillShow()
     {
-        UIManager.instance.setCameraPosition(CameraMovement.POSITION_CREW);
         // a forge interrupted by another panel: its result is already in the inventory
         HideOverlay();
         Render();

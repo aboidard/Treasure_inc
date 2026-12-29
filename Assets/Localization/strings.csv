@@ -408,7 +408,6 @@ error.nobody,All your characters are on expeditions. Open the chest of a returne
 dig.error.failed,"Could not dig, please try again later!","Impossible de creuser, veuillez réessayer ultérieurement !"
 run.barricade,Barricade,Barricade
 run.healed,+{0} HP,+{0} PV
-run.floor,floor {0}/{1},étage {0}/{1}
 run.untouchable,Untouchable,Intouchable
 run.dodge,Dodge,Esquive
 autoselect.equipable,equipment,équipables
@@ -1353,3 +1352,14 @@ nickname.word.tonnerre,Thunder,Tonnerre
 nickname.word.tempete,Storm,Tempête
 nickname.word.pepite,Nugget,Pépite
 nickname.word.poulephoque,Chicken-Seal,Poule-Phoque
+showcase.title,Showcase,Vitrine
+showcase.subtitle,"Touch a place, then an item.","Touchez une place, puis un objet."
+showcase.hint,An item on display cannot be sold or used until you take it back.,"Un objet exposé ne peut être ni vendu ni utilisé tant qu'il est en vitrine."
+showcase.choose,This place is empty. Choose an item to display.,Cette place est vide. Choisissez un objet à exposer.
+showcase.expose,Display,Exposer
+showcase.remove,Take back,Retirer
+showcase.treasure,{0} treasure,Trésor {0}
+showcase.none.equipment,No equipment in your inventory.,Aucun équipement dans votre inventaire.
+showcase.none.treasure,No treasure in your inventory.,Aucun trésor dans votre inventaire.
+showcase.error.kind,Only equipment and treasures can be displayed.,Seuls les équipements et les trésors peuvent être exposés.
+showcase.error.failed,The showcase could not be changed. Try again.,La vitrine n'a pas pu être modifiée. Réessayez.

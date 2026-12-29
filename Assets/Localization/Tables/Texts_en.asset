@@ -982,10 +982,6 @@ MonoBehaviour:
     m_Localized: +{0} HP
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039444
-    m_Localized: floor {0}/{1}
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039445
     m_Localized: Untouchable
     m_Metadata:
@@ -5548,6 +5544,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7339543105765394
     m_Localized: It takes {0} adventurers to enter. Recruit a few more first!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911114424320
+    m_Localized: Showcase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978752
+    m_Localized: Touch a place, then an item.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978753
+    m_Localized: An item on display cannot be sold or used until you take it back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978754
+    m_Localized: This place is empty. Choose an item to display.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978755
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978756
+    m_Localized: Take back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978757
+    m_Localized: '{0} treasure'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978758
+    m_Localized: No equipment in your inventory.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978759
+    m_Localized: No treasure in your inventory.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978760
+    m_Localized: Only equipment and treasures can be displayed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978761
+    m_Localized: The showcase could not be changed. Try again.
     m_Metadata:
       m_Items: []
   references:

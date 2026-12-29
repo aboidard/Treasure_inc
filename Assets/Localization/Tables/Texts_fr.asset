@@ -1007,10 +1007,6 @@ MonoBehaviour:
     m_Localized: +{0} PV
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039444
-    m_Localized: "\xE9tage {0}/{1}"
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039445
     m_Localized: Intouchable
     m_Metadata:
@@ -5634,6 +5630,51 @@ MonoBehaviour:
   - m_Id: 7339543105765394
     m_Localized: Il faut {0} aventuriers pour s'inscrire. Recrutez-en d'abord quelques-uns
       !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911114424320
+    m_Localized: Vitrine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978752
+    m_Localized: Touchez une place, puis un objet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978753
+    m_Localized: "Un objet expos\xE9 ne peut \xEAtre ni vendu ni utilis\xE9 tant
+      qu'il est en vitrine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978754
+    m_Localized: "Cette place est vide. Choisissez un objet \xE0 exposer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978755
+    m_Localized: Exposer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978756
+    m_Localized: Retirer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978757
+    m_Localized: "Tr\xE9sor {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978758
+    m_Localized: "Aucun \xE9quipement dans votre inventaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978759
+    m_Localized: "Aucun tr\xE9sor dans votre inventaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978760
+    m_Localized: "Seuls les \xE9quipements et les tr\xE9sors peuvent \xEAtre expos\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978761
+    m_Localized: "La vitrine n'a pas pu \xEAtre modifi\xE9e. R\xE9essayez."
     m_Metadata:
       m_Items: []
   references:

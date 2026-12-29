@@ -230,7 +230,6 @@ public class RecruitPanel : Panel
 
     protected override void WillShow()
     {
-        UIManager.instance.setCameraPosition(CameraMovement.POSITION_CREW);
         Render();
         CharacterManager manager = CharacterManager.Instance;
         // read again at each opening: the portals are changed from the administration (price, characters, rates)

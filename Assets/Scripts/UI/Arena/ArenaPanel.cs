@@ -85,7 +85,6 @@ public class ArenaPanel : Panel
 
     protected override void WillShow()
     {
-        UIManager.instance.setCameraPosition(CameraMovement.POSITION_CREW);
         CloseWindows();
         // a fight left before its end counted all the same: the points tell
         ShowPage(null);

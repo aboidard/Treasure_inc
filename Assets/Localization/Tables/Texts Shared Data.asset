@@ -1651,10 +1651,6 @@ MonoBehaviour:
     m_Key: run.healed
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039444
-    m_Key: run.floor
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039445
     m_Key: run.untouchable
     m_Metadata:
@@ -5421,6 +5417,50 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7239636445429972
     m_Key: nickname.word.poulephoque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911114424320
+    m_Key: showcase.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978752
+    m_Key: showcase.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978753
+    m_Key: showcase.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978754
+    m_Key: showcase.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978755
+    m_Key: showcase.expose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978756
+    m_Key: showcase.remove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978757
+    m_Key: showcase.treasure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978758
+    m_Key: showcase.none.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978759
+    m_Key: showcase.none.treasure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978760
+    m_Key: showcase.error.kind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7363911147978761
+    m_Key: showcase.error.failed
     m_Metadata:
       m_Items: []
   m_Metadata:

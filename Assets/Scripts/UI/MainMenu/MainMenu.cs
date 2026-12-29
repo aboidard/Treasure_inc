@@ -223,6 +223,7 @@ public class MainMenu : MonoBehaviour
                     Nickname.Apply(user);
                     ArenaManager.Apply(user);
                     JournalManager.Forget();
+                    ShowcaseManager.Forget();
                     Inventory.Instance.Materials = user.materials;
                     NetworkManager.logedIn = true;
                     // shown in the main scene, once per login
