@@ -515,7 +515,7 @@ quest.bonus.one_left,Just one more! I can smell gems...,Plus qu'une ! Ça sent l
 quest.bonus.left,{0} more quests and the gems are yours!,Encore {0} quêtes et les gemmes sont à vous !,Mais {0} missões e as gemas são suas!
 quest.bonus.done,Daily super bonus!,Super-bonus du jour !,Superbônus do dia!
 quest.bonus.title,Daily super bonus,Super-bonus du jour,Superbônus do dia
-quest.next_in,New quests in {0},Nouvelles quêtes dans {0},Novas missões em {0}
+quest.next_in,New quests in {0},Nouvelles quêtes dans {0},Novas em {0}
 quest.next,New quests...,Nouvelles quêtes...,Novas missões...
 quest.none,No quest for now.,Aucune quête pour le moment.,Nenhuma missão no momento.
 quest.reward_claimed,Reward claimed,Récompense récupérée,Recompensa resgatada
@@ -571,7 +571,7 @@ scene.user_id,Player ID:,Id utilisateur :,ID do jogador:
 boss.fulbubulg,Fulbubulg the Terrible,Fulbubulg le terrible,"Fulbubulg, o Terrível"
 boss.poule_phoque,Chicken-seal,Poule-phoque,Galinha-foca
 raid.fight,Fight!,Au combat !,Lutar!
-raid.charge,He is charging a big blow...,Il prépare un gros coup...,Ele está preparando um golpe pesado...
+raid.charge,He is charging a big blow...,Il prépare un gros coup...,Lá vem golpe pesado...
 raid.smash,Crushing blow!,Coup écrasant !,Golpe esmagador!
 raid.rage,RAGE!,RAGE !,FÚRIA!
 raid.fetter,Fettered!,Entravé !,Preso!
@@ -1053,7 +1053,7 @@ arena.speed.fast,Speed x2,Vitesse x2,Velocidade x2
 arena.speed.normal,Speed x1,Vitesse x1,Velocidade x1
 arena.skip,Skip,Passer,Pular
 arena.critical,Critical!,Critique !,Crítico!
-arena.down,Out,Hors combat,Fora de combate
+arena.down,Out,Hors combat,Caiu!
 arena.time_up,Time is up: the team that lost the least life wins.,Temps écoulé : l'équipe qui a perdu le moins de vie gagne.,Tempo esgotado: vence a equipe que perdeu menos vida.
 arena.uses,<y>{0}!</y> {1},<y>{0} !</y> {1},<y>{0}!</y> {1}
 arena.study,Their skills in defense,Ses compétences en défense,Habilidades na defesa
@@ -1381,16 +1381,16 @@ showcase.error.failed,The showcase could not be changed. Try again.,La vitrine n
 stamps.map.mordak,Mordak,Mordak,Mordak
 stamps.map.gardakan,Gardakan,Gardakan,Gardakan
 stamps.map.ondrakar,Ondrakar,Ondrakar,Ondrakar
-stamps.wheel,Big wheel,Grande roue,Roda da fortuna
+stamps.wheel,Big wheel,Grande roue,Roleta
 stamps.wheel.subtitle,"Seven stamps, one fine prize","Sept tampons, un beau lot","Sete carimbos, um belo prêmio"
 stamps.day,Day {0}: {1},Jour {0} : {1},Dia {0}: {1}
 stamps.take,Stamp,Tamponner,Carimbar
-stamps.spin,Spin the big wheel,Lancer la grande roue,Girar a roda da fortuna
+stamps.spin,Spin the big wheel,Lancer la grande roue,Girar a roleta
 stamps.next_in,Next stamp in {0},Prochain tampon dans {0},Próximo carimbo em {0}
 stamps.tomorrow,Tomorrow: {0},Demain : {0},Amanhã: {0}
 stamps.chances,Chances,Chances,Chances
 stamps.chances.title,The chances,Les chances,As chances
-stamps.chances.hint,What the big wheel gives,Ce que donne la grande roue,O que a roda da fortuna dá
+stamps.chances.hint,What the big wheel gives,Ce que donne la grande roue,O que a roleta dá
 stamps.back,Back,Retour,Voltar
 stamps.percent,{0}%,{0} %,{0}%
 stamps.short.xp_potion,Potion,Potion,Poção

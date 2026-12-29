@@ -2184,7 +2184,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039509
-    m_Localized: "Novas miss\xF5es em {0}"
+    m_Localized: Novas em {0}
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039510
@@ -2411,7 +2411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2550965295575042
-    m_Localized: "Ele est\xE1 preparando um golpe pesado..."
+    m_Localized: "L\xE1 vem golpe pesado..."
     m_Metadata:
       m_Items: []
   - m_Id: 2550965295575043
@@ -4364,7 +4364,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7243013283774532
-    m_Localized: Fora de combate
+    m_Localized: Caiu!
     m_Metadata:
       m_Items: []
   - m_Id: 7243013283774533
@@ -5700,7 +5700,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7568143235022850
-    m_Localized: Roda da fortuna
+    m_Localized: Roleta
     m_Metadata:
       m_Items: []
   - m_Id: 7568143235022851
@@ -5716,7 +5716,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7568143235022854
-    m_Localized: Girar a roda da fortuna
+    m_Localized: Girar a roleta
     m_Metadata:
       m_Items: []
   - m_Id: 7568143235022855
@@ -5736,7 +5736,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7568143235022859
-    m_Localized: "O que a roda da fortuna d\xE1"
+    m_Localized: "O que a roleta d\xE1"
     m_Metadata:
       m_Items: []
   - m_Id: 7568143235022860
