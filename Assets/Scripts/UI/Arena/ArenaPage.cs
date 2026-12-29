@@ -16,6 +16,9 @@ public abstract class ArenaPage : MonoBehaviour
 
     protected abstract void WillStart();
 
+    /// <summary>The Back key: false when no page is before this one.</summary>
+    public virtual bool GoBack() => false;
+
     /// <summary>Fills the page, each time it is shown.</summary>
     public abstract void Render();
 }

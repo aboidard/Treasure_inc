@@ -12,7 +12,7 @@ using UnityEngine.UI;
 /// ItemInfoPanel). Its slot is the one its icon shows; the server draws its stats from the rarity of the item, and sets
 /// the prices (ForgeManager).
 /// Everything is laid out in the prefab Resources/Prefabs/ForgePanel, the models of the lines too (ItemRowModel and
-/// RefineRowModel); the code only fills it. It is opened from the menu of the crew (CrewMenu).
+/// RefineRowModel); the code only fills it. It is a screen of the tab "Stock" (Navigation).
 /// </summary>
 public class ForgePanel : Panel
 {
@@ -74,10 +74,6 @@ public class ForgePanel : Panel
         rect.anchoredPosition = source.anchoredPosition;
         rect.SetSiblingIndex(source.GetSiblingIndex() + 1);
 
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(forge);
-        UIManager.instance.panels = panels.ToArray();
         return forge;
     }
 
@@ -108,6 +104,17 @@ public class ForgePanel : Panel
         itemRowModel.gameObject.SetActive(false);
         refineRowModel.gameObject.SetActive(false);
         overlay.gameObject.SetActive(false);
+        TouchBeside.Closes(overlay.gameObject, () => GoBack());
+    }
+
+    public override GameScreen ScreenId => GameScreen.Forge;
+
+    public override bool GoBack()
+    {
+        if (overlay == null || !overlay.gameObject.activeSelf) return false;
+        // the strikes go to their end
+        if (!striking) HideOverlay();
+        return true;
     }
 
     /// <summary>Opens the panel, unless it is already open.</summary>

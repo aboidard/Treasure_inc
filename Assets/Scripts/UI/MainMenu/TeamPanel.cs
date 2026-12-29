@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.UI;
 
 /// <summary>
@@ -17,8 +16,6 @@ using UnityEngine.UI;
 /// Built by code: the row of sorts and filters above the list (CharacterFilterBar), the star of the portrait,
 /// which makes the selected character a favorite, and the "Stats" button of the description, which opens the
 /// stats and the skills of the selected character in their own screen (CharacterDetails).
-/// The "équipe" button of the main menu opens a menu (CrewMenu) leading here, to the recruitment (RecruitPanel), to
-/// the forge (ForgePanel), to the shop (ShopPanel) or to the arena (ArenaPanel).
 /// The panels built by code with the frame of this one are created here: RecruitPanel, ForgePanel, QuestPanel and
 /// GiftPanel; so are the shop and the arena, from their prefabs.
 /// </summary>
@@ -162,7 +159,6 @@ public class TeamPanel : Panel
         favorite.targetGraphic = favoriteStar;
         favorite.onClick.AddListener(OnClickFavorite);
 
-        HookMenuButton();
         RecruitPanel.Create(panel);
         ForgePanel.Create(panel);
         ShopPanel.Create(panel);
@@ -228,25 +224,6 @@ public class TeamPanel : Panel
         scroll.movementType = ScrollRect.MovementType.Clamped;
     }
 
-    /// <summary>
-    /// The button of the main menu was bound to Show in the scene: it now opens the menu of the crew, from which
-    /// this panel and the recruitment are opened.
-    /// </summary>
-    private void HookMenuButton()
-    {
-        foreach (Button button in FindObjectsOfType<Button>(true))
-        {
-            Button.ButtonClickedEvent click = button.onClick;
-            for (int i = 0; i < click.GetPersistentEventCount(); i++)
-            {
-                if (click.GetPersistentTarget(i) != this || click.GetPersistentMethodName(i) != "Show") continue;
-                click.SetPersistentListenerState(i, UnityEventCallState.Off);
-                RectTransform anchor = button.GetComponent<RectTransform>();
-                click.AddListener(() => CrewMenu.Toggle(anchor));
-            }
-        }
-    }
-
     /// <summary>The number of the character shown.</summary>
     public int Selected => selected;
 
@@ -263,6 +240,8 @@ public class TeamPanel : Panel
         SlotView view = slots.Find(s => s.slot == slot);
         return view != null ? view.image.transform.parent as RectTransform : null;
     }
+
+    public override GameScreen ScreenId => GameScreen.Team;
 
     /// <summary>Opens the panel, unless it is already open.</summary>
     public void OpenTeam()

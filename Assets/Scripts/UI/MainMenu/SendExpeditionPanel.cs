@@ -75,41 +75,12 @@ public partial class SendExpeditionPanel : Panel
         return stars;
     }
 
-    /// <summary>
-    /// The button of the menu: it first asks where to go, the story (the locations of this panel), the mine or the events,
-    /// in a small menu above the button (like the one of the crew).
-    /// </summary>
-    public void OpenExpeditionMenu()
-    {
-        if (IsOpen())
-        {
-            Show();
-            return;
-        }
-        RectTransform anchor = FindMenuButton();
-        if (anchor == null)
-        {
-            Show();
-            return;
-        }
-        ExpeditionMenu.Toggle(anchor, Show, () => Match3Panel.instance.Choose(), EventsWindow.Show);
-    }
+    public override GameScreen ScreenId => GameScreen.Story;
 
-    /// <summary>The button of the main menu bound to OpenExpeditionMenu in the scene: the menu opens above it.</summary>
-    private RectTransform FindMenuButton()
+    /// <summary>Opens the map of the story, unless it is already open.</summary>
+    public void OpenStory()
     {
-        foreach (Button button in FindObjectsOfType<Button>(true))
-        {
-            Button.ButtonClickedEvent click = button.onClick;
-            for (int i = 0; i < click.GetPersistentEventCount(); i++)
-            {
-                if (click.GetPersistentTarget(i) == this && click.GetPersistentMethodName(i) == "OpenExpeditionMenu")
-                {
-                    return button.GetComponent<RectTransform>();
-                }
-            }
-        }
-        return null;
+        if (!IsOpen()) Show();
     }
 
     /// <summary>The send button of the panel (bound to OnClickSend in the scene); null if the scene has none.</summary>

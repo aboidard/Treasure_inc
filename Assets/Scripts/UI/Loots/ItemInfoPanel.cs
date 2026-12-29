@@ -1,13 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class ItemInfoPanel : MonoBehaviour
+public class ItemInfoPanel : MonoBehaviour, ILayer
 {
     public GameObject itemInfoPanel;
     public new Text name;
     public Text properties;
     public Text description;
     public Image image;
+    /// <summary>The frame, in the middle of the screen.</summary>
+    public RectTransform card;
     /// <summary>
     /// "Utiliser", under the card, for an item of the inventory that can be used (a potion of experience). Laid out
     /// in the scene ("UseButton" under the card); built there by code when the scene has none.
@@ -38,6 +40,7 @@ public class ItemInfoPanel : MonoBehaviour
 
     private void Start()
     {
+        CloseCross.Ensure(card);
         ClosePanel();
     }
 
@@ -72,13 +75,10 @@ public class ItemInfoPanel : MonoBehaviour
     /// <summary>
     /// Puts the properties, the picture and the description of the scene into a list that scrolls, from under the
     /// name to the bottom of the description panel: the texts keep their size, however many lines an item has.
-    /// The card is moved above the close button, which covered it, so that it can be dragged; touching it without
-    /// dragging still closes the panel.
     /// </summary>
     private void BuildScroll()
     {
         if (scroll != null) return;
-        RectTransform card = (RectTransform)properties.transform.parent;
         RectTransform descriptionPanel = (RectTransform)description.transform.parent;
         Rect top = RectIn(name.rectTransform);
         Rect bottom = RectIn(descriptionPanel);
@@ -134,11 +134,6 @@ public class ItemInfoPanel : MonoBehaviour
         scroll.horizontal = false;
         scroll.movementType = ScrollRect.MovementType.Clamped;
         scroll.scrollSensitivity = 40f;
-
-        card.SetAsLastSibling();
-        Button close = card.gameObject.AddComponent<Button>();
-        close.transition = Selectable.Transition.None;
-        close.onClick.AddListener(ClosePanel);
     }
 
     /// <summary>The button of the scene, found by its name, or built under the card when the scene has none.</summary>
@@ -153,9 +148,6 @@ public class ItemInfoPanel : MonoBehaviour
         }
         if (useButton == null)
         {
-            // the card, before BuildScroll moves the properties into its list
-            RectTransform card = scroll != null ? (RectTransform)scroll.transform.parent
-                : (RectTransform)properties.transform.parent;
             useButton = BuildUseButton(card).GetComponent<Button>();
         }
         useButton.onClick.AddListener(UseShownItem);
@@ -186,7 +178,7 @@ public class ItemInfoPanel : MonoBehaviour
             if (!ok) return;
             ClosePanel();
             // the potion is no longer in the list
-            if (InventoryPanel.instance != null && InventoryPanel.instance.IsShown) InventoryPanel.instance.Show();
+            if (InventoryPanel.instance != null) InventoryPanel.instance.RenderIfOpen();
             MessagePanel.instance.DisplayMessage(L.T("xp_boost.used.title"),
                 L.F("xp_boost.used.body", XpBoost.FactorText, Quest.Duration(XpBoost.SecondsLeft)), Sfx.RareItem);
         });
@@ -230,12 +222,27 @@ public class ItemInfoPanel : MonoBehaviour
 
     public void OpenPanel()
     {
-        itemInfoPanel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
+        Navigation.Opening(this);
         itemInfoPanel.SetActive(true);
+        Navigation.Place(this);
     }
 
     public void ClosePanel()
     {
         itemInfoPanel.SetActive(false);
+    }
+
+    // ---- a window of Navigation
+
+    public GameScreen ScreenId => GameScreen.None;
+    public bool IsShown => itemInfoPanel.activeInHierarchy;
+    public RectTransform Frame => card;
+    public bool GoBack() => false;
+    public void Close() => ClosePanel();
+
+    public void Dismiss()
+    {
+        ClosePanel();
+        SoundManager.Play(Sfx.PanelClose);
     }
 }

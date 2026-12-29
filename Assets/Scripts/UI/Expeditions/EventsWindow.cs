@@ -7,17 +7,16 @@ using UnityEngine.Networking;
 using UnityEngine.UI;
 
 /// <summary>
-/// The events open now, read from the server each time the window opens: expeditions limited in time or special,
+/// The screen of the events open now, read from the server each time it opens: expeditions limited in time or special,
 /// changed from Maestro. Each one shows its picture, its name, its difficulty in stars, its floors, its rewards and
 /// what the player may still do there today; "Partir" asks which character goes, and sends it for free.
 /// The window ("EventsWindow", under the canvas of MainScene) and the entry of an event (Assets/Prefabs/UI/EventEntry)
-/// are laid out in the editor; the code fills them. It builds them itself when they are missing.
+/// are laid out in the editor; the code fills them.
 /// A raid shows its boss when it has no picture; "Partir" asks for its whole party, different characters.
 /// </summary>
-public class EventsWindow : MonoBehaviour
+public class EventsWindow : Panel
 {
     private static EventsWindow instance;
-    private static readonly Vector2 windowSize = new Vector2(973f, 1392f);
     private const float entryHeight = 330f;
     /// <summary>The pictures of the events, by their image (sprite name or URL), once found.</summary>
     private static readonly Dictionary<string, Sprite> pictures = new Dictionary<string, Sprite>();
@@ -26,35 +25,28 @@ public class EventsWindow : MonoBehaviour
     [SerializeField] private Text status;
     /// <summary>One event of the list: Picture, Name, DifficultyStars, Difficulty, Description, Rewards, Go, Left.</summary>
     [SerializeField] private GameObject entryPrefab;
-    private Sprite background;
 
-    public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
+    public override GameScreen ScreenId => GameScreen.Events;
 
-    public static void Show()
+    /// <summary>Opens the events, unless they are already open.</summary>
+    public static void OpenEvents()
     {
-        Sprite frame = SendExpeditionPanel.instance.panel.GetComponent<Image>().sprite;
-        if (instance == null) instance = FindObjectOfType<EventsWindow>(true);
-        if (instance == null)
-        {
-            // not in the scene: built by code
-            Transform owner = SendExpeditionPanel.instance.transform;
-            Canvas canvas = owner.GetComponentInParent<Canvas>().rootCanvas;
-            RectTransform root = UIBuilder.Child("EventsWindow", canvas.transform, Vector2.zero, Vector2.one);
-            instance = root.gameObject.AddComponent<EventsWindow>();
-            instance.Build(frame);
-        }
-        else if (instance.background == null)
-        {
-            instance.background = frame;
-            // the blocker behind the window closes it
-            Button close = instance.GetComponent<Button>();
-            if (close != null) close.onClick.AddListener(instance.Close);
-        }
-        instance.transform.SetAsLastSibling();
-        instance.gameObject.SetActive(true);
-        SoundManager.Play(Sfx.PanelOpen);
-        instance.StartCoroutine(instance.Load());
+        if (!instance.IsOpen()) instance.Show();
     }
+
+    private void Awake()
+    {
+        instance = this;
+    }
+
+    protected override void WillShow()
+    {
+        StopAllCoroutines();
+        StartCoroutine(Load());
+    }
+
+    /// <summary>The picture of the frame of the windows that choose who goes.</summary>
+    private static Sprite Background => SendExpeditionPanel.instance.panel.GetComponent<Image>().sprite;
 
     /// <summary>
     /// The location an expedition to the event shows on its way: its name, its picture (that of the first location of
@@ -75,44 +67,6 @@ public class EventsWindow : MonoBehaviour
     {
         var locations = LocationsDatabase.instance != null ? LocationsDatabase.instance.allLocations : null;
         return locations != null && locations.Length > 0 ? locations[0].graphics : null;
-    }
-
-    private void Build(Sprite background)
-    {
-        this.background = background;
-        Image blocker = UIBuilder.Image(GetComponent<RectTransform>(), null, new Color(0f, 0f, 0f, 0.5f), true);
-        Button close = gameObject.AddComponent<Button>();
-        close.targetGraphic = blocker;
-        close.transition = Selectable.Transition.None;
-        close.onClick.AddListener(Close);
-
-        RectTransform window = UIBuilder.Child("Window", transform, new Vector2(0.5f, 0.5f), Vector2.zero, windowSize);
-        Image windowImage = UIBuilder.Panel(window, true);
-        window.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
-
-        UIBuilder.Text(UIBuilder.Child("Title", window, new Vector2(0.06f, 0.9f), new Vector2(0.94f, 0.97f)),
-            UIBuilder.ModelText, L.T("events.title"), 64, TextAnchor.MiddleCenter);
-
-        // the list scrolls when there are more events than the window holds
-        RectTransform viewport = UIBuilder.Child("Viewport", window, new Vector2(0.04f, 0.04f), new Vector2(0.96f, 0.89f));
-        UIBuilder.Image(viewport, null, new Color(1f, 1f, 1f, 0.01f), true);
-        viewport.gameObject.AddComponent<RectMask2D>();
-        list = UIBuilder.Child("List", viewport, new Vector2(0f, 1f), new Vector2(1f, 1f));
-        list.pivot = new Vector2(0.5f, 1f);
-        VerticalLayoutGroup layout = list.gameObject.AddComponent<VerticalLayoutGroup>();
-        layout.spacing = 20f;
-        layout.childControlHeight = false;
-        layout.childForceExpandHeight = false;
-        layout.childControlWidth = true;
-        layout.childForceExpandWidth = true;
-        list.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
-        scroll.content = list;
-        scroll.horizontal = false;
-        scroll.viewport = viewport;
-
-        status = UIBuilder.Text(UIBuilder.Child("Status", window, new Vector2(0.1f, 0.4f), new Vector2(0.9f, 0.6f)),
-            UIBuilder.ModelText, "", 44, TextAnchor.MiddleCenter);
     }
 
     private IEnumerator Load()
@@ -313,15 +267,12 @@ public class EventsWindow : MonoBehaviour
         if (!SendExpeditionPanel.instance.CheckCharacterAvailable()) return;
         if (!ExpeditionManager.instance.CheckRoom(ExpeditionGridPanel.SIZE_S)) return;
 
-        CharacterChooser.Show(transform, UIBuilder.ModelText, background, character =>
+        CharacterChooser.Show(transform, UIBuilder.ModelText, Background, character =>
         {
             if (ExpeditionManager.instance.isSending) return;
             try
             {
-                ExpeditionManager.instance.SendEventExpedition(ev, character, () =>
-                {
-                    gameObject.SetActive(false);
-                });
+                ExpeditionManager.instance.SendEventExpedition(ev, character, Close);
             }
             catch (TooMuchExpeditionsException)
             {
@@ -342,26 +293,17 @@ public class EventsWindow : MonoBehaviour
         }
         if (!ExpeditionManager.instance.CheckRoom(ExpeditionGridPanel.SIZE_M)) return;
 
-        CharacterChooser.ShowParty(transform, UIBuilder.ModelText, background, size, party =>
+        CharacterChooser.ShowParty(transform, UIBuilder.ModelText, Background, size, party =>
         {
             if (ExpeditionManager.instance.isSending) return;
             try
             {
-                ExpeditionManager.instance.SendRaid(ev, party, () =>
-                {
-                    gameObject.SetActive(false);
-                });
+                ExpeditionManager.instance.SendRaid(ev, party, Close);
             }
             catch (TooMuchExpeditionsException)
             {
                 MessagePanel.instance.DisplayMessage(L.T("expedition.error.too_many.title"), L.T("raid.error.room"));
             }
         });
-    }
-
-    public void Close()
-    {
-        gameObject.SetActive(false);
-        SoundManager.Play(Sfx.PanelClose);
     }
 }

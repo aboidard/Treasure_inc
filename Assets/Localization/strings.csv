@@ -4,6 +4,10 @@ menu.recruit,Recruit,Recrutement
 menu.forge,Forge,Forge
 menu.shop,Shop,Boutique
 menu.arena,Arena,Arène
+nav.stock,Items,Stock
+nav.hideout,Hideout,Repaire
+nav.go,Go,Partir
+nav.quit,Press again to quit,Encore un appui pour quitter
 inventory.title,Inventory,Inventaire
 inventory.sell,Sell,Vendre
 inventory.tab.consumable,Resources,Ressources
@@ -205,13 +209,13 @@ tuto.06,"So the board, that is me and a parrot, posted an ad: ""CEO wanted. No e
 tuto.07,"You are the only one who answered. Congratulations, the company is yours!","Vous êtes le seul à avoir répondu. Félicitations, la société est à vous !"
 tuto.08,"The job: send adventurers to dangerous places, sell what they bring back, and recruit sturdier ones.","Le métier : envoyer des aventuriers dans des endroits dangereux, revendre ce qu'ils rapportent, et en recruter de plus solides."
 tuto.09,"Enough talk, let me show you. My knee doesn't like waiting.","Assez parlé, je vous montre. Mon genou n'aime pas attendre."
-tuto.10,"""Expedition"", again. The mine and the events can wait until you know how to read a map.","« Expédition », encore. La mine et les évènements, ce sera pour quand vous saurez lire une carte."
-tuto.11,"Tap the ""Expedition"" button. The big one, there. No, not that one.","Touchez le bouton « Expédition ». Le gros, là. Non, pas l'autre."
+tuto.10,"""Story"", at the top. The mine and the events can wait until you know how to read a map.","« Histoire », en haut. La mine et les évènements, ce sera pour quand vous saurez lire une carte."
+tuto.11,"Tap the ""Go"" tab, at the bottom. The one with the cart. No, not the one with the coins.","Touchez l'onglet « Partir », en bas. Celui avec le chariot. Non, pas celui avec les pièces."
 tuto.12,"For a first time, two floors will do. I wouldn't want to traumatize you on day one.","Pour une première, deux étages suffiront. Je ne voudrais pas vous traumatiser dès le premier jour."
 tuto.13,"And here is Kentucky Johanes, our finest. He is afraid of snakes, spiders, the dark and goats. But what motivation!","Et voici Kentucky Johanes, notre meilleur élément. Il a peur des serpents, des araignées, du noir et des chèvres. Mais quelle motivation !"
 tuto.14,"Tap ""Send"".",Touchez « Envoyer ».
-tuto.15,"""Expedition"", I said.","« Expédition », je vous dis."
-tuto.16,"The ""Expedition"" button, please.","Le bouton « Expédition », s'il vous plaît."
+tuto.15,"""Story"", I said.","« Histoire », je vous dis."
+tuto.16,"The ""Go"" tab, please.","L'onglet « Partir », s'il vous plaît."
 tuto.17,Kentucky is heading into the depths. Tap his expedition to cheer him on: he walks faster when someone watches. Like my cat.,Kentucky descend dans les profondeurs. Touchez son expédition pour l'encourager : il marche plus vite quand on le regarde. Comme mon chat.
 tuto.18,"Cheer him on! Tap, tap!","Encouragez-le ! Tapotez, tapotez !"
 tuto.19,"A barricade! Kentucky will smash it. He's very good at breaking things, just ask the Cairo museum.","Une barricade ! Kentucky va la démolir. Il est très doué pour casser des choses, demandez au musée du Caire."
@@ -231,25 +235,27 @@ tuto.31,Tap the machete to see what it changes.,Touchez la machette pour voir ce
 tuto.equip_button,"That's what it changes. Tap ""Equip"", before he hurts himself with it.","Voilà ce qu'elle change. Touchez « Équiper », avant qu'il ne se blesse avec."
 tuto.32,Choose Kentucky Johanes.,Choisissez Kentucky Johanes.
 tuto.33,"Tap the weapon slot, on the left.","Touchez l'emplacement de l'arme, à gauche."
-tuto.34,"""Team"".",« Équipe ».
-tuto.35,Tap the team button.,Touchez le bouton de l'équipe.
+tuto.34,"""Team"", at the top.","« Équipe », en haut."
+tuto.35,"Tap the ""Team"" tab.",Touchez l'onglet « Équipe ».
 tuto.36,"Superb! With this, he cuts butter with rare conviction. His stats go up, and he hits harder.","Superbe ! Avec ça, il coupe le beurre avec une conviction rare. Ses caractéristiques montent, et il frappe plus fort."
 tuto.37,A treasure is useless in a cupboard: it belongs in a bank account.,Un trésor ne sert à rien dans un placard : il sert sur un compte en banque.
 tuto.treasure_tab,"Open the ""Treasures"" tab.",Ouvrez l'onglet « Trésors ».
 tuto.38,"Tap ""Sell"".",Touchez « Vendre ».
 tuto.39,Tick the four trinkets. All of them. Even Gérard.,Cochez les quatre babioles. Toutes. Même Gérard.
 tuto.40,"Tap ""Yes"". Farewell, Gérard.","Touchez « Oui ». Adieu, Gérard."
-tuto.41,Open the inventory.,Ouvrez l'inventaire.
-tuto.43,"""Recruit"".",« Recrutement ».
+tuto.41,"Tap the ""Items"" tab: it opens the inventory.",Touchez l'onglet « Stock » : il ouvre l'inventaire.
+tuto.stock,"Tap the ""Items"" tab.",Touchez l'onglet « Stock ».
+tuto.stock.inventory,"""Inventory"", at the top.","« Inventaire », en haut."
+tuto.43,"""Recruit"", at the top.","« Recrutement », en haut."
 tuto.45,"The Portal! I found it in a cellar in Carcassonne. You throw gold in, adventurers come out.","Le Portail ! Je l'ai trouvé dans une cave à Carcassonne. On y jette de l'or, il en sort des aventuriers."
 tuto.46,"Where do they come from? Nobody knows. And frankly, nobody asks.","D'où ils viennent ? Personne ne sait. Et franchement, personne ne demande."
 tuto.47,The Portal is waking up. One moment…,Le Portail se réveille. Un instant…
-tuto.49,"The team button, then ""Recruit"".","Le bouton de l'équipe, puis « Recrutement »."
+tuto.49,"The ""Team"" tab, then ""Recruit"".","L'onglet « Équipe », puis « Recrutement »."
 tuto.50,Welcome aboard! Don't touch anything golden during your first week.,Bienvenue à bord ! Ne touchez à rien de doré pendant votre première semaine.
 tuto.mine.1,"The mine! It belongs to us. Well, nobody ever came to say otherwise.","La mine ! Elle est à nous. Enfin, personne n'est jamais venu dire le contraire."
 tuto.mine.2,"No map down there, no scout. One adventurer, one pickaxe, and a lot of dust.","Là-dessous, pas de carte, pas d'éclaireur. Un aventurier, une pioche, et beaucoup de poussière."
-tuto.mine.button,"The ""Expedition"" button. Yes, still the big one.","Le bouton « Expédition ». Oui, toujours le gros."
-tuto.mine.menu,"""The mine"". This time, you're allowed.","« La mine ». Cette fois, vous avez le droit."
+tuto.mine.button,"The ""Go"" tab. Yes, still the cart.","L'onglet « Partir ». Oui, toujours le chariot."
+tuto.mine.menu,"""The mine"", at the top. This time, you're allowed.","« La mine », en haut. Cette fois, vous avez le droit."
 tuto.mine.choose,Who's going down? This one looks in great shape. It won't last.,Qui descend ? Celui-là a l'air en pleine forme. Ça lui passera.
 tuto.51,"There, you know everything. Well, everything I remember.","Voilà, vous savez tout. Enfin, tout ce dont je me souviens."
 tuto.52,"Explore, dig, sell, recruit, equip. And open chests carefully: look where it got your predecessor.","Explorez, creusez, revendez, recrutez, équipez. Et ouvrez les coffres avec prudence : regardez où ça a mené votre prédécesseur."
@@ -318,7 +324,7 @@ journal.tutorial.forge.missing,"You are short of something: an ordinary item, in
 journal.tutorial.explore.1,The fog hides the areas we have not explored yet. Choose one that you have never finished.,Le brouillard cache ce que nous n'avons pas encore exploré. Choisissez une case que vous n'avez jamais terminée.
 journal.tutorial.explore.2,Then go all the way to the last floor. Turning back halfway is called a stroll.,"Puis allez jusqu'au dernier étage. Faire demi-tour en chemin, ça s'appelle une promenade."
 journal.tutorial.raid.closed,No raid is open at the moment. Even bosses take holidays. Come back later!,Aucun raid n'est ouvert en ce moment. Même les boss prennent des congés. Revenez plus tard !
-journal.tutorial.raid.menu,"""Events"": that is where the raids are.",« Évènements » : c'est là que se trouvent les raids.
+journal.tutorial.raid.menu,"""Events"", at the top: that is where the raids are.","« Évènements », en haut : c'est là que se trouvent les raids."
 journal.tutorial.raid.here,Choose the raid. You need at least {0} available adventurers: a boss doesn't like to be kept waiting by one person.,"Choisissez le raid. Il vous faut au moins {0} aventuriers disponibles : un boss, ça n'aime pas se déranger pour une seule personne."
 journal.tutorial.arena.closed,The arena is closed at the moment. The sand is being changed. Come back later!,L'arène est fermée en ce moment. On change le sable. Revenez plus tard !
 journal.tutorial.arena.menu,"The arena. They fight there for glory, and for gems.","L'arène. On s'y bat pour la gloire, et pour des gemmes."
@@ -402,7 +408,7 @@ events.until,until {0},jusqu'au {0}
 expedition.error.too_many.title,Too many expeditions,Trop d'expéditions
 expedition.error.too_many,Wait for an expedition to come back before sending another one.,Attendez le retour d'une expédition avant d'en envoyer une autre.
 expedition.group.partial,Expeditions sent: {0} out of {1}.,Expéditions parties : {0} sur {1}.
-expedition.story,Expedition,Expédition
+expedition.story,Story,Histoire
 expedition.mine,The mine,La mine
 dig.error.money,You do not have enough money to dig here.,Vous n'avez pas assez d'argent pour creuser ici.
 error.nobody.title,Nobody available,Personne de disponible
@@ -874,6 +880,8 @@ expedition.adj.inexhaustible,inexhaustible,intarissable
 expedition.adj.generous,generous,généreux
 expedition.adj.generous.f,generous,généreuse
 match3.leave,Head home,Rentrer
+match3.leave.title,Head home already?,Rentrer déjà ?
+match3.leave.text,"The game ends here. You bring back what you have found, once the boat is paid.","La partie s'arrête là. Vous rapportez ce que vous avez trouvé, une fois le bateau payé."
 match3.close,Close,Fermer
 match3.title.dead,Out of strength!,À bout de forces !
 match3.title.home,Back home,De retour
@@ -971,6 +979,10 @@ news.category.update,Update,Mise à jour
 news.category.event,Event,Évènement
 news.category.tip,Tip,Conseil
 arena.title,The arena,L'arène
+arena.leave,Leave the fight,Quitter le combat
+arena.leave.title,Leave the fight?,Quitter le combat ?
+arena.leave.text,"It is already decided: its result counts, whether you watch it or not.","Il est déjà joué : son résultat compte, que vous le regardiez ou non."
+arena.leave.training,This is only training: nothing is lost.,Ce n'est qu'un entraînement : rien n'est perdu.
 arena.week_ends,The week ends in {0},Fin de la semaine dans {0}
 arena.points.one,<y>{0}</y> point,<y>{0}</y> point
 arena.points.other,<y>{0}</y> points,<y>{0}</y> points

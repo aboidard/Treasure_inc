@@ -17,6 +17,12 @@ public class ArenaJournalPage : ArenaPage
         teamButton.onClick.AddListener(() => arena.ShowTeam(State.locked ? ArenaTeamPage.Mode.Enrolled : ArenaTeamPage.Mode.Enrol));
     }
 
+    public override bool GoBack()
+    {
+        backButton.onClick.Invoke();
+        return true;
+    }
+
     public override void Render()
     {
         ArenaPanel.Clear(rowModel);

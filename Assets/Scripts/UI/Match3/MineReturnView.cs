@@ -79,6 +79,12 @@ public class MineReturnView : MonoBehaviour
         ResetPayment(false);
     }
 
+    /// <summary>The Back key: what the button does, once it is there.</summary>
+    public void GoBack()
+    {
+        if (closeButton.gameObject.activeInHierarchy && closeButton.interactable) closeButton.onClick.Invoke();
+    }
+
     /// <summary>Everything back in place, as before a payment; the button pays or closes.</summary>
     private void ResetPayment(bool bill)
     {

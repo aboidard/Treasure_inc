@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 /// <summary>
-/// The rooms of the hideout open their screen when they are touched, as the buttons of the menu do. A touch counts only
-/// when it reaches the drawing: not on the interface, nor while a panel is open, nor during the tutorial or a guide.
+/// The rooms of the hideout open their screen when they are touched, as the tabs of the bar do. A touch counts only
+/// when it reaches the drawing: not on the interface, nor while anything is open, nor during the tutorial or a guide.
 /// </summary>
 public class RepaireRooms : MonoBehaviour
 {
@@ -60,19 +60,19 @@ public class RepaireRooms : MonoBehaviour
                 ShowcasePanel.OpenAt(Array.FindIndex(places, place => place.Contains(point)) + 1);
                 break;
             case Screen.Forge:
-                ForgePanel.instance.OpenForge();
+                Navigation.Open(GameScreen.Forge);
                 break;
             case Screen.Mine:
-                Match3Panel.instance.Choose();
+                Navigation.Open(GameScreen.Mine);
                 break;
             case Screen.Arena:
-                if (ArenaManager.IsOpen && ArenaPanel.instance != null) ArenaPanel.instance.OpenArena();
+                Navigation.Open(GameScreen.Arena);
                 break;
             case Screen.Team:
-                TeamPanel.instance.OpenTeam();
+                Navigation.Open(GameScreen.Team);
                 break;
             case Screen.Recruit:
-                RecruitPanel.instance.OpenRecruit();
+                Navigation.Open(GameScreen.Recruit);
                 break;
         }
     }
@@ -81,11 +81,7 @@ public class RepaireRooms : MonoBehaviour
 
     private static bool CanTouch(Vector2 position)
     {
-        if (TutorialManager.IsRunning || JournalGuide.IsRunning || UIManager.instance == null) return false;
-        foreach (Panel panel in UIManager.instance.panels)
-        {
-            if (panel != null && panel.IsShown) return false;
-        }
+        if (TutorialManager.IsRunning || JournalGuide.IsRunning || !Navigation.AtHome) return false;
         if (EventSystem.current == null) return false;
         hits.Clear();
         EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = position }, hits);

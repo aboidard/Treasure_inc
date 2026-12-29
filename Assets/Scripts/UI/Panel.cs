@@ -1,18 +1,29 @@
 using UnityEngine;
 
-public abstract class Panel : MonoBehaviour
+/// <summary>
+/// A screen of the bar of tabs (ScreenId), or a window over the screen. Navigation knows of it from the moment it opens; its
+/// cross and what closes it when the player touches beside it are the same for all.
+/// </summary>
+public abstract class Panel : MonoBehaviour, ILayer
 {
     public GameObject panel;
 
     private void Start()
     {
         WillStart();
+        CloseCross.Ensure(Frame);
         Close();
     }
 
-    public void Open()
+    /// <summary>Which screen of the bar it is; None for a window.</summary>
+    public virtual GameScreen ScreenId => GameScreen.None;
+
+    public RectTransform Frame => (RectTransform)panel.transform;
+
+    private void Open()
     {
-        panel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
+        Navigation.Opening(this);
+        Navigation.Place(this);
         panel.SetActive(true);
     }
 
@@ -20,6 +31,15 @@ public abstract class Panel : MonoBehaviour
     {
         panel.SetActive(false);
     }
+
+    public virtual void Dismiss()
+    {
+        Close();
+        SoundManager.Play(Sfx.PanelClose);
+    }
+
+    public virtual bool GoBack() => false;
+
     /// <summary>Whether the panel is on the screen (the tutorial follows the screens this way).</summary>
     public bool IsShown => panel.activeInHierarchy;
 
@@ -32,11 +52,9 @@ public abstract class Panel : MonoBehaviour
     {
         if (IsOpen())
         {
-            Close();
-            SoundManager.Play(Sfx.PanelClose);
+            Dismiss();
             return;
         }
-        UIManager.instance.CloseAllPanel();
         Open();
         SoundManager.Play(Sfx.PanelOpen);
         WillShow();

@@ -2,6 +2,28 @@
 
 www.treasure-inc.fr
 
+## Navigation
+`Navigation` (objet du même nom dans `MainScene`) est le seul à savoir quel écran et quelles fenêtres sont ouverts.
+- **Barre** (`MenuPanel`) : cinq onglets, toujours visibles. Le premier écran d'une famille s'ouvre, les autres sont dans
+  la rangée `SubTabs`, sous les boutons du haut. Retoucher l'onglet ouvert ramène au repaire.
+
+  | Onglet | Écrans |
+  |---|---|
+  | Stock | Inventaire, Forge, Vitrine |
+  | Équipe | Équipe, Recrutement |
+  | Repaire | aucun : ferme tout |
+  | Partir | Histoire, La mine, Évènements, Arène |
+  | Boutique | Boutique |
+
+- **Écran** (`GameScreen`) : un seul à la fois, la barre reste utilisable. **Fenêtre** (quêtes, cadeaux, nouveautés, journal,
+  réglages, fiche d'objet, statistiques, choix du personnage) : par-dessus l'écran, qui revient quand elle se ferme.
+- **Fermer** : la croix (`Resources/Prefabs/System/CloseCross`), un toucher à côté (`TouchBeside`), ou la touche Retour, un
+  niveau à la fois. Au repaire, un second appui dans les deux secondes quitte le jeu. La mine et un combat d'arène
+  demandent d'abord une confirmation. Retour ne fait rien pendant un chargement, une invocation ou le tutoriel.
+- **Ajouter un écran** : un `Panel` avec son `ScreenId`, une valeur à la fin de `GameScreen`, son nom et son ouverture dans
+  `Navigation`, sa place dans `tabs` (inspecteur). Ce qui n'est pas un `Panel` implémente `ILayer` et appelle
+  `Navigation.Opening`.
+
 ## Le repaire (décor de l'écran principal)
 
 Derrière l'interface de `MainScene`, le prefab `Prefabs/Repaire/Repaire` (images : `Sprites/Repaire`) : une maison en
@@ -263,7 +285,7 @@ La forge rend équipable un objet ordinaire de l'inventaire, contre beaucoup d'o
 sont dans le moteur : voir « Forge » dans la section « Équipements et personnages » de son README. Le client n'a aucun
 prix en dur : il les lit (`GET /V1/forge/costs`) et demande la forge d'un objet (`POST /V1/user/{id}/items/{objet}/forge`).
 
-- **Accès** : troisième bouton du menu de l'équipe (`CrewMenu`), sous « Équipe » et « Recrutement ».
+- **Accès** : onglet « Stock », puis « Forge » (voir « Navigation »).
 - **Écran** (`ForgePanel`) : l'or du joueur, puis les objets ordinaires de l'inventaire (les plus rares en tête), chacun
   avec son image dans la couleur de sa rareté, son nom, sa rareté et son coût, en rouge quand l'or manque.
 - **Forger** : un clic demande confirmation (l'objet sur le feu de la forge, son coût). Pendant que le serveur répond,
@@ -285,7 +307,7 @@ Cinq personnages contre cinq, une équipe par semaine. Toutes les règles (comba
 classement) sont dans le moteur : voir « Arène » dans son README. Le client affiche et rejoue ce qu'il répond ; il ne
 reçoit jamais la puissance d'une équipe et n'annonce aucune chance de gagner.
 
-- **Accès** : cinquième bouton du menu de l'équipe (`CrewMenu`), absent quand la connexion dit que l'arène est fermée
+- **Accès** : onglet « Partir », puis « Arène » ; le bouton est absent quand la connexion dit que l'arène est fermée
   (`User.arena`, `ArenaManager.IsOpen`).
 - **Écran** : le prefab `Resources/Prefabs/ArenaPanel`, à régler dans l'éditeur. `ArenaPanel` montre une page à la fois
   (`ArenaHomePage`, `ArenaTeamPage`, `ArenaTrainingPage`, `ArenaFightPage`, `ArenaJournalPage`, `ArenaRankingPage`) et ses

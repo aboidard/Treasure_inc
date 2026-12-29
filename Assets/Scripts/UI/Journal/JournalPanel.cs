@@ -56,24 +56,17 @@ public class JournalPanel : Panel
         JournalPanel created = Instantiate(model, source.parent, false);
         created.name = "JournalPanel";
         created.transform.SetSiblingIndex(source.GetSiblingIndex() + 1);
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(created);
-        UIManager.instance.panels = panels.ToArray();
         JournalButton.Create(crewPanel.GetComponentInParent<Canvas>().rootCanvas);
         return created;
     }
 
-    /// <summary>The windows that are not in the list of the panels are in front of them: a panel opened then would be hidden.</summary>
-    private static bool IsCovered => CharacterChooser.IsOpen || ExpeditionMenu.IsOpen || CrewMenu.IsOpen || EventsWindow.IsOpen
-        || NewsWindow.IsOpen || Match3Panel.IsOpen;
-
-    /// <summary>Shows a journal, unless the server does not know it or a window hides the panels.</summary>
+    /// <summary>Shows a journal, unless the server does not know it or another window is open.</summary>
     public static void Open(string id)
     {
-        if (instance == null || JournalManager.Instance.Get(id) == null || IsCovered) return;
+        if (instance == null || JournalManager.Instance.Get(id) == null) return;
         if (instance.IsOpen() && instance.journalId == id) return;
         if (instance.IsOpen()) instance.Close();
+        if (Navigation.IsCovered) return;
         instance.journalId = id;
         instance.Show();
     }

@@ -147,6 +147,14 @@ public class ArenaTeamPage : ArenaPage
         Render();
     }
 
+    public override bool GoBack()
+    {
+        if (mode == Mode.Trial) arena.ShowPage(arena.training);
+        else if (State.team != null) arena.ShowPage(arena.home);
+        else return false;
+        return true;
+    }
+
     private void Validate()
     {
         if (mode == Mode.Enrolled) arena.ShowPage(arena.home);

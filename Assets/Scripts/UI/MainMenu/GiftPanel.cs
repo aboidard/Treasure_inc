@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -48,11 +47,6 @@ public class GiftPanel : Panel
 
         GiftPanel gifts = created.AddComponent<GiftPanel>();
         gifts.panel = created;
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(gifts);
-        UIManager.instance.panels = panels.ToArray();
-
         GiftButton.Create(crewPanel.GetComponentInParent<Canvas>().rootCanvas);
         return gifts;
     }

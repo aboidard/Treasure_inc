@@ -57,6 +57,10 @@ public class ArenaFightPage : ArenaPage
 
     private float Speed => fast ? 2f : 1f;
 
+    /// <summary>From the first blow to what follows the last one.</summary>
+    public bool IsPlaying { get; private set; }
+    public bool IsTraining => onEnd == null;
+
     protected override void WillStart()
     {
         fighters = attackers.Concat(defenders).ToArray();
@@ -114,6 +118,7 @@ public class ArenaFightPage : ArenaPage
         }
         ShowTotals();
         StopAllCoroutines();
+        IsPlaying = true;
         StartCoroutine(Playing());
     }
 
@@ -140,7 +145,26 @@ public class ArenaFightPage : ArenaPage
             foreach (ArenaFighterView winner in fight.win ? attackers : defenders) winner.Cheer(time);
             yield return null;
         }
+        IsPlaying = false;
+        // the player was asked whether they leave: there is nothing left to leave
+        arena.confirm.Cancel();
         onEnd?.Invoke();
+    }
+
+    /// <summary>The fight goes on without the player: what the server decided stands.</summary>
+    public void Leave()
+    {
+        StopAllCoroutines();
+        IsPlaying = false;
+        if (IsTraining) arena.ShowPage(arena.training);
+        else arena.Reload(() => arena.ShowPage(arena.home));
+    }
+
+    /// <summary>A training that is over stays there: back to the choice of the dummies.</summary>
+    public override bool GoBack()
+    {
+        arena.ShowPage(arena.training);
+        return true;
     }
 
     /// <summary>Everyone as the server left them, whatever was shown until then.</summary>

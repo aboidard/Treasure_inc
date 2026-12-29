@@ -14,6 +14,9 @@ public class StoryRevealOverlay : MonoBehaviour
     /// <summary>How long the new cases stay under their fog before it lifts: time to see where they are.</summary>
     public const float HoldTime = 0.8f;
 
+    /// <summary>Whether a map is being revealed: it closes by itself, with a touch.</summary>
+    public static bool IsPlaying { get; private set; }
+
     private bool closable;
     private bool closed;
 
@@ -40,9 +43,15 @@ public class StoryRevealOverlay : MonoBehaviour
         }
         go.AddComponent<GraphicRaycaster>();
         StoryRevealOverlay overlay = go.AddComponent<StoryRevealOverlay>();
+        IsPlaying = true;
         List<Image> fogs = overlay.Build(map, outcome);
         // the overlay plays on itself: it closes, and goes, even if whoever waits for it stops meanwhile
         yield return overlay.StartCoroutine(overlay.Animate(fogs));
+    }
+
+    private void OnDestroy()
+    {
+        IsPlaying = false;
     }
 
     private IEnumerator Animate(List<Image> fogs)

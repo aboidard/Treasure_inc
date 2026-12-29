@@ -171,7 +171,7 @@ public class TutorialManager : MariusScript
         bool present = journal != null && !journal.finished && !journal.presented && JournalPanel.instance != null;
         if (present)
         {
-            UIManager.instance.CloseAllPanel();
+            Navigation.CloseAll();
             yield return Say(L.T(hello));
             JournalManager.Instance.Introduce(Journal);
             yield return SayAbout(() => JournalButton.Shown(Journal), L.T("journal.tutorial.hello"));
@@ -210,12 +210,7 @@ public class TutorialManager : MariusScript
     {
         sendsExpedition = true;
         SendExpeditionPanel send = SendExpeditionPanel.instance;
-        yield return Do(() =>
-        {
-            if (ExpeditionMenu.IsOpen)
-                return Guide(L.T("tuto.10"), ExpeditionMenu.StoryButton);
-            return Guide(L.T("tuto.11"), ExpeditionButton());
-        }, () => send.IsShown);
+        yield return Do(() => GuideTo(GameScreen.Story, "tuto.11", "tuto.10"), () => send.IsShown);
 
         send.ShowTutorialLocation();
         yield return Say(
@@ -227,15 +222,13 @@ public class TutorialManager : MariusScript
         yield return Do(() =>
         {
             if (send.IsShown) return Guide(L.T("tuto.map.3"), send.VillageButton);
-            if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.15"), ExpeditionMenu.StoryButton);
-            return Guide(L.T("tuto.16"), ExpeditionButton());
+            return GuideTo(GameScreen.Story, "tuto.16", "tuto.15");
         }, () => send.IsShown && send.locationButtonSelected != null && send.locationButtonSelected.caseId == send.Village);
         yield return Say(L.T("tuto.scout.1"));
         yield return Do(() =>
         {
             if (send.IsShown) return Guide(L.T("tuto.scout.2"), send.ScoutButton);
-            if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.15"), ExpeditionMenu.StoryButton);
-            return Guide(L.T("tuto.16"), ExpeditionButton());
+            return GuideTo(GameScreen.Story, "tuto.16", "tuto.15");
         }, () => send.ScoutTried || (send.locationButtonSelected != null && send.locationButtonSelected.IsScouted));
         yield return Say(
             L.T("tuto.scout.3"),
@@ -247,8 +240,7 @@ public class TutorialManager : MariusScript
                 return Guide(L.T("tuto.13"),
                     CharacterChooser.EntryOf(KENTUCKY));
             if (send.IsShown) return Guide(L.T("tuto.14"), send.SendButton);
-            if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.15"), ExpeditionMenu.StoryButton);
-            return Guide(L.T("tuto.16"), ExpeditionButton());
+            return GuideTo(GameScreen.Story, "tuto.16", "tuto.15");
         }, () => TutorialExpedition() != null || expeditionAlreadyGone);
         sendsExpedition = false;
     }
@@ -319,8 +311,7 @@ public class TutorialManager : MariusScript
                 if (team.Selected != KENTUCKY) return Guide(L.T("tuto.32"), team.PortraitOf(KENTUCKY));
                 return Guide(L.T("tuto.33"), team.SlotOf(Equipment.SLOT_WEAPON));
             }
-            if (CrewMenu.IsOpen) return Guide(L.T("tuto.34"), CrewMenu.TeamButton);
-            return Guide(L.T("tuto.35"), CrewButton());
+            return GuideTo(GameScreen.Team, "tuto.35", "tuto.34");
         }, () => CharacterManager.Instance.Get(KENTUCKY)?.Equipped(Equipment.SLOT_WEAPON)?.id == machete.id);
         while (!team.IsShown) yield return null;
         yield return Say(L.T("tuto.36"));
@@ -337,7 +328,7 @@ public class TutorialManager : MariusScript
         InventoryPanel inventory = InventoryPanel.instance;
         yield return Do(() =>
         {
-            if (!inventory.IsShown || inventory.IsEquipMode) return Guide(L.T("tuto.41"), InventoryButton());
+            if (!inventory.IsShown || inventory.IsEquipMode) return GuideTo(GameScreen.Inventory, "tuto.41", "tuto.stock.inventory");
             if (!inventory.IsListed(ItemCategory.Treasure))
                 return Guide(L.T("tuto.treasure_tab"), inventory.TabOf(ItemCategory.Treasure));
             if (!inventory.sellMode) return Guide(L.T("tuto.38"), inventory.sellModeButton.GetComponent<RectTransform>());

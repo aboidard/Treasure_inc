@@ -31,6 +31,12 @@ public class ArenaTrainingPage : ArenaPage
         arena.ShowTeam(State.locked ? ArenaTeamPage.Mode.Trial : ArenaTeamPage.Mode.Enrol);
     }
 
+    public override bool GoBack()
+    {
+        backButton.onClick.Invoke();
+        return true;
+    }
+
     public override void Render()
     {
         team.Show(Enumerable.Range(0, ArenaDraft.SIZE).Select(ArenaDraft.At)

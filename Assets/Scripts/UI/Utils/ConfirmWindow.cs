@@ -2,8 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>A question before something that cannot be undone before Monday.</summary>
-public class ArenaConfirmWindow : MonoBehaviour
+/// <summary>A question before something that cannot be undone; a touch beside it is a no.</summary>
+public class ConfirmWindow : MonoBehaviour
 {
     public Text title;
     public Text text;
@@ -13,9 +13,12 @@ public class ArenaConfirmWindow : MonoBehaviour
 
     private Action onYes;
 
+    public bool IsOpen => gameObject.activeInHierarchy;
+
     public void Prepare()
     {
-        cancelButton.onClick.AddListener(() => gameObject.SetActive(false));
+        cancelButton.onClick.AddListener(Cancel);
+        TouchBeside.Closes(gameObject, Cancel);
         yesButton.onClick.AddListener(() =>
         {
             gameObject.SetActive(false);
@@ -31,5 +34,10 @@ public class ArenaConfirmWindow : MonoBehaviour
         this.onYes = onYes;
         gameObject.SetActive(true);
         SoundManager.Play(Sfx.PanelOpen);
+    }
+
+    public void Cancel()
+    {
+        gameObject.SetActive(false);
     }
 }

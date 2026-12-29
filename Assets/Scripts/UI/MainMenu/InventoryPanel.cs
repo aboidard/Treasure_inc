@@ -35,6 +35,37 @@ public class InventoryPanel : Panel
 
     public bool IsEquipMode => equipCharacter != null;
 
+    /// <summary>The choice of an equipment is a part of the crew.</summary>
+    public override GameScreen ScreenId => IsEquipMode ? GameScreen.Team : GameScreen.Inventory;
+
+    /// <summary>Opens the plain inventory, unless it is already open.</summary>
+    public void OpenInventory()
+    {
+        if (IsOpen() && !IsEquipMode) return;
+        if (IsOpen()) Close();
+        Show();
+    }
+
+    /// <summary>What was used or received since is shown, if the panel is open.</summary>
+    public void RenderIfOpen()
+    {
+        if (IsOpen() && !IsEquipMode) WillShow();
+    }
+
+    public override bool GoBack()
+    {
+        if (tooltip == null || !tooltip.IsShown) return false;
+        tooltip.Hide();
+        return true;
+    }
+
+    /// <summary>The choice of an equipment closes on the crew it was opened from.</summary>
+    public override void Dismiss()
+    {
+        if (IsEquipMode) CancelEquip();
+        else base.Dismiss();
+    }
+
     /// <summary>The line of an item in the list; null when it is not listed.</summary>
     public RectTransform PanelOf(Item item)
     {

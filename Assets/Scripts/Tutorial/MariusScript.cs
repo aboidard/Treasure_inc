@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// What the scenes led by Marius are made of (TutorialManager, JournalGuide): he says something (Say), or asks for
-/// something until it is done (Do), on a TutorialOverlay; and the buttons of the main menu he points at.
+/// something until it is done (Do), on a TutorialOverlay; and the tabs he points at.
 /// </summary>
 public abstract class MariusScript : MonoBehaviour
 {
@@ -42,39 +42,11 @@ public abstract class MariusScript : MonoBehaviour
         return new KeyValuePair<string, RectTransform>(text, target);
     }
 
-    // ---- the buttons of the main menu
-
-    protected static RectTransform ExpeditionButton() => MenuButton(SendExpeditionPanel.instance, "OpenExpeditionMenu");
-
-    protected static RectTransform CrewButton() => MenuButton(TeamPanel.instance, "Show");
-
-    protected static RectTransform InventoryButton() => MenuButton(InventoryPanel.instance, "Show");
-
-    private static readonly Dictionary<string, RectTransform> menuButtons = new Dictionary<string, RectTransform>();
-
-    /// <summary>
-    /// The button of the main menu bound in the scene to this method of this panel; a button of the panel itself (one
-    /// closing it) is not one of the menu.
-    /// </summary>
-    private static RectTransform MenuButton(MonoBehaviour panel, string method)
+    /// <summary>What to touch to get to a screen: its tab in the bar, then its button when the tab is already open.</summary>
+    /// <param name="tab">what he says of the tab</param>
+    /// <param name="screenName">what he says of the button of the screen</param>
+    protected static KeyValuePair<string, RectTransform> GuideTo(GameScreen screen, string tab, string screenName)
     {
-        string key = panel.GetType().Name + "." + method;
-        if (menuButtons.TryGetValue(key, out RectTransform known) && known != null) return known;
-        Transform inside = panel is Panel shown && shown.panel != null ? shown.panel.transform : null;
-        foreach (Button button in FindObjectsOfType<Button>(true))
-        {
-            if (inside != null && button.transform.IsChildOf(inside)) continue;
-            Button.ButtonClickedEvent click = button.onClick;
-            for (int i = 0; i < click.GetPersistentEventCount(); i++)
-            {
-                if (click.GetPersistentTarget(i) == panel && click.GetPersistentMethodName(i) == method)
-                {
-                    RectTransform found = button.GetComponent<RectTransform>();
-                    menuButtons[key] = found;
-                    return found;
-                }
-            }
-        }
-        return null;
+        return Guide(L.T(Navigation.HasSubTab(screen) ? screenName : tab), Navigation.ButtonTo(screen));
     }
 }
