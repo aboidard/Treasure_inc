@@ -11,11 +11,11 @@ www.treasure-inc.fr
   |---|---|
   | Stock | Inventaire, Forge, Vitrine |
   | Équipe | Équipe, Recrutement |
-  | Repaire | aucun : ferme tout |
+  | Repaire | aucun : ferme tout, ou ouvre les tampons si celui du jour est à prendre |
   | Partir | Histoire, La mine, Évènements, Arène |
   | Boutique | Boutique |
 
-- **Écran** (`GameScreen`) : un seul à la fois, la barre reste utilisable. **Fenêtre** (quêtes, cadeaux, nouveautés, journal,
+- **Écran** (`GameScreen`) : un seul à la fois, la barre reste utilisable. **Fenêtre** (quêtes, cadeaux, nouveautés, journal, tampons,
   réglages, fiche d'objet, statistiques, choix du personnage) : par-dessus l'écran, qui revient quand elle se ferme.
 - **Fermer** : la croix (`Resources/Prefabs/System/CloseCross`), un toucher à côté (`TouchBeside`), ou la touche Retour, un
   niveau à la fois. Au repaire, un second appui dans les deux secondes quitte le jeu. La mine et un combat d'arène
@@ -40,7 +40,8 @@ du prefab est son coin en haut à gauche.
   arrêtés pendant la mine et les invocations.
 - **Pièces à toucher** (`RepaireRooms`) : trophées → Vitrine, dortoir → Équipe, cantine → Recrutement, forge → Forge, salle
   d'armes → Arène (si elle est ouverte), salle du trésor → Inventaire sur l'onglet
-  Trésors, mine → La mine. Rien sous l'interface, un panneau, un guide ou le tutoriel.
+  Trésors, mine → La mine, tableau de la cantine → Tampons. La première zone qui contient le doigt gagne : le tableau est
+  avant la cantine. Rien sous l'interface, un panneau, un guide ou le tutoriel.
 
 ### Vitrine
 
@@ -48,6 +49,21 @@ Dix places où exposer équipements et trésors (`ShowcaseManager`, règles et r
 exposé quitte l'inventaire, comme un objet équipé. Panneau : prefab `Resources/Prefabs/ShowcasePanel`. Dans le décor :
 `RepaireShowcase`, objet entouré de la couleur de sa rareté. Avec un serveur qui ne la connaît pas, elle reste vide et
 son panneau ne s'ouvre pas.
+
+### Tampons et grande roue
+
+Une récompense par jour : sept tampons sur un chemin, le septième lance la grande roue, puis un chemin sur la carte
+suivante. Lots, chances, jour et tirage viennent du moteur (son README, « Tampons ») ; le client affiche ce qu'il reçoit.
+
+- `StampsManager` : l'état lu après le tutoriel, relu à minuit (secondes données par le serveur). Avec un ancien
+  serveur il n'y a ni tableau, ni pastille, ni fenêtre, ni message.
+- `StampsPanel` (prefab `Resources/Prefabs/StampsPanel`, images `Sprites/Stamps`) : trois pages, le chemin, la roue et les
+  chances. La roue tourne jusqu'à la part répondue : fermer pendant l'animation ne perd rien. La fenêtre s'ouvre seule une
+  fois par jour, après les nouveautés, quand `Navigation.IsBusy` est faux.
+- `RepaireStamps` (`Tampons` dans le prefab `Repaire`) : le tableau, ses tampons, et un halo et un « ! » tant que le
+  tampon du jour est à prendre. L'onglet Repaire porte la même pastille (`Navigation.hideoutMark`), car les expéditions
+  dépliées peuvent cacher le tableau.
+- Une sorte de lot : son icône et son nom dans `StampLots`, ses textes `stamps.*` dans `strings.csv`.
 
 ### Expéditions repliées
 

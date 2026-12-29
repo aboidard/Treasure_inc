@@ -10,7 +10,7 @@ using UnityEngine.EventSystems;
 public class RepaireRooms : MonoBehaviour
 {
     /// <summary>The numbers are in the prefab: a new one goes at the end.</summary>
-    public enum Screen { Showcase, Forge, Mine, Arena, Team, Recruit, Treasure }
+    public enum Screen { Showcase, Forge, Mine, Arena, Team, Recruit, Treasure, Stamps }
 
     [Serializable]
     public class Room
@@ -48,6 +48,8 @@ public class RepaireRooms : MonoBehaviour
         foreach (Room room in rooms)
         {
             if (!room.area.Contains(point)) continue;
+            // the board is not there: what is behind it
+            if (room.screen == Screen.Stamps && !StampsManager.IsKnown) continue;
             Open(room.screen, point);
             return;
         }
@@ -77,6 +79,9 @@ public class RepaireRooms : MonoBehaviour
                 break;
             case Screen.Treasure:
                 Navigation.OpenInventory(ItemCategory.Treasure);
+                break;
+            case Screen.Stamps:
+                StampsPanel.Open();
                 break;
         }
     }

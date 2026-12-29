@@ -5736,6 +5736,126 @@ MonoBehaviour:
     m_Localized: "Ce n'est qu'un entra\xEEnement : rien n'est perdu."
     m_Metadata:
       m_Items: []
+  - m_Id: 7568143205662720
+    m_Localized: Mordak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022848
+    m_Localized: Gardakan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022849
+    m_Localized: Ondrakar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022850
+    m_Localized: Grande roue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022851
+    m_Localized: Sept tampons, un beau lot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022852
+    m_Localized: 'Jour {0} : {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022853
+    m_Localized: Tamponner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022854
+    m_Localized: Lancer la grande roue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022855
+    m_Localized: Prochain tampon dans {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022856
+    m_Localized: 'Demain : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022857
+    m_Localized: Chances
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022858
+    m_Localized: Les chances
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022859
+    m_Localized: Ce que donne la grande roue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022860
+    m_Localized: Retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022861
+    m_Localized: '{0} %'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022862
+    m_Localized: Potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022863
+    m_Localized: Carte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022864
+    m_Localized: Objet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022865
+    m_Localized: '{0} minerais'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022866
+    m_Localized: '{0} potions d''XP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022867
+    m_Localized: "1 \xE9quipement {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022868
+    m_Localized: VU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022869
+    m_Localized: "PAY\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022870
+    m_Localized: "PILL\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022871
+    m_Localized: "CREUS\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022872
+    m_Localized: "EMBALL\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022873
+    m_Localized: REVENDU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022874
+    m_Localized: "CLASS\xC9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022875
+    m_Localized: "Ce tampon est d\xE9j\xE0 pos\xE9. Le chemin est \xE0 jour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7568143235022876
+    m_Localized: "Le tampon n'a pas pu \xEAtre pos\xE9. R\xE9essayez."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
