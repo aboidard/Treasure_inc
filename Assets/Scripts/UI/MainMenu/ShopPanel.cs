@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The shop, opened from the menu of the crew (CrewMenu). One page that scrolls, with four shelves:
+/// The shop, a tab of the bar (Navigation). One page that scrolls, with four shelves:
 ///   - the potion of experience, as many as wanted, kept in the inventory until it is used;
 ///   - the mystery chests: an equipment of a known rarity, unknown until the chest opens, as many as wanted;
 ///   - the equipments of the day: six windows, each sold once, replaced at midnight (a countdown tells when);
@@ -78,10 +78,6 @@ public class ShopPanel : Panel
         ShopPanel shop = Instantiate(model, source.parent, false);
         shop.name = "ShopPanel";
         shop.transform.SetSiblingIndex(source.GetSiblingIndex() + 1);
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(shop);
-        UIManager.instance.panels = panels.ToArray();
         return shop;
     }
 
@@ -107,12 +103,23 @@ public class ShopPanel : Panel
         cancelText.text = L.T("common.cancel");
         buyButton.onClick.AddListener(Confirm);
         cancelButton.onClick.AddListener(CloseOverlay);
+        TouchBeside.Closes(overlay, () => GoBack());
         if (overlayGlow.sprite == null) overlayGlow.sprite = FxSprites.Soft;
         potionModel.gameObject.SetActive(false);
         chestModel.gameObject.SetActive(false);
         offerModel.gameObject.SetActive(false);
         mapModel.gameObject.SetActive(false);
         CloseOverlay();
+    }
+
+    public override GameScreen ScreenId => GameScreen.Shop;
+
+    public override bool GoBack()
+    {
+        if (!overlay.activeSelf) return false;
+        // what is being paid goes to its end
+        if (!buying) CloseOverlay();
+        return true;
     }
 
     /// <summary>Opens the shop, unless it is already open.</summary>

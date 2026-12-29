@@ -106,6 +106,9 @@ public class SettingsPanel : Panel
         Application.OpenURL(GameServer.SiteUrl + "/chest?id=" + NetworkManager.Instance.publicKey);
     }
 
+    /// <summary>The nickname just drawn is taken or not: nothing else is an answer.</summary>
+    public override bool GoBack() => nicknameDialog.activeInHierarchy;
+
     // ---- the nickname
 
     /// <summary>The nickname, and the one just drawn as long as the player did not choose, even after a restart.</summary>

@@ -73,10 +73,6 @@ public class RecruitPanel : Panel
 
         RecruitPanel recruit = created.AddComponent<RecruitPanel>();
         recruit.panel = created;
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(recruit);
-        UIManager.instance.panels = panels.ToArray();
         return recruit;
     }
 
@@ -221,6 +217,8 @@ public class RecruitPanel : Panel
         // the picture of a portal breathes a little, like the light of the rings
         picture.rectTransform.localScale = Vector3.one * (1f + 0.025f * Mathf.Sin(time * 2f));
     }
+
+    public override GameScreen ScreenId => GameScreen.Recruit;
 
     /// <summary>Opens the panel, unless it is already open.</summary>
     public void OpenRecruit()

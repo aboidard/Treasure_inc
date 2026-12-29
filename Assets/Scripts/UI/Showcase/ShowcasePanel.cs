@@ -63,12 +63,10 @@ public class ShowcasePanel : Panel
         RectTransform rect = created.GetComponent<RectTransform>();
         rect.anchoredPosition = source.anchoredPosition;
         rect.SetSiblingIndex(source.GetSiblingIndex() + 1);
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(created);
-        UIManager.instance.panels = panels.ToArray();
         return created;
     }
+
+    public override GameScreen ScreenId => GameScreen.Showcase;
 
     /// <summary>Opens the showcase on a place; nothing happens with a server that has none.</summary>
     /// <param name="number">from 1; 0 for the first empty place</param>

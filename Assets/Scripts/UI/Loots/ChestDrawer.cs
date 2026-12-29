@@ -64,7 +64,7 @@ public class ChestDrawer : MonoBehaviour
     public void Open()
     {
         if (IsOpen || chests.childCount == 0) return;
-        UIManager.instance.CloseAllPanel();
+        Navigation.CloseAll();
         IsOpen = true;
         SoundManager.Play(Sfx.PanelOpen);
     }
@@ -111,7 +111,8 @@ public class ChestDrawer : MonoBehaviour
         // the arrow of the drawer sticks out on its left: it leaves the screen too
         float away = window.rect.width * 1.25f;
         window.anchoredPosition = home + new Vector2(away * (1f - slide) * (1f - slide), 0f);
-        bool showTab = !visible && chests.childCount > 0;
+        // over a screen, the tab would cover its buttons
+        bool showTab = !visible && chests.childCount > 0 && Navigation.Current == GameScreen.None;
         if (tab.gameObject.activeSelf != showTab) tab.gameObject.SetActive(showTab);
     }
 }

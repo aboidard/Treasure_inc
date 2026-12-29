@@ -18,6 +18,12 @@ public class ArenaRankingPage : ArenaPage
         backButton.onClick.AddListener(() => arena.ShowPage(arena.home));
     }
 
+    public override bool GoBack()
+    {
+        backButton.onClick.Invoke();
+        return true;
+    }
+
     public override void Render()
     {
         ArenaPanel.Clear(rowModel);

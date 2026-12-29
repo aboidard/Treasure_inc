@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Newtonsoft.Json;
 
-public class LootPanel : MonoBehaviour
+public class LootPanel : MonoBehaviour, ILayer
 {
     public GameObject lootPanel;
     public Text lootTitle;
@@ -47,6 +47,7 @@ public class LootPanel : MonoBehaviour
 
     private void Start()
     {
+        CloseCross.Ensure(Frame);
         ClosePanel();
     }
 
@@ -348,7 +349,8 @@ public class LootPanel : MonoBehaviour
 
     public void OpenPanel()
     {
-        lootPanel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
+        Navigation.Opening(this);
+        Navigation.Place(this);
         lootPanel.SetActive(true);
     }
 
@@ -493,5 +495,19 @@ public class LootPanel : MonoBehaviour
     public void ClosePanel()
     {
         lootPanel.SetActive(false);
+    }
+
+    // ---- a window of Navigation
+
+    public GameScreen ScreenId => GameScreen.None;
+    public bool IsShown => lootPanel.activeInHierarchy;
+    public RectTransform Frame => (RectTransform)lootPanel.transform;
+    public bool GoBack() => false;
+    public void Close() => ClosePanel();
+
+    public void Dismiss()
+    {
+        ClosePanel();
+        SoundManager.Play(Sfx.PanelClose);
     }
 }

@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class AutoSelectPanel : MonoBehaviour
+public class AutoSelectPanel : MonoBehaviour, ILayer
 {
     public GameObject autoSelectPanel;
+    /// <summary>The frame, in the middle of the screen.</summary>
+    public RectTransform card;
     public static AutoSelectPanel instance;
     public Toggle common;
     public Toggle uncommon;
@@ -28,6 +30,7 @@ public class AutoSelectPanel : MonoBehaviour
     private void Start()
     {
         if (equipable == null) equipable = CreateEquipableToggle();
+        CloseCross.Ensure(card);
         ClosePanel();
     }
 
@@ -64,8 +67,9 @@ public class AutoSelectPanel : MonoBehaviour
 
     public void OpenPanel()
     {
-        autoSelectPanel.transform.position = new Vector3(Screen.width / 2, Screen.height / 2, 0);
+        Navigation.Opening(this);
         autoSelectPanel.SetActive(true);
+        Navigation.Place(this);
         // the equipment has its own tab, and only the open one is selected
         if (equipable != null) equipable.gameObject.SetActive(InventoryPanel.instance.tabs == null);
     }
@@ -73,5 +77,19 @@ public class AutoSelectPanel : MonoBehaviour
     public void ClosePanel()
     {
         autoSelectPanel.SetActive(false);
+    }
+
+    // ---- a window of Navigation
+
+    public GameScreen ScreenId => GameScreen.None;
+    public bool IsShown => autoSelectPanel.activeInHierarchy;
+    public RectTransform Frame => card;
+    public bool GoBack() => false;
+    public void Close() => ClosePanel();
+
+    public void Dismiss()
+    {
+        ClosePanel();
+        SoundManager.Play(Sfx.PanelClose);
     }
 }

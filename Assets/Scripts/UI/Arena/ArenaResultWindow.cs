@@ -28,6 +28,8 @@ public class ArenaResultWindow : MonoBehaviour
             if (ready >= 0) arena.OpenChest(ready);
             else Leave();
         });
+        TouchBeside.Closes(gameObject, Leave);
+        CloseCross.Ensure((RectTransform)button.transform.parent, Leave);
     }
 
     public void Show(ArenaAttackAPI attack, string opponent)
@@ -57,7 +59,7 @@ public class ArenaResultWindow : MonoBehaviour
         SoundManager.Play(win && attack.won > 0 ? Sfx.Coins : Sfx.PanelOpen);
     }
 
-    private void Leave()
+    public void Leave()
     {
         gameObject.SetActive(false);
         arena.Reload(() => arena.ShowPage(arena.home));

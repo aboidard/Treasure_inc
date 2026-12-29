@@ -5,7 +5,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The window asking which character leads an expedition, shown when the expedition is sent. A character already
-/// on an expedition cannot be chosen. The window is built by code, on top of the canvas of the panel opening it.
+/// on an expedition cannot be chosen. The window is built by code, on top of the canvas of the panel opening it. For the mine, it
+/// is the screen of a tab (ScreenId).
 /// Up to 3 characters stand on one row; a bigger crew is shown smaller, on rows of 5.
 /// The row of buttons below the title sorts and filters the characters (CharacterFilterBar); the star of a
 /// character makes it a favorite.
@@ -13,7 +14,7 @@ using UnityEngine.UI;
 /// a character or puts it back, its number in the party is shown on it, and a button below sends the party once it is
 /// complete.
 /// </summary>
-public class CharacterChooser : MonoBehaviour
+public class CharacterChooser : MonoBehaviour, ILayer
 {
     private static CharacterChooser instance;
 
@@ -70,8 +71,9 @@ public class CharacterChooser : MonoBehaviour
     /// <param name="model">a text whose font and color are used</param>
     /// <param name="background">sprite of the window, e.g. the one of a panel</param>
     /// <param name="only">when set, the only characters shown</param>
+    /// <param name="screen">the screen of the bar it is; None for a window over the screen that opens it</param>
     public static void Show(Transform owner, Text model, Sprite background, Action<GameCharacter> onChosen,
-        Func<GameCharacter, bool> only = null, string titleKey = null)
+        Func<GameCharacter, bool> only = null, string titleKey = null, GameScreen screen = GameScreen.None)
     {
         if (instance == null)
         {
@@ -86,9 +88,11 @@ public class CharacterChooser : MonoBehaviour
         instance.partySize = 0;
         instance.onParty = null;
         instance.picked.Clear();
+        instance.ScreenId = screen;
         instance.Fill();
-        instance.transform.SetAsLastSibling();
+        Navigation.Opening(instance);
         instance.gameObject.SetActive(true);
+        Navigation.Place(instance);
     }
 
     /// <summary>
@@ -111,19 +115,11 @@ public class CharacterChooser : MonoBehaviour
     private void Build(Text model, Sprite background)
     {
         this.model = model;
-        // a click outside the window closes it
-        Image blocker = UIBuilder.Image(GetComponent<RectTransform>(), null, new Color(0f, 0f, 0f, 0.5f), true);
-        gameObject.AddComponent<Button>().onClick.AddListener(Close);
-        GetComponent<Button>().targetGraphic = blocker;
-        GetComponent<Button>().transition = Selectable.Transition.None;
-
         window = UIBuilder.Child("Window", transform, new Vector2(0.5f, 0.5f), Vector2.zero, windowSize);
-        Image windowImage = UIBuilder.Panel(window, true);
-        // a click on the window itself must not reach the button behind it, which closes everything
-        window.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
+        UIBuilder.Panel(window, true);
 
         // the title keeps its height at the top of the window, whose height depends on the number of characters
-        RectTransform title = UIBuilder.Child("Title", window, new Vector2(0.06f, 1f), new Vector2(0.94f, 1f));
+        RectTransform title = UIBuilder.Child("Title", window, new Vector2(0.06f, 1f), new Vector2(0.88f, 1f));
         title.offsetMin = new Vector2(0f, -titleBottom);
         title.offsetMax = new Vector2(0f, -35f);
         this.title = UIBuilder.Text(title, model, L.T("chooser.title"), 64, TextAnchor.MiddleCenter);
@@ -141,6 +137,7 @@ public class CharacterChooser : MonoBehaviour
         send.offsetMin = new Vector2(0f, 30f);
         send.offsetMax = new Vector2(0f, partyButtonHeight);
         partyButton = UIBuilder.Button(send, "", 40, SendParty);
+        CloseCross.Ensure(window);
     }
 
     private void Fill()
@@ -258,8 +255,19 @@ public class CharacterChooser : MonoBehaviour
         chosen?.Invoke(party);
     }
 
+    public GameScreen ScreenId { get; private set; }
+    public bool IsShown => gameObject.activeInHierarchy;
+    public RectTransform Frame => window;
+    public bool GoBack() => false;
+
     public void Close()
     {
         gameObject.SetActive(false);
+    }
+
+    public void Dismiss()
+    {
+        Close();
+        SoundManager.Play(Sfx.PanelClose);
     }
 }

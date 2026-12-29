@@ -59,12 +59,19 @@ public class TabBar : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
         {
             bool open = i == Index;
-            SkinImage.Set(tabs[i].button.GetComponent<Image>(), open ? SkinSprite.Button : SkinSprite.TabClosed);
-            foreach (Text text in tabs[i].button.GetComponentsInChildren<Text>(true))
-            {
-                SkinText.Set(text, open ? SkinColor.TextOnTabOpen : SkinColor.TextOnTabClosed);
-            }
-            tabs[i].icon.color = new Color(1f, 1f, 1f, open ? 1f : closedIconAlpha);
+            Paint(tabs[i].button, tabs[i].icon, open, closedIconAlpha);
         }
+    }
+
+    /// <summary>The look of a tab, open or not.</summary>
+    /// <param name="icon">null when the tab has none</param>
+    public static void Paint(Button button, Image icon, bool open, float closedIconAlpha)
+    {
+        SkinImage.Set(button.GetComponent<Image>(), open ? SkinSprite.Button : SkinSprite.TabClosed);
+        foreach (Text text in button.GetComponentsInChildren<Text>(true))
+        {
+            SkinText.Set(text, open ? SkinColor.TextOnTabOpen : SkinColor.TextOnTabClosed);
+        }
+        if (icon != null) icon.color = new Color(1f, 1f, 1f, open ? 1f : closedIconAlpha);
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The arena, opened from the menu of the crew (CrewMenu): six pages, one shown at a time (ArenaPage), and four windows
+/// The arena, a screen of the tab "Partir" (Navigation): six pages, one shown at a time (ArenaPage), and four windows
 /// over them. Teams of five characters fight those of other players, who need not be there.
 /// The whole layout is the prefab Resources/Prefabs/ArenaPanel: places, sizes, colors and the models of the lists are
 /// set in the editor; the code only fills them. Its French texts are those of strings.csv, translated when it opens.
@@ -29,7 +29,7 @@ public class ArenaPanel : Panel
     public ArenaSkillsWindow skills;
     public ArenaStudyWindow study;
     public ArenaResultWindow result;
-    public ArenaConfirmWindow confirm;
+    public ConfirmWindow confirm;
 
     [Header("Chests, from common to legendary")]
     public Sprite[] closedChests;
@@ -54,10 +54,6 @@ public class ArenaPanel : Panel
         ArenaPanel arena = Instantiate(model, source.parent, false);
         arena.name = "ArenaPanel";
         arena.transform.SetSiblingIndex(source.GetSiblingIndex() + 1);
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(arena);
-        UIManager.instance.panels = panels.ToArray();
         return arena;
     }
 
@@ -75,6 +71,42 @@ public class ArenaPanel : Panel
         study.Prepare(this);
         result.Prepare(this);
         confirm.Prepare();
+    }
+
+    public override GameScreen ScreenId => GameScreen.Arena;
+
+    /// <summary>A fight is being played: it takes the whole screen, and is only left after a question.</summary>
+    public bool IsFighting => IsShown && fight.gameObject.activeInHierarchy && fight.IsPlaying;
+
+    /// <summary>The windows first, then the pages, back to the one they were opened from.</summary>
+    public override bool GoBack()
+    {
+        if (confirm.IsOpen) confirm.Cancel();
+        else if (skills.gameObject.activeSelf) skills.Close();
+        else if (result.gameObject.activeSelf) result.Leave();
+        else if (study.gameObject.activeSelf) study.Close();
+        else if (IsFighting) AskToLeave();
+        else
+        {
+            foreach (ArenaPage page in Pages)
+            {
+                if (page.gameObject.activeSelf) return page.GoBack();
+            }
+            return false;
+        }
+        return true;
+    }
+
+    public override void Dismiss()
+    {
+        if (IsFighting) AskToLeave();
+        else base.Dismiss();
+    }
+
+    private void AskToLeave()
+    {
+        confirm.Ask(L.T("arena.leave.title"), L.T(fight.IsTraining ? "arena.leave.training" : "arena.leave.text"),
+            L.T("arena.leave"), () => fight.Leave());
     }
 
     /// <summary>Opens the arena, unless it is already open.</summary>

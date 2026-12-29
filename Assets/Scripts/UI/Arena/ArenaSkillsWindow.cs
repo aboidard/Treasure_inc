@@ -33,6 +33,8 @@ public class ArenaSkillsWindow : MonoBehaviour
             arena.team.Move(character);
         });
         okButton.onClick.AddListener(Close);
+        TouchBeside.Closes(gameObject, Close);
+        CloseCross.Ensure((RectTransform)okButton.transform.parent, Close);
     }
 
     /// <summary>Lets the player choose the skills of the character standing in this place of the draft.</summary>
@@ -97,7 +99,7 @@ public class ArenaSkillsWindow : MonoBehaviour
         Render();
     }
 
-    private void Close()
+    public void Close()
     {
         gameObject.SetActive(false);
         arena.team.Render();

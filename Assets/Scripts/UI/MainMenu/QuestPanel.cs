@@ -78,11 +78,6 @@ public class QuestPanel : Panel
 
         QuestPanel quests = created.AddComponent<QuestPanel>();
         quests.panel = created;
-        // the panels close each other through this list
-        List<Panel> panels = UIManager.instance.panels.ToList();
-        panels.Add(quests);
-        UIManager.instance.panels = panels.ToArray();
-
         QuestButton.Create(crewPanel.GetComponentInParent<Canvas>().rootCanvas);
         // the bar of the experience bonus, under the buttons of the quests and of the gift box
         XpBoostBar.Ensure(crewPanel.GetComponentInParent<Canvas>().rootCanvas);

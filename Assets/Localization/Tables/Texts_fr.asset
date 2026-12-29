@@ -712,13 +712,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039378
-    m_Localized: "\xAB Exp\xE9dition \xBB, encore. La mine et les \xE9v\xE8nements,
-      ce sera pour quand vous saurez lire une carte."
+    m_Localized: "\xAB Histoire \xBB, en haut. La mine et les \xE9v\xE8nements, ce
+      sera pour quand vous saurez lire une carte."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039379
-    m_Localized: "Touchez le bouton \xAB Exp\xE9dition \xBB. Le gros, l\xE0. Non,
-      pas l'autre."
+    m_Localized: "Touchez l'onglet \xAB Partir \xBB, en bas. Celui avec le chariot.
+      Non, pas celui avec les pi\xE8ces."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039380
@@ -737,11 +737,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039383
-    m_Localized: "\xAB Exp\xE9dition \xBB, je vous dis."
+    m_Localized: "\xAB Histoire \xBB, je vous dis."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039384
-    m_Localized: "Le bouton \xAB Exp\xE9dition \xBB, s'il vous pla\xEEt."
+    m_Localized: "L'onglet \xAB Partir \xBB, s'il vous pla\xEEt."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039385
@@ -827,11 +827,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039402
-    m_Localized: "\xAB \xC9quipe \xBB."
+    m_Localized: "\xAB \xC9quipe \xBB, en haut."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039403
-    m_Localized: "Touchez le bouton de l'\xE9quipe."
+    m_Localized: "Touchez l'onglet \xAB \xC9quipe \xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039404
@@ -849,11 +849,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039409
-    m_Localized: Ouvrez l'inventaire.
+    m_Localized: "Touchez l'onglet \xAB Stock \xBB : il ouvre l'inventaire."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039411
-    m_Localized: "\xAB Recrutement \xBB."
+    m_Localized: "\xAB Recrutement \xBB, en haut."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039413
@@ -871,7 +871,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039417
-    m_Localized: "Le bouton de l'\xE9quipe, puis \xAB Recrutement \xBB."
+    m_Localized: "L'onglet \xAB \xC9quipe \xBB, puis \xAB Recrutement \xBB."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039418
@@ -890,11 +890,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000003
-    m_Localized: "Le bouton \xAB Exp\xE9dition \xBB. Oui, toujours le gros."
+    m_Localized: "L'onglet \xAB Partir \xBB. Oui, toujours le chariot."
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000004
-    m_Localized: "\xAB La mine \xBB. Cette fois, vous avez le droit."
+    m_Localized: "\xAB La mine \xBB, en haut. Cette fois, vous avez le droit."
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000005
@@ -978,7 +978,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039437
-    m_Localized: "Exp\xE9dition"
+    m_Localized: Histoire
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039438
@@ -5605,7 +5605,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7339543105765389
-    m_Localized: "\xAB \xC9v\xE8nements \xBB : c'est l\xE0 que se trouvent les raids."
+    m_Localized: "\xAB \xC9v\xE8nements \xBB, en haut : c'est l\xE0 que se trouvent
+      les raids."
     m_Metadata:
       m_Items: []
   - m_Id: 7339543105765390
@@ -5683,6 +5684,56 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7418702880440320
     m_Localized: "Touchez \xAB Oui \xBB. Adieu, G\xE9rard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971117211648
+    m_Localized: Stock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971146571776
+    m_Localized: Repaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971146571777
+    m_Localized: Partir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971146571778
+    m_Localized: Encore un appui pour quitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971150766080
+    m_Localized: "Touchez l'onglet \xAB Stock \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971150766081
+    m_Localized: "\xAB Inventaire \xBB, en haut."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971154960384
+    m_Localized: "Rentrer d\xE9j\xE0 ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971154960385
+    m_Localized: "La partie s'arr\xEAte l\xE0. Vous rapportez ce que vous avez trouv\xE9,
+      une fois le bateau pay\xE9."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154688
+    m_Localized: Quitter le combat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154689
+    m_Localized: Quitter le combat ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154690
+    m_Localized: "Il est d\xE9j\xE0 jou\xE9 : son r\xE9sultat compte, que vous le
+      regardiez ou non."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154691
+    m_Localized: "Ce n'est qu'un entra\xEEnement : rien n'est perdu."
     m_Metadata:
       m_Items: []
   references:

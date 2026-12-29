@@ -6,15 +6,16 @@ using UnityEngine.UI;
 /// The details of a character: its rank, its level, what it is worth in a fight, its stats and its skills, those
 /// of its equipment included, each in a box that can be folded (SkillBox). Opened by the "Stats" button of the crew panel (TeamPanel), which only shows the
 /// name, the rank and the level. It is built by code on top of the canvas; its content scrolls when it is longer
-/// than the screen. A click outside of it, or on its button, closes it.
+/// than the screen. A window of Navigation.
 /// </summary>
-public class CharacterDetails : MonoBehaviour
+public class CharacterDetails : MonoBehaviour, ILayer
 {
     private static CharacterDetails instance;
 
     private const int textSize = 38;
     private const int headingSize = 46;
 
+    private RectTransform box;
     private Text title;
     private Text body;
     private RectTransform content;
@@ -30,23 +31,17 @@ public class CharacterDetails : MonoBehaviour
             instance = root.gameObject.AddComponent<CharacterDetails>();
             instance.Build();
         }
-        instance.transform.SetAsLastSibling();
+        Navigation.Opening(instance);
         instance.gameObject.SetActive(true);
+        Navigation.Place(instance);
         instance.Fill(character);
         SoundManager.Play(Sfx.PanelOpen, 1.3f);
     }
 
     private void Build()
     {
-        // darkens the screen and takes the clicks made outside of the box
-        Image blocker = UIBuilder.Image(GetComponent<RectTransform>(), null, new Color(0f, 0f, 0f, 0.6f), true);
-        Button outside = gameObject.AddComponent<Button>();
-        outside.targetGraphic = blocker;
-        outside.transition = Selectable.Transition.None;
-        outside.onClick.AddListener(Close);
-
-        RectTransform box = UIBuilder.Child("Box", transform, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.9f));
-        Image frame = UIBuilder.Panel(box, true);
+        box = UIBuilder.Child("Box", transform, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.9f));
+        UIBuilder.Panel(box, true);
 
         Text model = UIBuilder.ModelText;
         title = UIBuilder.Text(UIBuilder.Child("Title", box, new Vector2(0.06f, 0.9f), new Vector2(0.94f, 0.975f)),
@@ -82,7 +77,8 @@ public class CharacterDetails : MonoBehaviour
         scroll.scrollSensitivity = 40f;
 
         UIBuilder.Button(UIBuilder.Child("Close", box, new Vector2(0.3f, 0.03f), new Vector2(0.7f, 0.105f)),
-            L.T("common.close"), 46, Close);
+            L.T("common.close"), 46, Dismiss);
+        CloseCross.Ensure(box);
     }
 
     private void Fill(GameCharacter character)
@@ -136,9 +132,19 @@ public class CharacterDetails : MonoBehaviour
         return "\n<size=" + headingSize + ">" + text.ToUpper() + "</size>";
     }
 
+    public GameScreen ScreenId => GameScreen.None;
+    public bool IsShown => gameObject.activeInHierarchy;
+    public RectTransform Frame => box;
+    public bool GoBack() => false;
+
     public void Close()
     {
         gameObject.SetActive(false);
+    }
+
+    public void Dismiss()
+    {
+        Close();
         SoundManager.Play(Sfx.PanelClose);
     }
 }

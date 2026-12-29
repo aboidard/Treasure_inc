@@ -21,8 +21,15 @@ public class ArenaStudyWindow : MonoBehaviour
     public void Prepare(ArenaPanel arena)
     {
         this.arena = arena;
-        backButton.onClick.AddListener(() => gameObject.SetActive(false));
+        backButton.onClick.AddListener(Close);
+        TouchBeside.Closes(gameObject, Close);
+        CloseCross.Ensure((RectTransform)backButton.transform.parent, Close);
         attackButton.onClick.AddListener(() => arena.Attack(opponent));
+    }
+
+    public void Close()
+    {
+        gameObject.SetActive(false);
     }
 
     public void Open(ArenaOpponentAPI opponent)

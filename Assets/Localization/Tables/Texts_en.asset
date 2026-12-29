@@ -698,12 +698,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039378
-    m_Localized: '"Expedition", again. The mine and the events can wait until you
+    m_Localized: '"Story", at the top. The mine and the events can wait until you
       know how to read a map.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039379
-    m_Localized: Tap the "Expedition" button. The big one, there. No, not that one.
+    m_Localized: Tap the "Go" tab, at the bottom. The one with the cart. No, not
+      the one with the coins.
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039380
@@ -721,11 +722,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039383
-    m_Localized: '"Expedition", I said.'
+    m_Localized: '"Story", I said.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039384
-    m_Localized: The "Expedition" button, please.
+    m_Localized: The "Go" tab, please.
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039385
@@ -808,11 +809,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039402
-    m_Localized: '"Team".'
+    m_Localized: '"Team", at the top.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039403
-    m_Localized: Tap the team button.
+    m_Localized: Tap the "Team" tab.
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039404
@@ -829,11 +830,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039409
-    m_Localized: Open the inventory.
+    m_Localized: 'Tap the "Items" tab: it opens the inventory.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039411
-    m_Localized: '"Recruit".'
+    m_Localized: '"Recruit", at the top.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039413
@@ -850,7 +851,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039417
-    m_Localized: The team button, then "Recruit".
+    m_Localized: The "Team" tab, then "Recruit".
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039418
@@ -867,11 +868,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000003
-    m_Localized: The "Expedition" button. Yes, still the big one.
+    m_Localized: The "Go" tab. Yes, still the cart.
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000004
-    m_Localized: '"The mine". This time, you''re allowed.'
+    m_Localized: '"The mine", at the top. This time, you''re allowed.'
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000005
@@ -954,7 +955,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039437
-    m_Localized: Expedition
+    m_Localized: Story
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039438
@@ -5520,7 +5521,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7339543105765389
-    m_Localized: '"Events": that is where the raids are.'
+    m_Localized: '"Events", at the top: that is where the raids are.'
     m_Metadata:
       m_Items: []
   - m_Id: 7339543105765390
@@ -5596,6 +5597,56 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7418702880440320
     m_Localized: "Tap \"Yes\". Farewell, G\xE9rard."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971117211648
+    m_Localized: Items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971146571776
+    m_Localized: Hideout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971146571777
+    m_Localized: Go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971146571778
+    m_Localized: Press again to quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971150766080
+    m_Localized: Tap the "Items" tab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971150766081
+    m_Localized: '"Inventory", at the top.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971154960384
+    m_Localized: Head home already?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971154960385
+    m_Localized: The game ends here. You bring back what you have found, once the
+      boat is paid.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154688
+    m_Localized: Leave the fight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154689
+    m_Localized: Leave the fight?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154690
+    m_Localized: 'It is already decided: its result counts, whether you watch it
+      or not.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7429971159154691
+    m_Localized: 'This is only training: nothing is lost.'
     m_Metadata:
       m_Items: []
   references:

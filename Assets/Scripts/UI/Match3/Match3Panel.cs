@@ -195,8 +195,8 @@ public class Match3Panel : MonoBehaviour
     // ---------------------------------------------------------------- creation
 
     /// <summary>
-    /// Puts the panel (from the prefab, or built by code) in the root canvas, hidden. It is opened by "La mine", in the
-    /// menu of the expeditions (see ExpeditionMenu).
+    /// Puts the panel (from the prefab, or built by code) in the root canvas, hidden. It is opened from the
+    /// screen "La mine" (Choose).
     /// </summary>
     public static Match3Panel Create(GameObject crewPanel)
     {
@@ -278,7 +278,14 @@ public class Match3Panel : MonoBehaviour
             character => MineManager.Instance.Begin(character, ok =>
             {
                 if (ok) Open(character);
-            }), null, "match3.choose");
+            }), null, "match3.choose", GameScreen.Mine);
+    }
+
+    /// <summary>The Back key: the return screen closes with its button; a game under way is only left after a question.</summary>
+    public void GoBack()
+    {
+        if (returnView.gameObject.activeInHierarchy) returnView.GoBack();
+        else if (running) Navigation.Ask(L.T("match3.leave.title"), L.T("match3.leave.text"), L.T("match3.leave"), () => End(false));
     }
 
     private void Open(GameCharacter chosen)
@@ -312,6 +319,7 @@ public class Match3Panel : MonoBehaviour
 
     private void OpenPanel()
     {
+        Navigation.CloseAll();
         transform.SetAsLastSibling();
         gameObject.SetActive(true);
         FadeBehind(0f);
@@ -389,7 +397,8 @@ public class Match3Panel : MonoBehaviour
 
     private void Update()
     {
-        if (!running) return;
+        // the life does not go down while the player says whether they leave
+        if (!running || Navigation.IsAsking) return;
         float dt = Time.deltaTime;
         elapsed += dt;
         int levelBefore = Mathf.FloorToInt((elapsed - dt) / levelSeconds);

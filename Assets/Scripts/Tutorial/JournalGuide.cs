@@ -36,7 +36,7 @@ public class JournalGuide : MariusScript
     public static void Begin(string journal, string step)
     {
         if (IsRunning || TutorialManager.IsRunning || !guides.TryGetValue(journal + "." + step, out var guide)) return;
-        UIManager.instance.CloseAllPanel();
+        Navigation.CloseAll();
         instance = new GameObject("JournalGuide").AddComponent<JournalGuide>();
         instance.StartCoroutine(instance.Run(guide));
     }
@@ -47,6 +47,12 @@ public class JournalGuide : MariusScript
         overlay.LetLeave(L.T("journal.leave"), Close);
         yield return guide(this);
         Close();
+    }
+
+    /// <summary>The player leaves him with the Back key, as with the button of his box.</summary>
+    public static void Leave()
+    {
+        if (instance != null) instance.Close();
     }
 
     private void Close()
@@ -62,20 +68,12 @@ public class JournalGuide : MariusScript
         if (overlay != null) Destroy(overlay.gameObject);
     }
 
-    // ---- the ways to the screens
-
-    /// <summary>To a screen of the menu of the crew.</summary>
-    private IEnumerator ToCrew(string text, string button, Func<bool> done)
+    /// <summary>To a screen of the bar.</summary>
+    /// <param name="tab">what he says of its tab</param>
+    /// <param name="screenName">what he says of its button, once the tab is open</param>
+    private IEnumerator To(GameScreen screen, string tab, string screenName, Func<bool> done)
     {
-        yield return Do(() => CrewMenu.IsOpen ? Guide(text, CrewMenu.ButtonOf(button))
-            : Guide(L.T("tuto.35"), CrewButton()), done);
-    }
-
-    /// <summary>To a screen of the menu of the expeditions.</summary>
-    private IEnumerator ToExpeditions(string text, Func<RectTransform> button, Func<bool> done)
-    {
-        yield return Do(() => ExpeditionMenu.IsOpen ? Guide(text, button())
-            : Guide(L.T("tuto.16"), ExpeditionButton()), done);
+        yield return Do(() => GuideTo(screen, tab, screenName), done);
     }
 
     private static List<Item> Treasures() =>
@@ -93,7 +91,7 @@ public class JournalGuide : MariusScript
         InventoryPanel inventory = InventoryPanel.instance;
         yield return Do(() =>
         {
-            if (!inventory.IsShown || inventory.IsEquipMode) return Guide(L.T("tuto.41"), InventoryButton());
+            if (!inventory.IsShown || inventory.IsEquipMode) return GuideTo(GameScreen.Inventory, "tuto.41", "tuto.stock.inventory");
             if (!inventory.IsListed(ItemCategory.Treasure))
                 return Guide(L.T("tuto.treasure_tab"), inventory.TabOf(ItemCategory.Treasure));
             if (!inventory.sellMode) return Guide(L.T("tuto.38"), inventory.sellModeButton.GetComponent<RectTransform>());
@@ -105,7 +103,7 @@ public class JournalGuide : MariusScript
     private IEnumerator Summon()
     {
         RecruitPanel recruit = RecruitPanel.instance;
-        yield return ToCrew(L.T("tuto.43"), "Recruit", () => recruit.IsShown);
+        yield return To(GameScreen.Recruit, "tuto.35", "tuto.43", () => recruit.IsShown);
         yield return Say(L.T("tuto.45"), L.T("tuto.46"));
         // the portals are read when the panel opens
         float nextLoad = Time.unscaledTime + 3f;
@@ -124,8 +122,7 @@ public class JournalGuide : MariusScript
             yield break;
         }
         yield return Do(() => recruit.IsShown ? Guide(L.T("journal.tutorial.summon.draw"), recruit.SingleButton)
-            : CrewMenu.IsOpen ? Guide(L.T("tuto.43"), CrewMenu.ButtonOf("Recruit"))
-            : Guide(L.T("tuto.49"), CrewButton()), () => SummonAnimation.IsPlaying);
+            : GuideTo(GameScreen.Recruit, "tuto.49", "tuto.43"), () => SummonAnimation.IsPlaying);
         while (SummonAnimation.IsPlaying) yield return null;
         yield return Say(L.T("tuto.50"));
     }
@@ -145,8 +142,7 @@ public class JournalGuide : MariusScript
             // the server is opening the mine
             if (MineManager.Instance.isBusy) return Guide(L.T("tuto.mine.choose"), null);
             if (CharacterChooser.IsOpen) return Guide(L.T("tuto.mine.choose"), CharacterChooser.Window);
-            if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.mine.menu"), ExpeditionMenu.MineButton);
-            return Guide(L.T("tuto.mine.button"), ExpeditionButton());
+            return GuideTo(GameScreen.Mine, "tuto.mine.button", "tuto.mine.menu");
         }, () => Match3Panel.IsOpen);
         // the mine explains itself (MineGuide)
     }
@@ -166,9 +162,9 @@ public class JournalGuide : MariusScript
             && ForgeManager.Instance.HasMaterialsFor(item)).ToList();
         // what the mine of the journal gave: two ingots and an old shield
         bool gift = ready.Exists(item => ForgeManager.Instance.KindOf(item) == "shield" && item.rarity == Rarity.Common);
-        string line = L.T(gift ? "journal.tutorial.forge.gift" : "journal.tutorial.forge.menu");
+        string line = gift ? "journal.tutorial.forge.gift" : "journal.tutorial.forge.menu";
         ForgePanel forge = ForgePanel.instance;
-        yield return ToCrew(line, "Forge", () => forge.IsShown);
+        yield return To(GameScreen.Forge, "tuto.stock", line, () => forge.IsShown);
         if (ready.Count == 0)
         {
             yield return Say(L.T("journal.tutorial.forge.missing"));
@@ -182,7 +178,7 @@ public class JournalGuide : MariusScript
     private IEnumerator Explore()
     {
         SendExpeditionPanel send = SendExpeditionPanel.instance;
-        yield return ToExpeditions(L.T("tuto.15"), () => ExpeditionMenu.StoryButton, () => send.IsShown);
+        yield return To(GameScreen.Story, "tuto.16", "tuto.15", () => send.IsShown);
         yield return Say(L.T("journal.tutorial.explore.1"), L.T("journal.tutorial.explore.2"));
     }
 
@@ -204,7 +200,7 @@ public class JournalGuide : MariusScript
             yield return Say(L.T("journal.tutorial.raid.closed"));
             yield break;
         }
-        yield return ToExpeditions(L.T("journal.tutorial.raid.menu"), () => ExpeditionMenu.EventsButton, () => EventsWindow.IsOpen);
+        yield return To(GameScreen.Events, "tuto.16", "journal.tutorial.raid.menu", () => Navigation.Current == GameScreen.Events);
         yield return Say(L.F("journal.tutorial.raid.here", raids.Min(raid => Mathf.Max(1, raid.partySize))));
     }
 
@@ -215,7 +211,7 @@ public class JournalGuide : MariusScript
             yield return Say(L.T("journal.tutorial.arena.closed"));
             yield break;
         }
-        yield return ToCrew(L.T("journal.tutorial.arena.menu"), "Arena", () => ArenaPanel.instance.IsShown);
+        yield return To(GameScreen.Arena, "tuto.16", "journal.tutorial.arena.menu", () => ArenaPanel.instance.IsShown);
         yield return Say(CharacterManager.Instance.characters.Count < ArenaDraft.SIZE
             ? L.F("journal.tutorial.arena.few", ArenaDraft.SIZE) : L.T("journal.tutorial.arena.here"));
     }

@@ -12,15 +12,14 @@ using UnityEngine.UI;
 /// The window opens by itself once after each login, when the main scene is there and the tutorial is over (OnLogin,
 /// then OnTutorialOver); not when nothing is published or when the server does not answer. NewsButton opens it again.
 /// The window ("NewsWindow", under the canvas of MainScene) and the entry of an article (Assets/Prefabs/UI/NewsEntry)
-/// are laid out in the editor; the code fills them. It builds them itself when they are missing.
+/// are laid out in the editor; the code fills them.
 /// </summary>
-public class NewsWindow : MonoBehaviour
+public class NewsWindow : Panel
 {
     private static NewsWindow instance;
     /// <summary>The player has just logged in: the news are still to be shown.</summary>
     private static bool pending;
 
-    private static readonly Vector2 windowSize = new Vector2(1000f, 1760f);
     private const float entryHeight = 460f;
     private const float maxPictureHeight = 700f;
     // a sprite of the game is small: it is shown at this height
@@ -37,14 +36,15 @@ public class NewsWindow : MonoBehaviour
     /// <summary>The article being read.</summary>
     [SerializeField] private ScrollRect articleView;
     [SerializeField] private Button back;
-    [SerializeField] private Button close;
     /// <summary>One article of the list: Frame/Cover, Category (Label), Title, Summary, Date, More (Text).</summary>
     [SerializeField] private GameObject entryPrefab;
 
     private readonly NewsPictures pictures = new NewsPictures();
-    private bool wired;
 
-    public static bool IsOpen => instance != null && instance.gameObject.activeInHierarchy;
+    private void Awake()
+    {
+        instance = this;
+    }
 
     // ---- opening
 
@@ -57,9 +57,9 @@ public class NewsWindow : MonoBehaviour
     /// <summary>The tutorial is over, long ago or just now: shows the news if they were not since the login.</summary>
     public static void OnTutorialOver()
     {
-        if (!pending || UIManager.instance == null) return;
+        if (!pending || Navigation.instance == null) return;
         pending = false;
-        UIManager.instance.StartCoroutine(OpenAlone());
+        Navigation.instance.StartCoroutine(OpenAlone());
     }
 
     /// <summary>Reads the news, then shows them when the player has nothing else open; silent when there are none.</summary>
@@ -72,82 +72,49 @@ public class NewsWindow : MonoBehaviour
         float free = 0f;
         while (free < 0.5f)
         {
-            free = SomethingOpen() ? 0f : free + Time.unscaledDeltaTime;
+            free = Navigation.IsBusy ? 0f : free + Time.unscaledDeltaTime;
             yield return null;
         }
-        // opened by the player in the meantime
-        if (IsOpen) yield break;
-        NewsWindow window = Open();
-        window.Fill(news);
-    }
-
-    /// <summary>Whether the player is busy with a window, whichever it is.</summary>
-    private static bool SomethingOpen()
-    {
-        return TutorialManager.IsRunning || JournalGuide.IsRunning
-            || Loader.instance != null && Loader.instance.loading
-            || UIManager.instance.panels.Any(panel => panel != null && panel.IsShown)
-            || LootPanel.instance != null && LootPanel.instance.lootPanel.activeInHierarchy
-            || MessagePanel.instance != null && MessagePanel.instance.messagePanel.activeInHierarchy
-            || ItemInfoPanel.instance != null && ItemInfoPanel.instance.itemInfoPanel.activeInHierarchy
-            || ChestDrawer.instance != null && ChestDrawer.instance.IsOpen
-            || CharacterChooser.IsOpen || ExpeditionMenu.IsOpen || CrewMenu.IsOpen || EventsWindow.IsOpen
-            || Match3Panel.IsOpen || SummonAnimation.IsPlaying;
-    }
-
-    /// <summary>The button of the news: reads them again and shows them, or tells that there are none.</summary>
-    public static void Show()
-    {
-        UIManager.instance.CloseAllPanel();
-        NewsWindow window = Open();
-        window.StartCoroutine(window.Load());
-    }
-
-    private static NewsWindow Open()
-    {
-        if (instance == null) instance = FindObjectOfType<NewsWindow>(true);
-        if (instance == null)
-        {
-            // not in the scene: built by code
-            Canvas canvas = SendExpeditionPanel.instance.GetComponentInParent<Canvas>().rootCanvas;
-            RectTransform root = UIBuilder.Child("NewsWindow", canvas.transform, Vector2.zero, Vector2.one);
-            instance = root.gameObject.AddComponent<NewsWindow>();
-            instance.Build();
-        }
-        instance.Wire();
-        instance.transform.SetAsLastSibling();
-        instance.gameObject.SetActive(true);
-        instance.ShowList();
-        Clear(instance.listView);
+        instance.Show();
+        instance.StopAllCoroutines();
         instance.status.text = "";
-        SoundManager.Play(Sfx.PanelOpen);
-        return instance;
+        instance.Fill(news);
     }
 
-    private void Wire()
+    /// <summary>The button of the news.</summary>
+    public static void Toggle()
     {
-        if (wired) return;
-        wired = true;
-        // the blocker behind the window closes it
-        GetComponent<Button>().onClick.AddListener(Close);
-        close.onClick.AddListener(Close);
+        instance.Show();
+    }
+
+    protected override void WillStart()
+    {
         back.onClick.AddListener(ShowList);
         Label(back).text = L.T("news.back");
-        Label(close).text = L.T("common.close");
         title.text = L.T("news.title");
     }
 
-    public void Close()
+    /// <summary>Reads the news again and shows them, or tells that there are none.</summary>
+    protected override void WillShow()
     {
+        StopAllCoroutines();
+        pictures.Clear();
+        ShowList();
         Clear(listView);
-        Clear(articleView);
-        gameObject.SetActive(false);
-        SoundManager.Play(Sfx.PanelClose);
+        StartCoroutine(Load());
+    }
+
+    /// <summary>From an article to the list.</summary>
+    public override bool GoBack()
+    {
+        if (!articleView.gameObject.activeSelf) return false;
+        ShowList();
+        return true;
     }
 
     private void OnDisable()
     {
-        // closed, or the scene is left
+        // the scene is left
         pictures.Clear();
     }
 
@@ -359,57 +326,7 @@ public class NewsWindow : MonoBehaviour
         return size * Mathf.Min(1f, width / size.x, maxPictureHeight / size.y);
     }
 
-    // ---- without the objects of the scene
-
-    private void Build()
-    {
-        Image blocker = UIBuilder.Image(GetComponent<RectTransform>(), null, new Color(0f, 0f, 0f, 0.5f), true);
-        Button around = gameObject.AddComponent<Button>();
-        around.targetGraphic = blocker;
-        around.transition = Selectable.Transition.None;
-
-        RectTransform window = UIBuilder.Child("Window", transform, new Vector2(0.5f, 0.5f), Vector2.zero, windowSize);
-        Image frame = UIBuilder.Panel(window, true);
-        // a click in the window does not reach the blocker
-        window.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
-
-        title = UIBuilder.Text(UIBuilder.Child("Title", window, new Vector2(0.06f, 0.92f), new Vector2(0.94f, 0.975f)),
-            UIBuilder.ModelText, L.T("news.title"), 64, TextAnchor.MiddleCenter);
-        listView = BuildView("ListView", window, 24f, 0);
-        articleView = BuildView("ArticleView", window, 26f, 24);
-        articleView.gameObject.SetActive(false);
-        status = UIBuilder.Text(UIBuilder.Child("Status", window, new Vector2(0.1f, 0.4f), new Vector2(0.9f, 0.6f)),
-            UIBuilder.ModelText, "", 44, TextAnchor.MiddleCenter);
-        back = UIBuilder.Button(UIBuilder.Child("Back", window, new Vector2(0.05f, 0.025f), new Vector2(0.35f, 0.085f)),
-            L.T("news.back"), 44, () => { });
-        close = UIBuilder.Button(UIBuilder.Child("Close", window, new Vector2(0.65f, 0.025f), new Vector2(0.95f, 0.085f)),
-            L.T("common.close"), 44, () => { });
-    }
-
-    /// <summary>A part of the window that scrolls: its content is a column, as high as what it holds.</summary>
-    private static ScrollRect BuildView(string name, Transform window, float spacing, int margin)
-    {
-        RectTransform viewport = UIBuilder.Child(name, window, new Vector2(0.04f, 0.1f), new Vector2(0.96f, 0.91f));
-        // an article is read on a plain background
-        if (margin > 0) UIBuilder.Skinned(viewport, SkinSprite.Inset, true);
-        else UIBuilder.Image(viewport, null, new Color(1f, 1f, 1f, 0.01f), true);
-        viewport.gameObject.AddComponent<RectMask2D>();
-        RectTransform content = UIBuilder.Child("Content", viewport, new Vector2(0f, 1f), new Vector2(1f, 1f));
-        content.pivot = new Vector2(0.5f, 1f);
-        VerticalLayoutGroup layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
-        layout.spacing = spacing;
-        layout.padding = new RectOffset(margin, margin, margin, margin);
-        layout.childControlHeight = true;
-        layout.childForceExpandHeight = false;
-        layout.childControlWidth = true;
-        layout.childForceExpandWidth = true;
-        content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        ScrollRect scroll = viewport.gameObject.AddComponent<ScrollRect>();
-        scroll.content = content;
-        scroll.horizontal = false;
-        scroll.viewport = viewport;
-        return scroll;
-    }
+    // ---- without the prefab of an entry
 
     private static Transform BuildEntry(Transform parent)
     {

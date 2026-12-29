@@ -10,6 +10,6 @@ public class NewsButton : MonoBehaviour
 {
     private void Awake()
     {
-        GetComponent<Button>().onClick.AddListener(NewsWindow.Show);
+        GetComponent<Button>().onClick.AddListener(NewsWindow.Toggle);
     }
 }
