@@ -39,6 +39,10 @@ public class TutorialOverlay : MonoBehaviour
     private RectTransform dialog;
     private Text speech;
     private GameObject continueHint;
+    private Button leaveButton;
+
+    /// <summary>Whether Marius is talking, on any overlay: the game waits for the player to read him.</summary>
+    public static bool IsTalking { get; private set; }
 
     private string line = "";
     private float shownCharacters;
@@ -161,6 +165,17 @@ public class TutorialOverlay : MonoBehaviour
         continueHint = hint.gameObject;
     }
 
+    /// <summary>Adds to the box of Marius a button that leaves him: without it, the player does what he asks.</summary>
+    public void LetLeave(string label, Action onLeave)
+    {
+        if (leaveButton != null) return;
+        RectTransform rect = UIBuilder.Child("Leave", dialog, new Vector2(0.6f, 1f), new Vector2(0.96f, 1f));
+        rect.offsetMin = new Vector2(0f, -(textTop - 8f));
+        rect.offsetMax = new Vector2(0f, -28f);
+        leaveButton = UIBuilder.Button(rect, label, 38, () => onLeave());
+        SkinButton.Set(leaveButton, true, leaveButton.GetComponentInChildren<Text>());
+    }
+
     /// <summary>The portrait of Marius (Resources/Tutorial/marius), pixel art kept sharp.</summary>
     private static Sprite Portrait()
     {
@@ -213,6 +228,7 @@ public class TutorialOverlay : MonoBehaviour
         target = null;
         onNext = null;
         content.SetActive(false);
+        IsTalking = false;
         Time.timeScale = 1f;
     }
 
@@ -248,7 +264,8 @@ public class TutorialOverlay : MonoBehaviour
             || SummonAnimation.IsPlaying;
         content.SetActive(!aside);
         // the game only stops while Marius talks
-        Time.timeScale = !aside && mode == Mode.Talk ? 0f : 1f;
+        IsTalking = !aside && mode == Mode.Talk;
+        Time.timeScale = IsTalking ? 0f : 1f;
         if (aside) return;
 
         transform.SetAsLastSibling();
@@ -365,6 +382,7 @@ public class TutorialOverlay : MonoBehaviour
 
     private void OnDestroy()
     {
+        IsTalking = false;
         Time.timeScale = 1f;
     }
 }

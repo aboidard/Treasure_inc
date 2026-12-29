@@ -683,10 +683,6 @@ MonoBehaviour:
     m_Key: equip.error.failed
     m_Metadata:
       m_Items: []
-  - m_Id: 21646668845118
-    m_Key: recruit.error.tutorial
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646668845119
     m_Key: recruit.error.gold
     m_Metadata:
@@ -971,28 +967,12 @@ MonoBehaviour:
     m_Key: tuto.38
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039407
-    m_Key: tuto.39
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039408
-    m_Key: tuto.40
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039409
     m_Key: tuto.41
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039410
-    m_Key: tuto.42
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039411
     m_Key: tuto.43
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039412
-    m_Key: tuto.44
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039413
@@ -1005,10 +985,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039415
     m_Key: tuto.47
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039416
-    m_Key: tuto.48
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039417
@@ -1037,14 +1013,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5830000000000005
     m_Key: tuto.mine.choose
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5830000000000006
-    m_Key: tuto.mine.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5830000000000007
-    m_Key: tuto.mine.closed
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039419
@@ -1085,6 +1053,258 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2888457500684292
     m_Key: tuto.scout.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543072210944
+    m_Key: journal.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571072
+    m_Key: journal.claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571073
+    m_Key: journal.go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571074
+    m_Key: journal.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571075
+    m_Key: journal.reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571076
+    m_Key: journal.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571077
+    m_Key: journal.step_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571078
+    m_Key: journal.over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571079
+    m_Key: journal.open_chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571080
+    m_Key: journal.at_least
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571081
+    m_Key: journal.gift.equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571082
+    m_Key: journal.gift.treasure_map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571083
+    m_Key: journal.gift.xp_potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571084
+    m_Key: journal.gift.shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571085
+    m_Key: journal.error.claimed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571086
+    m_Key: journal.tutorial.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571087
+    m_Key: journal.tutorial.chapter.beginnings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571088
+    m_Key: journal.tutorial.chapter.workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571089
+    m_Key: journal.tutorial.chapter.glory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571090
+    m_Key: journal.tutorial.chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571091
+    m_Key: journal.tutorial.chest.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571092
+    m_Key: journal.tutorial.equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571093
+    m_Key: journal.tutorial.equip.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571094
+    m_Key: journal.tutorial.sell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571095
+    m_Key: journal.tutorial.sell.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571096
+    m_Key: journal.tutorial.summon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571097
+    m_Key: journal.tutorial.summon.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571098
+    m_Key: journal.tutorial.mine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571099
+    m_Key: journal.tutorial.mine.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571100
+    m_Key: journal.tutorial.forge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571101
+    m_Key: journal.tutorial.forge.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571102
+    m_Key: journal.tutorial.explore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571103
+    m_Key: journal.tutorial.explore.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571104
+    m_Key: journal.tutorial.raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571105
+    m_Key: journal.tutorial.raid.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571106
+    m_Key: journal.tutorial.arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571107
+    m_Key: journal.tutorial.arena.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571108
+    m_Key: journal.tutorial.fin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571109
+    m_Key: journal.tutorial.fin.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571110
+    m_Key: journal.tutorial.fin.gems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571111
+    m_Key: journal.tutorial.hello.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571112
+    m_Key: journal.tutorial.hello.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571113
+    m_Key: journal.tutorial.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571114
+    m_Key: journal.tutorial.nobody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765376
+    m_Key: journal.tutorial.sell.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765377
+    m_Key: journal.tutorial.sell.pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765378
+    m_Key: journal.tutorial.sell.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765379
+    m_Key: journal.tutorial.summon.draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765380
+    m_Key: journal.tutorial.summon.poor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765381
+    m_Key: journal.tutorial.forge.gift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765382
+    m_Key: journal.tutorial.forge.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765383
+    m_Key: journal.tutorial.forge.tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765384
+    m_Key: journal.tutorial.forge.list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765385
+    m_Key: journal.tutorial.forge.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765386
+    m_Key: journal.tutorial.explore.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765387
+    m_Key: journal.tutorial.explore.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765388
+    m_Key: journal.tutorial.raid.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765389
+    m_Key: journal.tutorial.raid.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765390
+    m_Key: journal.tutorial.raid.here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765391
+    m_Key: journal.tutorial.arena.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765392
+    m_Key: journal.tutorial.arena.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765393
+    m_Key: journal.tutorial.arena.here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765394
+    m_Key: journal.tutorial.arena.few
     m_Metadata:
       m_Items: []
   - m_Id: 2888457500684294
@@ -1877,10 +2097,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039520
     m_Key: recruit.collection
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039521
-    m_Key: recruit.tutorial_poor
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039522

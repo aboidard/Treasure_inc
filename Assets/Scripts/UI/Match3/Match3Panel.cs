@@ -278,7 +278,6 @@ public class Match3Panel : MonoBehaviour
             character => MineManager.Instance.Begin(character, ok =>
             {
                 if (ok) Open(character);
-                else TutorialManager.OnMineFailed();
             }), null, "match3.choose");
     }
 
@@ -714,11 +713,8 @@ public class Match3Panel : MonoBehaviour
             if (result == null)
             {
                 returnView.ShowFailure(!lost);
-                if (lost) TutorialManager.OnMineSettled();
-                else TutorialManager.OnMineFailed();
                 return;
             }
-            TutorialManager.OnMineSettled();
             returnView.ShowResult(result, InventoryPanel.instance.objectPanelPrefab);
             bool rare = result.items.Exists(item => item.rarity.ToLowerInvariant() == "epic" || item.rarity.ToLowerInvariant() == "legendary");
             SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);

@@ -67,7 +67,11 @@ public class ArenaManager : MonoBehaviour
     {
         Act<ArenaAPI>(NetworkManager.arenaTeamEndPoint, new ArenaTeamRequest { heroes = team }, read =>
         {
-            if (read != null) Receive(read);
+            if (read != null)
+            {
+                Receive(read);
+                PlayerActions.Counted();
+            }
             onDone(read != null);
         }, "arena.error.locked");
     }

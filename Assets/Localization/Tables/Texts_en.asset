@@ -534,10 +534,6 @@ MonoBehaviour:
     m_Localized: Could not change the equipment, please try again later!
     m_Metadata:
       m_Items: []
-  - m_Id: 21646668845118
-    m_Localized: The summon offered by Marius has already been made.
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646668845119
     m_Localized: You do not have enough gold for this summon.
     m_Metadata:
@@ -825,37 +821,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039405
-    m_Localized: 'Now, the trinkets. A treasure is useless in a cupboard: it belongs
-      in a bank account.'
+    m_Localized: 'A treasure is useless in a cupboard: it belongs in a bank account.'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039406
     m_Localized: Tap "Sell".
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039407
-    m_Localized: "Tick the four trinkets. All of them. Even G\xE9rard."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039408
-    m_Localized: "Tap \"Yes\". Farewell, G\xE9rard."
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039409
     m_Localized: Open the inventory.
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039410
-    m_Localized: And there's enough for a summon! The museum would have paid double.
-      But the museum asks questions.
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039411
     m_Localized: '"Recruit".'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039412
-    m_Localized: To recruit, it's the team button again.
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039413
@@ -871,11 +849,6 @@ MonoBehaviour:
     m_Localized: "The Portal is waking up. One moment\u2026"
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039416
-    m_Localized: Tap "Summon x1". The sale pays for it, exactly what it takes. What
-      a coincidence.
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039417
     m_Localized: The team button, then "Recruit".
     m_Metadata:
@@ -885,8 +858,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000001
-    m_Localized: 'One last thing, and not the least: the mine. It belongs to us.
-      Well, nobody ever came to say otherwise.'
+    m_Localized: The mine! It belongs to us. Well, nobody ever came to say otherwise.
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000002
@@ -903,18 +875,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000005
-    m_Localized: Who's going down? The new recruit looks in great shape. It won't
-      last.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5830000000000006
-    m_Localized: 'Back in one piece! Keep the ore and the plants for the forge: they
-      make better things than a blunt machete.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5830000000000007
-    m_Localized: "The mine is closed today\u2026 A cave-in, or a Monday. You'll go
-      later, from the \"Expedition\" button."
+    m_Localized: Who's going down? This one looks in great shape. It won't last.
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039419
@@ -1331,10 +1292,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039520
     m_Localized: 'Collection: {0} / {1}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039521
-    m_Localized: 'This summon costs {0}: sell your trinkets first!'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039522
@@ -5318,6 +5275,279 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7318412902662144
     m_Localized: Marius's file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543072210944
+    m_Localized: Done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571072
+    m_Localized: Claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571073
+    m_Localized: Take me there
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571074
+    m_Localized: I'll manage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571075
+    m_Localized: Reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571076
+    m_Localized: '{0} steps out of {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571077
+    m_Localized: Step completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571078
+    m_Localized: All done!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571079
+    m_Localized: Open the chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571080
+    m_Localized: at least
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571081
+    m_Localized: 1 {0} piece of equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571082
+    m_Localized: 1 {0} treasure map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571083
+    m_Localized: 1 experience potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571084
+    m_Localized: 1 {0} shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571085
+    m_Localized: This step is not completed, or its reward has already been claimed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571086
+    m_Localized: Journal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571087
+    m_Localized: Getting started
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571088
+    m_Localized: The workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571089
+    m_Localized: Glory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571090
+    m_Localized: Open a first chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571091
+    m_Localized: Send an expedition, then open the chest it brings back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571092
+    m_Localized: Equip an adventurer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571093
+    m_Localized: An unarmed adventurer is a tourist. Give one a piece of equipment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571094
+    m_Localized: Sell a treasure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571095
+    m_Localized: A treasure is useless in a cupboard. Sell one from the inventory.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571096
+    m_Localized: Summon an adventurer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571097
+    m_Localized: 'Throw something shiny into the Portal: somebody always comes out.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571098
+    m_Localized: Go down the mine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571099
+    m_Localized: One adventurer, one pickaxe, and ore for the forge. Come back with
+      your haul.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571100
+    m_Localized: Forge a piece of equipment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571101
+    m_Localized: The forge turns an ordinary item into equipment, for some gold and
+      some ingots.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571102
+    m_Localized: Explore 3 new areas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571103
+    m_Localized: On an expedition, choose an area you have never visited and go all
+      the way to the last floor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571104
+    m_Localized: Take part in a raid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571105
+    m_Localized: Several adventurers against one boss. Raids are among the events,
+      when one is open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571106
+    m_Localized: Enter the arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571107
+    m_Localized: Put a team together and enter it in the arena.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571108
+    m_Localized: The CEO's chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571109
+    m_Localized: My predecessor never got this far.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571110
+    m_Localized: enough to summon 10 times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571111
+    m_Localized: There, you know the essentials. The rest you will learn at your
+      own pace, and my knee will thank you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571112
+    m_Localized: Ah, there you are! I tidied up the office. Well, I found a notebook
+      under the parrot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571113
+    m_Localized: That button, up there, is your journal. Everything you still have
+      to learn is in it. I'll open it for you, and I'm off for my nap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571114
+    m_Localized: Everyone is out, or in no state to go. Come back when someone is
+      available.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765376
+    m_Localized: Not a single treasure in the cupboard! Send an expedition, it will
+      bring some back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765377
+    m_Localized: Tick a treasure. Don't get attached, it's bad for business.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765378
+    m_Localized: Tap "Yes". The museum would have paid double. But the museum asks
+      questions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765379
+    m_Localized: Tap "Summon x1". And stand back a little.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765380
+    m_Localized: The Portal gives no credit, I tried. Come back when you can pay
+      for a summon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765381
+    m_Localized: The forge! Your two ingots and this old shield will do. My doctor
+      calls that "a good idea".
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765382
+    m_Localized: The forge! It's hot, it's loud, and nobody has lost a finger this
+      week.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765383
+    m_Localized: The items to forge are in this tab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765384
+    m_Localized: Choose an item, check what it asks for, and forge it. Mind your
+      eyebrows.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765385
+    m_Localized: 'You are short of something: an ordinary item, ingots or gold. The
+      mine and the expeditions will see to that.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765386
+    m_Localized: The fog hides the areas we have not explored yet. Choose one that
+      you have never finished.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765387
+    m_Localized: Then go all the way to the last floor. Turning back halfway is called
+      a stroll.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765388
+    m_Localized: No raid is open at the moment. Even bosses take holidays. Come back
+      later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765389
+    m_Localized: '"Events": that is where the raids are.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765390
+    m_Localized: 'Choose the raid. You need at least {0} available adventurers: a
+      boss doesn''t like to be kept waiting by one person.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765391
+    m_Localized: The arena is closed at the moment. The sand is being changed. Come
+      back later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765392
+    m_Localized: The arena. They fight there for glory, and for gems.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765393
+    m_Localized: Put your team together and enter it. The others will come and hit
+      it while you sleep.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765394
+    m_Localized: It takes {0} adventurers to enter. Recruit a few more first!
     m_Metadata:
       m_Items: []
   references:

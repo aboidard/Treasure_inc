@@ -13,38 +13,27 @@ using UnityEngine.UI;
 ///   1 expedition  Kentucky Johanes leaves for 2 floors (the server always plans the same: a barricade, then a rat)
 ///   2 chest       the expedition is followed, the game pausing while Marius explains, then its chest is opened
 ///   3 equip       the machete of the chest goes to Kentucky
-///   4 sell        the four trinkets of the chest are sold
-///   5 summon      the money of the sale pays a summon
-///   6 farewell    a character of the player's choice goes down the mine (Match3Panel), then Marius leaves the player to it
 ///   7 done
-/// The server keeps the step reached (it sets 2 when the expedition leaves and 6 when the summon is made, the client
-/// the others): a player who quits goes on from the step it reached. The numbers are those of the engine (Tutorial).
+/// Then he shows the button of the journal, opens it and leaves: what is left to learn is there, with its own guides
+/// (JournalPanel, JournalGuide). Steps 4 to 6 (a sale, a summon, the mine) are those of older versions of the game: a
+/// player left there goes straight to the journal. A player whose tutorial is over sees Marius once more, for the journal.
+/// The server keeps the step reached (it sets 2 when the expedition leaves, the client the others) and whether the
+/// journal was presented: a player who quits goes on from there. The numbers are those of the engine (Tutorial).
 /// </summary>
-public class TutorialManager : MonoBehaviour
+public class TutorialManager : MariusScript
 {
     public const int WELCOME = 0;
     public const int EXPEDITION = 1;
     public const int CHEST = 2;
     public const int EQUIP = 3;
-    public const int SELL = 4;
-    public const int SUMMON = 5;
-    public const int FAREWELL = 6;
+    // 4, 5 and 6: the sale, the summon and the mine of the older versions
     public const int DONE = 7;
 
     /// <summary>The character of the expedition of the tutorial: Kentucky Johanes.</summary>
     public const int KENTUCKY = 1;
 
-    /// <summary>
-    /// The trinkets of the chest of the tutorial, those Marius has sold: their sprite and their price, as the engine
-    /// gives them (Tutorial). Not their names, which are texts or keys depending on the version of the server.
-    /// </summary>
-    private static readonly (int graphics, int price)[] trinkets =
-    {
-        (46, 1500),  // the coins
-        (48, 3200),  // the map
-        (153, 1100), // the worm
-        (142, 1200), // the scroll
-    };
+    /// <summary>The journal Marius leaves to the player, as the server knows it.</summary>
+    private const string Journal = "tutorial";
 
     private static TutorialManager instance;
 
@@ -54,29 +43,14 @@ public class TutorialManager : MonoBehaviour
     /// <summary>True while the tutorial asks for its expedition: the send button leaves with Kentucky only.</summary>
     public static bool SendsExpedition => instance != null && instance.sendsExpedition;
 
-    /// <summary>True while the tutorial asks for its summon: one draw, paid in gold (RecruitCost).</summary>
-    public static bool SummonPending => instance != null && instance.summonPending;
-
-    /// <summary>The price in gold of the summon of the tutorial, as the server says.</summary>
-    public static int RecruitCost => instance != null ? instance.recruitCost : 0;
-
     /// <summary>True while the obstacle just met waits for Marius to explain it.</summary>
     public static bool HoldsEncounter => instance != null && instance.holdsEncounter;
 
-    private TutorialOverlay overlay;
     private bool holdsEncounter;
     private bool expeditionAlreadyGone;
     private bool sendsExpedition;
-    private bool summonPending;
-    private bool summoned;
-    private int recruitCost;
     /// <summary>The obstacles met by the expedition of the tutorial, in order.</summary>
     private readonly List<string> met = new List<string>();
-
-    /// <summary>How many times the mine may fail to answer before Marius goes on without it: nobody stays stuck.</summary>
-    private const int maxMineFailures = 2;
-    private bool mineSettled;
-    private int mineFailures;
 
     /// <summary>Starts the tutorial when the player has not finished it. Called once the main scene is open.</summary>
     public static void Begin()
@@ -98,31 +72,10 @@ public class TutorialManager : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    /// <summary>The summon of the tutorial was made: Marius goes on once it is shown.</summary>
-    public static void OnSummoned()
-    {
-        if (instance == null) return;
-        instance.summoned = true;
-        // from now on the portal shows its own price
-        instance.summonPending = false;
-    }
-
     /// <summary>The server had already sent the expedition (its answer was lost): the tutorial goes on to its chest.</summary>
     public static void OnExpeditionAlreadySent()
     {
         if (instance != null) instance.expeditionAlreadyGone = true;
-    }
-
-    /// <summary>A game of the mine is settled: what it brought back is on the screen (or the server lost it).</summary>
-    public static void OnMineSettled()
-    {
-        if (instance != null) instance.mineSettled = true;
-    }
-
-    /// <summary>The server did not open the mine, or did not answer at its end.</summary>
-    public static void OnMineFailed()
-    {
-        if (instance != null) instance.mineFailures++;
     }
 
     private void OnEncounter(ExpeditionRunPanel panel, EncounterAPI encounter)
@@ -155,11 +108,9 @@ public class TutorialManager : MonoBehaviour
         }
         if (state.done)
         {
-            Close();
-            NewsWindow.OnTutorialOver();
+            yield return PresentJournal("journal.tutorial.hello.back");
             yield break;
         }
-        recruitCost = state.recruitCost;
         while (!CharacterManager.Instance.loaded)
         {
             overlay.Wait();
@@ -184,19 +135,38 @@ public class TutorialManager : MonoBehaviour
         if (step <= EQUIP)
         {
             yield return Equip();
-            yield return SetStep(SELL);
         }
-        if (step <= SELL)
-        {
-            yield return Sell();
-            yield return SetStep(SUMMON);
-        }
-        if (step <= SUMMON) yield return Summon();
-        yield return Mine();
-        // before the farewell: a player who quits during it does not go down the mine again
+        // before the farewell: a player who quits during it is only shown the journal
         yield return SetStep(DONE);
-        yield return Farewell();
+        yield return PresentJournal("journal.tutorial.hello.new", L.T("tuto.51"), L.T("tuto.52"), L.T("tuto.53"));
+    }
+
+    /// <summary>
+    /// Marius shows the button of the journal, opens it and leaves, once in the life of a player. Without a journal to
+    /// present (it was already, or the server is older), he only says his farewell, if any.
+    /// </summary>
+    /// <param name="hello">the key of what he says first</param>
+    private IEnumerator PresentJournal(string hello, params string[] farewell)
+    {
+        overlay.Wait();
+        yield return JournalManager.Instance.Reading();
+        JournalAPI journal = JournalManager.Instance.Get(Journal);
+        bool present = journal != null && !journal.finished && !journal.presented && JournalPanel.instance != null;
+        if (present)
+        {
+            UIManager.instance.CloseAllPanel();
+            yield return Say(L.T(hello));
+            JournalManager.Instance.Introduce(Journal);
+            yield return SayAbout(() => JournalButton.Shown(Journal), L.T("journal.tutorial.hello"));
+            JournalManager.Instance.ConfirmPresented(Journal);
+        }
+        else if (journal == null)
+        {
+            yield return Say(farewell);
+        }
         Close();
+        // before the news, which wait until no window is open
+        if (present) JournalPanel.Open(Journal);
         NewsWindow.OnTutorialOver();
     }
 
@@ -339,127 +309,6 @@ public class TutorialManager : MonoBehaviour
         yield return Say(L.T("tuto.36"));
     }
 
-    private IEnumerator Sell()
-    {
-        if (Trinkets().Count == 0) yield break;
-        yield return Say(L.T("tuto.37"));
-        InventoryPanel inventory = InventoryPanel.instance;
-        yield return Do(() =>
-        {
-            if (inventory.IsShown && !inventory.IsEquipMode)
-            {
-                if (!inventory.IsListed(ItemCategory.Treasure))
-                    return Guide(L.T("tuto.treasure_tab"), inventory.TabOf(ItemCategory.Treasure));
-                if (!inventory.sellMode) return Guide(L.T("tuto.38"), inventory.sellModeButton.GetComponent<RectTransform>());
-                Item toCheck = Trinkets().FirstOrDefault(item => !inventory.IsChecked(item));
-                if (toCheck != null) return Guide(L.T("tuto.39"), inventory.ToggleOf(toCheck));
-                return Guide(L.T("tuto.40"), inventory.sellYesButton.GetComponent<RectTransform>());
-            }
-            return Guide(L.T("tuto.41"), InventoryButton());
-        }, () => Trinkets().Count == 0);
-        // the message of the sale is closed by the player first
-        while (MessagePanel.instance.messagePanel.activeInHierarchy) yield return null;
-        yield return Say(L.T("tuto.42"));
-    }
-
-    private IEnumerator Summon()
-    {
-        summonPending = true;
-        summoned = false;
-        RecruitPanel recruit = RecruitPanel.instance;
-        yield return Do(() =>
-        {
-            if (CrewMenu.IsOpen) return Guide(L.T("tuto.43"), CrewMenu.RecruitButton);
-            return Guide(L.T("tuto.44"), CrewButton());
-        }, () => recruit.IsShown);
-        yield return Say(
-            L.T("tuto.45"),
-            L.T("tuto.46"));
-        float nextLoad = 0f;
-        yield return Do(() =>
-        {
-            if (recruit.IsShown && !recruit.HasPortal)
-            {
-                // the portals could not be read: the button stays disabled until they are
-                if (Time.unscaledTime >= nextLoad && !CharacterManager.Instance.isBusy)
-                {
-                    nextLoad = Time.unscaledTime + 3f;
-                    recruit.LoadPortals();
-                }
-                return Guide(L.T("tuto.47"), null);
-            }
-            if (recruit.IsShown) return Guide(L.T("tuto.48"),
-                recruit.SingleButton);
-            if (CrewMenu.IsOpen) return Guide(L.T("tuto.43"), CrewMenu.RecruitButton);
-            return Guide(L.T("tuto.49"), CrewButton());
-        }, () => summoned && !SummonAnimation.IsPlaying);
-        yield return Say(L.T("tuto.50"));
-    }
-
-    /// <summary>
-    /// The end of the tutorial: a whole game of the mine, with the character the player wants. The mine explains itself
-    /// (MineGuide), and so does its bill; Marius only leads there, and waits until the return screen is closed.
-    /// </summary>
-    private IEnumerator Mine()
-    {
-        if (!CharacterManager.Instance.characters.Exists(character => character.IsAvailable)) yield break;
-        yield return Say(
-            L.T("tuto.mine.1"),
-            L.T("tuto.mine.2"));
-        while (!mineSettled && mineFailures < maxMineFailures)
-        {
-            yield return Do(() =>
-            {
-                // the server is opening the mine
-                if (MineManager.Instance.isBusy) return Guide(L.T("tuto.mine.choose"), null);
-                if (CharacterChooser.IsOpen) return Guide(L.T("tuto.mine.choose"), CharacterChooser.Window);
-                if (ExpeditionMenu.IsOpen) return Guide(L.T("tuto.mine.menu"), ExpeditionMenu.MineButton);
-                return Guide(L.T("tuto.mine.button"), ExpeditionButton());
-            }, () => Match3Panel.IsOpen || mineFailures >= maxMineFailures);
-            // the whole screen belongs to the game
-            overlay.Hide();
-            while (Match3Panel.IsOpen) yield return null;
-        }
-        yield return Say(L.T(mineSettled ? "tuto.mine.back" : "tuto.mine.closed"));
-    }
-
-    private IEnumerator Farewell()
-    {
-        yield return Say(
-            L.T("tuto.51"),
-            L.T("tuto.52"),
-            L.T("tuto.53"));
-    }
-
-    // ---- what the steps are made of
-
-    /// <summary>What Marius says, line after line: the game is paused until the player read them all.</summary>
-    private IEnumerator Say(params string[] lines)
-    {
-        foreach (string text in lines)
-        {
-            bool next = false;
-            overlay.Talk(text, () => next = true);
-            while (!next) yield return null;
-        }
-    }
-
-    /// <summary>What Marius asks for, until done: guide tells, at each frame, what to touch and what he says.</summary>
-    private IEnumerator Do(Func<KeyValuePair<string, RectTransform>> guide, Func<bool> done)
-    {
-        while (!done())
-        {
-            KeyValuePair<string, RectTransform> now = guide();
-            overlay.Point(now.Key, () => guide().Value);
-            yield return null;
-        }
-    }
-
-    private static KeyValuePair<string, RectTransform> Guide(string text, RectTransform target)
-    {
-        return new KeyValuePair<string, RectTransform>(text, target);
-    }
-
     private IEnumerator SetStep(int step)
     {
         yield return NetworkManager.Instance.PostJson(NetworkManager.tutorialStepEndPoint, new TutorialStepRequest { step = step },
@@ -506,53 +355,6 @@ public class TutorialManager : MonoBehaviour
         return Inventory.Instance.Items.FirstOrDefault(item => item.IsEquipable && item.Slot == Equipment.SLOT_WEAPON);
     }
 
-    private static List<Item> Trinkets()
-    {
-        return Inventory.Instance.Items.Where(item => !item.IsEquipable && trinkets.Contains((item.graphicsId, item.price))).ToList();
-    }
-
-    private static RectTransform ExpeditionButton()
-    {
-        return MenuButton(SendExpeditionPanel.instance, "OpenExpeditionMenu");
-    }
-
-    private static RectTransform CrewButton()
-    {
-        return MenuButton(TeamPanel.instance, "Show");
-    }
-
-    private static RectTransform InventoryButton()
-    {
-        return MenuButton(InventoryPanel.instance, "Show");
-    }
-
-    private static readonly Dictionary<string, RectTransform> menuButtons = new Dictionary<string, RectTransform>();
-
-    /// <summary>
-    /// The button of the main menu bound in the scene to this method of this panel; a button of the panel itself (one
-    /// closing it) is not one of the menu.
-    /// </summary>
-    private static RectTransform MenuButton(MonoBehaviour panel, string method)
-    {
-        string key = panel.GetType().Name + "." + method;
-        if (menuButtons.TryGetValue(key, out RectTransform known) && known != null) return known;
-        Transform inside = panel is Panel shown && shown.panel != null ? shown.panel.transform : null;
-        foreach (Button button in FindObjectsOfType<Button>(true))
-        {
-            if (inside != null && button.transform.IsChildOf(inside)) continue;
-            Button.ButtonClickedEvent click = button.onClick;
-            for (int i = 0; i < click.GetPersistentEventCount(); i++)
-            {
-                if (click.GetPersistentTarget(i) == panel && click.GetPersistentMethodName(i) == method)
-                {
-                    RectTransform found = button.GetComponent<RectTransform>();
-                    menuButtons[key] = found;
-                    return found;
-                }
-            }
-        }
-        return null;
-    }
 }
 
 /// <summary>The step of the tutorial the player reached, as the server says (GET tutorial).</summary>
@@ -562,7 +364,6 @@ public class TutorialAPI
     public bool done;
     public int character;
     public int floors;
-    public int recruitCost;
 }
 
 public class TutorialStepRequest
@@ -570,7 +371,3 @@ public class TutorialStepRequest
     public int step;
 }
 
-public class TutorialRecruitRequest
-{
-    public string portal;
-}

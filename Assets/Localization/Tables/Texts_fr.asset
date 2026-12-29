@@ -535,10 +535,6 @@ MonoBehaviour:
       !"
     m_Metadata:
       m_Items: []
-  - m_Id: 21646668845118
-    m_Localized: "L'invocation offerte par Marius a d\xE9j\xE0 \xE9t\xE9 faite."
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646668845119
     m_Localized: Vous n'avez pas assez d'or pour cette invocation.
     m_Metadata:
@@ -844,37 +840,20 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039405
-    m_Localized: "Maintenant, les babioles. Un tr\xE9sor ne sert \xE0 rien dans un
-      placard : il sert sur un compte en banque."
+    m_Localized: "Un tr\xE9sor ne sert \xE0 rien dans un placard : il sert sur un
+      compte en banque."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039406
     m_Localized: "Touchez \xAB Vendre \xBB."
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039407
-    m_Localized: "Cochez les quatre babioles. Toutes. M\xEAme G\xE9rard."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039408
-    m_Localized: "Touchez \xAB Oui \xBB. Adieu, G\xE9rard."
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039409
     m_Localized: Ouvrez l'inventaire.
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039410
-    m_Localized: "Et voil\xE0 de quoi payer une invocation ! Le mus\xE9e en aurait
-      offert le double. Mais le mus\xE9e pose des questions."
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039411
     m_Localized: "\xAB Recrutement \xBB."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039412
-    m_Localized: "Pour recruter, c'est encore le bouton de l'\xE9quipe."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039413
@@ -891,11 +870,6 @@ MonoBehaviour:
     m_Localized: "Le Portail se r\xE9veille. Un instant\u2026"
     m_Metadata:
       m_Items: []
-  - m_Id: 21646673039416
-    m_Localized: "Touchez \xAB Invoquer x1 \xBB. C'est pay\xE9 avec la vente, pile
-      ce qu'il faut. Le hasard fait bien les choses."
-    m_Metadata:
-      m_Items: []
   - m_Id: 21646673039417
     m_Localized: "Le bouton de l'\xE9quipe, puis \xAB Recrutement \xBB."
     m_Metadata:
@@ -906,8 +880,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000001
-    m_Localized: "Une derni\xE8re chose, et pas la moindre : la mine. Elle est \xE0
-      nous. Enfin, personne n'est jamais venu dire le contraire."
+    m_Localized: "La mine ! Elle est \xE0 nous. Enfin, personne n'est jamais venu
+      dire le contraire."
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000002
@@ -924,18 +898,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5830000000000005
-    m_Localized: "Qui descend ? La nouvelle recrue a l'air en pleine forme. \xC7a
-      lui passera."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5830000000000006
-    m_Localized: "Revenus en un seul morceau ! Le minerai et les plantes, gardez-les
-      pour la forge : on y fabrique mieux qu'une machette \xE9mouss\xE9e."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5830000000000007
-    m_Localized: "La mine est ferm\xE9e aujourd'hui\u2026 Un \xE9boulement, ou un
-      lundi. Vous irez plus tard, par le bouton \xAB Exp\xE9dition \xBB."
+    m_Localized: "Qui descend ? Celui-l\xE0 a l'air en pleine forme. \xC7a lui passera."
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039419
@@ -1360,11 +1323,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039520
     m_Localized: 'Collection : {0} / {1}'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 21646673039521
-    m_Localized: 'Il faut {0} pour cette invocation : vendez d''abord vos babioles
-      !'
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039522
@@ -5398,6 +5356,284 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7318412902662144
     m_Localized: Dossier de Marius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543072210944
+    m_Localized: Fait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571072
+    m_Localized: "R\xE9cup\xE9rer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571073
+    m_Localized: M'y emmener
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571074
+    m_Localized: "Je me d\xE9brouille"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571075
+    m_Localized: "R\xE9compense"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571076
+    m_Localized: "{0} \xE9tapes sur {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571077
+    m_Localized: "\xC9tape valid\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571078
+    m_Localized: "Termin\xE9 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571079
+    m_Localized: Ouvrir le coffre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571080
+    m_Localized: au moins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571081
+    m_Localized: "1 \xE9quipement {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571082
+    m_Localized: "1 carte au tr\xE9sor ({0})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571083
+    m_Localized: "1 potion d'exp\xE9rience"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571084
+    m_Localized: 1 bouclier {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571085
+    m_Localized: "Cette \xE9tape n'est pas termin\xE9e, ou sa r\xE9compense a d\xE9j\xE0
+      \xE9t\xE9 r\xE9cup\xE9r\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571086
+    m_Localized: Journal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571087
+    m_Localized: "Les d\xE9buts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571088
+    m_Localized: L'atelier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571089
+    m_Localized: La gloire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571090
+    m_Localized: Ouvrir un premier coffre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571091
+    m_Localized: "Envoyez une exp\xE9dition, puis ouvrez le coffre qu'elle rapporte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571092
+    m_Localized: "\xC9quiper un aventurier"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571093
+    m_Localized: "Un aventurier d\xE9sarm\xE9, c'est un touriste. Donnez un \xE9quipement
+      \xE0 l'un d'eux."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571094
+    m_Localized: "Vendre un tr\xE9sor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571095
+    m_Localized: "Un tr\xE9sor ne sert \xE0 rien dans un placard. Vendez-en un dans
+      l'inventaire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571096
+    m_Localized: Invoquer un aventurier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571097
+    m_Localized: 'Jetez de quoi briller dans le Portail : il en sort toujours quelqu''un.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571098
+    m_Localized: "Descendre \xE0 la mine"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571099
+    m_Localized: Un aventurier, une pioche, et du minerai pour la forge. Revenez
+      avec votre butin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571100
+    m_Localized: "Forger un \xE9quipement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571101
+    m_Localized: "La forge transforme un objet ordinaire en \xE9quipement, contre
+      de l'or et des lingots."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571102
+    m_Localized: Explorer 3 nouvelles cases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571103
+    m_Localized: "Dans l'exp\xE9dition, choisissez une case jamais visit\xE9e et
+      allez jusqu'au dernier \xE9tage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571104
+    m_Localized: "Participer \xE0 un raid"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571105
+    m_Localized: "Plusieurs aventuriers contre un seul boss. Les raids sont dans
+      les \xE9v\xE8nements, quand il y en a un d'ouvert."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571106
+    m_Localized: "Entrer dans l'ar\xE8ne"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571107
+    m_Localized: "Composez une \xE9quipe et inscrivez-la dans l'ar\xE8ne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571108
+    m_Localized: Le coffre du PDG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571109
+    m_Localized: "Mon pr\xE9d\xE9cesseur n'est jamais arriv\xE9 jusque-l\xE0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571110
+    m_Localized: de quoi invoquer 10 fois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571111
+    m_Localized: "Voil\xE0, vous savez l'essentiel. Le reste, vous l'apprendrez \xE0
+      votre rythme, et mon genou vous en remercie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571112
+    m_Localized: "Ah, vous revoil\xE0 ! J'ai rang\xE9 le bureau. Enfin, j'ai retrouv\xE9
+      un carnet sous le perroquet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571113
+    m_Localized: "Ce bouton, l\xE0-haut, c'est votre journal. Tout ce qu'il vous
+      reste \xE0 apprendre est dedans. Je vous l'ouvre, et je file \xE0 la sieste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543101571114
+    m_Localized: "Tout le monde est sorti, ou hors d'\xE9tat de partir. Revenez quand
+      quelqu'un sera disponible."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765376
+    m_Localized: "Pas le moindre tr\xE9sor dans le placard ! Envoyez une exp\xE9dition,
+      elle en rapportera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765377
+    m_Localized: "Cochez un tr\xE9sor. Ne vous attachez pas, c'est mauvais pour les
+      affaires."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765378
+    m_Localized: "Touchez \xAB Oui \xBB. Le mus\xE9e en aurait offert le double.
+      Mais le mus\xE9e pose des questions."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765379
+    m_Localized: "Touchez \xAB Invoquer x1 \xBB. Et reculez un peu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765380
+    m_Localized: "Le Portail ne fait pas cr\xE9dit, j'ai essay\xE9. Revenez quand
+      vous aurez de quoi payer une invocation."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765381
+    m_Localized: "La forge ! Vos deux lingots et ce vieux bouclier suffisent. C'est
+      ce que mon m\xE9decin appelle \xAB une bonne id\xE9e \xBB."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765382
+    m_Localized: La forge ! Il y fait chaud, c'est bruyant, et personne n'y a perdu
+      de doigt cette semaine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765383
+    m_Localized: "Les objets \xE0 forger sont dans cet onglet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765384
+    m_Localized: "Choisissez un objet, regardez ce qu'il demande, et forgez-le. Attention
+      \xE0 vos sourcils."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765385
+    m_Localized: "Il vous manque quelque chose : un objet ordinaire, des lingots
+      ou de l'or. La mine et les exp\xE9ditions y pourvoiront."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765386
+    m_Localized: "Le brouillard cache ce que nous n'avons pas encore explor\xE9.
+      Choisissez une case que vous n'avez jamais termin\xE9e."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765387
+    m_Localized: "Puis allez jusqu'au dernier \xE9tage. Faire demi-tour en chemin,
+      \xE7a s'appelle une promenade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765388
+    m_Localized: "Aucun raid n'est ouvert en ce moment. M\xEAme les boss prennent
+      des cong\xE9s. Revenez plus tard !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765389
+    m_Localized: "\xAB \xC9v\xE8nements \xBB : c'est l\xE0 que se trouvent les raids."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765390
+    m_Localized: "Choisissez le raid. Il vous faut au moins {0} aventuriers disponibles
+      : un boss, \xE7a n'aime pas se d\xE9ranger pour une seule personne."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765391
+    m_Localized: "L'ar\xE8ne est ferm\xE9e en ce moment. On change le sable. Revenez
+      plus tard !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765392
+    m_Localized: "L'ar\xE8ne. On s'y bat pour la gloire, et pour des gemmes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765393
+    m_Localized: "Composez votre \xE9quipe et inscrivez-la. Les autres viendront
+      taper dessus pendant que vous dormez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7339543105765394
+    m_Localized: Il faut {0} aventuriers pour s'inscrire. Recrutez-en d'abord quelques-uns
+      !
     m_Metadata:
       m_Items: []
   references:

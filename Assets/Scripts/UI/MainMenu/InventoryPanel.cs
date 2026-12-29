@@ -45,18 +45,17 @@ public class InventoryPanel : Panel
     /// <summary>What an item changes, with the button that equips it; null while it is not shown.</summary>
     public RectTransform TooltipOf(Item item) => tooltip != null && tooltip.IsShownFor(item) ? tooltip.Frame : null;
 
-    /// <summary>The box that selects an item for the sale; null when it is not listed.</summary>
-    public RectTransform ToggleOf(Item item)
-    {
-        ObjectPanel line = listObjectPanel?.Find(p => p != null && p.item == item);
-        return line != null ? line.deleteToggle.GetComponent<RectTransform>() : null;
-    }
+    /// <summary>Whether something is selected for the sale.</summary>
+    public bool AnyChecked => listObjectPanel != null && listObjectPanel.Exists(line => line != null && line.deleteToggle.isOn);
 
-    /// <summary>Whether an item is selected for the sale.</summary>
-    public bool IsChecked(Item item)
+    /// <summary>The part of the panel where the items are listed.</summary>
+    public RectTransform ListArea
     {
-        ObjectPanel line = listObjectPanel?.Find(p => p != null && p.item == item);
-        return line != null && line.deleteToggle.isOn;
+        get
+        {
+            ScrollRect scroll = listObject.GetComponentInParent<ScrollRect>();
+            return (RectTransform)(scroll != null ? scroll.transform : listObject.transform);
+        }
     }
 
     void Awake()

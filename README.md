@@ -144,6 +144,33 @@ demande la récompense d'une quête terminée (`POST /V1/user/{id}/quests/{quêt
 Le bouton et l'écran sont construits par code (`UIBuilder`), sans rien changer aux scènes : `QuestPanel.Create` est
 appelé par `TeamPanel`, dont il reprend le cadre.
 
+## Journal
+
+Le journal de bord prend la suite du tutoriel : Marius n'impose plus que la première expédition, l'ouverture de son coffre
+et la machette, puis il montre le bouton du journal, l'ouvre et s'en va. Les étapes se cochent seules, dans n'importe quel
+ordre ; leur récompense se prend dans le journal, et la dernière est un coffre. Les étapes, ce qui les valide et leurs
+récompenses sont dans le moteur (« Journal » dans son README) : le client ne fait que les lire.
+
+- **Données** (`JournalManager`) : relues sans écran de chargement après une action que le serveur compte
+  (`PlayerActions.Counted`, qui relit aussi les quêtes) ; une étape nouvellement validée fait passer un bandeau. Avec un
+  serveur plus ancien, le bouton reste caché.
+- **Bouton, panneau, bandeau** : prefabs `Resources/Prefabs/JournalButton`, `JournalPanel` et `NotificationBanner`. Tout y est
+  réglable dans l'éditeur ; le code copie les modèles (étape, chapitre, récompense) et les remplit.
+- **« M'y emmener »** (`JournalGuide`) : Marius guide jusqu'au bon écran, et le joueur le quitte quand il veut. Une étape sans
+  guide n'a pas de bouton. `MariusScript` contient ce que le tutoriel et ces guides ont en commun.
+- **Présentation** : le moteur retient si le journal a été présenté ; un ancien joueur voit donc Marius une fois.
+
+Ajouter un journal (des hauts faits, par exemple) :
+
+1. Le décrire dans le moteur : le client l'affiche par son identifiant.
+2. Ajouter ses textes dans `strings.csv` : `journal.<journal>.title`, `.chapter.<chapitre>`, `.<étape>`, `.<étape>.text`, et ses
+   icônes dans `JournalTexts`.
+3. L'ouvrir par `JournalPanel.Open("<journal>")`, ou par son bouton : une copie du prefab avec un autre `journalId` et une
+   autre place, ajoutée à la liste de `JournalButton`.
+4. Si besoin, ses guides dans la liste de `JournalGuide`.
+
+`NotificationBanner.Show` annonce n'importe quoi d'autre : un titre, un sous-titre, une icône, et une file d'attente.
+
 ## Nouveautés
 
 `NewsWindow` (scène `MainScene`, fiche `Prefabs/UI/NewsEntry`) affiche les articles de `GET /V1/news`, écrits et publiés
