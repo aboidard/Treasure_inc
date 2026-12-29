@@ -24,8 +24,13 @@ public class Navigation : MonoBehaviour
         public Image icon;
         public Text label;
         public string nameKey;
-        [Tooltip("The first one opens; none for the hideout")]
+        [Tooltip("In the order of the touches; none for the hideout")]
         public GameScreen[] screens;
+        [Tooltip("Under the icon, one for each screen: hidden when the tab has only one")]
+        public CanvasGroup[] dots;
+
+        /// <summary>The last screen that was looked at; None until one is.</summary>
+        [NonSerialized] public GameScreen seen;
     }
 
     public static Navigation instance;
@@ -36,6 +41,8 @@ public class Navigation : MonoBehaviour
     [Tooltip("How much higher the open tab is")]
     public float openRise = 34f;
     [Range(0f, 1f)] public float closedIconAlpha = 1f;
+    [Tooltip("The dots of the screens that are not shown")]
+    [Range(0f, 1f)] public float otherDotAlpha = 0.35f;
     [Tooltip("On the tab of the hideout, while the stamp of the day is to take")]
     public GameObject hideoutMark;
 
@@ -70,7 +77,7 @@ public class Navigation : MonoBehaviour
     private int labelSize;
     private Vector2 subTabsHome;
     private float quitUntil = -1f;
-    private (GameScreen screen, bool showcase, bool arena, bool boost, bool fighting, int width, int height) painted;
+    private (GameScreen screen, bool showcase, bool arena, bool boost, bool fighting, bool mine, int width, int height) painted;
     private static readonly Vector3[] corners = new Vector3[4];
 
     private void Awake()
@@ -214,10 +221,11 @@ public class Navigation : MonoBehaviour
 
     private void Touch(Tab tab)
     {
-        // the tab already open leads back to the hideout, as the one of the hideout does
-        if (tab.screens.Length > 0 && tab != OpenTab)
+        if (tab.screens.Length > 0)
         {
-            Open(tab.screens[0]);
+            // Marius knows the way from the first screen
+            if (tab != OpenTab) Open(IsGuided ? tab.screens[0] : ScreenToOpen(tab));
+            else if (!IsHeld) OpenNext(tab);
             return;
         }
         if (AtHome)
@@ -228,6 +236,38 @@ public class Navigation : MonoBehaviour
         }
         CloseAll();
         SoundManager.Play(Sfx.PanelClose);
+    }
+
+    private static bool IsGuided => TutorialManager.IsRunning || JournalGuide.IsRunning;
+
+    /// <summary>Whether another touch of the open tab does nothing: something waits for the player, or he waits.</summary>
+    private static bool IsHeld => IsGuided || TutorialOverlay.IsTalking || IsAsking || MessagePanel.IsOpen || IsCovered
+        || SummonAnimation.IsPlaying || StoryRevealOverlay.IsPlaying || Loader.instance != null && Loader.instance.loading;
+
+    /// <summary>Whether a touch of the tab may open a screen: not the mine when it would show a message or start by itself.</summary>
+    private static bool IsOnTheWay(GameScreen screen) => Exists(screen) && (screen != GameScreen.Mine || Match3Panel.CanChoose);
+
+    /// <summary>The screen the first touch of a tab opens: the last one that was looked at, or else the first one.</summary>
+    private static GameScreen ScreenToOpen(Tab tab) =>
+        tab.seen != GameScreen.None && IsOnTheWay(tab.seen) ? tab.seen : tab.screens[0];
+
+    /// <summary>Another touch of the open tab: its next screen, the first one after the last.</summary>
+    private void OpenNext(Tab tab)
+    {
+        // the choice of an equipment is a part of the crew: it goes back to it first
+        if (OpenScreen == (ILayer)InventoryPanel.instance && InventoryPanel.instance.IsEquipMode)
+        {
+            InventoryPanel.instance.CancelEquip();
+            return;
+        }
+        int place = Array.IndexOf(tab.screens, Current);
+        for (int i = 1; i < tab.screens.Length; i++)
+        {
+            GameScreen next = tab.screens[(place + i) % tab.screens.Length];
+            if (!IsOnTheWay(next)) continue;
+            Open(next);
+            return;
+        }
     }
 
     private void TouchSub(int place)
@@ -323,9 +363,12 @@ public class Navigation : MonoBehaviour
         if (window != null) PutUnder(windowShade.transform, RootOf(window));
         if (hideoutMark != null) Show(hideoutMark, StampsManager.ToTake);
 
+        if (screen != null) OpenTab.seen = screen.ScreenId;
+
         // painted again only when something changed
         bool fighting = IsFighting;
-        var state = (Current, Exists(GameScreen.Showcase), Exists(GameScreen.Arena), XpBoost.Active, fighting,
+        bool mine = TabOf(GameScreen.Mine).seen == GameScreen.Mine && Match3Panel.CanChoose;
+        var state = (Current, Exists(GameScreen.Showcase), Exists(GameScreen.Arena), XpBoost.Active, fighting, mine,
             Screen.width, Screen.height);
         if (state.Equals(painted)) return;
         painted = state;
@@ -353,6 +396,23 @@ public class Navigation : MonoBehaviour
             RectTransform rect = (RectTransform)tab.button.transform;
             rect.offsetMax = new Vector2(rect.offsetMax.x, tab == open ? openRise : 0f);
             TabBar.Paint(tab.button, tab.icon, tab == open, closedIconAlpha);
+            PaintDots(tab, tab == open);
+        }
+    }
+
+    /// <summary>How many screens a tab has, and the one that is open, or that its next touch opens.</summary>
+    private static void PaintDots(Tab tab, bool open)
+    {
+        if (tab.dots.Length == 0) return;
+        List<GameScreen> screens = ScreensOf(tab);
+        GameScreen shown = open ? Current : ScreenToOpen(tab);
+        for (int i = 0; i < tab.dots.Length; i++)
+        {
+            CanvasGroup dot = tab.dots[i];
+            Show(dot.gameObject, screens.Count > 1 && i < screens.Count);
+            if (i >= screens.Count) continue;
+            dot.alpha = screens[i] == shown ? 1f : instance.otherDotAlpha;
+            SkinText.Set(dot.GetComponent<Graphic>(), open ? SkinColor.TextOnTabOpen : SkinColor.TextOnTabClosed);
         }
     }
 
