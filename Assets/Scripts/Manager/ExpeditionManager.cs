@@ -696,6 +696,7 @@ public class ExpeditionManager : MonoBehaviour
             CharacterManager.Instance.MarkBusy(member.num, sent.expeditionId, expedition.readyAt);
         }
         ShowRaid(expedition);
+        ExpeditionFold.Unfold();
         SoundManager.Play(Sfx.ExpeditionSend);
 
         Debug.Log("Raid send " + expedition);
@@ -751,6 +752,7 @@ public class ExpeditionManager : MonoBehaviour
         expedition.readyAt = ServerTime.Parse(sent.readyAt);
         CharacterManager.Instance.MarkBusy(character.num, sent.expeditionId, expedition.readyAt);
         ShowRun(expedition, DateTime.UtcNow);
+        ExpeditionFold.Unfold();
         SoundManager.Play(Sfx.ExpeditionSend);
 
         Debug.Log("Expedition send " + expedition);

@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The thin bar above the expeditions under way: the heads of the characters who are away, the chests found so far and an
-/// arrow. A touch folds all the expeditions, or unfolds them; the choice is kept on the device.
+/// arrow. A touch folds all the expeditions, or unfolds them; the choice is kept on the device. Sending an expedition or a
+/// raid unfolds them too.
 /// <para>
 /// Everything is laid out in the scene (object "ExpeditionFoldBar" of the canvas), at the place it has once the expeditions
 /// are folded; the code moves it above the highest one otherwise, and fills it. Folded expeditions are only transparent
@@ -74,10 +75,21 @@ public class ExpeditionFold : MonoBehaviour
     {
         // the tutorial shows its expedition
         if (IsShowing) return;
-        folded = !folded;
+        SetFolded(!folded);
+        SoundManager.Play(folded ? Sfx.PanelClose : Sfx.PanelOpen);
+    }
+
+    /// <summary>An expedition or a raid just left: they are all unfolded, as if the player had touched the bar.</summary>
+    public static void Unfold()
+    {
+        if (instance != null && instance.folded) instance.SetFolded(false);
+    }
+
+    private void SetFolded(bool value)
+    {
+        folded = value;
         PlayerPrefs.SetInt(FoldedPref, folded ? 1 : 0);
         PlayerPrefs.Save();
-        SoundManager.Play(folded ? Sfx.PanelClose : Sfx.PanelOpen);
     }
 
     private void LateUpdate()
