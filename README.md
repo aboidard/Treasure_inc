@@ -39,7 +39,8 @@ du prefab est son coin en haut à gauche.
 - **Mouvements** : `RepaireMover` (boucles, étincelles, ronflements), tous sur l'horloge de `Repaire` (0,12 s, 48 temps) ;
   arrêtés pendant la mine et les invocations.
 - **Pièces à toucher** (`RepaireRooms`) : trophées → Vitrine, dortoir → Équipe, cantine → Recrutement, forge → Forge, salle
-  d'armes → Arène (si elle est ouverte), mine → La mine. Rien sous l'interface, un panneau, un guide ou le tutoriel.
+  d'armes → Arène (si elle est ouverte), salle du trésor → Inventaire sur l'onglet
+  Trésors, mine → La mine. Rien sous l'interface, un panneau, un guide ou le tutoriel.
 
 ### Vitrine
 

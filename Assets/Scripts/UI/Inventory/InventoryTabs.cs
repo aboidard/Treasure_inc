@@ -22,5 +22,8 @@ public class InventoryTabs : TabBar
 
     public RectTransform ButtonOf(ItemCategory category) => tabs[(int)category].button.GetComponent<RectTransform>();
 
+    /// <summary>Opens the tab of a category, as a touch on it does; the panel has to be shown.</summary>
+    public void Select(ItemCategory category) => Open((int)category);
+
     public void SetCount(ItemCategory category, int count) => SetCount((int)category, count);
 }
