@@ -71,6 +71,13 @@ suivante. Lots, chances, jour et tirage viennent du moteur (son README, « Tampo
   dépliées peuvent cacher le tableau.
 - Une sorte de lot : son icône et son nom dans `StampLots`, ses textes `stamps.*` dans `strings.csv`.
 
+### Expéditions en cours
+
+Les panneaux se touchent, du haut de `ExpeditionGridPanel` (`MainScene`, `VerticalLayoutGroup` sans espace) vers le bas, sous
+la barre de repli : aucun appui entre deux panneaux n'atteint le repaire. Quand une expédition se termine, celles du dessous
+remontent (`ExpeditionGridPanel.Pack` range les emplacements pris avant les libres, sans changer leur ordre : les deux d'un
+raid restent voisins). Un raid arrête aussi les appuis.
+
 ### Expéditions repliées
 
 La barre `ExpeditionFoldBar` de `MainScene` (`ExpeditionFold`) est visible dès qu'une expédition est en cours : têtes des
