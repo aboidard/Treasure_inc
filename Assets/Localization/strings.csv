@@ -1388,6 +1388,9 @@ stamps.take,Stamp,Tamponner,Carimbar
 stamps.spin,Spin the big wheel,Lancer la grande roue,Girar a roleta
 stamps.next_in,Next stamp in {0},Prochain tampon dans {0},Próximo carimbo em {0}
 stamps.tomorrow,Tomorrow: {0},Demain : {0},Amanhã: {0}
+stamps.got,Collected: {0},Récupéré : {0},Recebido: {0}
+stamps.received,Daily reward collected!,Récompense du jour récupérée !,Recompensa do dia recebida!
+stamps.received.wheel,Big wheel prize collected!,Lot de la grande roue récupéré !,Prêmio da roleta recebido!
 stamps.chances,Chances,Chances,Chances
 stamps.chances.title,The chances,Les chances,As chances
 stamps.chances.hint,What the big wheel gives,Ce que donne la grande roue,O que a roleta dá

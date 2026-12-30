@@ -10,6 +10,10 @@ public class StampLotView : MonoBehaviour
     public Text label;
     [Tooltip("The chance of a part of the wheel; none elsewhere")]
     public Text note;
+    [Tooltip("The greatest width of the label when a layout group sizes it; 0: the width of its rectangle")]
+    public float widest;
+    [Tooltip("Before what was received: the check of the quests, in the color of the skin; none elsewhere")]
+    public Image check;
 
     [Header("A cell of the path")]
     [Tooltip("Around the stamp of the day")]
@@ -31,10 +35,19 @@ public class StampLotView : MonoBehaviour
             copy.sprite = icon.sprite;
             copy.color = Item.getRarityFrameColor(ArenaPanel.ParseRarity(rarity));
         }
+        if (check != null)
+        {
+            check.sprite = QuestPanel.Check;
+            check.color = UISkins.Current.good;
+        }
         if (labelSize == 0) labelSize = label.fontSize;
         label.fontSize = labelSize;
         label.text = text;
-        UIBuilder.FitOneLine(label);
+        if (widest <= 0f) UIBuilder.FitOneLine(label);
+        else if (label.preferredWidth > widest)
+        {
+            label.fontSize = Mathf.FloorToInt(label.fontSize * widest / label.preferredWidth);
+        }
         CoinIcons.Show(label);
     }
 }

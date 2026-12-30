@@ -5807,6 +5807,18 @@ MonoBehaviour:
     m_Localized: "N\xE3o foi poss\xEDvel carimbar. Tente de novo."
     m_Metadata:
       m_Items: []
+  - m_Id: 7939385578356736
+    m_Localized: 'Recebido: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7939385607716864
+    m_Localized: Recompensa do dia recebida!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7939385607716865
+    m_Localized: "Pr\xEAmio da roleta recebido!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

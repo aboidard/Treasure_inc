@@ -60,15 +60,20 @@ public class LootPanel : MonoBehaviour, ILayer
         StartCoroutine(OpenChest(expeditionId, expedition));
     }
 
-    /// <summary>Shows items the user just received otherwise than from a chest: the reward of a quest.</summary>
-    public void ShowItems(string title, List<Item> received, int gems = 0, int money = 0)
+    /// <summary>
+    /// Shows items the user just received otherwise than from a chest: the reward of a quest. The materials come after
+    /// the items, one for each kind, with its quantity.
+    /// </summary>
+    public void ShowItems(string title, List<Item> received, int gems = 0, int money = 0, MaterialsAPI materials = null)
     {
         lootTitle.text = title;
         shownExpedition = null;
         InitPanel();
         OpenPanel();
         ShowGains(gems, money);
-        this.items = received ?? new List<Item>();
+        // a copy: the materials are not items of the user
+        this.items = new List<Item>(received ?? new List<Item>());
+        this.items.AddRange(RawMaterial.AsItems(materials));
         this.origins = new List<string>();
         FillPanel();
         bool rare = this.items.Exists(item => item.rarity == Rarity.Epic || item.rarity == Rarity.Legendary);

@@ -479,7 +479,7 @@ public class QuestPanel : Panel
         }
     }
 
-    private static Sprite Check
+    public static Sprite Check
     {
         get
         {

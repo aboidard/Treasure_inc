@@ -27,7 +27,7 @@ public class StampsPanel : Panel
     public StampLotView[] cells;
     [Tooltip("The lot of the day, while it is to take")]
     public Text day;
-    [Tooltip("The lot of the day, once it is taken")]
+    [Tooltip("What the stamp of the day gave, once it is taken: a line of text, not a frame")]
     public StampLotView taken;
     public Text tomorrow;
 
@@ -49,6 +49,8 @@ public class StampsPanel : Panel
     [Header("Under the three pages")]
     public Button action;
     public Text actionLabel;
+    [Tooltip("In the place of the button once the stamp is taken: when the next one comes")]
+    public Text next;
     public Button chancesButton;
     public Text chancesLabel;
 
@@ -61,6 +63,7 @@ public class StampsPanel : Panel
     private StampsManager manager;
     private int actionSize;
     private int daySize;
+    private int nextSize;
     /// <summary>A stamp falls or the wheel turns: the path the server answered is shown afterwards.</summary>
     private bool playing;
     /// <summary>The page of the wheel stays until the window is closed.</summary>
@@ -144,6 +147,7 @@ public class StampsPanel : Panel
     {
         actionSize = actionLabel.fontSize;
         daySize = day.fontSize;
+        nextSize = next.fontSize;
         subtitle.text = L.T("stamps.wheel.subtitle");
         chancesHint.text = L.T("stamps.chances.hint");
         UIBuilder.FitOneLine(subtitle);
@@ -267,25 +271,28 @@ public class StampsPanel : Panel
         if (path.stamps == 0) return;
         StampLotAPI last = path.IsOver && path.won.HasValue ? path.wheel[path.won.Value] : path.lots[path.stamps - 1];
         Sprite icon = givenName != null ? givenIcon : StampLots.Icon(last);
-        string name = givenName ?? BesideIcon(last);
+        string name = L.F("stamps.got", givenName ?? BesideIcon(last));
         taken.Show(icon, name, last.rarity);
         prize.Show(icon, name, last.rarity);
-        string next = path.IsOver ? StampLots.LocationName(StampLots.Next(path.location)) : StampLots.Name(path.lots[path.stamps]);
-        Coins.Write(tomorrow, L.F("stamps.tomorrow", next));
+        string following = path.IsOver ? StampLots.LocationName(StampLots.Next(path.location)) : StampLots.Name(path.lots[path.stamps]);
+        Coins.Write(tomorrow, L.F("stamps.tomorrow", following));
         Coins.Write(wheelTomorrow, tomorrow.text);
     }
 
     private void RenderAction()
     {
         StampsAPI path = manager.Path;
-        action.interactable = path.available && !playing;
+        // nothing to take, nothing that looks like a button
+        action.gameObject.SetActive(path.available);
+        next.gameObject.SetActive(!path.available);
         string text = !path.available ? L.F("stamps.next_in", Quest.Duration(manager.SecondsLeft))
             : L.T(path.stamps == cells.Length - 1 ? "stamps.spin" : "stamps.take");
         if (text == countdown) return;
         countdown = text;
-        actionLabel.fontSize = actionSize;
-        actionLabel.text = text;
-        UIBuilder.FitOneLine(actionLabel);
+        Text shown = path.available ? actionLabel : next;
+        shown.fontSize = path.available ? actionSize : nextSize;
+        shown.text = text;
+        UIBuilder.FitOneLine(shown);
     }
 
     private void Update()
@@ -305,23 +312,43 @@ public class StampsPanel : Panel
         ShowChances(false);
         manager.Claim((claimed, items) =>
         {
-            // closed while the server answered: what is given is already with the user
-            if (claimed == null || !IsOpen()) return;
+            if (claimed == null) return;
+            // on Navigation: the window may be closed before the end
+            Navigation.instance.StartCoroutine(ShowReceived(claimed, items));
+            // closed while the server answered
+            if (!IsOpen()) return;
             playing = true;
             // the HUD must not tell the lot before the animation does
             Inventory.Instance.HoldGain(claimed.reward?.money ?? 0, claimed.reward?.gems ?? 0);
-            action.interactable = false;
+            action.gameObject.SetActive(false);
             bool last = claimed.stamp == cells.Length;
             StampLotAPI lot = last && claimed.won.HasValue ? claimed.wheel[claimed.won.Value] : claimed.lots[claimed.stamp - 1];
             // the item itself, better than its kind
             Item item = lot.kind == "equipment" ? items.FirstOrDefault() : null;
             givenIcon = item != null ? item.graphics : StampLots.Icon(lot);
             givenName = item != null ? item.GetColoredName() : BesideIcon(lot);
-            StartCoroutine(last && claimed.won.HasValue ? Spin(claimed.won.Value, lot) : Fall(claimed.stamp - 1, lot));
+            StartCoroutine(last && claimed.won.HasValue ? Spin(claimed.won.Value) : Fall(claimed.stamp - 1));
         });
     }
 
-    private IEnumerator Fall(int place, StampLotAPI lot)
+    /// <summary>
+    /// Tells what was received, in the window of the loot, once the stamp fell or the wheel stopped. When the player
+    /// closed the stamps before, it waits for a moment when it hides nothing: no other window, no mine, no fight.
+    /// </summary>
+    private IEnumerator ShowReceived(StampClaimResponse claimed, List<Item> items)
+    {
+        yield return null;
+        while (playing) yield return null;
+        // a screen that closes to open another one must not let the window in between
+        for (float free = 0f; !IsOpen() && free < 0.3f; free = IsInterrupting ? 0f : free + Time.unscaledDeltaTime) yield return null;
+        LootPanel.instance.ShowItems(L.T(claimed.stamp == cells.Length ? "stamps.received.wheel" : "stamps.received"), items,
+            claimed.reward?.gems ?? 0, claimed.reward?.money ?? 0, claimed.reward?.materials);
+    }
+
+    private static bool IsInterrupting => Navigation.IsCovered || Navigation.instance.confirm.IsOpen || MessagePanel.IsOpen
+        || SummonAnimation.IsPlaying || TutorialManager.IsRunning || JournalGuide.IsRunning || Loader.instance.loading;
+
+    private IEnumerator Fall(int place)
     {
         StampLotView cell = cells[place];
         cell.today.SetActive(false);
@@ -344,10 +371,10 @@ public class StampsPanel : Panel
         }
         shaken.anchoredPosition = rest;
         yield return new WaitForSecondsRealtime(0.25f);
-        Finish(lot);
+        Finish();
     }
 
-    private IEnumerator Spin(int won, StampLotAPI lot)
+    private IEnumerator Spin(int won)
     {
         wheelShown = true;
         ShowPages();
@@ -376,17 +403,17 @@ public class StampsPanel : Panel
         }
         wheel.localRotation = Quaternion.Euler(0f, 0f, to);
         pointer.localRotation = Quaternion.identity;
-        yield return new WaitForSecondsRealtime(0.3f);
-        Finish(lot);
+        // the time to see where it stopped, before the window of the loot
+        yield return new WaitForSecondsRealtime(0.6f);
+        Finish();
     }
 
-    private void Finish(StampLotAPI lot)
+    private void Finish()
     {
+        // ShowReceived was waiting for it: the window of the loot has its own sound
         playing = false;
         Inventory.Instance.ShowGain();
         Render();
-        bool great = lot.rarity == "epic" || lot.rarity == "legendary";
-        SoundManager.Play(great ? Sfx.RareItem : lot.kind == "money" || lot.kind == "gems" ? Sfx.Coins : Sfx.ItemsFound);
     }
 
     private void OnDisable()
