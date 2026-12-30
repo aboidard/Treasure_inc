@@ -3367,6 +3367,10 @@ MonoBehaviour:
     m_Key: character.20.name
     m_Metadata:
       m_Items: []
+  - m_Id: 8015979537891328
+    m_Key: character.21.name
+    m_Metadata:
+      m_Items: []
   - m_Id: 109603761279113
     m_Key: expedition.name
     m_Metadata:

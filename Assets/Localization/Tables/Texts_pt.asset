@@ -5819,6 +5819,10 @@ MonoBehaviour:
     m_Localized: "Pr\xEAmio da roleta recebido!"
     m_Metadata:
       m_Items: []
+  - m_Id: 8015979537891328
+    m_Localized: Corvina, a condessa corvo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

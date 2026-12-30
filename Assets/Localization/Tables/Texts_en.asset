@@ -5781,6 +5781,10 @@ MonoBehaviour:
     m_Localized: Big wheel prize collected!
     m_Metadata:
       m_Items: []
+  - m_Id: 8015979537891328
+    m_Localized: Corvina the raven countess
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

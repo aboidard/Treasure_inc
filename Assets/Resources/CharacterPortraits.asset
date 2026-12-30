@@ -30,6 +30,7 @@ MonoBehaviour:
   - {fileID: -269830944, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
   - {fileID: 2146804465, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
   - {fileID: -1810571007, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+  - {fileID: -769230884, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
   profiles:
   - {fileID: -5069335155891884404, guid: e2309364eb69827459aad3832f621eb4, type: 3}
   - {fileID: -6364018173219672416, guid: fd77ea789b9b9c14188ef38f3a526bef, type: 3}
@@ -51,3 +52,4 @@ MonoBehaviour:
   - {fileID: 2069140353, guid: b36297f54e769d645b4ae641577c9fc8, type: 3}
   - {fileID: -790530438, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
   - {fileID: 1091904955, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
+  - {fileID: 495847357, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}

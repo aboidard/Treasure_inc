@@ -146,7 +146,7 @@ const CHARACTERS = {
   9: 'Velvet-Paws the feline', 10: 'Brann Copperbeard', 11: 'Dame Aurore the knight', 12: 'Cog the clockwork knight',
   13: 'Tariq the turquoise guardian', 14: 'Brunhilde the Northerner', 15: 'Sylvaëlle the crimson elf',
   16: 'Elwyn the silver elf', 17: 'Rakham the old paladin', 18: 'Aurélio the golden warrior',
-  19: 'Baron Midnight the purple knight', 20: 'Malphas the Horned',
+  19: 'Baron Midnight the purple knight', 20: 'Malphas the Horned', 21: 'Corvina the raven countess',
 };
 
 // the items of the tutorial: id (see Tutorial.java), French name and description, English name and description
