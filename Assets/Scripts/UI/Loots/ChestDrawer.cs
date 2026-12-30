@@ -27,6 +27,8 @@ public class ChestDrawer : MonoBehaviour
     public RectTransform chests;
     /// <summary>Closing the drawer: what darkens the screen around it, and its own arrow.</summary>
     public Button[] closeButtons;
+    /// <summary>Opens all the chests, one after the other.</summary>
+    public Button openAllButton;
     /// <summary>The arrows of the tab and of the drawer: drawn by the code when they have no sprite.</summary>
     public Image openArrow;
     public Image closeArrow;
@@ -45,6 +47,7 @@ public class ChestDrawer : MonoBehaviour
         if (closeArrow != null && closeArrow.sprite == null) closeArrow.sprite = Arrow(false);
         tab.GetComponent<Button>().onClick.AddListener(Open);
         foreach (Button button in closeButtons) button.onClick.AddListener(Close);
+        if (openAllButton != null) openAllButton.onClick.AddListener(OpenAll);
         Apply();
     }
 
@@ -59,6 +62,17 @@ public class ChestDrawer : MonoBehaviour
             return new string(pixels);
         });
         return UIBuilder.PixelSprite(rows);
+    }
+
+    private void Start()
+    {
+        if (openAllButton != null) openAllButton.GetComponentInChildren<Text>(true).text = L.T("loot.open_all");
+    }
+
+    /// <summary>The chests waiting now, the first one back first; those that come back meanwhile wait in the drawer.</summary>
+    private void OpenAll()
+    {
+        LootPanel.instance.OpenAll(chests.GetComponentsInChildren<LootButton>());
     }
 
     public void Open()

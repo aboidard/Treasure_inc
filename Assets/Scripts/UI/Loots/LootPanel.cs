@@ -34,6 +34,8 @@ public class LootPanel : MonoBehaviour, ILayer
     private List<GameCharacter> resendParty;
     /// <summary>The expedition whose chest is on the panel; null for a reward.</summary>
     private string shownExpedition;
+    /// <summary>The chests to open one after the other, each once the player is done with the one before (OpenAll).</summary>
+    private readonly Queue<LootButton> toOpen = new Queue<LootButton>();
 
     void Awake()
     {
@@ -51,6 +53,39 @@ public class LootPanel : MonoBehaviour, ILayer
         ClosePanel();
     }
 
+    /// <summary>
+    /// Opens the first of these chests; each of the others opens once the player validated the one before or sent its
+    /// expedition back. Leaving the panel otherwise (cross, touch beside, Back key), or a chest that cannot be opened,
+    /// stops there: the chests left stay in the drawer.
+    /// </summary>
+    public void OpenAll(IEnumerable<LootButton> chests)
+    {
+        toOpen.Clear();
+        foreach (LootButton chest in chests) toOpen.Enqueue(chest);
+        OpenNext();
+    }
+
+    private void OpenNext()
+    {
+        while (toOpen.Count > 0)
+        {
+            LootButton chest = toOpen.Dequeue();
+            if (chest == null) continue;
+            chest.onClick();
+            return;
+        }
+    }
+
+    /// <summary>
+    /// The player is done with what the panel shows (OK button of the scene, or the expedition sent back): the next
+    /// chest, if they are opened all together.
+    /// </summary>
+    public void CloseThenNext()
+    {
+        ClosePanel();
+        OpenNext();
+    }
+
     public void ShowLoot(string expeditionId, string title, Expedition expedition = null)
     {
         lootTitle.text = title;
@@ -66,6 +101,7 @@ public class LootPanel : MonoBehaviour, ILayer
     /// </summary>
     public void ShowItems(string title, List<Item> received, int gems = 0, int money = 0, MaterialsAPI materials = null)
     {
+        toOpen.Clear();
         lootTitle.text = title;
         shownExpedition = null;
         InitPanel();
@@ -93,6 +129,8 @@ public class LootPanel : MonoBehaviour, ILayer
             });
         Loader.instance.SetLoading(false);
 
+        // a chest refused stops the opening of the others: they stay in the drawer
+        if (status != 201) toOpen.Clear();
         if (status == 409)
         {
             // the server decides when the character is back: the clock of the phone may run ahead of it
@@ -334,7 +372,7 @@ public class LootPanel : MonoBehaviour, ILayer
                 MessagePanel.instance.DisplayMessage(L.T("character.away"), L.T("raid.error.away"));
                 return;
             }
-            if (manager.CheckRoom(ExpeditionGridPanel.SIZE_M)) manager.SendRaid(resendRaid, resendParty, ClosePanel);
+            if (manager.CheckRoom(ExpeditionGridPanel.SIZE_M)) manager.SendRaid(resendRaid, resendParty, CloseThenNext);
             return;
         }
         if (!resendCharacter.IsAvailable)
@@ -346,9 +384,9 @@ public class LootPanel : MonoBehaviour, ILayer
         if (!manager.CheckRoom(ExpeditionGridPanel.SIZE_S)) return;
         manager.SendExpedition(resendLocation, SendExpeditionPanel.Floors, resendCase, resendCharacter, () =>
         {
-            ClosePanel();
             // its map, if it is on the screen behind, shows the case as explored
             if (SendExpeditionPanel.instance.IsShown) SendExpeditionPanel.instance.LoadMap();
+            CloseThenNext();
         });
     }
 
@@ -508,11 +546,16 @@ public class LootPanel : MonoBehaviour, ILayer
     public bool IsShown => lootPanel.activeInHierarchy;
     public RectTransform Frame => (RectTransform)lootPanel.transform;
     public bool GoBack() => false;
-    public void Close() => ClosePanel();
+
+    public void Close()
+    {
+        toOpen.Clear();
+        ClosePanel();
+    }
 
     public void Dismiss()
     {
-        ClosePanel();
+        Close();
         SoundManager.Play(Sfx.PanelClose);
     }
 }

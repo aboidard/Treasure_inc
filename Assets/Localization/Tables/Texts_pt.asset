@@ -5823,6 +5823,10 @@ MonoBehaviour:
     m_Localized: Corvina, a condessa corvo
     m_Metadata:
       m_Items: []
+  - m_Id: 8062471103447040
+    m_Localized: Coletar tudo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

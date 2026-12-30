@@ -1507,6 +1507,10 @@ MonoBehaviour:
     m_Key: loot.drawer
     m_Metadata:
       m_Items: []
+  - m_Id: 8062471103447040
+    m_Key: loot.open_all
+    m_Metadata:
+      m_Items: []
   - m_Id: 2888457500684310
     m_Key: loot.bonus
     m_Metadata:
