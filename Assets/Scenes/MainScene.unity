@@ -29556,7 +29556,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2004497159}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Script: {fileID: 11500000, guid: a3fe9a5a4fba8d74fbc38627c3cdacdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Padding:
@@ -29819,6 +29819,7 @@ MonoBehaviour:
   panel: {fileID: 2009044100}
   listObject: {fileID: 2004497159}
   objectPanelPrefab: {fileID: 87603006625597995, guid: ed511cd06dca90a4abac5b048e6cb074, type: 3}
+  wornSeparatorPrefab: {fileID: 5586183874800866046, guid: d29f972ee18196745b3f9e53b98a1fb5, type: 3}
   autoSelectPanel: {fileID: 1425437141}
   title: {fileID: 1862464751}
   sellMode: 0
