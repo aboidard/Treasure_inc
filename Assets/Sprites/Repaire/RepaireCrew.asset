@@ -313,3 +313,18 @@ MonoBehaviour:
     - {fileID: -1897955351, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
     - {fileID: -837452103, guid: 48802e5d5836ed640abd2563acb033a9, type: 3}
     sleeper: {fileID: 21300000, guid: cbb27a3073b1bc24aaded54266522969, type: 3}
+  - name: crew_raven_countess
+    cells:
+    - {fileID: 2067347792, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: -769230884, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: 60311898, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: 1328717726, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: -389180781, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: 1417365684, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: -1433082957, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: 495847357, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: 1469885312, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: 1383910581, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: -1817240069, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    - {fileID: 811604838, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+    sleeper: {fileID: 21300000, guid: f1dff4816cc24778bce23adff83aa712, type: 3}
