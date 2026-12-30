@@ -8,6 +8,9 @@ public class InventoryPanel : Panel
     public GameObject listObject;
     private List<ObjectPanel> listObjectPanel;
     public GameObject objectPanelPrefab;
+    /// <summary>The bar of the list between the items nobody wears and those the other characters wear (prefab WornSeparator).</summary>
+    public GameObject wornSeparatorPrefab;
+    private GameObject wornSeparator;
     public AutoSelectPanel autoSelectPanel;
     public static InventoryPanel instance;
     public Text title;
@@ -130,10 +133,15 @@ public class InventoryPanel : Panel
     /// <summary>Shows the items of the open tab, from the first one.</summary>
     private void FilterList()
     {
-        if (tabs == null) return;
         foreach (ObjectPanel line in listObjectPanel)
         {
             line.gameObject.SetActive(IsListed(ItemCategories.Of(line.item)));
+        }
+        // the bar separates: it is not shown above or below nothing
+        if (wornSeparator != null)
+        {
+            wornSeparator.SetActive(listObjectPanel.Exists(line => line.Wearer == null && line.gameObject.activeSelf)
+                && listObjectPanel.Exists(line => line.Wearer != null && line.gameObject.activeSelf));
         }
         LayoutRebuilder.ForceRebuildLayoutImmediate(listObject.GetComponent<RectTransform>());
         ScrollRect scroll = listObject.GetComponentInParent<ScrollRect>();
@@ -307,6 +315,7 @@ public class InventoryPanel : Panel
 
         listObjectPanel = new List<ObjectPanel>();
         foreach (Item item in Listed()) AddLine(item, null);
+        AddWornSeparator();
         foreach ((Item item, GameCharacter wearer) in Worn()) AddLine(item, wearer);
         UpdateTitle();
         UpdateTabs();
@@ -317,6 +326,15 @@ public class InventoryPanel : Panel
         Vector2 newSize = new Vector2(width / 3, width / 3);
         listObject.GetComponent<GridLayoutGroup>().cellSize = newSize;
         FilterList();
+    }
+
+    /// <summary>Adds the bar after which the items worn by the characters are listed (see SplitGridLayoutGroup); FilterList shows it.</summary>
+    private void AddWornSeparator()
+    {
+        SplitGridLayoutGroup grid = listObject.GetComponent<SplitGridLayoutGroup>();
+        if (grid == null || wornSeparatorPrefab == null) return;
+        wornSeparator = Instantiate(wornSeparatorPrefab, listObject.transform);
+        grid.Bar = wornSeparator.GetComponent<RectTransform>();
     }
 
     /// <summary>Adds an item at the end of the list, unless it does not fit the slot being filled.</summary>
@@ -482,9 +500,8 @@ public class InventoryPanel : Panel
     public void SellItems()
     {
         List<Item> listToSell = new List<Item>();
-        for (int i = 0; i < listObject.transform.childCount; i++)
+        foreach (ObjectPanel objectPanel in listObjectPanel)
         {
-            ObjectPanel objectPanel = listObject.transform.GetChild(i).GetComponent<ObjectPanel>();
             if (objectPanel.deleteToggle.isOn && objectPanel.Wearer == null)
             {
                 listToSell.Add(objectPanel.item);
@@ -517,9 +534,8 @@ public class InventoryPanel : Panel
     /// <param name="includeEquipable">when false, the items that can be equipped are never selected</param>
     public void AutoSelect(List<Rarity> listRarityAutoSelect, bool includeEquipable = true)
     {
-        for (int i = 0; i < listObject.transform.childCount; i++)
+        foreach (ObjectPanel objectPanel in listObjectPanel)
         {
-            ObjectPanel objectPanel = listObject.transform.GetChild(i).GetComponent<ObjectPanel>();
             if (!objectPanel.item.IsMaterial && objectPanel.Wearer == null && IsListed(ItemCategories.Of(objectPanel.item)) && listRarityAutoSelect.Contains(objectPanel.item.rarity) && (includeEquipable || !objectPanel.item.IsEquipable))
             {
                 objectPanel.deleteToggle.isOn = true;
