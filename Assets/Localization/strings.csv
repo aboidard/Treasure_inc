@@ -372,6 +372,7 @@ story.locked.title,Region locked,Région verrouillée,Região bloqueada
 story.locked,Finish {0} areas in {1} to unlock it ({2}/{0}).,Termine {0} zones à {1} pour la déverrouiller ({2}/{0}).,Termine {0} áreas em {1} para desbloqueá-la ({2}/{0}).
 story.locked.short,Finish all the areas in the previous region to unlock it.,Termine toutes les zones de la région précédente pour la déverrouiller.,Termine todas as áreas da região anterior para desbloqueá-la.
 loot.drawer,Loot,Butin,Espólios
+loot.open_all,Collect all,Tout récupérer,Coletar tudo
 loot.bonus,Bonus,Bonus,Bônus
 loot.origin.scout,scout,éclaireur,batedor
 loot.origin.character,character,personnage,personagem

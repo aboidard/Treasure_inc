@@ -5872,6 +5872,10 @@ MonoBehaviour:
     m_Localized: Corvina la comtesse corbeau
     m_Metadata:
       m_Items: []
+  - m_Id: 8062471103447040
+    m_Localized: "Tout r\xE9cup\xE9rer"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
