@@ -66,6 +66,9 @@ suivante. Lots, chances, jour et tirage viennent du moteur (son README, « Tampo
 - `StampsPanel` (prefab `Resources/Prefabs/StampsPanel`, images `Sprites/Stamps`) : trois pages, le chemin, la roue et les
   chances. La roue tourne jusqu'à la part répondue : fermer pendant l'animation ne perd rien. La fenêtre s'ouvre seule une
   fois par jour, après les nouveautés, quand `Navigation.IsBusy` est faux.
+- Le tampon tombé ou la roue arrêtée, `LootPanel.ShowItems` dit ce qui a été reçu, minerais compris. La fenêtre des
+  tampons fermée avant la fin, elle s'ouvre dès qu'elle ne cache ni fenêtre, ni mine, ni combat. Ensuite rien ne ressemble
+  à un bouton : une ligne « Récupéré : … » sans cadre (`taken`, `prize`) et l'heure du prochain tampon en texte (`next`).
 - `RepaireStamps` (`Tampons` dans le prefab `Repaire`) : le tableau, ses tampons, et un halo et un « ! » tant que le
   tampon du jour est à prendre. L'onglet Repaire porte la même pastille (`Navigation.hideoutMark`), car les expéditions
   dépliées peuvent cacher le tableau.

@@ -5769,6 +5769,18 @@ MonoBehaviour:
     m_Localized: The stamp could not be taken. Try again.
     m_Metadata:
       m_Items: []
+  - m_Id: 7939385578356736
+    m_Localized: 'Collected: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7939385607716864
+    m_Localized: Daily reward collected!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7939385607716865
+    m_Localized: Big wheel prize collected!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

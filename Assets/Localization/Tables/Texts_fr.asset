@@ -5856,6 +5856,18 @@ MonoBehaviour:
     m_Localized: "Le tampon n'a pas pu \xEAtre pos\xE9. R\xE9essayez."
     m_Metadata:
       m_Items: []
+  - m_Id: 7939385578356736
+    m_Localized: "R\xE9cup\xE9r\xE9 : {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7939385607716864
+    m_Localized: "R\xE9compense du jour r\xE9cup\xE9r\xE9e !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7939385607716865
+    m_Localized: "Lot de la grande roue r\xE9cup\xE9r\xE9 !"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
