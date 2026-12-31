@@ -206,7 +206,7 @@ public partial class SendExpeditionPanel
     /// </summary>
     private void UpdateBackdrop()
     {
-        // each location has a map of its own, named after it (mordak, gardakan, ondrakar)
+        // each location has a map of its own, named after it (mordak, gardakan, ondrakar, vulkarak)
         string region = map != null && !string.IsNullOrEmpty(map.region) ? map.region : location.name.ToLowerInvariant();
         if (backdrop == null) BuildStoryLayout();
         if (backdrop.childCount == CaseCount && backdropRegion == region) return;

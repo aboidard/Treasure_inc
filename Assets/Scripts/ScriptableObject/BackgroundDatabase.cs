@@ -20,11 +20,11 @@ public class BackgroundDatabase : MonoBehaviour
 
     /// <summary>
     /// The biome of a difficulty level (that of the location, or of the event): 1 the mine, 2 the garden,
-    /// 3 and above the lake. An unknown level is the mine.
+    /// 3 the lake. An unknown level is the mine, and so is level 4 (Vulkarak) until the volcano has a decor of its own.
     /// </summary>
     public static Biome BiomeForLevel(int level)
     {
-        if (level >= 3) return Biome.LAC;
+        if (level == 3) return Biome.LAC;
         if (level == 2) return Biome.GARDEN;
         return Biome.MINE;
     }

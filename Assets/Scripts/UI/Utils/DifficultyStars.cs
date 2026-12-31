@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The difficulty of a location or of an event as stars: 1 star is easy, 3 stars are hard. The stars it does not have
-/// are drawn dim, so that the scale is always seen.
+/// are drawn dim, so that the scale is always seen. A location above the scale (Vulkarak, level 4) gets more stars, all lit.
 /// </summary>
 public static class DifficultyStars
 {
@@ -30,10 +30,24 @@ public static class DifficultyStars
     /// <summary>Lights the first level stars of a row made by Create.</summary>
     public static void Show(RectTransform row, int level)
     {
-        int lit = Mathf.Clamp(level, 1, Max);
+        int lit = Mathf.Max(level, 1);
+        int shown = Mathf.Max(lit, Max);
+        while (row.childCount < shown)
+        {
+            Transform more = Object.Instantiate(row.GetChild(row.childCount - 1), row);
+            more.name = "Star" + row.childCount;
+        }
+        // a star more keeps the size of the others: the row goes past its rectangle, as much on each side
+        bool extended = row.childCount > Max;
         for (int i = 0; i < row.childCount; i++)
         {
-            row.GetChild(i).GetComponent<Image>().color = i < lit ? CharacterFilterBar.FavoriteColor : off;
+            RectTransform star = (RectTransform)row.GetChild(i);
+            star.gameObject.SetActive(i < shown);
+            star.GetComponent<Image>().color = i < lit ? CharacterFilterBar.FavoriteColor : off;
+            if (!extended) continue;
+            float left = 0.5f + (i - shown / 2f) / Max;
+            star.anchorMin = new Vector2(left, star.anchorMin.y);
+            star.anchorMax = new Vector2(left + 1f / Max, star.anchorMax.y);
         }
     }
 
