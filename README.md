@@ -142,6 +142,25 @@ Les éléments ajoutés par cette fonctionnalité (case « équipables », bouto
 sont créés par les scripts au lancement : la scène et les prefabs ne sont pas modifiés.
 
 
+### Jeter son prix dans le portail
+
+Une invocation commence par `SummonOffering` : le puits du portail en contrebas, et le joueur qui glisse l'écran du bas vers
+le haut pour y jeter ses pièces ou ses gemmes (selon la monnaie du portail). Un toucher ne jette rien ; après le jet, il
+écourte l'animation. Le serveur a déjà fait les tirages : le message et l'animation ne font que les annoncer, d'après le
+meilleur rang tiré.
+
+| Message | Promet au moins | | Animation | Promet au moins |
+|---|---|---|---|---|
+| « Jeter » | rien | | rien, rat, 1 à 5 fantômes | rien |
+| « Jeter » doré | A | | grimoire | A |
+| « Jeter » arc-en-ciel | S | | pentacle et flammes | S |
+| « Balancer ! » arc-en-ciel | SS | | | |
+
+Les chances, par meilleur rang tiré, se règlent dans `Resources/SummonOdds` ; quels que soient ses chiffres, le code
+(`SummonOdds.Promise`) n'affiche jamais une promesse que le tirage ne tient pas. Les places, tailles, couleurs et durées
+sont dans le prefab `Resources/Prefabs/SummonOffering` (images : `Sprites/Summon/Offering*`, décor qui brûle :
+`Material/UIBurn.shader`). Une nouvelle animation s'ajoute à `OfferingOmen`, à `SummonOdds` et à `SummonOffering.Play`.
+
 ### Personnages vedettes d'un portail
 
 Quand un personnage `featured` du portail (réglé dans l'admin, onglet « Portails ») est tiré, `SummonAnimation` joue

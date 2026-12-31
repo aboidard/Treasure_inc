@@ -546,6 +546,9 @@ skin.bleu,Blue (old),Bleu (ancien),Azul (antigo)
 team.stats,Stats,Stats,Atributos
 team.busy,{0} is on an expedition: their equipment cannot be changed before they return.,{0} est en expédition : son équipement ne peut pas être changé avant son retour.,{0} está em expedição: o equipamento não pode ser trocado antes da volta.
 summon.skip,Skip,Passer,Pular
+summon.throw,Throw,Jeter,Jogar
+summon.hurl,Hurl it all!,Balancer !,Arremessar!
+summon.swipe,Swipe up,Glissez vers le haut,Deslize para cima
 summon.new,NEW!,NOUVEAU !,NOVO!
 summon.duplicate,Duplicate  x{0},Doublon  x{0},Repetido  x{0}
 summon.continue,Tap to continue,Toucher pour continuer,Toque para continuar

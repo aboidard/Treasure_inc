@@ -5805,6 +5805,18 @@ MonoBehaviour:
     m_Localized: Dazed!
     m_Metadata:
       m_Items: []
+  - m_Id: 8405067457757184
+    m_Localized: Throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505920
+    m_Localized: Hurl it all!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505921
+    m_Localized: Swipe up
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

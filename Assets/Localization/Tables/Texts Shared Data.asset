@@ -2203,6 +2203,18 @@ MonoBehaviour:
     m_Key: summon.skip
     m_Metadata:
       m_Items: []
+  - m_Id: 8405067457757184
+    m_Key: summon.throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505920
+    m_Key: summon.hurl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505921
+    m_Key: summon.swipe
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039534
     m_Key: summon.new
     m_Metadata:

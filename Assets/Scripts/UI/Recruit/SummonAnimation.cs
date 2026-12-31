@@ -7,13 +7,15 @@ using UnityEngine.UI;
 
 /// <summary>
 /// The summoning shown once the server has answered a recruitment, over the whole screen:
+///   0. the player throws the coins or the gems in the well of the portal, after a message and before an omen which may
+///      promise a rank (see SummonOffering);
 ///   1. the portal charges. It starts with the color of the lowest rank and climbs the ranks one by one up to the
 ///      best rank of the draws: the longer and the wilder it gets, the better the best character drawn. A character
 ///      the portal features is announced right before the color of its rank (see FeaturedCutIn);
 ///   2. each character comes out, with an entrance as impressive as its rank;
 ///   3. after several draws, they are all shown together.
 /// A touch goes on to the next step, and "Passer" skips to the end. Everything is built and animated by code, but
-/// FeaturedCutIn, which is a prefab.
+/// SummonOffering and FeaturedCutIn, which are prefabs.
 /// </summary>
 public class SummonAnimation : MonoBehaviour
 {
@@ -72,7 +74,8 @@ public class SummonAnimation : MonoBehaviour
     /// <summary>Shows the draws in their order, then calls onDone.</summary>
     /// <param name="owner">an element of the canvas the animation is shown on</param>
     /// <param name="featured">the numbers of the characters the portal features</param>
-    public static void Play(Transform owner, List<DrawAPI> draws, ICollection<int> featured, Action onDone)
+    /// <param name="paidInGold">coins are thrown in the portal rather than gems</param>
+    public static void Play(Transform owner, List<DrawAPI> draws, ICollection<int> featured, bool paidInGold, Action onDone)
     {
         if (instance == null)
         {
@@ -83,7 +86,7 @@ public class SummonAnimation : MonoBehaviour
         }
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
-        instance.StartCoroutine(instance.Run(draws, featured, onDone));
+        instance.StartCoroutine(instance.Run(draws, featured, paidInGold, onDone));
     }
 
     // ---- construction
@@ -159,15 +162,16 @@ public class SummonAnimation : MonoBehaviour
 
     // ---- sequence
 
-    private IEnumerator Run(List<DrawAPI> draws, ICollection<int> featured, Action onDone)
+    private IEnumerator Run(List<DrawAPI> draws, ICollection<int> featured, bool paidInGold, Action onDone)
     {
         int best = draws.Max(draw => CharacterRank.Tier(draw.rank));
         skip = false;
         ClearSummary();
+        yield return Offer(best, draws.Count > 1, paidInGold);
         // each featured character once, however many times it was drawn, in the order the portal climbs
         Queue<DrawAPI> announced = new Queue<DrawAPI>(draws.Where(draw => featured != null && featured.Contains(draw.num))
             .GroupBy(draw => draw.num).Select(same => same.First()).OrderBy(draw => CharacterRank.Tier(draw.rank)));
-        yield return Charge(best, draws.Count > 1, announced);
+        if (!skip) yield return Charge(best, draws.Count > 1, announced);
 
         for (int i = 0; i < draws.Count && !skip; i++)
         {
@@ -180,6 +184,30 @@ public class SummonAnimation : MonoBehaviour
         ClearSummary();
         gameObject.SetActive(false);
         onDone?.Invoke();
+    }
+
+    /// <summary>The player throws the price of the draws in the well, over everything but "Passer".</summary>
+    private IEnumerator Offer(int best, bool several, bool paidInGold)
+    {
+        ShowCard(false);
+        portal.gameObject.SetActive(false);
+        flashAlpha = 0f;
+        shake = 0f;
+        shakeFloor = 0f;
+        counterText.text = "";
+        hintText.text = "";
+        skipButton.SetActive(several);
+        SummonOffering offering = SummonOffering.Create(transform);
+        if (offering != null)
+        {
+            offering.transform.SetSiblingIndex(flash.transform.GetSiblingIndex());
+            offering.Prepare(best, several, paidInGold);
+            yield return offering.Play(() => skip);
+            Destroy(offering.gameObject);
+            // from the white of the fall to the portal
+            if (!skip) flashAlpha = 1f;
+        }
+        portal.gameObject.SetActive(true);
     }
 
     /// <summary>
@@ -195,7 +223,6 @@ public class SummonAnimation : MonoBehaviour
         portal.gameObject.SetActive(true);
         SetRays(0);
         tapped = false;
-        flashAlpha = 0f;
         counterText.text = "";
         hintText.text = "";
         skipButton.SetActive(several);
