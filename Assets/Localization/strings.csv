@@ -462,6 +462,7 @@ forge.owned,You have {0},Vous en avez {0},Você tem {0}
 forge.hint.ingots,{0} ores of a metal make one ingot. The rarer the metal the rarer the items it forges.,{0} minerais d'un métal donnent un lingot. Plus le métal est rare plus il forge des objets rares.,"{0} minérios de um metal rendem um lingote. Quanto mais raro o metal, mais raros os itens que ele forja."
 forge.hint.cloth,{0} plants of a kind make one cloth. Two different plants make the same cloth.,{0} plantes d'une même sorte donnent un tissu. Deux plantes différentes donnent le même tissu.,{0} plantas do mesmo tipo rendem um tecido. Duas plantas diferentes dão o mesmo tecido.
 forge.error.materials,"You do not have enough materials. Bring ore and plants back from the mine, then make ingots and cloth here.","Vous n'avez pas assez de matières. Rapportez des minerais et des plantes de la mine, puis faites-en ici des lingots et du tissu.",Você não tem materiais suficientes. Traga minérios e plantas da mina e transforme-os aqui em lingotes e tecidos.
+forge.tap,Tap the item to hammer it!,Tapotez l'objet pour le marteler !,Toque no item para martelá-lo!
 forge.heating,The forge is heating up...,La forge chauffe...,A forja está esquentando...
 forge.done,Forging done!,Forge réussie !,Forjado com sucesso!
 shop.mystery,Mystery chests,Coffres mystère,Baús misteriosos

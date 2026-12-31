@@ -5827,6 +5827,10 @@ MonoBehaviour:
     m_Localized: Coletar tudo
     m_Metadata:
       m_Items: []
+  - m_Id: 8137901714046976
+    m_Localized: "Toque no item para martel\xE1-lo!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

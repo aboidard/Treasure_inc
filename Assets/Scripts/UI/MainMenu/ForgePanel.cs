@@ -8,9 +8,9 @@ using UnityEngine.UI;
 /// The forge, in three tabs: the ingots made of ore, the cloth made of plants, and the ordinary items of the inventory
 /// whose icon shows an equipment (a ring, a helmet, a sword... see Equipment.CanForge: potions, books or herbs are not
 /// listed), each with the gold, the ingots and the cloth the forge asks to make it an equipment. A click on "Forger" asks
-/// for a confirmation; the forge then strikes the item, and the equipment it became is shown with its stats (LootPanel,
-/// ItemInfoPanel). Its slot is the one its icon shows; the server draws its stats from the rarity of the item, and sets
-/// the prices (ForgeManager).
+/// for a confirmation; the player then taps the item to forge it (ForgeAnvil), and the equipment it became is shown with
+/// its stats (LootPanel, ItemInfoPanel). Its slot is the one its icon shows; the server draws its stats from the rarity
+/// of the item, and sets the prices (ForgeManager).
 /// Everything is laid out in the prefab Resources/Prefabs/ForgePanel, the models of the lines too (ItemRowModel and
 /// RefineRowModel); the code only fills it. It is a screen of the tab "Stock" (Navigation).
 /// </summary>
@@ -22,9 +22,7 @@ public class ForgePanel : Panel
     private enum Tab { Ingots, Cloth, Items }
 
     private const string Prefab = "Prefabs/ForgePanel";
-    // the forge strikes for this long at least, even when the server answers at once
-    private const float minStrikeDuration = 1.2f;
-    private const float strikePeriod = 0.3f;
+    private const int revealSparks = 40;
     private static readonly Color fireColor = new Color(1f, 0.55f, 0.1f);
 
     [Header("Laid out in the prefab")]
@@ -39,7 +37,7 @@ public class ForgePanel : Panel
     public ForgeRow itemRowModel;
     public ForgeRow refineRowModel;
 
-    [Header("The confirmation, then the strikes of the forge, over the list")]
+    [Header("The confirmation, then the item to tap, over the list")]
     public RectTransform overlay;
     public Image overlayIcon;
     public RectTransform overlayIconRect;
@@ -49,9 +47,13 @@ public class ForgePanel : Panel
     public GameObject confirmButtons;
     public Button confirmButton;
     public Button cancelButton;
+    public ForgeAnvil anvil;
 
     private Item chosen;
+    // from the confirmation to the forged item
     private bool striking;
+    // the server was asked: the forge goes to its end
+    private bool forging;
 
     /// <summary>Creates the panel next to the crew panel, from its prefab.</summary>
     public static ForgePanel Create(GameObject crewPanel)
@@ -104,7 +106,12 @@ public class ForgePanel : Panel
         itemRowModel.gameObject.SetActive(false);
         refineRowModel.gameObject.SetActive(false);
         overlay.gameObject.SetActive(false);
-        TouchBeside.Closes(overlay.gameObject, () => GoBack());
+        // a tap that misses the item does not take it off the anvil: only the Back key does
+        TouchBeside.Closes(overlay.gameObject, () =>
+        {
+            if (!striking) GoBack();
+        });
+        anvil.Forged += () => StartCoroutine(Forge(chosen));
     }
 
     public override GameScreen ScreenId => GameScreen.Forge;
@@ -112,8 +119,8 @@ public class ForgePanel : Panel
     public override bool GoBack()
     {
         if (overlay == null || !overlay.gameObject.activeSelf) return false;
-        // the strikes go to their end
-        if (!striking) HideOverlay();
+        // nothing is paid before the last blow
+        if (!forging) HideOverlay();
         return true;
     }
 
@@ -300,24 +307,27 @@ public class ForgePanel : Panel
     private void CloseOverlay()
     {
         striking = false;
+        forging = false;
         chosen = null;
+        if (anvil != null) anvil.gameObject.SetActive(false);
         if (overlay != null) overlay.gameObject.SetActive(false);
     }
 
     private void Confirm()
     {
         if (chosen == null || striking || ForgeManager.Instance.isBusy) return;
-        StartCoroutine(Strike(chosen));
+        striking = true;
+        confirmButtons.SetActive(false);
+        overlayText.text = L.T("forge.tap");
+        anvil.Begin(overlayIconRect, overlayGlow.rectTransform);
     }
 
     /// <summary>
-    /// The forge strikes the item while the server answers, for a moment at least; then the fire flares up and the
-    /// equipment is shown.
+    /// The last blow was struck: the server forges the item, then the fire flares up and the equipment is shown.
     /// </summary>
-    private IEnumerator Strike(Item item)
+    private IEnumerator Forge(Item item)
     {
-        striking = true;
-        confirmButtons.SetActive(false);
+        forging = true;
         overlayText.text = L.T("forge.heating");
 
         bool answered = false;
@@ -327,27 +337,8 @@ public class ForgePanel : Panel
             answered = true;
             made = result;
         });
-
-        float start = Time.unscaledTime;
-        int strike = 0;
-        while (!answered || Time.unscaledTime - start < minStrikeDuration)
-        {
-            // a strike: the item jumps, the fire flares up, the hammer rings a little higher each time
-            SoundManager.Play(Sfx.Hit, 0.8f + 0.08f * Mathf.Min(strike, 8));
-            strike++;
-            float strikeStart = Time.unscaledTime;
-            while (Time.unscaledTime - strikeStart < strikePeriod)
-            {
-                float t = (Time.unscaledTime - strikeStart) / strikePeriod;
-                float punch = 1f - t;
-                overlayIconRect.localScale = Vector3.one * (1f + 0.25f * punch * punch);
-                overlayIconRect.localRotation = Quaternion.Euler(0f, 0f, (strike % 2 == 0 ? 8f : -8f) * punch);
-                overlayGlow.rectTransform.localScale = Vector3.one * (1f + 0.35f * punch);
-                yield return null;
-            }
-        }
-        overlayIconRect.localScale = Vector3.one;
-        overlayIconRect.localRotation = Quaternion.identity;
+        while (!answered || anvil.IsShaking) yield return null;
+        anvil.End();
 
         if (made == null)
         {
@@ -364,6 +355,7 @@ public class ForgePanel : Panel
         Color rarityColor = Item.getRarityColor(made.rarity);
         overlayGlow.color = new Color(rarityColor.r, rarityColor.g, rarityColor.b, 0.9f);
         SoundManager.Play(RevealSound(made.rarity));
+        anvil.sparks.Burst(revealSparks);
         float flashStart = Time.unscaledTime;
         while (Time.unscaledTime - flashStart < 0.6f)
         {
@@ -525,6 +517,26 @@ public class ForgePanel : Panel
         confirmButtons = buttons.gameObject;
         confirmButton = UIBuilder.Button(UIBuilder.Child("Yes", buttons, new Vector2(0f, 0f), new Vector2(0.47f, 1f)), "", 40, () => { });
         cancelButton = UIBuilder.Button(UIBuilder.Child("No", buttons, new Vector2(0.53f, 0f), new Vector2(1f, 1f)), "", 40, () => { });
+        BuildAnvil(box);
         overlay.gameObject.SetActive(false);
+    }
+
+    /// <summary>What the player taps, the sparks and the bar, over the item of the box.</summary>
+    public void BuildAnvil(Transform box)
+    {
+        RectTransform root = UIBuilder.Child("Anvil", box, Vector2.zero, Vector2.one);
+        anvil = root.gameObject.AddComponent<ForgeAnvil>();
+        // larger than the item, for the thumbs
+        RectTransform zone = UIBuilder.Child("TapZone", root, new Vector2(0.5f, 0.64f), Vector2.zero, new Vector2(460f, 380f));
+        UIBuilder.Image(zone, null, new Color(0f, 0f, 0f, 0f), true);
+        anvil.sparks = UIBuilder.Child("Sparks", root, new Vector2(0.5f, 0.64f), Vector2.zero, new Vector2(100f, 100f))
+            .gameObject.AddComponent<HammerSparks>();
+        anvil.sparks.raycastTarget = false;
+        RectTransform bar = UIBuilder.Child("Bar", root, new Vector2(0.12f, 0.1f), new Vector2(0.88f, 0.16f));
+        SkinText.Set(UIBuilder.Image(bar, null, Color.white, false), SkinColor.Groove);
+        anvil.bar = bar.gameObject;
+        anvil.fill = UIBuilder.Child("Fill", bar, Vector2.zero, Vector2.one);
+        UIBuilder.Image(anvil.fill, null, fireColor, false);
+        root.gameObject.SetActive(false);
     }
 }

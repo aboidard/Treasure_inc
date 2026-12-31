@@ -5789,6 +5789,10 @@ MonoBehaviour:
     m_Localized: Collect all
     m_Metadata:
       m_Items: []
+  - m_Id: 8137901714046976
+    m_Localized: Tap the item to hammer it!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

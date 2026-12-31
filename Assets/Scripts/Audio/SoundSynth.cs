@@ -364,6 +364,16 @@ public static class SoundSynth
                 Noise(b, 0.09f, 0.06f, 0.1f, 2200f, 900f);
                 return b;
 
+            case Sfx.Hammer:
+                b = Buffer(0.42f);
+                // the knock of the hammer, then the anvil that rings: partials that are not in tune, as in a bar of steel
+                Noise(b, 0f, 0.025f, 0.4f, 9000f, 1500f);
+                Tone(b, Wave.Triangle, 0f, 0.06f, 260f, 110f, 0.35f);
+                Bell(b, 0f, 0.38f, 1480f, 2.76f, 1.2f, 0.2f);
+                Bell(b, 0f, 0.22f, 2630f, 1.41f, 0.8f, 0.12f);
+                Bell(b, 0f, 0.1f, 4300f, 1.73f, 0.5f, 0.07f);
+                return b;
+
             default:
                 return Buffer(0.02f);
         }
