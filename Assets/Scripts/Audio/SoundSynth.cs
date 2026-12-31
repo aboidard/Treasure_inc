@@ -397,6 +397,80 @@ public static class SoundSynth
                 Echo(b, 0.09f, 0.35f);
                 return b;
 
+            case Sfx.OfferingThrow:
+                b = Buffer(0.5f);
+                // the sleeve in the air, and what was in the hand
+                Noise(b, 0f, 0.3f, 0.45f, 700f, 6000f, true);
+                Noise(b, 0.28f, 0.16f, 0.25f, 5000f, 800f);
+                Bell(b, 0.05f, 0.14f, Note(95), 3f, 1.6f, 0.12f);
+                Bell(b, 0.13f, 0.16f, Note(99), 3f, 1.6f, 0.12f);
+                return b;
+
+            case Sfx.RatSqueak:
+                b = Buffer(0.32f);
+                Tone(b, Wave.Square, 0f, 0.07f, 2100f, 3300f, 0.16f, 0.3f);
+                Tone(b, Wave.Square, 0.1f, 0.06f, 2500f, 3500f, 0.16f, 0.3f);
+                Tone(b, Wave.Square, 0.18f, 0.11f, 3300f, 1900f, 0.18f, 0.3f);
+                return b;
+
+            case Sfx.GhostWail:
+                b = Buffer(1.3f);
+                // "hoo-ooo", with a breath
+                Tone(b, Wave.Triangle, 0f, 0.4f, 330f, 620f, 0.3f, 0.5f, 6f, 0.03f, true);
+                Tone(b, Wave.Triangle, 0.38f, 0.75f, 620f, 260f, 0.34f, 0.5f, 6f, 0.05f);
+                Noise(b, 0f, 0.9f, 0.14f, 900f, 2200f, true);
+                Echo(b, 0.14f, 0.4f);
+                return b;
+
+            case Sfx.PageTurn:
+                b = Buffer(0.18f);
+                Noise(b, 0f, 0.1f, 0.4f, 2500f, 9000f, true);
+                Noise(b, 0.09f, 0.07f, 0.45f, 8000f, 1500f);
+                return b;
+
+            case Sfx.Blaze:
+                b = Buffer(2f);
+                // it catches, roars, and crackles
+                Noise(b, 0f, 0.45f, 0.7f, 300f, 3500f, true);
+                Noise(b, 0.4f, 1.5f, 0.6f, 2600f, 350f);
+                Tone(b, Wave.Triangle, 0.38f, 0.5f, 120f, 42f, 0.6f);
+                for (int i = 0; i < 14; i++)
+                {
+                    Noise(b, 0.45f + i * 0.1f + (float)random.NextDouble() * 0.06f, 0.025f, 0.5f, 9000f, 2500f);
+                }
+                return b;
+
+            case Sfx.BoneCrack:
+                b = Buffer(0.4f);
+                // dry knocks, from one finger to the next
+                for (int i = 0; i < 5; i++)
+                {
+                    float at = i * 0.045f + (float)random.NextDouble() * 0.015f;
+                    Noise(b, at, 0.02f, 0.8f, 7000f, 1800f);
+                    Tone(b, Wave.Triangle, at, 0.05f, 900f - 90f * i, 300f, 0.35f);
+                }
+                Tone(b, Wave.Triangle, 0.2f, 0.15f, 150f, 55f, 0.5f);
+                return b;
+
+            case Sfx.TimeStop:
+                b = Buffer(1.2f);
+                // everything slows down, down to nothing
+                Tone(b, Wave.Saw, 0f, 0.55f, 900f, 45f, 0.25f);
+                Noise(b, 0f, 0.4f, 0.35f, 7000f, 200f);
+                Bell(b, 0.1f, 1f, Note(48), 1.41f, 2f, 0.3f);
+                Echo(b, 0.17f, 0.4f);
+                return b;
+
+            case Sfx.Thunder:
+                b = Buffer(1.8f);
+                // the crack, then the rumble
+                Noise(b, 0f, 0.12f, 1.2f, 14000f, 2000f);
+                Noise(b, 0.05f, 0.3f, 0.9f, 5000f, 400f);
+                Noise(b, 0.2f, 1.5f, 1.4f, 900f, 90f);
+                Tone(b, Wave.Triangle, 0.02f, 0.6f, 140f, 36f, 0.7f);
+                Drive(b, 1.3f);
+                return b;
+
             default:
                 return Buffer(0.02f);
         }

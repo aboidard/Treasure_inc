@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 093ab878ea9e1d34e97fb7aa7b6f45c2, type: 3}
+  m_Name: SummonOdds
+  m_EditorClassIdentifier: 
+  rows:
+  - rank: D
+    normal: 100
+    gold: 0
+    rainbow: 0
+    hurl: 0
+    nothing: 70
+    rat: 18
+    ghosts: 12
+    grimoire: 0
+    pentacle: 0
+    hand: 0
+    frozenTime: 0
+    ghostCounts:
+    - 50
+    - 30
+    - 14
+    - 5
+    - 1
+  - rank: C
+    normal: 100
+    gold: 0
+    rainbow: 0
+    hurl: 0
+    nothing: 70
+    rat: 18
+    ghosts: 12
+    grimoire: 0
+    pentacle: 0
+    hand: 0
+    frozenTime: 0
+    ghostCounts:
+    - 50
+    - 30
+    - 14
+    - 5
+    - 1
+  - rank: B
+    normal: 100
+    gold: 0
+    rainbow: 0
+    hurl: 0
+    nothing: 65
+    rat: 17
+    ghosts: 18
+    grimoire: 0
+    pentacle: 0
+    hand: 0
+    frozenTime: 0
+    ghostCounts:
+    - 40
+    - 30
+    - 18
+    - 9
+    - 3
+  - rank: A
+    normal: 60
+    gold: 40
+    rainbow: 0
+    hurl: 0
+    nothing: 50
+    rat: 10
+    ghosts: 20
+    grimoire: 11
+    pentacle: 0
+    hand: 9
+    frozenTime: 0
+    ghostCounts:
+    - 25
+    - 30
+    - 25
+    - 14
+    - 6
+  - rank: S
+    normal: 45
+    gold: 35
+    rainbow: 20
+    hurl: 0
+    nothing: 33
+    rat: 8
+    ghosts: 20
+    grimoire: 16
+    pentacle: 9
+    hand: 14
+    frozenTime: 0
+    ghostCounts:
+    - 15
+    - 20
+    - 30
+    - 22
+    - 13
+  - rank: SS
+    normal: 35
+    gold: 25
+    rainbow: 25
+    hurl: 15
+    nothing: 22
+    rat: 5
+    ghosts: 15
+    grimoire: 15
+    pentacle: 18
+    hand: 13
+    frozenTime: 12
+    ghostCounts:
+    - 10
+    - 15
+    - 25
+    - 27
+    - 23
+  - rank: SSS
+    normal: 20
+    gold: 20
+    rainbow: 30
+    hurl: 30
+    nothing: 11
+    rat: 4
+    ghosts: 11
+    grimoire: 14
+    pentacle: 24
+    hand: 12
+    frozenTime: 24
+    ghostCounts:
+    - 5
+    - 10
+    - 20
+    - 30
+    - 35

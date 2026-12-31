@@ -5843,6 +5843,18 @@ MonoBehaviour:
     m_Localized: Atordoado!
     m_Metadata:
       m_Items: []
+  - m_Id: 8405067457757184
+    m_Localized: Jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505920
+    m_Localized: Arremessar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505921
+    m_Localized: Deslize para cima
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

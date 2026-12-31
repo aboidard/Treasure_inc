@@ -5892,6 +5892,18 @@ MonoBehaviour:
     m_Localized: "Sonn\xE9 !"
     m_Metadata:
       m_Items: []
+  - m_Id: 8405067457757184
+    m_Localized: Jeter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505920
+    m_Localized: Balancer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8405067495505921
+    m_Localized: Glissez vers le haut
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
