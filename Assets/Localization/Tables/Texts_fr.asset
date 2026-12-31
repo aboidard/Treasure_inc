@@ -5876,6 +5876,10 @@ MonoBehaviour:
     m_Localized: "Tout r\xE9cup\xE9rer"
     m_Metadata:
       m_Items: []
+  - m_Id: 8137901714046976
+    m_Localized: Tapotez l'objet pour le marteler !
+    m_Metadata:
+      m_Items: []
   - m_Id: 8149650680971264
     m_Localized: Crabe-coffre
     m_Metadata:

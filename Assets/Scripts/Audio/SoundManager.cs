@@ -25,6 +25,8 @@ public enum Sfx
     TilePlant, TileOre, TileKey, TileSword, TilePotion,
     // the bill of the mine is paid
     BillStamp,
+    // a blow of the hammer on the anvil of the forge
+    Hammer,
 }
 
 /// <summary>

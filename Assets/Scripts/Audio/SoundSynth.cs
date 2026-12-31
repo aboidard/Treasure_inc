@@ -364,6 +364,20 @@ public static class SoundSynth
                 Noise(b, 0.09f, 0.06f, 0.1f, 2200f, 900f);
                 return b;
 
+            case Sfx.Hammer:
+                b = Buffer(0.5f);
+                // the crack of the steel, then the weight of the hammer: mostly mediums, a phone plays no bass
+                Noise(b, 0f, 0.02f, 1.1f, 12000f, 3000f);
+                Noise(b, 0f, 0.07f, 0.6f, 3500f, 500f);
+                Tone(b, Wave.Square, 0f, 0.07f, 420f, 110f, 0.4f, 0.5f);
+                Tone(b, Wave.Triangle, 0f, 0.13f, 190f, 62f, 0.75f);
+                // the anvil that rings: partials that are not in tune, as in a bar of steel
+                Bell(b, 0f, 0.46f, 1180f, 2.76f, 2.2f, 0.32f);
+                Bell(b, 0f, 0.28f, 2130f, 1.41f, 1.4f, 0.2f);
+                Bell(b, 0f, 0.12f, 3900f, 1.73f, 0.8f, 0.12f);
+                Drive(b, 1.1f);
+                return b;
+
             default:
                 return Buffer(0.02f);
         }
@@ -477,6 +491,15 @@ public static class SoundSynth
         {
             float frequency = Note(note);
             Tone(buffer, Wave.Square, start, duration, frequency, frequency, volume, 0.5f, 5.5f, 0.006f);
+        }
+    }
+
+    /// <summary>Pushes the sound against its ceiling, which rounds its peaks: a blow then hits harder at the same level.</summary>
+    private static void Drive(float[] buffer, float amount)
+    {
+        for (int i = 0; i < buffer.Length; i++)
+        {
+            buffer[i] = (float)Math.Tanh(buffer[i] * amount);
         }
     }
 
