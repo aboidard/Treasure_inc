@@ -23669,6 +23669,11 @@ MonoBehaviour:
   - {fileID: 8384239026671510054, guid: 3c687bdeee544d288291cee1fed6d436, type: 3}
   - {fileID: 8384239026671510054, guid: e451d08e2d114c2ab1efc154b94fe3ab, type: 3}
   - {fileID: 8384239026671510054, guid: 20a92ef0b7e244fb81d601fd6c05ee57, type: 3}
+  volcan:
+  - {fileID: 346881550409221650, guid: d9d24f2ca30988948b09b9488905b88b, type: 3}
+  - {fileID: 452816799259186442, guid: 84e3c445cae22b743b2d64a2e567e851, type: 3}
+  - {fileID: 5415671919399610203, guid: 05e03fc7400ea6642a729ecaccce72e5, type: 3}
+  - {fileID: 5568602772760130334, guid: e81772cdfac67574985aa11dac61b33d, type: 3}
   raid: {fileID: 1000000000000000001, guid: 9f2d2b9f509955b40967e89b944dc116, type: 3}
 --- !u!1 &1543866677
 GameObject:
