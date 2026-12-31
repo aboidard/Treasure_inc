@@ -152,6 +152,8 @@ public class CharacterAPI
     /// <summary>When its expedition comes back by itself (ISO-8601, UTC); null from an older server.</summary>
     public string expeditionReadyAt { get; set; }
     public Dictionary<string, ItemAPI> equipment { get; set; }
+    /// <summary>In a portal: it is about this character, announced when it is drawn (FeaturedCutIn); false from an older server.</summary>
+    public bool featured { get; set; }
 }
 
 /// <summary>

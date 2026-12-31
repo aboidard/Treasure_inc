@@ -13,6 +13,7 @@ public static class CharacterArt
     private static List<Sprite> bases = new List<Sprite>();
     private static Sprite[] others;
     private static Sprite[] profiles;
+    private static CharacterEyes[] eyes;
 
     /// <summary>The portraits of the characters 1, 2, 3...: the art of the scene.</summary>
     public static void SetBases(List<Sprite> sprites)
@@ -41,6 +42,13 @@ public static class CharacterArt
         return known ? profiles[num - 1] : Portrait(num);
     }
 
+    /// <summary>The eyes of a character on its portrait; null for a character newer than the art of the client.</summary>
+    public static CharacterEyes Eyes(int num)
+    {
+        Others();
+        return eyes != null && num >= 1 && num <= eyes.Length ? eyes[num - 1] : null;
+    }
+
     private static readonly Dictionary<Sprite, Sprite> busts = new Dictionary<Sprite, Sprite>();
 
     /// <summary>The top of a portrait, its head and shoulders, in a square: the small icon of a character.</summary>
@@ -64,6 +72,7 @@ public static class CharacterArt
             if (asset == null) Debug.LogWarning("Resources/" + PortraitsResource + " not found: no portrait for the recruited characters");
             others = asset != null && asset.portraits != null ? asset.portraits : new Sprite[0];
             profiles = asset != null ? asset.profiles : null;
+            eyes = asset != null ? asset.eyes : null;
         }
         return others;
     }

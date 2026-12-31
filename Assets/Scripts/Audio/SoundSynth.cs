@@ -378,6 +378,25 @@ public static class SoundSynth
                 Drive(b, 1.1f);
                 return b;
 
+            case Sfx.ShadowRise:
+                b = Buffer(1.3f);
+                // a deep breath in the dark, with two heartbeats
+                Noise(b, 0f, 1.05f, 0.5f, 150f, 900f, true);
+                Tone(b, Wave.Saw, 0f, 1.05f, 62f, 98f, 0.16f, 0.5f, 5f, 0.02f, true);
+                Tone(b, Wave.Triangle, 0.1f, 0.2f, 120f, 48f, 0.6f);
+                Tone(b, Wave.Triangle, 0.55f, 0.22f, 130f, 48f, 0.7f);
+                Echo(b, 0.12f, 0.25f);
+                return b;
+
+            case Sfx.EyeGlint:
+                b = Buffer(0.9f);
+                // the "shiing" of a blade in the light
+                Bell(b, 0f, 0.7f, Note(100), 2.76f, 1.1f, 0.24f);
+                Bell(b, 0.04f, 0.6f, Note(107), 1.5f, 0.7f, 0.16f);
+                Noise(b, 0f, 0.3f, 0.16f, 5000f, 13000f);
+                Echo(b, 0.09f, 0.35f);
+                return b;
+
             default:
                 return Buffer(0.02f);
         }

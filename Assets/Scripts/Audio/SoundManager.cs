@@ -27,6 +27,8 @@ public enum Sfx
     BillStamp,
     // a blow of the hammer on the anvil of the forge
     Hammer,
+    // a featured character comes out of the dark during a summoning, then its eyes glint
+    ShadowRise, EyeGlint,
 }
 
 /// <summary>

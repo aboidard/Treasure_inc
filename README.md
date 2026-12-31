@@ -137,6 +137,15 @@ Les éléments ajoutés par cette fonctionnalité (case « équipables », bouto
 sont créés par les scripts au lancement : la scène et les prefabs ne sont pas modifiés.
 
 
+### Personnages vedettes d'un portail
+
+Quand un personnage `featured` du portail (réglé dans l'admin, onglet « Portails ») est tiré, `SummonAnimation` joue
+`FeaturedCutIn` juste avant le cercle de son rang : sa tête en ombre, puis ses yeux qui scintillent. Une fois par
+personnage et par invocation ; un toucher l'écourte, « Passer » la saute. Tout se règle dans le prefab
+`Resources/Prefabs/FeaturedCutIn` (places, tailles, couleurs, durées ; images : `Sprites/Summon`). La place et la couleur
+des yeux sont dans `Resources/CharacterPortraits` (`eyes`, à partir du personnage 1, en pixels depuis le coin haut gauche
+du portrait) : un nouveau personnage y ajoute les siens, sinon il n'est pas annoncé.
+
 ### Skins des équipements
 
 Le `graphics` d'un objet est son rang dans `ItemManager.sprites` : les 181 sprites de la planche `roguelikeitems`

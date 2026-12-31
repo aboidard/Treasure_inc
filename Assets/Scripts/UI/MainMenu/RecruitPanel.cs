@@ -469,11 +469,13 @@ public class RecruitPanel : Panel
                 + L.T("recruit.poor_gems_hint"));
             return;
         }
+        HashSet<int> featured = new HashSet<int>((portal.characters ?? new List<CharacterAPI>())
+            .Where(character => character.featured).Select(character => character.num));
         CharacterManager.Instance.Recruit(portal, count, response =>
         {
             if (response == null || response.draws == null || response.draws.Count == 0) return;
             // the server has answered: the animation hints at what was drawn, then shows it
-            SummonAnimation.Play(panel.transform, response.draws, () =>
+            SummonAnimation.Play(panel.transform, response.draws, featured, () =>
             {
                 if (IsOpen()) Render();
                 TeamPanel.instance.RenderIfOpen();
