@@ -8,10 +8,12 @@ using UnityEngine.UI;
 /// <summary>
 /// The summoning shown once the server has answered a recruitment, over the whole screen:
 ///   1. the portal charges. It starts with the color of the lowest rank and climbs the ranks one by one up to the
-///      best rank of the draws: the longer and the wilder it gets, the better the best character drawn;
+///      best rank of the draws: the longer and the wilder it gets, the better the best character drawn. A character
+///      the portal features is announced right before the color of its rank (see FeaturedCutIn);
 ///   2. each character comes out, with an entrance as impressive as its rank;
 ///   3. after several draws, they are all shown together.
-/// A touch goes on to the next step, and "Passer" skips to the end. Everything is built and animated by code.
+/// A touch goes on to the next step, and "Passer" skips to the end. Everything is built and animated by code, but
+/// FeaturedCutIn, which is a prefab.
 /// </summary>
 public class SummonAnimation : MonoBehaviour
 {
@@ -49,6 +51,7 @@ public class SummonAnimation : MonoBehaviour
     private Text rankText, nameText, statusText, tierText, hintText, counterText;
     private GameObject skipButton;
     private RectTransform summary;
+    private FeaturedCutIn cutIn;
 
     // what Update animates; the coroutines only set these values
     private int colorTier;
@@ -68,7 +71,8 @@ public class SummonAnimation : MonoBehaviour
 
     /// <summary>Shows the draws in their order, then calls onDone.</summary>
     /// <param name="owner">an element of the canvas the animation is shown on</param>
-    public static void Play(Transform owner, List<DrawAPI> draws, Action onDone)
+    /// <param name="featured">the numbers of the characters the portal features</param>
+    public static void Play(Transform owner, List<DrawAPI> draws, ICollection<int> featured, Action onDone)
     {
         if (instance == null)
         {
@@ -79,7 +83,7 @@ public class SummonAnimation : MonoBehaviour
         }
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
-        instance.StartCoroutine(instance.Run(draws, onDone));
+        instance.StartCoroutine(instance.Run(draws, featured, onDone));
     }
 
     // ---- construction
@@ -134,6 +138,8 @@ public class SummonAnimation : MonoBehaviour
 
         summary =UIBuilder.Child("Summary", transform, middle, Vector2.zero, new Vector2(1040f, 900f));
 
+        cutIn = FeaturedCutIn.Create(transform);
+
         flash = UIBuilder.Image(UIBuilder.Child("Flash", transform, Vector2.zero, Vector2.one), null, new Color(1f, 1f, 1f, 0f), false);
 
         hintText = UIBuilder.Text(UIBuilder.Child("Hint", transform, new Vector2(0.5f, 0f), new Vector2(0f, 150f), new Vector2(900f, 60f)),
@@ -153,12 +159,15 @@ public class SummonAnimation : MonoBehaviour
 
     // ---- sequence
 
-    private IEnumerator Run(List<DrawAPI> draws, Action onDone)
+    private IEnumerator Run(List<DrawAPI> draws, ICollection<int> featured, Action onDone)
     {
         int best = draws.Max(draw => CharacterRank.Tier(draw.rank));
         skip = false;
         ClearSummary();
-        yield return Charge(best, draws.Count > 1);
+        // each featured character once, however many times it was drawn, in the order the portal climbs
+        Queue<DrawAPI> announced = new Queue<DrawAPI>(draws.Where(draw => featured != null && featured.Contains(draw.num))
+            .GroupBy(draw => draw.num).Select(same => same.First()).OrderBy(draw => CharacterRank.Tier(draw.rank)));
+        yield return Charge(best, draws.Count > 1, announced);
 
         for (int i = 0; i < draws.Count && !skip; i++)
         {
@@ -177,13 +186,20 @@ public class SummonAnimation : MonoBehaviour
     /// The portal before the characters come out. It climbs from the lowest rank to the best rank of the draws:
     /// each step is a pulse of the color of its rank, stronger than the one before, and the last steps let the
     /// user wait. So a portal that stays grey gives little, and one that keeps climbing announces a rare character.
+    /// The featured characters drawn are announced right before the step of their rank. A touch hurries the climb, but
+    /// does not hide them: only "Passer" does.
     /// </summary>
-    private IEnumerator Charge(int best, bool several)
+    private IEnumerator Charge(int best, bool several, Queue<DrawAPI> featured)
     {
         ShowCard(false);
         portal.gameObject.SetActive(true);
         SetRays(0);
         tapped = false;
+        flashAlpha = 0f;
+        counterText.text = "";
+        hintText.text = "";
+        skipButton.SetActive(several);
+        yield return Announce(featured, 0);
         colorTier = 0;
         spin = 50f;
         glowAlpha = 0.45f;
@@ -191,10 +207,6 @@ public class SummonAnimation : MonoBehaviour
         rayAlpha = 0f;
         shake = 0f;
         shakeFloor = 0f;
-        flashAlpha = 0f;
-        counterText.text = "";
-        hintText.text = "";
-        skipButton.SetActive(several);
         SoundManager.Play(Sfx.PortalOpen);
 
         // the portal opens
@@ -214,6 +226,8 @@ public class SummonAnimation : MonoBehaviour
             float wait = 0.3f + 0.1f * tier + (tier >= 4 ? 0.4f : 0f);
             shakeFloor = 1.5f * tier;
             yield return Hold(wait, 30f + 15f * tier);
+            if (tapped) break;
+            yield return Announce(featured, tier);
             if (tapped) break;
 
             colorTier = tier;
@@ -247,6 +261,9 @@ public class SummonAnimation : MonoBehaviour
             }
         }
 
+        // those a touch kept from their step
+        yield return Announce(featured, best);
+
         // it bursts open
         colorTier = best;
         flashAlpha = 1f;
@@ -254,6 +271,25 @@ public class SummonAnimation : MonoBehaviour
         shake = 10f + 6f * best;
         Burst(24 + 12 * best, 1.2f + 0.15f * best);
         SoundManager.Play(Sfx.SummonBurst, 1f, 0.5f + 0.08f * best);
+    }
+
+    /// <summary>
+    /// Announces the featured characters up to this rank, over the portal. The touch that ends an announcement does not
+    /// count for what follows.
+    /// </summary>
+    private IEnumerator Announce(Queue<DrawAPI> featured, int tier)
+    {
+        while (featured.Count > 0 && CharacterRank.Tier(featured.Peek().rank) <= tier)
+        {
+            DrawAPI draw = featured.Dequeue();
+            if (skip || cutIn == null) continue;
+            tapped = false;
+            shake = 0f;
+            shakeFloor = 0f;
+            yield return cutIn.Play(draw.num, () => tapped);
+            tapped = skip;
+            flashAlpha = Mathf.Max(flashAlpha, 0.6f);
+        }
     }
 
     /// <summary>The jingle of a character coming out: a few notes for the low ranks, a whole fanfare for the SSS.</summary>

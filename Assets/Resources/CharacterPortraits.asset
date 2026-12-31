@@ -53,3 +53,67 @@ MonoBehaviour:
   - {fileID: -790530438, guid: 2a588a50925e1074599a102ec161af5a, type: 3}
   - {fileID: 1091904955, guid: 9a82daf647705e14d87d6666cbd8c12a, type: 3}
   - {fileID: 495847357, guid: ddcd004232fb4bd19079b27e8aec02a6, type: 3}
+  eyes:
+  - left: {x: 20.5, y: 23.3}
+    right: {x: 28.5, y: 23.3}
+    color: {r: 1, g: 0.2, b: 0.15, a: 1}
+  - left: {x: 20.2, y: 23}
+    right: {x: 28.5, y: 23}
+    color: {r: 1, g: 0.3, b: 0.15, a: 1}
+  - left: {x: 20.5, y: 23.3}
+    right: {x: 28.5, y: 23.3}
+    color: {r: 1, g: 0.35, b: 0.2, a: 1}
+  - left: {x: 21, y: 22.4}
+    right: {x: 28.5, y: 22.4}
+    color: {r: 1, g: 0.8, b: 0.2, a: 1}
+  - left: {x: 20.3, y: 25}
+    right: {x: 28.5, y: 25}
+    color: {r: 0.3, g: 0.9, b: 0.8, a: 1}
+  - left: {x: 20, y: 22.4}
+    right: {x: 27.7, y: 22.4}
+    color: {r: 1, g: 0.5, b: 0.2, a: 1}
+  - left: {x: 20, y: 21.6}
+    right: {x: 28.3, y: 21.6}
+    color: {r: 0.4, g: 0.65, b: 1, a: 1}
+  - left: {x: 20.2, y: 19}
+    right: {x: 27.8, y: 19}
+    color: {r: 1, g: 0.35, b: 0.2, a: 1}
+  - left: {x: 19.5, y: 21}
+    right: {x: 27.6, y: 21}
+    color: {r: 0.7, g: 1, b: 0.3, a: 1}
+  - left: {x: 20.4, y: 20.4}
+    right: {x: 28.4, y: 20.4}
+    color: {r: 0.3, g: 0.9, b: 0.9, a: 1}
+  - left: {x: 20.4, y: 21.4}
+    right: {x: 27.5, y: 21.4}
+    color: {r: 0.45, g: 0.65, b: 1, a: 1}
+  - left: {x: 20.1, y: 24.9}
+    right: {x: 28, y: 24.9}
+    color: {r: 0.3, g: 1, b: 1, a: 1}
+  - left: {x: 20.1, y: 21.4}
+    right: {x: 28, y: 21.4}
+    color: {r: 0.2, g: 1, b: 0.85, a: 1}
+  - left: {x: 19.5, y: 17.4}
+    right: {x: 27.6, y: 17.4}
+    color: {r: 0.55, g: 0.85, b: 1, a: 1}
+  - left: {x: 19.4, y: 23.5}
+    right: {x: 28.1, y: 23.5}
+    color: {r: 1, g: 0.2, b: 0.35, a: 1}
+  - left: {x: 19.4, y: 23.6}
+    right: {x: 27.6, y: 23.6}
+    color: {r: 0.4, g: 1, b: 0.5, a: 1}
+  - left: {x: 20.4, y: 21}
+    right: {x: 27.5, y: 21}
+    color: {r: 1, g: 0.85, b: 0.45, a: 1}
+  - left: {x: 20.2, y: 20.4}
+    right: {x: 27.6, y: 20.4}
+    color: {r: 1, g: 0.75, b: 0.2, a: 1}
+  - left: {x: 20.5, y: 22}
+    right: {x: 27.5, y: 22}
+    color: {r: 0.75, g: 0.35, b: 1, a: 1}
+  - left: {x: 20.3, y: 24.5}
+    right: {x: 27.7, y: 24.5}
+    color: {r: 1, g: 0.2, b: 0.12, a: 1}
+  - left: {x: 18.6, y: 19}
+    right: {x: 28.4, y: 19}
+    color: {r: 1, g: 0.68, b: 0.1, a: 1}
