@@ -440,6 +440,47 @@ public static class SoundSynth
                 }
                 return b;
 
+            case Sfx.Reel:
+                b = Buffer(0.65f);
+                // the ratchet of a fishing reel
+                for (int i = 0; i < 15; i++)
+                {
+                    Noise(b, i * 0.04f, 0.012f, 0.6f, 9000f, 3000f);
+                    Tone(b, Wave.Square, i * 0.04f, 0.015f, 1300f + 40f * i, 900f, 0.12f, 0.3f);
+                }
+                return b;
+
+            case Sfx.BoneCrack:
+                b = Buffer(0.4f);
+                // dry knocks, from one finger to the next
+                for (int i = 0; i < 5; i++)
+                {
+                    float at = i * 0.045f + (float)random.NextDouble() * 0.015f;
+                    Noise(b, at, 0.02f, 0.8f, 7000f, 1800f);
+                    Tone(b, Wave.Triangle, at, 0.05f, 900f - 90f * i, 300f, 0.35f);
+                }
+                Tone(b, Wave.Triangle, 0.2f, 0.15f, 150f, 55f, 0.5f);
+                return b;
+
+            case Sfx.TimeStop:
+                b = Buffer(1.2f);
+                // everything slows down, down to nothing
+                Tone(b, Wave.Saw, 0f, 0.55f, 900f, 45f, 0.25f);
+                Noise(b, 0f, 0.4f, 0.35f, 7000f, 200f);
+                Bell(b, 0.1f, 1f, Note(48), 1.41f, 2f, 0.3f);
+                Echo(b, 0.17f, 0.4f);
+                return b;
+
+            case Sfx.Thunder:
+                b = Buffer(1.8f);
+                // the crack, then the rumble
+                Noise(b, 0f, 0.12f, 1.2f, 14000f, 2000f);
+                Noise(b, 0.05f, 0.3f, 0.9f, 5000f, 400f);
+                Noise(b, 0.2f, 1.5f, 1.4f, 900f, 90f);
+                Tone(b, Wave.Triangle, 0.02f, 0.6f, 140f, 36f, 0.7f);
+                Drive(b, 1.3f);
+                return b;
+
             default:
                 return Buffer(0.02f);
         }

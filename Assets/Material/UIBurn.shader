@@ -1,5 +1,6 @@
 // A picture of the interface that burns: the fire starts around a point and eats the picture, pixel of art by pixel of
-// art, with embers on its edge. _Burn goes from 0 (whole) to 1 (nothing left). Used by SummonOffering.
+// art, with embers on its edge. _Burn goes from 0 (whole) to 1 (nothing left). _Grey takes its colors away, from 0 to 1.
+// Used by SummonOffering.
 Shader "Treasure Inc/UI Burn"
 {
     Properties
@@ -7,6 +8,7 @@ Shader "Treasure Inc/UI Burn"
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         _Burn ("Burn", Range(0, 1)) = 0
+        _Grey ("Black and white", Range(0, 1)) = 0
         _Center ("Start of the fire (x, y: 0 to 1)", Vector) = (0.5, 0.53, 0, 0)
         _Pixels ("Pixels of art of the picture (x, y)", Vector) = (460, 700, 0, 0)
         _Ember ("Embers", Color) = (1, 0.42, 0.1, 1)
@@ -36,7 +38,7 @@ Shader "Treasure Inc/UI Burn"
             sampler2D _MainTex;
             fixed4 _Color, _Ember, _Hot;
             float4 _Center, _Pixels;
-            float _Burn;
+            float _Burn, _Grey;
 
             v2f vert(appdata v)
             {
@@ -75,6 +77,7 @@ Shader "Treasure Inc/UI Burn"
                 color.rgb = lerp(color.rgb, _Ember.rgb, burning * step(left, 0.03));
                 color.rgb = lerp(color.rgb, _Hot.rgb, burning * step(left, 0.012));
                 color.a *= 1 - burning * step(left, 0);
+                color.rgb = lerp(color.rgb, dot(color.rgb, float3(0.3, 0.59, 0.11)) * 1.25, _Grey);
                 return color;
             }
             ENDCG

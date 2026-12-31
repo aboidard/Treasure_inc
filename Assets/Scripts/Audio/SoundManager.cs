@@ -30,7 +30,7 @@ public enum Sfx
     // a featured character comes out of the dark during a summoning, then its eyes glint
     ShadowRise, EyeGlint,
     // the coins or the gems are thrown in the well, then what happens around it (see SummonOffering)
-    OfferingThrow, RatSqueak, GhostWail, PageTurn, Blaze,
+    OfferingThrow, RatSqueak, GhostWail, PageTurn, Blaze, Reel, BoneCrack, TimeStop, Thunder,
 }
 
 /// <summary>

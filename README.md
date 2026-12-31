@@ -151,10 +151,10 @@ meilleur rang tiré.
 
 | Message | Promet au moins | | Animation | Promet au moins |
 |---|---|---|---|---|
-| « Jeter » | rien | | rien, rat, 1 à 5 fantômes | rien |
-| « Jeter » doré | A | | grimoire | A |
+| « Jeter » | rien | | rien, rat, 1 à 5 fantômes, Marius à la pêche | rien |
+| « Jeter » doré | A | | grimoire, main de squelette | A |
 | « Jeter » arc-en-ciel | S | | pentacle et flammes | S |
-| « Balancer ! » arc-en-ciel | SS | | | |
+| « Balancer ! » arc-en-ciel | SS | | temps suspendu et éclair | SS |
 
 Les chances, par meilleur rang tiré, se règlent dans `Resources/SummonOdds` ; quels que soient ses chiffres, le code
 (`SummonOdds.Promise`) n'affiche jamais une promesse que le tirage ne tient pas. Les places, tailles, couleurs et durées

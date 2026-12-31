@@ -15,7 +15,7 @@ public enum OfferingMessage
 }
 
 /// <summary>What happens around the well once the coins or the gems are thrown.</summary>
-public enum OfferingOmen { None, Rat, Ghosts, Grimoire, Pentacle }
+public enum OfferingOmen { None, Rat, Ghosts, Grimoire, Pentacle, Fishing, Hand, FrozenTime }
 
 /// <summary>
 /// The chances of each message and of each omen of a summoning (SummonOffering), by the best rank of its draws. The
@@ -50,6 +50,12 @@ public class SummonOdds : ScriptableObject
         public float grimoire;
         [Tooltip("Promises an S at least")]
         public float pentacle;
+        [Tooltip("Marius and his fishing rod")]
+        public float fishing;
+        [Tooltip("The hand of a skeleton: promises an A at least")]
+        public float hand;
+        [Tooltip("Promises an SS at least")]
+        public float frozenTime;
         [Header("Number of ghosts, from 1 to 5")]
         public float[] ghostCounts;
     }
@@ -57,13 +63,13 @@ public class SummonOdds : ScriptableObject
     [Tooltip("From D to SSS")]
     public Row[] rows =
     {
-        NewRow("D", 100, 0, 0, 0, 70, 18, 12, 0, 0, 50, 30, 14, 5, 1),
-        NewRow("C", 100, 0, 0, 0, 70, 18, 12, 0, 0, 50, 30, 14, 5, 1),
-        NewRow("B", 100, 0, 0, 0, 65, 17, 18, 0, 0, 40, 30, 18, 9, 3),
-        NewRow("A", 60, 40, 0, 0, 50, 10, 25, 15, 0, 25, 30, 25, 14, 6),
-        NewRow("S", 45, 35, 20, 0, 35, 8, 25, 22, 10, 15, 20, 30, 22, 13),
-        NewRow("SS", 35, 25, 25, 15, 25, 5, 20, 25, 25, 10, 15, 25, 27, 23),
-        NewRow("SSS", 20, 20, 30, 30, 15, 5, 15, 25, 40, 5, 10, 20, 30, 35),
+        NewRow("D", 100, 0, 0, 0, 66, 14, 10, 0, 0, 10, 0, 0, 50, 30, 14, 5, 1),
+        NewRow("C", 100, 0, 0, 0, 66, 14, 10, 0, 0, 10, 0, 0, 50, 30, 14, 5, 1),
+        NewRow("B", 100, 0, 0, 0, 60, 14, 15, 0, 0, 11, 0, 0, 40, 30, 18, 9, 3),
+        NewRow("A", 60, 40, 0, 0, 45, 8, 20, 11, 0, 7, 9, 0, 25, 30, 25, 14, 6),
+        NewRow("S", 45, 35, 20, 0, 30, 6, 20, 16, 9, 5, 14, 0, 15, 20, 30, 22, 13),
+        NewRow("SS", 35, 25, 25, 15, 20, 4, 15, 15, 18, 3, 13, 12, 10, 15, 25, 27, 23),
+        NewRow("SSS", 20, 20, 30, 30, 10, 3, 11, 14, 24, 2, 12, 24, 5, 10, 20, 30, 35),
     };
 
     private static SummonOdds instance;
@@ -96,8 +102,10 @@ public class SummonOdds : ScriptableObject
     {
         switch (omen)
         {
-            case OfferingOmen.Grimoire: return CharacterRank.Tier("A");
+            case OfferingOmen.Grimoire:
+            case OfferingOmen.Hand: return CharacterRank.Tier("A");
             case OfferingOmen.Pentacle: return CharacterRank.Tier("S");
+            case OfferingOmen.FrozenTime: return CharacterRank.Tier("SS");
             default: return 0;
         }
     }
@@ -117,7 +125,8 @@ public class SummonOdds : ScriptableObject
     {
         Row row = RowOf(best);
         if (row == null) return OfferingOmen.None;
-        return (OfferingOmen)Pick(new[] { row.nothing, row.rat, row.ghosts, row.grimoire, row.pentacle },
+        return (OfferingOmen)Pick(
+            new[] { row.nothing, row.rat, row.ghosts, row.grimoire, row.pentacle, row.fishing, row.hand, row.frozenTime },
             i => Promise((OfferingOmen)i) <= best, roll);
     }
 
@@ -155,12 +164,14 @@ public class SummonOdds : ScriptableObject
     }
 
     private static Row NewRow(string rank, float normal, float gold, float rainbow, float hurl,
-        float nothing, float rat, float ghosts, float grimoire, float pentacle, params float[] ghostCounts)
+        float nothing, float rat, float ghosts, float grimoire, float pentacle,
+        float fishing, float hand, float frozenTime, params float[] ghostCounts)
     {
         return new Row
         {
             rank = rank, normal = normal, gold = gold, rainbow = rainbow, hurl = hurl,
-            nothing = nothing, rat = rat, ghosts = ghosts, grimoire = grimoire, pentacle = pentacle, ghostCounts = ghostCounts,
+            nothing = nothing, rat = rat, ghosts = ghosts, grimoire = grimoire, pentacle = pentacle,
+            fishing = fishing, hand = hand, frozenTime = frozenTime, ghostCounts = ghostCounts,
         };
     }
 }
