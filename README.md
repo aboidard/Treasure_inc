@@ -42,6 +42,10 @@ du prefab est son coin en haut à gauche.
   chaque ouverture. Qui part libère son poste, qui rentre prend le premier libre. Les planches sont dans
   `Sprites/Repaire/RepaireCrew.asset`, retrouvées par le nom du portrait : un nouveau personnage y ajoute la sienne et son
   dormeur ; sans planche, il n'est pas montré.
+- **Ronde de la vitrine** (`RepaireTrip`, poste `grimpeur`) : le personnage prend des gemmes dans la salle du trésor, monte
+  l'échelle, en pose une par arrêt sur les étagères, puis redescend. Les arrêts et les étagères sont des objets du prefab, à
+  déplacer dans la scène, chaque arrêt à côté ou au-dessus du précédent ; les attentes et vitesses se règlent sur le composant.
+  Elle a son propre compte de temps, plus long que la boucle. Les gemmes sont un décor : la vitrine du joueur ne change pas.
 - **Mouvements** : `RepaireMover` (boucles, étincelles, ronflements), tous sur l'horloge de `Repaire` (0,12 s, 48 temps) ;
   arrêtés pendant la mine et les invocations.
 - **Pièces à toucher** (`RepaireRooms`) : trophées → Vitrine, dortoir → Équipe, cantine → Recrutement, forge → Forge, salle
