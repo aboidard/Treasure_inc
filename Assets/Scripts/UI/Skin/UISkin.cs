@@ -105,6 +105,19 @@ public class UISkin : ScriptableObject
                 default: return common;
             }
         }
+
+        /// <summary>The color of what a scout found in a case of the map.</summary>
+        public Color Of(EventLocationType found)
+        {
+            switch (found)
+            {
+                case EventLocationType.UpToOneBonus: return uncommon;
+                case EventLocationType.UpToTwoBonus: return rare;
+                case EventLocationType.UpToThreeBonus: return epic;
+                case EventLocationType.UpTofourBonus: return legendary;
+                default: return common;
+            }
+        }
     }
 
     [Tooltip("Kept on the device to remember the choice: never change it")]
@@ -157,6 +170,13 @@ public class UISkin : ScriptableObject
 
     [Header("Rarities")]
     public RarityColors rarityText = new RarityColors();
+    [Tooltip("Written on a dark box (Shade), light in every skin")]
+    public RarityColors rarityOnShade = new RarityColors
+    {
+        common = new Color(0.9098039f, 0.8627451f, 0.79607844f), uncommon = new Color(0.56078434f, 0.8784314f, 0.4392157f),
+        rare = new Color(0.54901963f, 0.7921569f, 1f), epic = new Color(0.8784314f, 0.6431373f, 1f),
+        legendary = new Color(1f, 0.7058824f, 0.22745098f),
+    };
     public RarityColors rarityFrame = new RarityColors();
 
     [Header("Ranks of the characters, written on a panel")]

@@ -301,6 +301,8 @@ partie.
   et `TextOnShade` ; sur le ciel de l'accueil, `TextOnSky` ; sur la barre d'une expédition, `TextOnTitleBar` ; le fond
   d'une jauge posée sur un panneau, `Groove`. Une ombre ou un contour de texte passe par `SkinShadow`, qui l'enlève
   quand le skin n'a pas d'ombre (`textShadow` transparent).
+- Une rareté écrite sur un panneau prend `rarityText` ; sur une boîte sombre (`Shade`), `rarityOnShade`, claire dans
+  tous les skins (ce que l'éclaireur a trouvé, sous la carte).
 - Les rôles sont enregistrés par numéro : en ajouter à la fin de `SkinSprite` ou `SkinColor`, jamais au milieu.
 - Une couleur posée par code sur un objet qui reste en place se remet à jour sur `UISkins.Changed` (voir
   `CharacterFilterBar`), sinon elle garde l'ancien skin après un changement.

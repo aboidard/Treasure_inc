@@ -396,8 +396,9 @@ public partial class SendExpeditionPanel
         string details = "";
         if (state.rarity.HasValue)
         {
-            Color color = state.rarity.Value > 0
-                ? LocationGridButton.RarityColor((EventLocationType)state.rarity.Value, Color.white) : Color.white;
+            // on the dark strip of the case: the light colors of the skin, not those of the map
+            Color color = state.rarity.Value >= 0
+                ? UISkins.Current.rarityOnShade.Of((EventLocationType)state.rarity.Value) : UISkins.Current.textOnShade;
             details += ScoutSays(state.rarity.Value, color);
         }
         else
