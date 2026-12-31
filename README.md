@@ -151,7 +151,7 @@ meilleur rang tiré.
 
 | Message | Promet au moins | | Animation | Promet au moins |
 |---|---|---|---|---|
-| « Jeter » | rien | | rien, rat, 1 à 5 fantômes, Marius à la pêche | rien |
+| « Jeter » | rien | | rien, rat, 1 à 5 fantômes | rien |
 | « Jeter » doré | A | | grimoire, main de squelette | A |
 | « Jeter » arc-en-ciel | S | | pentacle et flammes | S |
 | « Balancer ! » arc-en-ciel | SS | | temps suspendu et éclair | SS |

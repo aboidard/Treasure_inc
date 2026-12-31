@@ -10,7 +10,7 @@ using Random = UnityEngine.Random;
 /// <summary>
 /// The start of a summoning, before the portal charges (SummonAnimation): the cellar, with the well of the portal
 /// below. The player swipes up to throw the coins or the gems in. The message that asks for it may promise a rank, and
-/// something may happen around the well: a rat, ghosts, a grimoire, a pentacle, Marius fishing, the hand of a skeleton,
+/// something may happen around the well: a rat, ghosts, a grimoire, a pentacle, the hand of a skeleton,
 /// the time that stops (see SummonOdds).
 /// The prefab Resources/Prefabs/SummonOffering holds the layout, the pictures, the colors and the timings, to be set in
 /// the editor; the code plays the movement, and creates the coins in the hand and the signs of the grimoire.
@@ -99,16 +99,6 @@ public class SummonOffering : MonoBehaviour, IPointerDownHandler, IBeginDragHand
     [SerializeField] private float traceDuration = 0.8f;
     [SerializeField] private float burnDuration = 2.3f;
 
-    [Header("Omen: Marius goes fishing")]
-    [Tooltip("At the bottom of the screen, with his rod")]
-    [SerializeField] private RectTransform marius;
-    [SerializeField] private RectTransform rod;
-    [SerializeField] private RectTransform rodTip;
-    [SerializeField] private RectTransform line;
-    [SerializeField] private Image bait;
-    [Tooltip("He sees that he is seen")]
-    [SerializeField] private Image alert;
-
     [Header("Omen: the hand")]
     [Tooltip("In a mask that ends behind the kerb of the well: the arm goes down in it")]
     [SerializeField] private Image skeletonHand;
@@ -196,9 +186,6 @@ public class SummonOffering : MonoBehaviour, IPointerDownHandler, IBeginDragHand
         pentacle.gameObject.SetActive(false);
         fireLight.gameObject.SetActive(false);
         rune.gameObject.SetActive(false);
-        marius.gameObject.SetActive(false);
-        line.gameObject.SetActive(false);
-        bait.gameObject.SetActive(false);
         skeletonHand.gameObject.SetActive(false);
         lightning.gameObject.SetActive(false);
         foreach (Image ghost in ghosts) ghost.gameObject.SetActive(false);
@@ -245,7 +232,6 @@ public class SummonOffering : MonoBehaviour, IPointerDownHandler, IBeginDragHand
                 case OfferingOmen.Ghosts: yield return GhostsOmen(stop); break;
                 case OfferingOmen.Grimoire: yield return GrimoireOmen(stop); break;
                 case OfferingOmen.Pentacle: yield return PentacleOmen(stop); break;
-                case OfferingOmen.Fishing: yield return FishingOmen(stop); break;
                 case OfferingOmen.Hand: yield return HandOmen(stop); break;
                 // the time that stops: it did during the throw
                 default: yield return Wait(0.35f, stop); break;
@@ -691,63 +677,6 @@ public class SummonOffering : MonoBehaviour, IPointerDownHandler, IBeginDragHand
             light = Mathf.Max(light, burnt);
             yield return null;
         }
-    }
-
-    /// <summary>
-    /// Marius fishes a coin back out of the well, sees that he is seen, and lets it fall again as if nothing had happened.
-    /// </summary>
-    private IEnumerator FishingOmen(Func<bool> stop)
-    {
-        const float rises = 0.45f, casts = 0.75f, bites = 1.15f, pulled = 1.75f, seen = 1.95f, drops = 2.75f, leaves = 3.05f, end = 3.45f;
-        Vector2 place = marius.anchoredPosition;
-        Vector2 well = Middle(mouth);
-        float tilt = rod.localEulerAngles.z;
-        float hidden = marius.rect.height * 1.6f;
-        Vector2 alertSize = alert.rectTransform.localScale;
-        bait.sprite = gold ? coin[0] : gem;
-        alert.gameObject.SetActive(false);
-        marius.gameObject.SetActive(true);
-        int step = 0;
-        for (float t = 0f; t < end && !stop(); t += Time.unscaledDeltaTime)
-        {
-            float shown = Mathf.SmoothStep(0f, 1f, t / rises) * (1f - Mathf.SmoothStep(0f, 1f, (t - leaves) / (end - leaves)));
-            marius.anchoredPosition = place - new Vector2(0f, hidden * (1f - shown));
-            float pull = Mathf.SmoothStep(0f, 1f, (t - bites) / (pulled - bites));
-            float drop = Mathf.Clamp01((t - drops) / (leaves - drops));
-            // the rod shivers when it bites, and leans back to pull
-            float bite = t > casts && t < bites ? Mathf.Sin(t * 60f) * 1.2f : 0f;
-            rod.localRotation = Quaternion.Euler(0f, 0f, tilt + bite - 4f * pull * (1f - drop));
-
-            Vector2 tip = Middle(rodTip);
-            Vector2 up = new Vector2(tip.x + 40f * Mathf.Sin(t * 5f) * pull, Mathf.Lerp(well.y, tip.y - 130f, 0.85f));
-            Vector2 hook = Vector2.Lerp(well, up, pull);
-            bool cast = t >= rises && t < drops;
-            line.gameObject.SetActive(cast);
-            if (cast)
-            {
-                Vector2 foot = Vector2.Lerp(tip, hook, Mathf.Clamp01((t - rises) / (casts - rises)));
-                Vector2 way = foot - tip;
-                line.anchoredPosition = tip;
-                line.sizeDelta = new Vector2(line.sizeDelta.x, way.magnitude);
-                line.localRotation = Quaternion.Euler(0f, 0f, Vector2.SignedAngle(Vector2.down, way));
-            }
-            bait.gameObject.SetActive(pull > 0f && drop < 1f);
-            bait.rectTransform.anchoredPosition = Vector2.Lerp(hook, well, drop * drop);
-            bait.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.5f, 1f, pull * (1f - drop));
-
-            bool startled = t >= seen && t < drops;
-            alert.gameObject.SetActive(startled);
-            alert.rectTransform.localScale = alertSize * (1f + 0.8f * Mathf.Clamp01(1f - (t - seen) / 0.15f));
-
-            if (step == 0 && t >= casts) { step++; light = 0.4f; SoundManager.Play(Sfx.Pop, 0.7f); }
-            if (step == 1 && t >= bites) { step++; light = 0.8f; SoundManager.Play(Sfx.Reel); }
-            if (step == 2 && t >= seen) { step++; SoundManager.Play(Sfx.Error, 1.3f, 0.6f); }
-            if (step == 3 && t >= leaves) { step++; light = 1f; SoundManager.Play(gold ? Sfx.Coins : Sfx.EyeGlint, 1f, 0.6f); }
-            yield return null;
-        }
-        marius.gameObject.SetActive(false);
-        line.gameObject.SetActive(false);
-        bait.gameObject.SetActive(false);
     }
 
     /// <summary>The hand comes out of the well while the coins fly to it.</summary>

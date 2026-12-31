@@ -18,12 +18,11 @@ MonoBehaviour:
     gold: 0
     rainbow: 0
     hurl: 0
-    nothing: 66
-    rat: 14
-    ghosts: 10
+    nothing: 70
+    rat: 18
+    ghosts: 12
     grimoire: 0
     pentacle: 0
-    fishing: 10
     hand: 0
     frozenTime: 0
     ghostCounts:
@@ -37,12 +36,11 @@ MonoBehaviour:
     gold: 0
     rainbow: 0
     hurl: 0
-    nothing: 66
-    rat: 14
-    ghosts: 10
+    nothing: 70
+    rat: 18
+    ghosts: 12
     grimoire: 0
     pentacle: 0
-    fishing: 10
     hand: 0
     frozenTime: 0
     ghostCounts:
@@ -56,12 +54,11 @@ MonoBehaviour:
     gold: 0
     rainbow: 0
     hurl: 0
-    nothing: 60
-    rat: 14
-    ghosts: 15
+    nothing: 65
+    rat: 17
+    ghosts: 18
     grimoire: 0
     pentacle: 0
-    fishing: 11
     hand: 0
     frozenTime: 0
     ghostCounts:
@@ -75,12 +72,11 @@ MonoBehaviour:
     gold: 40
     rainbow: 0
     hurl: 0
-    nothing: 45
-    rat: 8
+    nothing: 50
+    rat: 10
     ghosts: 20
     grimoire: 11
     pentacle: 0
-    fishing: 7
     hand: 9
     frozenTime: 0
     ghostCounts:
@@ -94,12 +90,11 @@ MonoBehaviour:
     gold: 35
     rainbow: 20
     hurl: 0
-    nothing: 30
-    rat: 6
+    nothing: 33
+    rat: 8
     ghosts: 20
     grimoire: 16
     pentacle: 9
-    fishing: 5
     hand: 14
     frozenTime: 0
     ghostCounts:
@@ -113,12 +108,11 @@ MonoBehaviour:
     gold: 25
     rainbow: 25
     hurl: 15
-    nothing: 20
-    rat: 4
+    nothing: 22
+    rat: 5
     ghosts: 15
     grimoire: 15
     pentacle: 18
-    fishing: 3
     hand: 13
     frozenTime: 12
     ghostCounts:
@@ -132,12 +126,11 @@ MonoBehaviour:
     gold: 20
     rainbow: 30
     hurl: 30
-    nothing: 10
-    rat: 3
+    nothing: 11
+    rat: 4
     ghosts: 11
     grimoire: 14
     pentacle: 24
-    fishing: 2
     hand: 12
     frozenTime: 24
     ghostCounts:

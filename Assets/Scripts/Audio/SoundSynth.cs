@@ -440,16 +440,6 @@ public static class SoundSynth
                 }
                 return b;
 
-            case Sfx.Reel:
-                b = Buffer(0.65f);
-                // the ratchet of a fishing reel
-                for (int i = 0; i < 15; i++)
-                {
-                    Noise(b, i * 0.04f, 0.012f, 0.6f, 9000f, 3000f);
-                    Tone(b, Wave.Square, i * 0.04f, 0.015f, 1300f + 40f * i, 900f, 0.12f, 0.3f);
-                }
-                return b;
-
             case Sfx.BoneCrack:
                 b = Buffer(0.4f);
                 // dry knocks, from one finger to the next
