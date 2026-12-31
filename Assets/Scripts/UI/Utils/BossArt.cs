@@ -17,6 +17,12 @@ public static class BossArt
     public const int STRIKE = 2;
     /// <summary>Hurt: shown when the boss takes a critical hit.</summary>
     public const int HURT = 3;
+    /// <summary>On its way in or out of its shell; only on the sheet of a boss that has one.</summary>
+    public const int HIDING = 4;
+    /// <summary>Shut in its shell; only on the sheet of a boss that has one.</summary>
+    public const int SHUT = 5;
+
+    private const string CHEST_CRAB = "crabe_coffre";
 
     private const string resourcePath = "Sprites/Bosses/";
     private const string fallbackMonster = "troll";
@@ -29,6 +35,12 @@ public static class BossArt
     public static bool FacesRight(string kind)
     {
         return true;
+    }
+
+    /// <summary>Whether a few coins fall from the boss when it is hurt: it lives in a chest full of them.</summary>
+    public static bool DropsCoins(string kind)
+    {
+        return kind == CHEST_CRAB;
     }
 
     /// <summary>A frame of the boss; the first one when the sheet has fewer.</summary>

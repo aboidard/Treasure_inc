@@ -5831,6 +5831,18 @@ MonoBehaviour:
     m_Localized: "Toque no item para martel\xE1-lo!"
     m_Metadata:
       m_Items: []
+  - m_Id: 8149650680971264
+    m_Localized: "Caranguejo-ba\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525696
+    m_Localized: Ele se trancou!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525697
+    m_Localized: Atordoado!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -182,8 +182,11 @@ rejoue dans `RaidPanel`, construit par code sur deux emplacements consécutifs d
 - tous les `smashEvery` coups le boss charge un gros coup (`charge`, image massue levée qui clignote) qui frappe tout le
   groupe (`smash`) ; sous `ragePercent` % de vie il enrage (`rage`) ; il entrave un personnage (`fetter`, chaînes et
   teinte bleue pendant `amount` ms) ;
+- le Crabe-coffre s'enferme (`shell`) : le coffre reste fermé, aucune autre image ne le remplace et les coups y
+  rebondissent (dégâts en gris) ; il ressort (`unshell`) sonné pendant `amount` ms : il tangue, des étoiles tournent
+  au-dessus de lui. Quelques pièces tombent sur un coup critique (`BossArt.DropsCoins`) ;
 - les images du boss sont dans `Resources/Sprites/Bosses/<kind>.png`, découpées de haut en bas : repos, massue levée,
-  coup, blessé (`BossArt.HURT`, montré sur un coup critique reçu) ; le nom vient de la clé `boss.<kind>` de `strings.csv`.
+  coup, blessé (`BossArt.HURT`, montré sur un coup critique reçu) et, pour un boss à coquille, se cache et fermé (`HIDING`, `SHUT`) ; le nom vient de la clé `boss.<kind>` de `strings.csv`.
 Le choix du groupe se fait dans `CharacterChooser.ShowParty` ; le coffre donne l'expérience à chaque membre (`xps`).
 
 ## Niveaux et expérience

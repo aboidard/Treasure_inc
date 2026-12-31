@@ -9,6 +9,7 @@ using UnityEngine.UI;
 ///   - the characters walk in from the left of the screen to their places, staggered on the left;
 ///   - the boss waits on the right; every few blows it charges a big one (its club raised, glowing red) that hits the
 ///     whole party; below a share of its life it gets angry;
+///   - some bosses shut themselves in a shell, then come out dazed, stars turning over their head;
 ///   - the fight was played by the server when the party left: the panel only shows its events, at their time.
 /// Everything is built by code: no scene nor prefab holds it.
 /// </summary>
@@ -40,6 +41,13 @@ public class RaidPanel : MonoBehaviour
     private static readonly Color rageColor = new Color(1f, 0.62f, 0.58f);
     private static readonly Color downColor = new Color(0.55f, 0.55f, 0.55f);
     private static readonly Color fetterColor = new Color(0.55f, 0.65f, 1f);
+    private static readonly Color shellColor = new Color(0.75f, 0.78f, 0.82f);
+    private static readonly Color starColor = new Color(1f, 0.88f, 0.3f);
+    private static readonly Color coinColor = new Color(1f, 0.78f, 0.2f);
+    /// <summary>How long the boss takes to go in or out of its shell.</summary>
+    private const float hidingSeconds = 0.25f;
+    private const int starCount = 3;
+    private const int coinsDropped = 4;
 
     /// <summary>A character of the party: where it stands, its look, its life.</summary>
     private class Hero
@@ -77,6 +85,13 @@ public class RaidPanel : MonoBehaviour
     // the time of the last big blow: the hits of that moment are its own, on each character
     private int smashAt = -1;
     private Coroutine bossPose;
+    // in its shell: no other pose shows until it comes out
+    private bool shut;
+    /// <summary>Until when (Time.time) the boss is dazed, out of its shell.</summary>
+    private float dazedUntil;
+    private GameObject stars;
+    private static Sprite starSprite;
+    private static Sprite coinSprite;
     private GameObject top;
     private GameObject bottom;
     private readonly List<GameObject> marks = new List<GameObject>();
@@ -279,7 +294,7 @@ public class RaidPanel : MonoBehaviour
         float duration = raid.duration / 1000f;
         while (next < events.Count && events[next].t < start * 1000f)
         {
-            Skip(events[next]);
+            Skip(events[next], start * 1000f);
             next++;
         }
         for (float time = start; time < duration || next < events.Count; time += Time.deltaTime)
@@ -323,8 +338,10 @@ public class RaidPanel : MonoBehaviour
         ExpeditionFold.Play(Sfx.EventReach, 0.8f, 0.8f);
     }
 
-    /// <summary>An event that happened while the game was closed: only what is left of it shows.</summary>
-    private void Skip(RaidEventAPI e)
+    /// <summary>
+    /// An event that happened while the game was closed: only what is left of it shows, at this time of the fight (ms).
+    /// </summary>
+    private void Skip(RaidEventAPI e, float now)
     {
         Hero hero = e.hero.HasValue && e.hero.Value >= 0 && e.hero.Value < heroes.Count ? heroes[e.hero.Value] : null;
         if (hero != null && e.hp.HasValue) SetHp(hero, e.hp.Value);
@@ -339,6 +356,18 @@ public class RaidPanel : MonoBehaviour
         {
             raging = true;
             bossImage.color = rageColor;
+        }
+        if (e.type == RaidEventAPI.SHELL)
+        {
+            shut = true;
+            SetPose(BossArt.SHUT);
+        }
+        if (e.type == RaidEventAPI.UNSHELL)
+        {
+            shut = false;
+            SetPose(BossArt.IDLE);
+            float left = (e.t + e.amount - now) / 1000f;
+            if (left > 0f) StartCoroutine(Daze(left));
         }
         SetBossHp(e.bossHp);
     }
@@ -360,6 +389,14 @@ public class RaidPanel : MonoBehaviour
                 {
                     bool indirect = e.skill == "poison" || e.skill == "thorns";
                     if (hero != null && !indirect) Punch(hero.body, new Vector2(22f, 0f), 0.15f);
+                    if (shut)
+                    {
+                        // the hits bounce on its shell
+                        Punch(bossBody, new Vector2(4f, 0f), 0.1f);
+                        Float(BossPosition() + spread, "-" + e.amount, shellColor, 26);
+                        ExpeditionFold.Play(Sfx.Hit, 1.7f, fightSoundVolume * 0.6f);
+                        break;
+                    }
                     Punch(bossBody, new Vector2(e.crit ? 16f : 8f, 0f), 0.15f);
                     if (e.crit) Hurt();
                     Float(BossPosition() + spread, "-" + e.amount + (e.crit ? " !" : ""),
@@ -404,6 +441,12 @@ public class RaidPanel : MonoBehaviour
                 break;
             case RaidEventAPI.FETTER:
                 if (hero != null) StartCoroutine(Fetter(hero, Mathf.Max(0.5f, e.amount / 1000f)));
+                break;
+            case RaidEventAPI.SHELL:
+                ShutIn();
+                break;
+            case RaidEventAPI.UNSHELL:
+                ComeOut(e.amount / 1000f);
                 break;
             case RaidEventAPI.DOWN:
                 if (hero != null) StartCoroutine(Fall(hero));
@@ -455,14 +498,15 @@ public class RaidPanel : MonoBehaviour
         SetPose(BossArt.STRIKE);
         yield return new WaitForSeconds(big ? 0.35f : 0.18f);
         yield return new WaitForSeconds(big ? 0.3f : 0.1f);
-        if (!charging) SetPose(BossArt.IDLE);
+        if (!charging) SetPose(RestPose);
         bossPose = null;
     }
 
-    /// <summary>The boss takes a critical hit: the last frame of its sheet (hurt) shows for a moment.</summary>
+    /// <summary>The boss takes a critical hit: it shows hurt for a moment.</summary>
     private void Hurt()
     {
-        if (charging) return;
+        if (BossArt.DropsCoins(bossKind)) StartCoroutine(DropCoins());
+        if (charging || shut) return;
         if (bossPose != null) StopCoroutine(bossPose);
         bossPose = StartCoroutine(HurtPose());
     }
@@ -471,8 +515,126 @@ public class RaidPanel : MonoBehaviour
     {
         SetPose(BossArt.HURT);
         yield return new WaitForSeconds(0.35f);
-        if (!charging) SetPose(BossArt.IDLE);
+        if (!charging) SetPose(RestPose);
         bossPose = null;
+    }
+
+    /// <summary>What the boss looks like when it does nothing.</summary>
+    private int RestPose => shut ? BossArt.SHUT : BossArt.IDLE;
+
+    /// <summary>The boss shuts itself in its shell, whatever it was doing, until it comes out.</summary>
+    private void ShutIn()
+    {
+        shut = true;
+        charging = false;
+        if (bossPose != null) StopCoroutine(bossPose);
+        bossPose = StartCoroutine(HidingPose());
+        Float(BossPosition() + new Vector2(0f, 80f), L.T("raid.shell"), shellColor, 40);
+        ExpeditionFold.Play(Sfx.PanelClose, 0.6f, 0.9f);
+    }
+
+    /// <summary>The boss comes out of its shell, dazed for this long.</summary>
+    private void ComeOut(float dazedSeconds)
+    {
+        shut = false;
+        if (bossPose != null) StopCoroutine(bossPose);
+        bossPose = StartCoroutine(HidingPose());
+        Float(BossPosition() + new Vector2(0f, 90f), L.T("raid.dazed"), starColor, 48);
+        ExpeditionFold.Play(Sfx.PanelOpen, 0.7f, 0.9f);
+        if (dazedSeconds > 0f) StartCoroutine(Daze(dazedSeconds));
+    }
+
+    /// <summary>Half in its shell for a moment, then shut in it or standing out of it.</summary>
+    private IEnumerator HidingPose()
+    {
+        SetPose(BossArt.HIDING);
+        yield return new WaitForSeconds(hidingSeconds);
+        SetPose(RestPose);
+        if (shut) Punch(bossRoot, new Vector2(0f, -8f), 0.15f);
+        bossPose = null;
+    }
+
+    /// <summary>The boss is dazed: it sways and stars turn over its head, for as long as the server said.</summary>
+    private IEnumerator Daze(float duration)
+    {
+        dazedUntil = Time.time + duration;
+        if (stars == null) stars = BuildStars();
+        stars.SetActive(true);
+        RectTransform ring = (RectTransform)stars.transform;
+        while (Time.time < dazedUntil && !shut && !endMiniGame)
+        {
+            float turn = Time.time * 5f;
+            for (int i = 0; i < ring.childCount; i++)
+            {
+                float angle = turn + i * Mathf.PI * 2f / ring.childCount;
+                RectTransform star = (RectTransform)ring.GetChild(i);
+                star.anchoredPosition = new Vector2(Mathf.Cos(angle) * ring.sizeDelta.x * 0.5f, Mathf.Sin(angle) * ring.sizeDelta.y * 0.5f);
+                // those behind its head look further
+                star.localScale = Vector3.one * (1f - 0.25f * Mathf.Sin(angle));
+            }
+            bossBody.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 7f) * 4f);
+            yield return null;
+        }
+        StopDaze();
+    }
+
+    private void StopDaze()
+    {
+        if (stars != null) stars.SetActive(false);
+        bossBody.localRotation = Quaternion.identity;
+    }
+
+    private GameObject BuildStars()
+    {
+        if (starSprite == null)
+        {
+            starSprite = UIBuilder.PixelSprite(
+                "....#....",
+                "....#....",
+                "...###...",
+                "#########",
+                ".#######.",
+                "..#####..",
+                "..#####..",
+                ".###.###.",
+                ".#.....#.");
+        }
+        float size = bossRoot.sizeDelta.x;
+        RectTransform ring = UIBuilder.Child("Stars", bossRoot, new Vector2(0.5f, 0.9f), Vector2.zero, new Vector2(size * 0.55f, size * 0.12f));
+        for (int i = 0; i < starCount; i++)
+        {
+            RectTransform star = UIBuilder.Child("Star" + i, ring, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size * 0.12f, size * 0.12f));
+            UIBuilder.Image(star, starSprite, starColor, false);
+        }
+        return ring.gameObject;
+    }
+
+    /// <summary>A few coins jump out of the chest of the boss and fall at its feet.</summary>
+    private IEnumerator DropCoins()
+    {
+        if (coinSprite == null) coinSprite = UIBuilder.PixelSprite(".###.", "##.##", "##.##", "##.##", ".###.");
+        float size = bossRoot.sizeDelta.x;
+        List<RectTransform> coins = new List<RectTransform>();
+        List<Vector2> speeds = new List<Vector2>();
+        for (int i = 0; i < coinsDropped; i++)
+        {
+            RectTransform coin = UIBuilder.Child("Coin", bossRoot, new Vector2(0.5f, 0.6f), Vector2.zero, new Vector2(size * 0.05f, size * 0.05f));
+            UIBuilder.Image(coin, coinSprite, coinColor, false);
+            coins.Add(coin);
+            speeds.Add(new Vector2(Random.Range(-0.7f, 0.7f), Random.Range(0.7f, 1.2f)) * size);
+        }
+        const float life = 0.8f;
+        for (float time = 0f; time < life; time += Time.deltaTime)
+        {
+            for (int i = 0; i < coins.Count; i++)
+            {
+                Vector2 at = speeds[i] * time + new Vector2(0f, -2f * size * time * time);
+                // they stop on the ground
+                coins[i].anchoredPosition = new Vector2(at.x, Mathf.Max(at.y, -0.5f * size));
+            }
+            yield return null;
+        }
+        foreach (RectTransform coin in coins) if (coin != null) Destroy(coin.gameObject);
     }
 
     private void SetPose(int frame)
@@ -575,6 +737,8 @@ public class RaidPanel : MonoBehaviour
         // whatever it was doing, it stops there, hurt
         if (bossPose != null) StopCoroutine(bossPose);
         bossPose = null;
+        shut = false;
+        StopDaze();
         SetPose(BossArt.HURT);
         bossImage.color = raging ? rageColor : Color.white;
         bossBody.localScale = new Vector3(bossBody.localScale.x > 0 ? 1f : -1f, 1f, 1f);

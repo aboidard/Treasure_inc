@@ -572,11 +572,14 @@ scene.legendary,Legendary,Légendaire,Lendário
 scene.user_id,Player ID:,Id utilisateur :,ID do jogador:
 boss.fulbubulg,Fulbubulg the Terrible,Fulbubulg le terrible,"Fulbubulg, o Terrível"
 boss.poule_phoque,Chicken-seal,Poule-phoque,Galinha-foca
+boss.crabe_coffre,Chest Crab,Crabe-coffre,Caranguejo-baú
 raid.fight,Fight!,Au combat !,Lutar!
 raid.charge,He is charging a big blow...,Il prépare un gros coup...,Lá vem golpe pesado...
 raid.smash,Crushing blow!,Coup écrasant !,Golpe esmagador!
 raid.rage,RAGE!,RAGE !,FÚRIA!
 raid.fetter,Fettered!,Entravé !,Preso!
+raid.shell,It shuts itself in!,Il s'enferme !,Ele se trancou!
+raid.dazed,Dazed!,Sonné !,Atordoado!
 raid.victory,Victory!,Victoire !,Vitória!
 raid.defeat,Defeat...,Défaite...,Derrota...
 raid.error.away,A character of the party is already away.,Un personnage du groupe est déjà parti.,Um personagem do grupo já partiu.
