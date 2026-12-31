@@ -2303,6 +2303,10 @@ MonoBehaviour:
     m_Key: boss.poule_phoque
     m_Metadata:
       m_Items: []
+  - m_Id: 8149650680971264
+    m_Key: boss.crabe_coffre
+    m_Metadata:
+      m_Items: []
   - m_Id: 2550965295575041
     m_Key: raid.fight
     m_Metadata:
@@ -2321,6 +2325,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2550965295575045
     m_Key: raid.fetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525696
+    m_Key: raid.shell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525697
+    m_Key: raid.dazed
     m_Metadata:
       m_Items: []
   - m_Id: 2550965295575046
