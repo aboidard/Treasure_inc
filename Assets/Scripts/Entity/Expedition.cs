@@ -390,6 +390,10 @@ public class RaidEventAPI
     public const string RAGE = "rage";
     /// <summary>The boss fetters a character: it cannot attack for amount milliseconds.</summary>
     public const string FETTER = "fetter";
+    /// <summary>The boss shuts itself in its shell for amount milliseconds: it hardly feels the hits.</summary>
+    public const string SHELL = "shell";
+    /// <summary>The boss comes out of its shell, dazed for amount milliseconds: it feels the hits more.</summary>
+    public const string UNSHELL = "unshell";
     public const string CHARACTER = "c";
 
     /// <summary>Milliseconds since the fight started.</summary>

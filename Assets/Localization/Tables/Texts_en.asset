@@ -5789,6 +5789,18 @@ MonoBehaviour:
     m_Localized: Collect all
     m_Metadata:
       m_Items: []
+  - m_Id: 8149650680971264
+    m_Localized: Chest Crab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525696
+    m_Localized: It shuts itself in!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525697
+    m_Localized: Dazed!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

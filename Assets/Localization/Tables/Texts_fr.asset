@@ -5876,6 +5876,18 @@ MonoBehaviour:
     m_Localized: "Tout r\xE9cup\xE9rer"
     m_Metadata:
       m_Items: []
+  - m_Id: 8149650680971264
+    m_Localized: Crabe-coffre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525696
+    m_Localized: Il s'enferme !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8149650714525697
+    m_Localized: "Sonn\xE9 !"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
