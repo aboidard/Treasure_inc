@@ -3281,7 +3281,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944395
-    m_Localized: "The boat is on its way\u2026"
+    m_Localized: "The carts are on their way up\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944396
@@ -3293,11 +3293,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944398
-    m_Localized: 'Not enough gold to rent a boat: everything stayed on the quay.'
+    m_Localized: 'Not enough gold to rent a cart: everything stayed at the bottom
+      of the mine.'
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944399
-    m_Localized: 'Not enough gold, left on the quay: {0}. Bringing everything back
+    m_Localized: 'Not enough gold, left at the bottom: {0}. Bringing everything up
       would have cost {1}.'
     m_Metadata:
       m_Items: []
@@ -3309,32 +3310,12 @@ MonoBehaviour:
     m_Localized: The bill for the way back
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944402
-    m_Localized: 'Boat: {0} (x {1})'
-    m_Metadata:
-      m_Items: []
   - m_Id: 5036504124944403
-    m_Localized: No boat to rent
+    m_Localized: No cart to rent
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944404
     m_Localized: Total
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944405
-    m_Localized: rowboat
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944406
-    m_Localized: sloop
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944407
-    m_Localized: brig
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944408
-    m_Localized: galleon
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944409
@@ -3346,12 +3327,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944411
-    m_Localized: 'The boat did not answer. Your loot is kept safe: try again now,
+    m_Localized: 'The winch did not answer. Your loot is kept safe: try again now,
       or come back to the mine later.'
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944412
-    m_Localized: 'The boat left without waiting: this trip to the mine is over and
+    m_Localized: 'The carts left without waiting: this trip to the mine is over and
       its loot is lost.'
     m_Metadata:
       m_Items: []
@@ -3376,18 +3357,18 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944417
-    m_Localized: 'Back already! One detail I may have forgotten: the mine is on an
-      island, and the boat home isn''t free.'
+    m_Localized: 'Back already! One detail I may have forgotten: the mine is right
+      under the hideout, and the winch that pulls the carts up isn''t free.'
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944418
-    m_Localized: A light bag fits in a rowboat. Chests and heaps of ore need a sloop,
-      a brig, even a galleon. And a galleon has a crew, and a crew eats.
+    m_Localized: A light bag fits in one cart. Chests and heaps of ore need two,
+      three, even four. And four carts need a crew at the winch, and a crew eats.
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944419
-    m_Localized: 'So: the more loot, the bigger the boat, the steeper the bill. And
-      if you run out of gold, the rest stays on the quay. The seagulls love it.'
+    m_Localized: 'So: the more loot, the more carts, the steeper the bill. And if
+      you run out of gold, the rest stays at the bottom. The rats love it.'
     m_Metadata:
       m_Items: []
   - m_Id: 5078192021237760
@@ -3400,15 +3381,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5078192050597889
     m_Localized: PAID
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5078192050597890
-    m_Localized: Now it takes a {0}!
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5078192050597891
-    m_Localized: And this is the boat for the way home. The heavier the bag, the
-      bigger the boat. Why do I mention it? Oh, no reason.
     m_Metadata:
       m_Items: []
   - m_Id: 5092207636180992
@@ -5629,7 +5601,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7429971154960385
     m_Localized: The game ends here. You bring back what you have found, once the
-      boat is paid.
+      carts are paid.
     m_Metadata:
       m_Items: []
   - m_Id: 7429971159154688
@@ -5815,6 +5787,27 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8405067495505921
     m_Localized: Swipe up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343762432000
+    m_Localized: 'Winch: {0} (x {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343787597824
+    m_Localized: '{0} cart'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343787597825
+    m_Localized: '{0} carts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343787597826
+    m_Localized: Now it takes {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343795986432
+    m_Localized: And these are the carts for the way back up. The heavier the bag,
+      the more of them it takes. Why do I mention it? Oh, no reason.
     m_Metadata:
       m_Items: []
   references:

@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// Plants and ore are collected; from time to time the walk stops at a monster (beaten by lines of swords) or a chest
 /// (opened by lines of keys). The life bar of the character goes down all the time and with each blow of a monster;
 /// the game ends when it is empty, or when the player heads home. The server opens the game and settles its end
-/// (MineManager): what comes back and what the boat costs are on the return screen (MineReturnView). Marius explains the
+/// (MineManager): what comes back and what the carts cost are on the return screen (MineReturnView). Marius explains the
 /// mine before the first game, and the bill after it (MineGuide).
 ///
 /// The whole layout is the prefab Resources/Prefabs/Match3Panel (places, sizes and colors are set in the editor, the
@@ -102,7 +102,7 @@ public class Match3Panel : MonoBehaviour
     public RectTransform hpFill;
     public Text hpText;
 
-    [Header("The boat of the way back")]
+    [Header("The carts of the way back")]
     public MineCargoGauge cargoGauge;
 
     [Header("Monster or chest on the way")]
@@ -308,7 +308,7 @@ public class Match3Panel : MonoBehaviour
         };
         if (cargoGauge != null && cargoGauge.gameObject.activeSelf)
         {
-            lines.Add(new MineGuide.Line("mine.guide.intro.boat", (RectTransform)cargoGauge.transform));
+            lines.Add(new MineGuide.Line("mine.guide.intro.cart", (RectTransform)cargoGauge.transform));
         }
         lines.Add(new MineGuide.Line("mine.guide.intro.4", (RectTransform)leaveButton.transform));
         MineGuide.Intro(() => running = true, lines.ToArray());
@@ -317,6 +317,8 @@ public class Match3Panel : MonoBehaviour
     /// <summary>The return screen alone, for the last game, whose end the server did not hear.</summary>
     private void OpenPending()
     {
+        // who went is not kept with the game
+        hero = null;
         OpenPanel();
         ShowReturn(L.T("match3.title.home"));
     }
@@ -728,7 +730,7 @@ public class Match3Panel : MonoBehaviour
                 returnView.ShowFailure(!lost);
                 return;
             }
-            returnView.ShowResult(result, InventoryPanel.instance.objectPanelPrefab);
+            returnView.ShowResult(result, InventoryPanel.instance.objectPanelPrefab, hero != null ? hero.graphics : null);
             bool rare = result.items.Exists(item => item.rarity.ToLowerInvariant() == "epic" || item.rarity.ToLowerInvariant() == "legendary");
             SoundManager.Play(rare ? Sfx.RareItem : Sfx.ItemsFound);
             MineGuide.Bill(null,
@@ -761,12 +763,12 @@ public class Match3Panel : MonoBehaviour
         SetBar(hpFill, hp / maxHp);
         hpText.text = Mathf.CeilToInt(hp) + " / " + Mathf.CeilToInt(maxHp) + "   " + L.F("match3.level", Level + 1);
         SetCounts(plantsCount, oreCount, potionsCount, killsCount, chestsCount, plants, ore, potions, kills, chests);
-        string boat = cargoGauge != null ? cargoGauge.SetLoot(plants + ore, chests) : null;
-        if (boat != null && running)
+        string size = cargoGauge != null ? cargoGauge.SetLoot(plants + ore, chests) : null;
+        if (size != null && running)
         {
             // from the bar of life, so that the gauge can still be read
             Vector2 above = transform.InverseTransformPoint(hpFill.parent.position);
-            EncounterView.FloatText(transform, above, UIBuilder.ModelText, L.F("mine.boat.change", L.T("mine.boat." + boat)), new Color(1f, 0.82f, 0.25f), 64);
+            EncounterView.FloatText(transform, above, UIBuilder.ModelText, L.F("mine.cart.change", MineConvoyView.Name(size)), new Color(1f, 0.82f, 0.25f), 64);
             SoundManager.Play(Sfx.EventReach, 0.9f, 0.5f);
         }
         if (meeting == Meeting.Monster)

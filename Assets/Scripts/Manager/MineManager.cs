@@ -6,7 +6,7 @@ using UnityEngine;
 
 /// <summary>
 /// The games of the mine (Match3Panel): the server opens one (Begin), then receives what was collected (Finish) and
-/// decides what comes back, what the boat costs and what is left behind for lack of gold.
+/// decides what comes back, what the carts cost and what is left behind for lack of gold.
 /// What was collected is kept on the device until the server answered: a network failure, or the application being
 /// closed at that moment, does not lose the game. The server gives the same answer when it is asked twice.
 /// </summary>
@@ -20,7 +20,7 @@ public class MineManager : MonoBehaviour
 
     private string mine;
 
-    /// <summary>The boats of the game that was opened last (null when the server does not tell them).</summary>
+    /// <summary>The sizes of convoy of the game that was opened last (null when the server does not tell them).</summary>
     public MineCargoAPI Cargo { get; private set; }
 
     /// <summary>For how many minutes the chests get better, in the game that was opened last.</summary>
