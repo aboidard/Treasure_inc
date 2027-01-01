@@ -86,8 +86,8 @@ public class MineConvoyBand : MonoBehaviour
     {
         root.gameObject.AddComponent<RectMask2D>();
         MineConvoyBand band = root.gameObject.AddComponent<MineConvoyBand>();
-        // three units for a pixel of the drawings
-        UIBuilder.Image(UIBuilder.Child("Gallery", root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(990f, 240f)), null, new Color(0.1f, 0.09f, 0.13f), false);
+        // three units for a pixel of the drawings; wider than any screen, the mask cuts it
+        UIBuilder.Image(UIBuilder.Child("Gallery", root, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1980f, 240f)), null, new Color(0.1f, 0.09f, 0.13f), false);
         band.train = UIBuilder.Child("Train", root, new Vector2(0.5f, 0f), new Vector2(0f, 39f), new Vector2(618f, 180f));
         band.train.pivot = new Vector2(0.5f, 0f);
         // the cable goes from the first cart to beyond the edge, wherever the convoy is
@@ -95,7 +95,7 @@ public class MineConvoyBand : MonoBehaviour
         cable.pivot = new Vector2(0f, 0.5f);
         cable.anchoredPosition = new Vector2(-15f, 39f);
         UIBuilder.Image(cable, null, new Color(0.55f, 0.47f, 0.35f), false);
-        RectTransform rider = UIBuilder.Child("Hero", band.train, new Vector2(1f, 0f), new Vector2(-72f, 60f), new Vector2(132f, 132f));
+        RectTransform rider = UIBuilder.Child("Hero", band.train, new Vector2(1f, 0f), new Vector2(-72f, 78f), new Vector2(126f, 126f));
         rider.pivot = new Vector2(0.5f, 0f);
         band.hero = UIBuilder.Image(rider, null, Color.white, false);
         band.hero.preserveAspect = true;
