@@ -5855,6 +5855,104 @@ MonoBehaviour:
     m_Localized: Deslize para cima
     m_Metadata:
       m_Items: []
+  - m_Id: 8709497226919936
+    m_Localized: '{0} ficha'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497260474368
+    m_Localized: '{0} fichas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251584
+    m_Localized: '{0} ou melhor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251585
+    m_Localized: "{0} garantido na pr\xF3xima invoca\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251586
+    m_Localized: "{0} garantido em {1} invoca\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251587
+    m_Localized: "+{0} ficha por invoca\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251588
+    m_Localized: "+{0} fichas por invoca\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251589
+    m_Localized: Troca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251590
+    m_Localized: "As invoca\xE7\xF5es rendem fichas. Uma troca n\xE3o muda a garantia
+      dos portais."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251591
+    m_Localized: Trocar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251592
+    m_Localized: Personagem novo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251593
+    m_Localized: "Repetido: j\xE1 tem x{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251594
+    m_Localized: "No m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251595
+    m_Localized: falta {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251596
+    m_Localized: faltam {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251597
+    m_Localized: Nenhum personagem para trocar no momento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251598
+    m_Localized: Trocar <b>{0}</b> por <b>{1}</b>?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251599
+    m_Localized: "Voc\xEA ficar\xE1 com {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251600
+    m_Localized: "Voc\xEA n\xE3o tem fichas suficientes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251601
+    m_Localized: "Este personagem n\xE3o est\xE1 mais dispon\xEDvel para troca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251602
+    m_Localized: 'Este personagem mudou nesse meio-tempo: confira a troca e tente
+      de novo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251603
+    m_Localized: "Este personagem j\xE1 est\xE1 no m\xE1ximo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251604
+    m_Localized: "A troca n\xE3o responde, tente de novo mais tarde!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251605
+    m_Localized: GARANTIDO
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

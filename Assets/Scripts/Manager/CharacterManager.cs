@@ -17,6 +17,8 @@ public class CharacterManager : MonoBehaviour
     public List<GameCharacter> characters = new List<GameCharacter>();
     /// <summary>The portals the characters are summoned from; empty until LoadPortals succeeded.</summary>
     public List<PortalAPI> portals = new List<PortalAPI>();
+    /// <summary>The tokens and the guarantees; null until LoadSummons succeeded, and with an older server.</summary>
+    public SummonsAPI summons;
     public bool loaded = false;
     public bool isBusy = false;
 
@@ -119,6 +121,43 @@ public class CharacterManager : MonoBehaviour
             }));
     }
 
+    /// <summary>The server knows the tokens and the exchange: it says how many each portal gives.</summary>
+    public bool HasSummons => portals.Any(portal => portal.tokens.HasValue);
+
+    /// <summary>Reads the tokens, the guarantees and the characters to exchange, then calls onDone with true when received.</summary>
+    public void LoadSummons(Action<bool> onDone = null)
+    {
+        StartCoroutine(Request(NetworkManager.Instance.GetJson(NetworkManager.summonsEndPoint, Received), onDone, null,
+            response => summons = JsonConvert.DeserializeObject<SummonsAPI>(response)));
+    }
+
+    /// <summary>The tokens and the guarantee after draws, once the player has seen them: not before.</summary>
+    public void ApplyDraws(string portal, RecruitResponse drawn)
+    {
+        if (summons == null || !drawn.tokens.HasValue) return;
+        summons.tokens = drawn.tokens.Value;
+        if (summons.pity == null) summons.pity = new Dictionary<string, int>();
+        summons.pity[portal] = drawn.pity ?? 0;
+    }
+
+    /// <summary>
+    /// Buys one copy of a character with tokens. onDone receives the answer once the characters are up to date, or null
+    /// when it was refused (the message is already shown). The tokens of the answer are for the caller to apply, once the
+    /// character was shown.
+    /// </summary>
+    public void Exchange(ExchangeOfferAPI offer, Action<ExchangeResponse> onDone)
+    {
+        ExchangeRequest body = new ExchangeRequest { num = offer.num, copies = offer.copies };
+        ExchangeResponse bought = null;
+        StartCoroutine(Request(NetworkManager.Instance.PostJson(NetworkManager.exchangeEndPoint, body, Received),
+            ok => onDone?.Invoke(ok ? bought : null), ExchangeError,
+            response =>
+            {
+                bought = JsonConvert.DeserializeObject<ExchangeResponse>(response);
+                Apply(bought.characters);
+            }));
+    }
+
     /// <summary>The character leads this expedition until its chest is opened.</summary>
     public void MarkBusy(int num, string expeditionId, System.DateTime? readyAt = null)
     {
@@ -196,6 +235,31 @@ public class CharacterManager : MonoBehaviour
             case 404: return L.T("error.item_gone");
             case 400: return L.T("equip.error.slot");
             default: return L.T("equip.error.failed") + "\n" + response;
+        }
+    }
+
+    private string ExchangeError(long status, string response)
+    {
+        if (status == 402 || status == 404 || status == 409 || status == 410)
+        {
+            try
+            {
+                // what changed meanwhile comes with the refusal
+                SummonsAPI current = JsonConvert.DeserializeObject<ExchangeResponse>(response)?.summons;
+                if (current != null) summons = current;
+            }
+            catch (JsonException)
+            {
+                // the message of a proxy: nothing to read in it
+            }
+        }
+        switch (status)
+        {
+            case 402: return L.T("exchange.error.tokens");
+            case 404: return L.T("exchange.error.gone");
+            case 409: return L.T("exchange.error.stale");
+            case 410: return L.T("exchange.error.max");
+            default: return L.T("exchange.error.failed");
         }
     }
 

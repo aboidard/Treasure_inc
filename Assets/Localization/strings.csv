@@ -116,6 +116,8 @@ count.item_rarity.one,{0} {1} item,{0} objet {1},{0} item {1}
 count.item_rarity.other,{0} {1} items,{0} objets {1},{0} itens {1}
 count.gem.one,{0} gem,{0} gemme,{0} gema
 count.gem.other,{0} gems,{0} gemmes,{0} gemas
+count.token.one,{0} token,{0} jeton,{0} ficha
+count.token.other,{0} tokens,{0} jetons,{0} fichas
 count.floor.one,{0} floor,{0} étage,{0} andar
 count.floor.other,{0} floors,{0} étages,{0} andares
 count.character.one,{0} character,{0} personnage,{0} personagem
@@ -531,6 +533,27 @@ recruit.portal_index,portal {0} / {1},portail {0} / {1},portal {0} / {1}
 recruit.collection,Collection: {0} / {1},Collection : {0} / {1},Coleção: {0} / {1}
 recruit.poor_gold,"This summon costs {0}, you only have {1}.","Il faut {0} pour cette invocation, vous n'en avez que {1}.","Esta invocação custa {0}, e você só tem {1}."
 recruit.poor_gold_hint,Go on expeditions and sell your items to earn some!,Partez en expédition et vendez vos objets pour en gagner !,Faça expedições e venda seus itens para ganhar mais!
+recruit.pity.rank,{0} or better,{0} ou mieux,{0} ou melhor
+recruit.pity.one,{0} guaranteed on the next draw,{0} garanti au prochain tirage,{0} garantido na próxima invocação
+recruit.pity.other,{0} guaranteed within {1} draws,{0} garanti dans {1} tirages,{0} garantido em {1} invocações
+recruit.tokens.one,+{0} token per draw,+{0} jeton par tirage,+{0} ficha por invocação
+recruit.tokens.other,+{0} tokens per draw,+{0} jetons par tirage,+{0} fichas por invocação
+exchange.title,Exchange,Échange,Troca
+exchange.hint,Summons earn tokens. An exchange does not change the guarantee of the portals.,Les invocations rapportent des jetons. Un échange ne change pas la garantie des portails.,As invocações rendem fichas. Uma troca não muda a garantia dos portais.
+exchange.button,Exchange,Échanger,Trocar
+exchange.new,New character,Nouveau personnage,Personagem novo
+exchange.duplicate,Duplicate: you have x{0},Doublon : déjà x{0},Repetido: já tem x{0}
+exchange.max,At maximum,Au maximum,No máximo
+exchange.missing.one,{0} more needed,il en manque {0},falta {0}
+exchange.missing.other,{0} more needed,il en manque {0},faltam {0}
+exchange.none,No character to exchange for now.,Aucun personnage à échanger pour le moment.,Nenhum personagem para trocar no momento.
+exchange.confirm,Trade <b>{0}</b> for <b>{1}</b>?,Échanger <b>{0}</b> contre <b>{1}</b> ?,Trocar <b>{0}</b> por <b>{1}</b>?
+exchange.left,You will have {0} left.,Il vous restera {0}.,Você ficará com {0}.
+exchange.error.tokens,You do not have enough tokens.,Vous n'avez pas assez de jetons.,Você não tem fichas suficientes.
+exchange.error.gone,This character can no longer be exchanged.,Ce personnage n'est plus à l'échange.,Este personagem não está mais disponível para troca.
+exchange.error.stale,"This character has changed meanwhile: check the exchange, then try again.","Ce personnage a changé entre-temps : vérifiez l'échange, puis réessayez.","Este personagem mudou nesse meio-tempo: confira a troca e tente de novo."
+exchange.error.max,This character is already at its maximum.,Ce personnage est déjà au maximum.,Este personagem já está no máximo.
+exchange.error.failed,"The exchange does not answer, please try again later!","L'échange ne répond pas, veuillez réessayer ultérieurement !","A troca não responde, tente de novo mais tarde!"
 error.no_gems.title,Not enough gems,Pas assez de gemmes,Gemas insuficientes
 recruit.poor_gems,This summon costs {0}.,Il faut {0} pour cette invocation.,Esta invocação custa {0}.
 recruit.poor_gems_hint,"Finish your daily quests to win the gem super bonus, and open your gifts!","Terminez vos quêtes quotidiennes pour remporter le super-bonus de gemmes, et ouvrez vos cadeaux !","Termine as missões diárias para ganhar o superbônus de gemas, e abra os seus presentes!"
@@ -552,6 +575,7 @@ summon.swipe,Swipe up,Glissez vers le haut,Deslize para cima
 summon.new,NEW!,NOUVEAU !,NOVO!
 summon.duplicate,Duplicate  x{0},Doublon  x{0},Repetido  x{0}
 summon.continue,Tap to continue,Toucher pour continuer,Toque para continuar
+summon.guaranteed,GUARANTEED,GARANTI,GARANTIDO
 summon.tier,TIER REACHED!  (x{0}),PALIER FRANCHI !  (x{0}),NOVO PATAMAR!  (x{0})
 summon.result,Result,Résultat,Resultado
 summon.tier_badge,TIER!,PALIER !,PATAMAR!

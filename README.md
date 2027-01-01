@@ -170,6 +170,21 @@ personnage et par invocation ; un toucher l'écourte, « Passer » la saute. Tou
 des yeux sont dans `Resources/CharacterPortraits` (`eyes`, à partir du personnage 1, en pixels depuis le coin haut gauche
 du portrait) : un nouveau personnage y ajoute les siens, sinon il n'est pas annoncé.
 
+### Garantie et jetons du recrutement
+
+Réglés portail par portail dans l'admin (onglet « Portails »), décidés par le serveur ; le client ne fait que les montrer.
+
+- **Garantie** : `GET portals` donne `pity: {rank, draws}`, et la jauge de `RecruitPanel` le nombre de tirages restants.
+  Pas de garantie sur le portail : pas de jauge. Le personnage garanti porte l'étiquette `GuaranteedBadge`.
+- **Jetons** : chaque tirage en rapporte (`tokens` du portail). Le bouton « Échange » ouvre `SummonExchangePanel` : une ligne
+  par personnage échangeable (`SummonExchangeRow`), une confirmation, puis sa révélation (`SummonAnimation.Show`). Le
+  bouton est caché tant qu'aucun portail ne donne de jetons et que le joueur n'en a pas.
+- Le solde et les compteurs (`CharacterManager.summons`) ne changent à l'écran qu'après le résultat, pour ne rien dévoiler.
+- Avec un serveur qui ne connaît pas les jetons, rien ne s'affiche et les chances gardent leur colonne unique.
+
+Places, tailles et couleurs : prefabs `SummonExtras` (jauge, jetons gagnés, bouton), `SummonExchangePanel` et
+`GuaranteedBadge` de `Resources/Prefabs` ; icône du jeton : `Resources/Sprites/summon_token`.
+
 ### Skins des équipements
 
 Le `graphics` d'un objet est son rang dans `ItemManager.sprites` : les 181 sprites de la planche `roguelikeitems`

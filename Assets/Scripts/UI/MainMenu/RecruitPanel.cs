@@ -12,6 +12,7 @@ using UnityEngine.UI;
 /// The panel shows the portal (its picture, or animated rings when it has none), its price in gems or in gold, the
 /// chances of each rank and which of its characters the user already has; these can be sorted and filtered like the
 /// other lists of characters (CharacterFilterBar). Arrows go from a portal to another when there are several.
+/// The guarantee of the portal and the tokens are laid out in a prefab (SummonExtras).
 /// The scene has no such panel: it is built by code with the frame of the crew panel (see Create).
 /// </summary>
 public class RecruitPanel : Panel
@@ -19,12 +20,20 @@ public class RecruitPanel : Panel
     public static RecruitPanel instance;
 
     private const int columns = 5;
+    private const int compactRatesSize = 30;
+    private static readonly Vector2 ratesMin = new Vector2(0.48f, 0.615f);
+    private static readonly Vector2 ratesMax = new Vector2(0.95f, 0.82f);
     private static readonly Color unknownColor = new Color(0f, 0f, 0f, 0.6f);
 
     private Text portalName;
     private Text portalContent;
+    private RectTransform ratesBox;
+    // the chances, on one column or on two when the guarantee needs the place
     private Text rateRanks;
     private Text rates;
+    private Text moreRanks;
+    private Text moreRates;
+    private SummonExtras extras;
     private Text collectionTitle;
     private Text singleLabel;
     private Text multiLabel;
@@ -125,15 +134,23 @@ public class RecruitPanel : Panel
         portalContent = UIBuilder.Text(UIBuilder.Child("PortalContent", root, new Vector2(0.48f, 0.825f), new Vector2(0.95f, 0.86f)),
             model, "", 38, TextAnchor.MiddleLeft);
         // the chances in a hollow box: the rank in its color and its percent
-        RectTransform ratesBox = UIBuilder.Child("Rates", root, new Vector2(0.48f, 0.615f), new Vector2(0.95f, 0.82f));
+        ratesBox = UIBuilder.Child("Rates", root, ratesMin, ratesMax);
         UIBuilder.Skinned(ratesBox, SkinSprite.Inset, false);
         rateRanks = UIBuilder.Text(UIBuilder.Child("Ranks", ratesBox, new Vector2(0.08f, 0.04f), new Vector2(0.45f, 0.96f)),
             model, "", 44, TextAnchor.MiddleLeft);
         rates = UIBuilder.Text(UIBuilder.Child("Percents", ratesBox, new Vector2(0.45f, 0.04f), new Vector2(0.92f, 0.96f)),
             model, "", 44, TextAnchor.MiddleRight);
+        moreRanks = UIBuilder.Text(UIBuilder.Child("MoreRanks", ratesBox, new Vector2(0.53f, 0.06f), new Vector2(0.67f, 0.94f)),
+            model, "", 44, TextAnchor.MiddleLeft);
+        moreRates = UIBuilder.Text(UIBuilder.Child("MorePercents", ratesBox, new Vector2(0.67f, 0.06f), new Vector2(0.96f, 0.94f)),
+            model, "", 44, TextAnchor.MiddleRight);
         SkinText.Set(rates, SkinColor.TextOnRow);
+        SkinText.Set(moreRates, SkinColor.TextOnRow);
         Readable(rateRanks);
         Readable(rates);
+        Readable(moreRanks);
+        Readable(moreRates);
+        extras = SummonExtras.Create(root, () => SummonExchangePanel.Open());
 
         singleButton = UIBuilder.Button(UIBuilder.Child("Single", root, new Vector2(0.06f, 0.51f), new Vector2(0.48f, 0.595f)),
             "", 40, () => Draw(1));
@@ -248,6 +265,8 @@ public class RecruitPanel : Panel
         manager.LoadPortals(ok =>
         {
             if (ok) portalsLoaded = true;
+            // an older server has no tokens: nothing more to ask
+            if (ok && manager.HasSummons) manager.LoadSummons(read => { if (read) RenderIfOpen(); });
             if (!IsOpen()) return;
             if (ok) Render();
             else if (manager.portals.Count == 0) portalName.text = L.T("recruit.unreachable");
@@ -262,6 +281,12 @@ public class RecruitPanel : Panel
         int index = Mathf.Max(0, portals.FindIndex(p => p.id == shownPortal));
         shownPortal = portals[(index + step + portals.Count) % portals.Count].id;
         Render();
+    }
+
+    /// <summary>Shows again the characters, the guarantee and the tokens after an exchange.</summary>
+    public void RenderIfOpen()
+    {
+        if (IsOpen()) Render();
     }
 
     private void Render()
@@ -282,8 +307,8 @@ public class RecruitPanel : Panel
         {
             portalName.text = portalsLoaded ? L.T("recruit.none") : L.T("common.loading");
             portalContent.text = "";
-            rateRanks.text = "";
-            rates.text = "";
+            ShowRates(new List<RankRateAPI>(), false);
+            if (extras != null) extras.Show(null, null);
             collectionTitle.text = "";
             singleLabel.text = L.F("recruit.summon", 1);
             multiLabel.text = L.F("recruit.summon", 10);
@@ -297,9 +322,8 @@ public class RecruitPanel : Panel
         portalContent.text = L.N("count.character", content.Count)
             + (portals.Count > 1 ? "  ·  " + L.F("recruit.portal_index", portals.IndexOf(portal) + 1, portals.Count) : "");
         List<RankRateAPI> portalRates = portal.rates ?? new List<RankRateAPI>();
-        rateRanks.text = string.Join("\n", portalRates.Select(rate => CharacterRank.Colored(rate.rank)));
-        rates.text = string.Join("\n", portalRates.Select(rate =>
-            rate.percent.ToString("0.###", CultureInfo.InvariantCulture).Replace(".", ",") + " %"));
+        ShowRates(portalRates, extras != null && SummonExtras.IsFor(portal));
+        if (extras != null) extras.Show(portal, CharacterManager.Instance.summons);
         singleLabel.text = L.F("recruit.summon", 1);
         multiLabel.text = L.F("recruit.summon", portal.multi);
         singleCost.text = UIBuilder.Number(portal.cost);
@@ -327,6 +351,37 @@ public class RecruitPanel : Panel
                 new Vector2((column + 1) / (float)columns, 1f - row / (float)rows));
             FillCell(cell, sorted[i], CharacterManager.Instance.Get(sorted[i].num));
         }
+    }
+
+    /// <summary>The chances of the ranks: on one column, or on two in the smaller box that leaves place to the guarantee.</summary>
+    private void ShowRates(List<RankRateAPI> shown, bool compact)
+    {
+        ratesBox.anchorMin = compact ? extras.ratesPlace.anchorMin : ratesMin;
+        ratesBox.anchorMax = compact ? extras.ratesPlace.anchorMax : ratesMax;
+        rateRanks.rectTransform.anchorMin = compact ? new Vector2(0.04f, 0.06f) : new Vector2(0.08f, 0.04f);
+        rateRanks.rectTransform.anchorMax = compact ? new Vector2(0.19f, 0.94f) : new Vector2(0.45f, 0.96f);
+        rates.rectTransform.anchorMin = compact ? new Vector2(0.19f, 0.06f) : new Vector2(0.45f, 0.04f);
+        rates.rectTransform.anchorMax = compact ? new Vector2(0.47f, 0.94f) : new Vector2(0.92f, 0.96f);
+        int lines = compact ? Mathf.CeilToInt(shown.Count / 2f) : shown.Count;
+        WriteRates(rateRanks, rates, shown.Take(lines).ToList(), lines, compact);
+        WriteRates(moreRanks, moreRates, shown.Skip(lines).ToList(), lines, compact);
+    }
+
+    /// <summary>Writes a column of chances, with empty lines up to this number so that two columns are level.</summary>
+    private static void WriteRates(Text ranks, Text percents, List<RankRateAPI> shown, int lines, bool compact)
+    {
+        foreach (Text text in new[] { ranks, percents })
+        {
+            // on two columns, the same size everywhere: each text would shrink on its own otherwise
+            text.resizeTextForBestFit = !compact;
+            text.fontSize = compact ? compactRatesSize : 44;
+            text.horizontalOverflow = compact ? HorizontalWrapMode.Overflow : HorizontalWrapMode.Wrap;
+            text.verticalOverflow = compact ? VerticalWrapMode.Overflow : VerticalWrapMode.Truncate;
+        }
+        string rest = shown.Count == 0 ? "" : string.Concat(Enumerable.Repeat("\n ", lines - shown.Count));
+        ranks.text = string.Join("\n", shown.Select(rate => CharacterRank.Colored(rate.rank))) + rest;
+        percents.text = string.Join("\n", shown.Select(rate =>
+            rate.percent.ToString("0.###", CultureInfo.InvariantCulture).Replace(".", ",") + " %")) + rest;
     }
 
     /// <summary>
@@ -472,12 +527,15 @@ public class RecruitPanel : Panel
         HashSet<int> featured = new HashSet<int>((portal.characters ?? new List<CharacterAPI>())
             .Where(character => character.featured).Select(character => character.num));
         bool paidInGold = portal.PaidInGold;
+        string drawnFrom = portal.id;
         CharacterManager.Instance.Recruit(portal, count, response =>
         {
             if (response == null || response.draws == null || response.draws.Count == 0) return;
             // the server has answered: the animation hints at what was drawn, then shows it
             SummonAnimation.Play(panel.transform, response.draws, featured, paidInGold, () =>
             {
+                // the guarantee and the tokens change once the result was seen: they would tell it before
+                CharacterManager.Instance.ApplyDraws(drawnFrom, response);
                 if (IsOpen()) Render();
                 TeamPanel.instance.RenderIfOpen();
             });

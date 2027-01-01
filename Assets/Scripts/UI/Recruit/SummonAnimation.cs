@@ -54,6 +54,7 @@ public class SummonAnimation : MonoBehaviour
     private GameObject skipButton;
     private RectTransform summary;
     private FeaturedCutIn cutIn;
+    private GuaranteedBadge guaranteedBadge;
 
     // what Update animates; the coroutines only set these values
     private int colorTier;
@@ -77,6 +78,19 @@ public class SummonAnimation : MonoBehaviour
     /// <param name="paidInGold">coins are thrown in the portal rather than gems</param>
     public static void Play(Transform owner, List<DrawAPI> draws, ICollection<int> featured, bool paidInGold, Action onDone)
     {
+        Prepare(owner);
+        instance.StartCoroutine(instance.Run(draws, featured, paidInGold, onDone));
+    }
+
+    /// <summary>Shows a character the player chose, bought with tokens: nothing to throw nor to guess.</summary>
+    public static void Show(Transform owner, DrawAPI bought, Action onDone)
+    {
+        Prepare(owner);
+        instance.StartCoroutine(instance.RunOne(bought, onDone));
+    }
+
+    private static void Prepare(Transform owner)
+    {
         if (instance == null)
         {
             Canvas canvas = owner.GetComponentInParent<Canvas>().rootCanvas;
@@ -86,7 +100,6 @@ public class SummonAnimation : MonoBehaviour
         }
         instance.transform.SetAsLastSibling();
         instance.gameObject.SetActive(true);
-        instance.StartCoroutine(instance.Run(draws, featured, paidInGold, onDone));
     }
 
     // ---- construction
@@ -139,6 +152,8 @@ public class SummonAnimation : MonoBehaviour
         tierOutline.effectColor = new Color(0f, 0f, 0f, 0.8f);
         tierOutline.effectDistance = new Vector2(3f, -3f);
 
+        guaranteedBadge = GuaranteedBadge.Create(stage);
+
         summary =UIBuilder.Child("Summary", transform, middle, Vector2.zero, new Vector2(1040f, 900f));
 
         cutIn = FeaturedCutIn.Create(transform);
@@ -182,6 +197,19 @@ public class SummonAnimation : MonoBehaviour
             yield return Summary(draws, best);
         }
         ClearSummary();
+        gameObject.SetActive(false);
+        onDone?.Invoke();
+    }
+
+    private IEnumerator RunOne(DrawAPI bought, Action onDone)
+    {
+        skip = false;
+        ClearSummary();
+        portal.gameObject.SetActive(true);
+        flashAlpha = 0.6f;
+        shake = 0f;
+        SoundManager.Play(Sfx.PortalOpen);
+        yield return Reveal(bought, 0, 1);
         gameObject.SetActive(false);
         onDone?.Invoke();
     }
@@ -425,6 +453,7 @@ public class SummonAnimation : MonoBehaviour
         }
         SetAlpha(nameText, 1f);
         SetAlpha(statusText, 1f);
+        if (guaranteedBadge != null && draw.guaranteed) guaranteedBadge.gameObject.SetActive(true);
         if (draw.BrokeATier && !skip)
         {
             yield return TierBreak(draw);
@@ -540,6 +569,7 @@ public class SummonAnimation : MonoBehaviour
                 outline.effectDistance = new Vector2(2f, -2f);
                 status.color = tierColor;
             }
+            if (draw.guaranteed) GuaranteedBadge.CreateInCell(cell);
 
             // they pop in one after the other
             SoundManager.Play(Sfx.Pop, 1f + 0.06f * i);
@@ -589,6 +619,8 @@ public class SummonAnimation : MonoBehaviour
         nameText.gameObject.SetActive(shown);
         statusText.gameObject.SetActive(shown);
         tierText.gameObject.SetActive(shown);
+        // it comes with the name, when there is a guarantee
+        if (guaranteedBadge != null) guaranteedBadge.gameObject.SetActive(false);
     }
 
     private void ClearSummary()
