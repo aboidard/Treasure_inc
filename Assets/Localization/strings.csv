@@ -914,7 +914,7 @@ expedition.adj.generous,generous,généreux,generoso|generosa
 expedition.adj.generous.f,generous,généreuse,generosa
 match3.leave,Head home,Rentrer,Voltar
 match3.leave.title,Head home already?,Rentrer déjà ?,Voltar já?
-match3.leave.text,"The game ends here. You bring back what you have found, once the boat is paid.","La partie s'arrête là. Vous rapportez ce que vous avez trouvé, une fois le bateau payé.","A partida termina aqui. Você leva o que encontrou, depois de pagar o barco."
+match3.leave.text,"The game ends here. You bring back what you have found, once the carts are paid.","La partie s'arrête là. Vous rapportez ce que vous avez trouvé, une fois les chariots payés.","A partida termina aqui. Você leva o que encontrou, depois de pagar os carrinhos."
 match3.close,Close,Fermer,Fechar
 match3.title.dead,Out of strength!,À bout de forces !,Sem forças!
 match3.title.home,Back home,De retour,De volta
@@ -976,33 +976,31 @@ mine.count.material.other,{0} ore and plants,{0} minerais et plantes,{0} minéri
 mine.pay,Pay,Payer,Pagar
 mine.stamp,PAID,PAYÉ,PAGO
 mine.retry,Try again,Réessayer,Tentar de novo
-mine.return.waiting,The boat is on its way…,Le bateau est en route…,O barco está a caminho…
+mine.return.waiting,The carts are on their way up…,Les chariots remontent…,Os carrinhos estão subindo…
 mine.return.found,Brought back,Rapporté,Trazido
 mine.return.nothing,Nothing in the bag this time. At least the way back is free!,"Rien dans la besace, cette fois. Au moins, le retour est gratuit !",Nada na bolsa desta vez. Pelo menos a volta é de graça!
-mine.return.nothing_paid,Not enough gold to rent a boat: everything stayed on the quay.,Pas assez d'or pour louer un bateau : tout est resté à quai.,Não há ouro para alugar um barco: ficou tudo no cais.
-mine.return.left,"Not enough gold, left on the quay: {0}. Bringing everything back would have cost {1}.","Faute d'or, restés à quai : {0}. Tout rapporter aurait coûté {1}.","Por falta de ouro, ficaram no cais: {0}. Trazer tudo teria custado {1}."
+mine.return.nothing_paid,Not enough gold to rent a cart: everything stayed at the bottom of the mine.,Pas assez d'or pour louer un chariot : tout est resté au fond de la mine.,Não há ouro para alugar um carrinho: ficou tudo no fundo da mina.
+mine.return.left,"Not enough gold, left at the bottom: {0}. Bringing everything up would have cost {1}.","Faute d'or, restés au fond : {0}. Tout remonter aurait coûté {1}.","Por falta de ouro, ficaram no fundo: {0}. Subir tudo teria custado {1}."
 mine.return.money,Gold left: {0},Or restant : {0},Ouro restante: {0}
 mine.bill.title,The bill for the way back,La note du retour,A conta da volta
-mine.bill.boat,Boat: {0} (x {1}),Bateau : {0} (x {1}),Barco: {0} (x {1})
-mine.bill.none,No boat to rent,Aucun bateau à louer,Nenhum barco para alugar
+mine.bill.winch,Winch: {0} (x {1}),Treuil : {0} (x {1}),Guincho: {0} (x {1})
+mine.bill.none,No cart to rent,Aucun chariot à louer,Nenhum carrinho para alugar
 mine.bill.total,Total,Total,Total
-mine.boat.rowboat,rowboat,barque,bote
-mine.boat.sloop,sloop,sloop,veleiro
-mine.boat.brig,brig,brick,brigue
-mine.boat.galleon,galleon,galion,galeão
-mine.boat.change,Now it takes a {0}!,Il faut un {0} !,Agora precisa de um {0}!
+mine.count.cart.one,{0} cart,{0} chariot,{0} carrinho
+mine.count.cart.other,{0} carts,{0} chariots,{0} carrinhos
+mine.cart.change,Now it takes {0}!,Il faut {0} !,Agora precisa de {0}!
 mine.error.start,"The mine is closed for now, please try again later!","La mine est fermée pour le moment, veuillez réessayer ultérieurement !","A mina está fechada no momento, tente de novo mais tarde!"
 mine.error.away,This character is already on an expedition.,Ce personnage est déjà en expédition.,Este personagem já está em expedição.
-mine.error.finish,"The boat did not answer. Your loot is kept safe: try again now, or come back to the mine later.","Le bateau ne répond pas. Votre butin est à l'abri : réessayez maintenant, ou revenez à la mine plus tard.","O barco não respondeu. Seus espólios estão a salvo: tente de novo agora, ou volte à mina mais tarde."
-mine.error.lost,The boat left without waiting: this trip to the mine is over and its loot is lost.,Le bateau est parti sans attendre : cette sortie à la mine est terminée et son butin est perdu.,"O barco partiu sem esperar: esta ida à mina acabou, e os espólios se perderam."
+mine.error.finish,"The winch did not answer. Your loot is kept safe: try again now, or come back to the mine later.","Le treuil ne répond pas. Votre butin est à l'abri : réessayez maintenant, ou revenez à la mine plus tard.","O guincho não respondeu. Seus espólios estão a salvo: tente de novo agora, ou volte à mina mais tarde."
+mine.error.lost,The carts left without waiting: this trip to the mine is over and its loot is lost.,Les chariots sont partis sans attendre : cette sortie à la mine est terminée et son butin est perdu.,"Os carrinhos partiram sem esperar: esta ida à mina acabou, e os espólios se perderam."
 mine.guide.intro.1,"Welcome to the mine! Slide a row or a column to line up three identical tiles, or more. Four or five are worth even more.","Bienvenue à la mine ! Faites glisser une rangée ou une colonne pour aligner trois tuiles identiques, ou plus. Quatre ou cinq, ça rapporte davantage.","Boas-vindas à mina! Deslize uma linha ou uma coluna para alinhar três peças iguais, ou mais. Quatro ou cinco rendem ainda mais."
 mine.guide.intro.2,"Plants and ore go in the bag. Swords hit the monsters, which drop ore. Keys open the chests, one item in each. Potions put you back on your feet.","Les plantes et le minerai vont dans la besace. Les épées frappent les monstres, qui lâchent du minerai. Les clés ouvrent les coffres : un objet dans chacun. Les potions remettent sur pied.","As plantas e o minério vão para a bolsa. As espadas acertam os monstros, que soltam minério. As chaves abrem os baús, com um item em cada. As poções recuperam as forças."
 mine.guide.intro.3,"Your strength wears down all by itself: it's the air down there. Every minute it gets worse, but the chests get better. I left a lung in it.","Les forces s'usent toutes seules : c'est l'air de la mine. À chaque minute, ça empire, mais les coffres sont meilleurs. Moi, j'y ai laissé un poumon.","As forças se esgotam sozinhas: é o ar da mina. A cada minuto piora, mas os baús ficam melhores. Eu deixei um pulmão lá."
-mine.guide.intro.boat,"And this is the boat for the way home. The heavier the bag, the bigger the boat. Why do I mention it? Oh, no reason.","Et ça, c'est le bateau du retour. Plus la besace est lourde, plus il est gros. Pourquoi je vous en parle ? Oh, pour rien.","E este é o barco da volta. Quanto mais pesada a bolsa, maior o barco. Por que estou falando disso? Ah, por nada."
+mine.guide.intro.cart,"And these are the carts for the way back up. The heavier the bag, the more of them it takes. Why do I mention it? Oh, no reason.","Et ça, ce sont les chariots du retour. Plus la besace est lourde, plus il en faut. Pourquoi je vous en parle ? Oh, pour rien.","E estes são os carrinhos da volta. Quanto mais pesada a bolsa, mais carrinhos. Por que estou falando disso? Ah, por nada."
 mine.guide.intro.4,"Had enough? ""Head home"". At the end of your strength, we drag you out with your loot. Off you go!","Assez creusé ? « Rentrer ». À bout de forces, on vous sort de là avec votre butin. Allez, au charbon !","Já cavou o bastante? ""Voltar"". Quando as forças acabarem, tiramos você de lá com os espólios. Vamos, mãos à obra!"
-mine.guide.bill.1,"Back already! One detail I may have forgotten: the mine is on an island, and the boat home isn't free.","Déjà de retour ! Un détail que j'ai peut-être oublié : la mine est sur une île, et le bateau du retour n'est pas gratuit.","Já de volta! Um detalhe que talvez eu tenha esquecido: a mina fica numa ilha, e o barco da volta não é de graça."
-mine.guide.bill.2,"A light bag fits in a rowboat. Chests and heaps of ore need a sloop, a brig, even a galleon. And a galleon has a crew, and a crew eats.","Une besace légère tient dans une barque. Des coffres et des tas de minerai, il faut un sloop, un brick, voire un galion. Et un galion a un équipage, et un équipage, ça mange.","Uma bolsa leve cabe num bote. Baús e montes de minério pedem um veleiro, um brigue, até um galeão. E galeão tem tripulação, e tripulação come."
-mine.guide.bill.3,"So: the more loot, the bigger the boat, the steeper the bill. And if you run out of gold, the rest stays on the quay. The seagulls love it.","Donc : plus il y a de butin, plus le bateau est gros, plus la note est salée. Et si l'or manque, le reste demeure à quai. Les mouettes adorent.","Então: quanto mais espólios, maior o barco e mais salgada a conta. E, se faltar ouro, o resto fica no cais. As gaivotas adoram."
+mine.guide.bill.1,"Back already! One detail I may have forgotten: the mine is right under the hideout, and the winch that pulls the carts up isn't free.","Déjà de retour ! Un détail que j'ai peut-être oublié : la mine est tout en bas du repaire, et le treuil qui remonte les chariots n'est pas gratuit.","Já de volta! Um detalhe que talvez eu tenha esquecido: a mina fica bem embaixo do refúgio, e o guincho que puxa os carrinhos não é de graça."
+mine.guide.bill.2,"A light bag fits in one cart. Chests and heaps of ore need two, three, even four. And four carts need a crew at the winch, and a crew eats.","Une besace légère tient dans un chariot. Des coffres et des tas de minerai, il en faut deux, trois, voire quatre. Et quatre chariots, il faut une équipe au treuil, et une équipe, ça mange.","Uma bolsa leve cabe num carrinho. Baús e montes de minério pedem dois, três, até quatro. E quatro carrinhos pedem uma equipe no guincho, e equipe come."
+mine.guide.bill.3,"So: the more loot, the more carts, the steeper the bill. And if you run out of gold, the rest stays at the bottom. The rats love it.","Donc : plus il y a de butin, plus il faut de chariots, plus la note est salée. Et si l'or manque, le reste demeure au fond. Les rats adorent.","Então: quanto mais espólios, mais carrinhos e mais salgada a conta. E, se faltar ouro, o resto fica no fundo. Os ratos adoram."
 news.title,News,Nouveautés,Novidades
 news.more,Learn more,En savoir plus,Saiba mais
 news.back,Back,Retour,Voltar

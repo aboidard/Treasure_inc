@@ -3951,8 +3951,8 @@ MonoBehaviour:
     m_Key: mine.bill.title
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944402
-    m_Key: mine.bill.boat
+  - m_Id: 8681343762432000
+    m_Key: mine.bill.winch
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944403
@@ -3963,24 +3963,16 @@ MonoBehaviour:
     m_Key: mine.bill.total
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944405
-    m_Key: mine.boat.rowboat
+  - m_Id: 8681343787597824
+    m_Key: mine.count.cart.one
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944406
-    m_Key: mine.boat.sloop
+  - m_Id: 8681343787597825
+    m_Key: mine.count.cart.other
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944407
-    m_Key: mine.boat.brig
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944408
-    m_Key: mine.boat.galleon
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5078192050597890
-    m_Key: mine.boat.change
+  - m_Id: 8681343787597826
+    m_Key: mine.cart.change
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944409
@@ -4011,8 +4003,8 @@ MonoBehaviour:
     m_Key: mine.guide.intro.3
     m_Metadata:
       m_Items: []
-  - m_Id: 5078192050597891
-    m_Key: mine.guide.intro.boat
+  - m_Id: 8681343795986432
+    m_Key: mine.guide.intro.cart
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944416

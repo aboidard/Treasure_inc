@@ -6,10 +6,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The return screen of the mine (object "Recap" of the prefab Match3Panel): what came back, what stayed on the quay
-/// for lack of gold, the bill of the boat line by line, and the gold left. While the server is asked, or when it cannot
+/// The return screen of the mine (object "Recap" of the prefab Match3Panel): what came back, what stayed at the
+/// bottom for lack of gold, the carts that bring it up, the bill of the winch line by line, and the gold left. While the server is asked, or when it cannot
 /// be reached, only the counters and a message are shown, with a button to try again.
-/// When there is a bill, the button pays it: a stamp falls on it, then the whole screen leaves upward. This is only for
+/// When there is a bill, the button pays it: a stamp falls on it, the carts go, then the whole screen leaves upward. This is only for
 /// show: the server took the gold when it settled the game.
 /// Places, sizes and colors are those of the prefab; the code fills it, and only creates the items and the lines of the
 /// bill (copies of BillRow).
@@ -28,6 +28,8 @@ public class MineReturnView : MonoBehaviour
     [Tooltip("Shown in place of the items when nothing comes back")]
     public Text nothing;
     public Text left;
+    [Tooltip("The carts of the way back, between the items and the bill")]
+    public MineConvoyBand convoy;
     public Text billTitle;
     public RectTransform bill;
     [Tooltip("The model of a line of the bill: its first text is the label, the second one the amount")]
@@ -99,7 +101,7 @@ public class MineReturnView : MonoBehaviour
         stamp.gameObject.SetActive(false);
     }
 
-    /// <summary>The stamp falls on the bill and rebounds a little, a moment to read it, then the screen slides upward.</summary>
+    /// <summary>The stamp falls on the bill and rebounds a little, a moment to read it, the carts go, then the screen slides upward.</summary>
     private IEnumerator Pay(Action onClose, Action<float> onLeave)
     {
         paying = true;
@@ -123,6 +125,7 @@ public class MineReturnView : MonoBehaviour
         }
         if (stamp != null) stamp.localScale = stampRest;
         yield return new WaitForSecondsRealtime(stampRead);
+        if (convoy != null) yield return convoy.Leave();
         RectTransform sheet = (RectTransform)transform;
         float height = ((RectTransform)sheet.parent).rect.height * 1.02f;
         for (float t = 0f; t < leaving; t += Time.unscaledDeltaTime)
@@ -163,7 +166,8 @@ public class MineReturnView : MonoBehaviour
         closeButton.gameObject.SetActive(canClose);
     }
 
-    public void ShowResult(MineResultAPI result, GameObject itemPrefab)
+    /// <param name="hero">who comes back in the first cart, null when he is not known</param>
+    public void ShowResult(MineResultAPI result, GameObject itemPrefab, Sprite hero)
     {
         foreach (GameObject old in created) Destroy(old);
         created.Clear();
@@ -194,6 +198,7 @@ public class MineReturnView : MonoBehaviour
         Coins.Write(money, L.F("mine.return.money", Coins.Amount(result.money)));
         LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)content.transform);
         Canvas.ForceUpdateCanvases();
+        if (convoy != null) convoy.Arrive(result.bill.lines.Count > 0 ? MineConvoyView.Count(result.bill.boat) : 1, items.Count == 0, hero);
         itemsScroll.StopMovement();
         itemsScroll.verticalNormalizedPosition = 1f;
     }
@@ -210,7 +215,7 @@ public class MineReturnView : MonoBehaviour
         return string.Join(", ", parts);
     }
 
-    /// <summary>One line per rarity, one for the materials, then what the size of the boat adds, and the total.</summary>
+    /// <summary>One line per rarity, one for the materials, then what the number of carts adds, and the total.</summary>
     private void FillBill(MineBillAPI paid)
     {
         billTitle.text = L.T("mine.bill.title");
@@ -223,14 +228,8 @@ public class MineReturnView : MonoBehaviour
         }
         if (paid.lines.Count > 0)
         {
-            RectTransform boatRow = AddRow(L.F("mine.bill.boat", L.T("mine.boat." + paid.boat), L.Decimal(paid.rate / 100.0, "0.##")),
+            AddRow(L.F("mine.bill.winch", MineConvoyView.Name(paid.boat), L.Decimal(paid.rate / 100.0, "0.##")),
                 "+\u00a0" + Coins.Amount(paid.total - paid.subtotal));
-            MineBoatView boat = boatRow.GetComponentInChildren<MineBoatView>(true);
-            if (boat != null)
-            {
-                boat.gameObject.SetActive(true);
-                boat.Show(paid.boat);
-            }
         }
         else
         {
@@ -312,6 +311,12 @@ public class MineReturnView : MonoBehaviour
         SkinText.Set(view.left, SkinColor.Highlight);
         SkinShadow.Add(view.left, 2f);
 
+        RectTransform gallery = UIBuilder.Child("Convoy", content, Vector2.zero, Vector2.one);
+        LayoutElement galleryHeight = gallery.gameObject.AddComponent<LayoutElement>();
+        galleryHeight.minHeight = 240f;
+        galleryHeight.preferredHeight = 240f;
+        view.convoy = MineConvoyBand.Build(gallery);
+
         view.billTitle = Line("BillTitle", content, model, 48, 60f);
         view.bill = UIBuilder.Child("Bill", content, Vector2.zero, Vector2.one);
         UIBuilder.Image(view.bill, null, new Color(1f, 0.96f, 0.85f, 0.95f), false);
@@ -322,8 +327,6 @@ public class MineReturnView : MonoBehaviour
         rows.childForceExpandWidth = true;
         rows.childForceExpandHeight = false;
         view.billRow = Row("BillRow", view.bill, model, 38, 54f);
-        MineBoatView boat = MineCargoGauge.BuildBoat(UIBuilder.Child("Boat", view.billRow, new Vector2(0.62f, 0f), Vector2.zero, new Vector2(54f, 54f)));
-        boat.gameObject.SetActive(false);
         view.totalRow = Row("TotalRow", view.bill, model, 46, 66f);
         view.stamp = Stamp(view.bill, model);
         view.money = Line("Money", content, model, 44, 56f);

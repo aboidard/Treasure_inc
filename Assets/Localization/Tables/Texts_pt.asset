@@ -3663,7 +3663,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7429971154960385
     m_Localized: "A partida termina aqui. Voc\xEA leva o que encontrou, depois de
-      pagar o barco."
+      pagar os carrinhos."
     m_Metadata:
       m_Items: []
   - m_Id: 4684723045986305
@@ -3913,7 +3913,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944395
-    m_Localized: "O barco est\xE1 a caminho\u2026"
+    m_Localized: "Os carrinhos est\xE3o subindo\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944396
@@ -3925,11 +3925,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944398
-    m_Localized: "N\xE3o h\xE1 ouro para alugar um barco: ficou tudo no cais."
+    m_Localized: "N\xE3o h\xE1 ouro para alugar um carrinho: ficou tudo no fundo
+      da mina."
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944399
-    m_Localized: 'Por falta de ouro, ficaram no cais: {0}. Trazer tudo teria custado
+    m_Localized: 'Por falta de ouro, ficaram no fundo: {0}. Subir tudo teria custado
       {1}.'
     m_Metadata:
       m_Items: []
@@ -3941,36 +3942,12 @@ MonoBehaviour:
     m_Localized: A conta da volta
     m_Metadata:
       m_Items: []
-  - m_Id: 5036504124944402
-    m_Localized: 'Barco: {0} (x {1})'
-    m_Metadata:
-      m_Items: []
   - m_Id: 5036504124944403
-    m_Localized: Nenhum barco para alugar
+    m_Localized: Nenhum carrinho para alugar
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944404
     m_Localized: Total
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944405
-    m_Localized: bote
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944406
-    m_Localized: veleiro
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944407
-    m_Localized: brigue
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5036504124944408
-    m_Localized: "gale\xE3o"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 5078192050597890
-    m_Localized: Agora precisa de um {0}!
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944409
@@ -3982,13 +3959,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944411
-    m_Localized: "O barco n\xE3o respondeu. Seus esp\xF3lios est\xE3o a salvo: tente
-      de novo agora, ou volte \xE0 mina mais tarde."
+    m_Localized: "O guincho n\xE3o respondeu. Seus esp\xF3lios est\xE3o a salvo:
+      tente de novo agora, ou volte \xE0 mina mais tarde."
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944412
-    m_Localized: "O barco partiu sem esperar: esta ida \xE0 mina acabou, e os esp\xF3lios
-      se perderam."
+    m_Localized: "Os carrinhos partiram sem esperar: esta ida \xE0 mina acabou, e
+      os esp\xF3lios se perderam."
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944413
@@ -4007,11 +3984,6 @@ MonoBehaviour:
       piora, mas os ba\xFAs ficam melhores. Eu deixei um pulm\xE3o l\xE1."
     m_Metadata:
       m_Items: []
-  - m_Id: 5078192050597891
-    m_Localized: "E este \xE9 o barco da volta. Quanto mais pesada a bolsa, maior
-      o barco. Por que estou falando disso? Ah, por nada."
-    m_Metadata:
-      m_Items: []
   - m_Id: 5036504124944416
     m_Localized: "J\xE1 cavou o bastante? \"Voltar\". Quando as for\xE7as acabarem,
       tiramos voc\xEA de l\xE1 com os esp\xF3lios. Vamos, m\xE3os \xE0 obra!"
@@ -4019,18 +3991,19 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 5036504124944417
     m_Localized: "J\xE1 de volta! Um detalhe que talvez eu tenha esquecido: a mina
-      fica numa ilha, e o barco da volta n\xE3o \xE9 de gra\xE7a."
+      fica bem embaixo do ref\xFAgio, e o guincho que puxa os carrinhos n\xE3o \xE9
+      de gra\xE7a."
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944418
-    m_Localized: "Uma bolsa leve cabe num bote. Ba\xFAs e montes de min\xE9rio pedem
-      um veleiro, um brigue, at\xE9 um gale\xE3o. E gale\xE3o tem tripula\xE7\xE3o,
-      e tripula\xE7\xE3o come."
+    m_Localized: "Uma bolsa leve cabe num carrinho. Ba\xFAs e montes de min\xE9rio
+      pedem dois, tr\xEAs, at\xE9 quatro. E quatro carrinhos pedem uma equipe no
+      guincho, e equipe come."
     m_Metadata:
       m_Items: []
   - m_Id: 5036504124944419
-    m_Localized: "Ent\xE3o: quanto mais esp\xF3lios, maior o barco e mais salgada
-      a conta. E, se faltar ouro, o resto fica no cais. As gaivotas adoram."
+    m_Localized: "Ent\xE3o: quanto mais esp\xF3lios, mais carrinhos e mais salgada
+      a conta. E, se faltar ouro, o resto fica no fundo. Os ratos adoram."
     m_Metadata:
       m_Items: []
   - m_Id: 5952501489004544
@@ -5853,6 +5826,27 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8405067495505921
     m_Localized: Deslize para cima
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343762432000
+    m_Localized: 'Guincho: {0} (x {1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343787597824
+    m_Localized: '{0} carrinho'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343787597825
+    m_Localized: '{0} carrinhos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343787597826
+    m_Localized: Agora precisa de {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8681343795986432
+    m_Localized: "E estes s\xE3o os carrinhos da volta. Quanto mais pesada a bolsa,
+      mais carrinhos. Por que estou falando disso? Ah, por nada."
     m_Metadata:
       m_Items: []
   - m_Id: 8709497226919936
