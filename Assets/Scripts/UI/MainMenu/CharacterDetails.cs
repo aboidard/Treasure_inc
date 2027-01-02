@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// The details of a character: its rank, its level, what it is worth in a fight, its stats and its skills, those
+/// The details of a character: its rank, its level, its stars and what each one gives, what it is worth in a fight, its stats and its skills, those
 /// of its equipment included, each in a box that can be folded (SkillBox). Opened by the "Stats" button of the crew panel (TeamPanel), which only shows the
 /// name, the rank and the level. It is built by code on top of the canvas; its content scrolls when it is longer
 /// than the screen. A window of Navigation.
@@ -18,6 +18,7 @@ public class CharacterDetails : MonoBehaviour, ILayer
     private RectTransform box;
     private Text title;
     private Text body;
+    private StarRow stars;
     private RectTransform content;
     private readonly List<SkillBox> skillBoxes = new List<SkillBox>();
 
@@ -62,6 +63,7 @@ public class CharacterDetails : MonoBehaviour, ILayer
         layout.childForceExpandHeight = false;
         layout.spacing = textSize * 0.4f;
         layout.padding = new RectOffset(0, 0, 0, textSize / 2);
+        stars = StarRow.Create(StarRow.InDetails, content);
         body = UIBuilder.Text(UIBuilder.Child("Text", content, Vector2.zero, Vector2.one), model, "", textSize, TextAnchor.UpperLeft);
         body.resizeTextForBestFit = false;
         body.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -85,6 +87,7 @@ public class CharacterDetails : MonoBehaviour, ILayer
     {
         title.text = character.DisplayName;
         body.text = Describe(character);
+        if (stars != null) stars.Show(character);
 
         foreach (SkillBox box in skillBoxes)
         {
@@ -111,6 +114,13 @@ public class CharacterDetails : MonoBehaviour, ILayer
         lines.Add(rank);
         lines.Add(character.LevelText);
         if (!character.IsAvailable) lines.Add("<color=" + UISkin.Hex(UISkins.Current.error) + ">" + character.AwayText + "</color>");
+
+        if (character.HasStars)
+        {
+            lines.Add(Heading(L.T(character.IsAwakened ? "awakening.final" : "awakening.title")));
+            lines.Add(character.Describe(character.tiers));
+            if (character.NextStarText != null) lines.Add(character.NextStarText);
+        }
 
         if (character.combat != null)
         {

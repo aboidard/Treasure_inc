@@ -38,7 +38,12 @@ public class ArenaHeroAPI
     public string nameEn { get; set; }
     public string namePt { get; set; }
     public int level { get; set; }
+    /// <summary>The stars lit; null for a dummy, for a team enrolled before the stars, and from an older server.</summary>
+    public int? stars { get; set; }
+    /// <summary>The stars it can have.</summary>
+    public int? maxStars { get; set; }
 
+    public bool IsAwakened => stars.HasValue && maxStars > 0 && stars >= maxStars;
     public string DisplayName => L.CharacterName(num, name, nameEn, namePt);
 }
 

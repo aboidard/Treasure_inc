@@ -12,7 +12,8 @@ using UnityEngine.UI;
 ///   1. the portal charges. It starts with the color of the lowest rank and climbs the ranks one by one up to the
 ///      best rank of the draws: the longer and the wilder it gets, the better the best character drawn. A character
 ///      the portal features is announced right before the color of its rank (see FeaturedCutIn);
-///   2. each character comes out, with an entrance as impressive as its rank;
+///   2. each character comes out, with an entrance as impressive as its rank, then what the draw brings it: a star, the
+///      way to the next one, or tokens when it is at its maximum (see SummonStars). Nothing tells it before;
 ///   3. after several draws, they are all shown together.
 /// A touch goes on to the next step, and "Passer" skips to the end. Everything is built and animated by code, but
 /// SummonOffering and FeaturedCutIn, which are prefabs.
@@ -55,6 +56,7 @@ public class SummonAnimation : MonoBehaviour
     private RectTransform summary;
     private FeaturedCutIn cutIn;
     private GuaranteedBadge guaranteedBadge;
+    private SummonStars stars;
 
     // what Update animates; the coroutines only set these values
     private int colorTier;
@@ -152,6 +154,7 @@ public class SummonAnimation : MonoBehaviour
         tierOutline.effectColor = new Color(0f, 0f, 0f, 0.8f);
         tierOutline.effectDistance = new Vector2(3f, -3f);
 
+        stars = SummonStars.Create(stage);
         guaranteedBadge = GuaranteedBadge.Create(stage);
 
         summary =UIBuilder.Child("Summary", transform, middle, Vector2.zero, new Vector2(1040f, 900f));
@@ -386,6 +389,13 @@ public class SummonAnimation : MonoBehaviour
         tierText.rectTransform.localScale = Vector3.one;
         SetAlpha(nameText, 0f);
         SetAlpha(statusText, 0f);
+        // a server older than the stars, or a character without any: the text of the duplicates stays
+        bool withStars = stars != null && draw.HasStars;
+        bool tokensOnly = stars != null && !withStars && draw.duplicateTokens > 0;
+        bool staged = withStars || tokensOnly;
+        statusText.gameObject.SetActive(!staged);
+        if (staged) stars.Prepare(draw);
+        AwakenedFrame.Set(portrait, false);
         tapped = false;
 
         if (tier >= 4)
@@ -449,12 +459,19 @@ public class SummonAnimation : MonoBehaviour
         {
             SetAlpha(nameText, t / 0.2f);
             SetAlpha(statusText, t / 0.2f);
+            if (staged) stars.group.alpha = t / 0.2f;
             yield return null;
         }
         SetAlpha(nameText, 1f);
         SetAlpha(statusText, 1f);
+        if (staged) stars.group.alpha = 1f;
+        if (draw.IsAwakened && !draw.starGained) AwakenedFrame.Set(portrait, true);
         if (guaranteedBadge != null && draw.guaranteed) guaranteedBadge.gameObject.SetActive(true);
-        if (draw.BrokeATier && !skip)
+        if (staged)
+        {
+            if (!skip) yield return Awaken(draw, tier);
+        }
+        else if (draw.BrokeATier && !skip)
         {
             yield return TierBreak(draw);
         }
@@ -465,16 +482,20 @@ public class SummonAnimation : MonoBehaviour
         float sparkle = 0f;
         while (!tapped && !skip)
         {
-            if (draw.isNew)
+            if (staged)
+            {
+                if (draw.isNew || draw.starGained) stars.headline.rectTransform.localScale = Vector3.one * (1f + 0.05f * Mathf.Sin(clock * 6f));
+            }
+            else if (draw.isNew)
             {
                 statusText.rectTransform.localScale = Vector3.one * (1f + 0.07f * Mathf.Sin(clock * 7f));
             }
-            if (draw.BrokeATier)
+            if (!staged && draw.BrokeATier)
             {
                 tierText.rectTransform.localScale = Vector3.one * (1f + 0.05f * Mathf.Sin(clock * 6f));
             }
-            // the highest ranks keep shining
-            sparkle += Mathf.Max(0, tier - 3) * 10f * Time.unscaledDeltaTime;
+            // the highest ranks keep shining, and a character fully awakened
+            sparkle += Mathf.Max(0, draw.starGained && draw.IsAwakened ? 3 : tier - 3) * 10f * Time.unscaledDeltaTime;
             while (sparkle >= 1f)
             {
                 sparkle -= 1f;
@@ -484,8 +505,158 @@ public class SummonAnimation : MonoBehaviour
         }
     }
 
+    /// <summary>What the draw brings the character, once its name is shown: one of the four results.</summary>
+    private IEnumerator Awaken(DrawAPI draw, int tier)
+    {
+        if (draw.starGained)
+        {
+            if (draw.IsAwakened) yield return LastStar(draw, tier);
+            else yield return NewStar(draw);
+        }
+        else if (draw.duplicateTokens > 0)
+        {
+            yield return ExtraDuplicate(draw);
+        }
+        else if (draw.IsAwakened)
+        {
+            // the duplicates in excess are not converted by this server
+            stars.ShowNext(L.T("summon.at_max"));
+        }
+        else
+        {
+            yield return NextStar(draw);
+        }
+    }
+
+    /// <summary>A star lights: the sparks gather, it falls in its place, then what it gives is written.</summary>
+    private IEnumerator NewStar(DrawAPI draw)
+    {
+        yield return Gathering(0.35f, 90f);
+        RectTransform star = stars.LightStar(draw);
+        flashAlpha = Mathf.Max(flashAlpha, 0.55f);
+        shake = Mathf.Max(shake, 14f);
+        Burst(36, 1.5f);
+        SoundManager.Play(Sfx.SummonStep, 1.6f);
+        SoundManager.Play(Sfx.RevealRare);
+        yield return Stamp(star, 2.6f, 1.25f, 0.3f);
+        SoundManager.Play(Sfx.RankStamp);
+        stars.ShowGain(draw);
+        stars.ShowNext(draw.NextStarText);
+        Burst(12, 0.9f);
+        yield return Stamp(star, 1.25f, 1.15f, 0.15f);
+    }
+
     /// <summary>
-    /// The duplicate made the character break a tier: the status turns into a gain, then what it gave (a bonus on
+    /// The last star: the final awakening. The light of the portal comes back behind the character, the star falls with
+    /// a fanfare, then the gold frame closes around the portrait.
+    /// </summary>
+    private IEnumerator LastStar(DrawAPI draw, int tier)
+    {
+        SoundManager.Play(Sfx.PortalOpen, 1.3f);
+        shakeFloor = 8f;
+        float light = glowAlpha;
+        for (float t = 0f; t < 0.8f && !skip; t += Time.unscaledDeltaTime)
+        {
+            glowAlpha = Mathf.Lerp(light, 1f, t / 0.8f);
+            Gather(170f * Time.unscaledDeltaTime);
+            yield return null;
+        }
+        shakeFloor = 0f;
+        // gold, whatever the rank
+        colorTier = CharacterRank.Tier("S");
+        glowAlpha = 1f;
+        SetRays(maxRays);
+        rayAlpha = 0.4f;
+        spin = 320f;
+        flashAlpha = 1f;
+        shake = 45f;
+        Burst(80, 2f);
+        RectTransform star = stars.LightStar(draw);
+        SoundManager.Play(Sfx.SummonBurst, 1.2f, 0.9f);
+        SoundManager.Play(Sfx.RevealLegend);
+        yield return Stamp(star, 4f, 1.25f, 0.35f);
+        SoundManager.Play(Sfx.RankStamp);
+        stars.ShowGain(draw);
+        Burst(30, 1.2f);
+        yield return Stamp(stars.headline.rectTransform, 1.8f, 1f, 0.25f);
+
+        AwakenedFrame frame = AwakenedFrame.Set(portrait, true);
+        if (frame != null)
+        {
+            Image gold = frame.GetComponent<Image>();
+            for (float t = 0f; t < 0.3f && !skip; t += Time.unscaledDeltaTime)
+            {
+                float progress = t / 0.3f;
+                frame.transform.localScale = Vector3.one * Mathf.Lerp(1.7f, 1f, progress * progress);
+                SetAlpha(gold, progress);
+                yield return null;
+            }
+            frame.transform.localScale = Vector3.one;
+            SetAlpha(gold, 1f);
+        }
+        flashAlpha = Mathf.Max(flashAlpha, 0.8f);
+        shake = 30f;
+        Burst(50, 1.7f);
+        SoundManager.Play(Sfx.Hammer);
+        stars.ShowNext(L.T("summon.frame"), true);
+        // the rank takes its own color back
+        colorTier = tier;
+    }
+
+    /// <summary>No star: the duplicate enters the gauge, and how many are missing is written.</summary>
+    private IEnumerator NextStar(DrawAPI draw)
+    {
+        stars.ShowGain(draw);
+        stars.ShowNext(draw.NextStarText);
+        if (draw.isNew) yield break;
+        stars.ShowGauge(draw);
+        SoundManager.Play(Sfx.Tick);
+        for (float t = 0f; t < 0.3f && !skip; t += Time.unscaledDeltaTime)
+        {
+            stars.FillGauge(draw, t / 0.3f);
+            yield return null;
+        }
+        stars.FillGauge(draw, 1f);
+        if (draw.BrokeATier)
+        {
+            SoundManager.Play(Sfx.RevealRare);
+            Burst(16, 1f);
+        }
+    }
+
+    /// <summary>The character is at its maximum: the duplicate becomes tokens.</summary>
+    private IEnumerator ExtraDuplicate(DrawAPI draw)
+    {
+        stars.ShowTokens(draw.duplicateTokens);
+        stars.ShowNext(L.T("summon.to_tokens"));
+        SoundManager.Play(Sfx.Coins);
+        Burst(18, 1f);
+        yield return Stamp(stars.tokens.transform.parent, 1.8f, 1f, 0.25f);
+    }
+
+    private IEnumerator Gathering(float duration, float sparksPerSecond)
+    {
+        for (float t = 0f; t < duration && !skip; t += Time.unscaledDeltaTime)
+        {
+            Gather(sparksPerSecond * Time.unscaledDeltaTime);
+            yield return null;
+        }
+    }
+
+    /// <summary>Something falls on the card, from a scale to another.</summary>
+    private IEnumerator Stamp(Transform stamped, float from, float to, float duration)
+    {
+        for (float t = 0f; t < duration && !skip; t += Time.unscaledDeltaTime)
+        {
+            float progress = t / duration;
+            stamped.localScale = Vector3.one * Mathf.Lerp(from, to, progress * progress);
+            yield return null;
+        }
+        stamped.localScale = Vector3.one * to;
+    }
+
+    /// <summary>
+    /// With a server older than the stars. The duplicate made the character break a tier: the status turns into a gain, then what it gave (a bonus on
     /// the stats, a skill) is stamped under it, with a flash and a burst of sparks. It lasts a second at most.
     /// </summary>
     private IEnumerator TierBreak(DrawAPI draw)
@@ -536,8 +707,11 @@ public class SummonAnimation : MonoBehaviour
 
         const int columns = 5;
         int rows = Mathf.CeilToInt(draws.Count / (float)columns);
-        Vector2 cellSize = new Vector2(196f, 300f);
-        Vector2 spacing = new Vector2(208f, 320f);
+        // the cards are higher when they say what each draw brings (see SummonStarBadge)
+        bool withStars = draws.Any(draw => draw.HasStars || draw.duplicateTokens > 0);
+        float band = withStars ? 0.14f : 0f;
+        Vector2 cellSize = new Vector2(196f, withStars ? 336f : 300f);
+        Vector2 spacing = new Vector2(208f, withStars ? 356f : 320f);
         for (int i = 0; i < draws.Count; i++)
         {
             DrawAPI draw = draws[i];
@@ -548,17 +722,22 @@ public class SummonAnimation : MonoBehaviour
             RectTransform cell = UIBuilder.Child("Draw" + i, summary, new Vector2(0.5f, 0.5f), position, cellSize);
             Color rankColor = CharacterRank.Color(draw.rank);
             UIBuilder.Image(cell, null, new Color(rankColor.r, rankColor.g, rankColor.b, 0.4f), false);
-            Image picture = UIBuilder.Image(UIBuilder.Child("Portrait", cell, new Vector2(0.06f, 0.24f), new Vector2(0.94f, 0.98f)),
+            Image picture = UIBuilder.Image(UIBuilder.Child("Portrait", cell, new Vector2(0.06f, 0.24f + band), new Vector2(0.94f, withStars ? 0.87f : 0.98f)),
                 CharacterArt.Portrait(draw.num), Color.white, false);
             picture.preserveAspect = true;
             picture.enabled = picture.sprite != null;
-            Text rank = UIBuilder.Text(UIBuilder.Child("Rank", cell, new Vector2(0.05f, 0.02f), new Vector2(0.5f, 0.24f)),
+            Text rank = UIBuilder.Text(UIBuilder.Child("Rank", cell, new Vector2(0.05f, 0.02f + band), new Vector2(0.5f, 0.24f + band)),
                 UIBuilder.ModelText, draw.rank, 44, TextAnchor.MiddleLeft);
             rank.color = rankColor;
-            Text status = UIBuilder.Text(UIBuilder.Child("Status", cell, new Vector2(0.5f, 0.02f), new Vector2(0.96f, 0.24f)),
-                UIBuilder.ModelText, draw.isNew ? "NEW" : "x" + draw.copies, 34, TextAnchor.MiddleRight);
+            Text status = UIBuilder.Text(UIBuilder.Child("Status", cell, new Vector2(0.5f, 0.02f + band), new Vector2(0.96f, 0.24f + band)),
+                UIBuilder.ModelText, draw.isNew ? "NEW" : draw.duplicateTokens > 0 ? L.T("summon.max") : "x" + draw.copies, 34, TextAnchor.MiddleRight);
             status.color = draw.isNew ? newColor : duplicateColor;
-            if (draw.BrokeATier)
+            if (draw.HasStars || draw.duplicateTokens > 0)
+            {
+                AwakenedFrame.Set(picture, draw.IsAwakened);
+                SummonStarBadge.Create(cell, draw);
+            }
+            else if (draw.BrokeATier)
             {
                 // a duplicate that broke a tier: its gain is marked over the portrait
                 Text gain = UIBuilder.Text(UIBuilder.Child("Tier", cell, new Vector2(0.02f, 0.84f), new Vector2(0.98f, 0.99f)),
@@ -581,6 +760,7 @@ public class SummonAnimation : MonoBehaviour
             }
             cell.localScale = Vector3.one;
         }
+        if (withStars) SummonTotals.Create(summary, draws, (rows - 2) * spacing.y / 2f);
 
         tapped = false;
         while (!tapped)
@@ -619,6 +799,7 @@ public class SummonAnimation : MonoBehaviour
         nameText.gameObject.SetActive(shown);
         statusText.gameObject.SetActive(shown);
         tierText.gameObject.SetActive(shown);
+        if (stars != null) stars.gameObject.SetActive(false);
         // it comes with the name, when there is a guarantee
         if (guaranteedBadge != null) guaranteedBadge.gameObject.SetActive(false);
     }

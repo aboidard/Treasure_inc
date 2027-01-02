@@ -5920,6 +5920,135 @@ MonoBehaviour:
     m_Localized: daily discount
     m_Metadata:
       m_Items: []
+  - m_Id: 8965148624683008
+    m_Localized: '{0} duplicate'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237440
+    m_Localized: '{0} duplicates'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237441
+    m_Localized: Awakening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237442
+    m_Localized: Final awakening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237443
+    m_Localized: 1st star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237444
+    m_Localized: 2nd star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237445
+    m_Localized: 3rd star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237446
+    m_Localized: 4th star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237447
+    m_Localized: 1st
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237448
+    m_Localized: 2nd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237449
+    m_Localized: 3rd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237450
+    m_Localized: 4th
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237451
+    m_Localized: '{0} more duplicate before the {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237452
+    m_Localized: '{0} more duplicates before the {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237453
+    m_Localized: Extra duplicates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237454
+    m_Localized: Your extra duplicates earned you {0}. Spend them in the recruitment
+      exchange.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237455
+    m_Localized: This duplicate lights the {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237456
+    m_Localized: 1st STAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237457
+    m_Localized: 2nd STAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237458
+    m_Localized: 3rd STAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237459
+    m_Localized: 4th STAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237460
+    m_Localized: FINAL AWAKENING!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237461
+    m_Localized: Gold frame unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237462
+    m_Localized: At maximum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237463
+    m_Localized: This duplicate becomes tokens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237464
+    m_Localized: STAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237465
+    m_Localized: AWAKENED!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237466
+    m_Localized: MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237467
+    m_Localized: '{0} star gained'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237468
+    m_Localized: '{0} stars gained'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237469
+    m_Localized: 'Extra duplicates: +{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8970009739132928
+    m_Localized: at {0} duplicates
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

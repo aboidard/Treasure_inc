@@ -8,6 +8,7 @@ public class ArenaHeroView : MonoBehaviour
     public Text level;
     [Tooltip("One square per skill, gold when it is chosen; may be empty")]
     public Image[] skills;
+    public StarRow stars;
     [Tooltip("Shown while the character waits for a place")]
     public GameObject picked;
     public Button button;
@@ -21,6 +22,8 @@ public class ArenaHeroView : MonoBehaviour
         portrait.enabled = character != null;
         if (character != null) portrait.sprite = character.graphics;
         level.text = character != null ? L.F("arena.level_short", character.level) : "";
+        if (stars != null) stars.Show(character);
+        AwakenedFrame.Set(portrait, character != null && character.IsAwakened);
         for (int i = 0; i < skills.Length; i++)
         {
             skills[i].enabled = character != null;

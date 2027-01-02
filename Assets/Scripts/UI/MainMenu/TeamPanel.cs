@@ -13,9 +13,10 @@ using UnityEngine.UI;
 ///   ListCrewMask/ListCrew/*                the portraits of the characters 1, 2, 3... (the art of the project);
 ///                                          the first one is the model of the list, which holds one portrait per
 ///                                          character of the user and scrolls sideways
-/// Built by code: the row of sorts and filters above the list (CharacterFilterBar), the star of the portrait,
+/// Built by code: the row of sorts and filters above the list (CharacterFilterBar), the heart of the portrait,
 /// which makes the selected character a favorite, and the "Stats" button of the description, which opens the
-/// stats and the skills of the selected character in their own screen (CharacterDetails).
+/// stats and the skills of the selected character in their own screen (CharacterDetails). The stars of the characters
+/// and the gold frame of those fully awakened come from prefabs (StarRow, AwakenedFrame).
 /// The panels built by code with the frame of this one are created here: RecruitPanel, ForgePanel, QuestPanel and
 /// GiftPanel; so are the shop and the arena, from their prefabs.
 /// </summary>
@@ -72,7 +73,8 @@ public class TeamPanel : Panel
     private Text description;
     private int selected = 1;
     private CharacterListOptions options;
-    private Image favoriteStar;
+    private Image favoriteHeart;
+    private StarRow photoStars;
     private Text noMatch;
     // what the list shows: it is rebuilt when this changes
     private string crewShown;
@@ -148,15 +150,17 @@ public class TeamPanel : Panel
             description, L.T("filter.none"), 40, TextAnchor.MiddleCenter);
         noMatch.enabled = false;
 
-        // the star of the big portrait: the selected character is a favorite, or not
-        RectTransform star = UIBuilder.Child("Favorite", photo.transform, new Vector2(0.7f, 0.76f), new Vector2(0.99f, 0.99f));
-        favoriteStar = UIBuilder.Image(star, CharacterFilterBar.Star, notFavoriteColor, true);
-        favoriteStar.preserveAspect = true;
-        Shadow starShadow = star.gameObject.AddComponent<Shadow>();
-        starShadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
-        starShadow.effectDistance = new Vector2(3f, -3f);
-        Button favorite = star.gameObject.AddComponent<Button>();
-        favorite.targetGraphic = favoriteStar;
+        photoStars = StarRow.Create(StarRow.OnPortrait, photo.transform);
+
+        // the heart of the big portrait: the selected character is a favorite, or not
+        RectTransform heart = UIBuilder.Child("Favorite", photo.transform, new Vector2(0.7f, 0.76f), new Vector2(0.99f, 0.99f));
+        favoriteHeart = UIBuilder.Image(heart, CharacterFilterBar.Heart, notFavoriteColor, true);
+        favoriteHeart.preserveAspect = true;
+        Shadow heartShadow = heart.gameObject.AddComponent<Shadow>();
+        heartShadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
+        heartShadow.effectDistance = new Vector2(3f, -3f);
+        Button favorite = heart.gameObject.AddComponent<Button>();
+        favorite.targetGraphic = favoriteHeart;
         favorite.onClick.AddListener(OnClickFavorite);
 
         RecruitPanel.Create(panel);
@@ -190,6 +194,7 @@ public class TeamPanel : Panel
             {
                 ExpeditionManager.instance.RecoverLostExpeditions();
                 if (IsOpen()) Render();
+                CharacterManager.Instance.TellConversion();
             }
             else if (attempts > 1)
             {
@@ -317,7 +322,7 @@ public class TeamPanel : Panel
 
         FillCrewList(characters);
         noMatch.enabled = characters.Count == 0 && CharacterManager.Instance.characters.Count > 0;
-        favoriteStar.color = character != null && character.IsFavorite ? CharacterFilterBar.FavoriteColor : notFavoriteColor;
+        favoriteHeart.color = character != null && character.IsFavorite ? CharacterFilterBar.FavoriteColor : notFavoriteColor;
         foreach (CrewView view in crew)
         {
             GameCharacter member = CharacterManager.Instance.Get(view.num);
@@ -330,6 +335,8 @@ public class TeamPanel : Panel
             photo.sprite = character.graphics;
             photoBackground.sprite = character.graphics;
         }
+        if (photoStars != null) photoStars.Show(character);
+        AwakenedFrame.Set(photo, character != null && character.IsAwakened);
 
         foreach (SlotView view in slots)
         {
@@ -351,13 +358,13 @@ public class TeamPanel : Panel
     }
 
     /// <summary>
-    /// One portrait per character, in the order given, with its rank, its level and a star when it is a favorite;
+    /// One portrait per character, in the order given, with its rank, its level, its stars and a heart when it is a favorite;
     /// rebuilt only when one of these changed.
     /// </summary>
     private void FillCrewList(List<GameCharacter> characters)
     {
         string shown = string.Join(";", characters.Select(character =>
-            character.num + ":" + character.level + ":" + (character.IsFavorite ? "f" : "")));
+            character.num + ":" + character.level + ":" + (character.IsFavorite ? "f" : "") + ":" + character.stars + "/" + character.MaxStars));
         if (shown == crewShown) return;
         crewShown = shown;
 
@@ -390,13 +397,18 @@ public class TeamPanel : Panel
             Outlined(level);
             if (character.IsFavorite)
             {
-                Image star = UIBuilder.Image(UIBuilder.Child("Favorite", member.transform, new Vector2(0.68f, 0.72f), new Vector2(0.94f, 0.96f)),
-                    CharacterFilterBar.Star, CharacterFilterBar.FavoriteColor, false);
-                star.preserveAspect = true;
-                Outline starOutline = star.gameObject.AddComponent<Outline>();
-                starOutline.effectColor = new Color(0f, 0f, 0f, 0.85f);
-                starOutline.effectDistance = new Vector2(2f, -2f);
+                Image heart = UIBuilder.Image(UIBuilder.Child("Favorite", member.transform, new Vector2(0.68f, 0.72f), new Vector2(0.94f, 0.96f)),
+                    CharacterFilterBar.Heart, CharacterFilterBar.FavoriteColor, false);
+                heart.preserveAspect = true;
+                Outline heartOutline = heart.gameObject.AddComponent<Outline>();
+                heartOutline.effectColor = new Color(0f, 0f, 0f, 0.85f);
+                heartOutline.effectDistance = new Vector2(2f, -2f);
             }
+
+            // the gold frame is under the border, which keeps the color of the selected character
+            AwakenedFrame.Set(view.portrait, character.IsAwakened);
+            StarRow stars = StarRow.Create(StarRow.InList, member.transform);
+            if (stars != null) stars.Show(character);
 
             int num = character.num;
             member.AddComponent<Button>().onClick.AddListener(() => OnClickCharacter(num));
@@ -423,6 +435,7 @@ public class TeamPanel : Panel
             text += "   x" + character.copies;
         }
         text += "\n" + character.LevelText;
+        if (character.IsAwakened) text += "\n<color=" + UISkin.Hex(UISkins.Current.highlight) + ">" + L.T("awakening.final") + "</color>";
         if (!character.IsAvailable)
         {
             text += "\n<color=" + UISkin.Hex(UISkins.Current.error) + ">" + character.AwayText + "</color>";

@@ -192,6 +192,24 @@ Places, tailles et couleurs : prefabs `SummonExtras` (probabilités, jauge, jeto
 `SummonExchangePanel`, `SummonRatesPanel` et `GuaranteedBadge` de `Resources/Prefabs` ; images : `Resources/Sprites/summon_token`
 et `Resources/Sprites/discount_ribbon` (les deux queues du ruban sont ses bords de découpe).
 
+### Éveil par doublons
+
+Les étoiles (4 au plus) sont calculées par le serveur à partir des paliers du personnage : `stars`, `starsAt` et
+`nextStarIn` des personnages, des tirages et de l'échange, `stars` et `maxStars` des équipes d'arène. Le client ne fait que
+les montrer (`Awakening`, classe de base de ces entités). Serveur qui ne les connaît pas : ni étoile ni cadre, et
+l'affichage d'avant (« PALIER FRANCHI ! », « Doublon : déjà x3 »).
+
+- **Résultat d'une invocation** (`SummonAnimation.Awaken`) : étoile gagnée, jauge vers la prochaine, éveil final avec son
+  cadre doré, ou jetons d'un doublon en trop (`duplicateTokens`). En x10, une étiquette par carte (`SummonStarBadge`) et le
+  total dessous (`SummonTotals`).
+- **Ailleurs** : étoiles (`StarRow`) dans l'équipe, la fiche Stats, l'échange et l'arène ; cadre doré seul
+  (`AwakenedFrame`) sur les très petits portraits. Le cadre ne remplace pas la couleur de sélection.
+- **Anciens doublons** : le serveur les convertit une fois ; `CharacterManager.TellConversion` l'annonce, puis prévient le
+  serveur que le message est lu.
+
+Places, tailles et couleurs : prefabs de `Resources/Prefabs/Awakening` ; images : `star_on`, `star_off`, `heart` et
+`awakened_frame` de `Resources/Sprites`.
+
 ### Skins des équipements
 
 Le `graphics` d'un objet est son rang dans `ItemManager.sprites` : les 181 sprites de la planche `roguelikeitems`
@@ -265,13 +283,13 @@ ont la même rangée de boutons (`CharacterFilterBar`), de gauche à droite :
 - **Tri** : un clic passe au suivant (numéro, rang, niveau, puissance, nom). La puissance est la somme des
   caractéristiques, équipement compris.
 - **Flèche** : sens du tri.
-- **Étoile** : n'afficher que les favoris.
+- **Cœur** : n'afficher que les favoris.
 - **Dispo** : n'afficher que les personnages qui ne sont pas en expédition (absent de la collection).
 - **D … SSS** : masquer ou afficher les personnages d'un rang.
 
 Chaque écran garde ses propres réglages (`CharacterListOptions`), conservés dans les préférences de l'appareil.
 
-Un personnage devient **favori** par l'étoile de son portrait (grand portrait de l'écran d'équipe, ou coin du portrait
+Un personnage devient **favori** par le cœur de son portrait (grand portrait de l'écran d'équipe, ou coin du portrait
 dans le choix du personnage). Les favoris passent toujours en tête des listes, quel que soit le tri. Ils sont conservés
 dans les préférences de l'appareil, par compte (`CharacterFavorites`) : le serveur ne les connaît pas.
 

@@ -430,11 +430,12 @@ public class RecruitPanel : Panel
                 UIBuilder.ModelText, state, 30, TextAnchor.MiddleRight);
             level.color = UISkins.Current.textOnPanel;
             Readable(level);
+            AwakenedFrame.Set(portrait, owned.IsAwakened);
             if (owned.IsFavorite)
             {
-                Image star = UIBuilder.Image(UIBuilder.Child("Favorite", frame, new Vector2(0.72f, 0.78f), new Vector2(0.96f, 0.97f)),
-                    CharacterFilterBar.Star, CharacterFilterBar.FavoriteColor, false);
-                star.preserveAspect = true;
+                Image heart = UIBuilder.Image(UIBuilder.Child("Favorite", frame, new Vector2(0.72f, 0.78f), new Vector2(0.96f, 0.97f)),
+                    CharacterFilterBar.Heart, CharacterFilterBar.FavoriteColor, false);
+                heart.preserveAspect = true;
             }
         }
     }

@@ -14,12 +14,24 @@ public class CharacterFilterBar : MonoBehaviour
     private const float gap = 0.01f;
     private static readonly string[] ranks = { "D", "C", "B", "A", "S", "SS", "SSS" };
     private static readonly Color offTint = new Color(1f, 1f, 1f, 0.35f);
-    public static readonly Color FavoriteColor = new Color(1f, 0.8f, 0.15f);
+    public static readonly Color FavoriteColor = new Color(1f, 0.33f, 0.42f);
+    public static readonly Color StarColor = new Color(1f, 0.8f, 0.15f);
 
     private static Sprite star;
+    private static Sprite heart;
     private static Sprite arrow;
 
-    /// <summary>A star, white: the mark of a favorite character.</summary>
+    /// <summary>A heart, white: the mark of a favorite character (Resources/Sprites/heart.png).</summary>
+    public static Sprite Heart
+    {
+        get
+        {
+            if (heart == null) heart = Resources.Load<Sprite>("Sprites/heart");
+            return heart;
+        }
+    }
+
+    /// <summary>A star, white: the difficulty of a location or of an event.</summary>
     public static Sprite Star
     {
         get
@@ -126,8 +138,8 @@ public class CharacterFilterBar : MonoBehaviour
 
         Button favorites = UIBuilder.Button(cells[cell++], "", 30, () => Change(options.ToggleFavoritesOnly));
         favoritesButton = favorites.GetComponent<Image>();
-        favoritesIcon = Icon(favorites, Star);
-        // the star and the ranks keep their own colors: they are read on the darker button
+        favoritesIcon = Icon(favorites, Heart);
+        // the heart and the ranks keep their own colors: they are read on the darker button
         SkinButton.Set(favorites, true);
 
         if (withAvailability)

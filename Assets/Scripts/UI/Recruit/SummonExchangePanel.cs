@@ -108,7 +108,10 @@ public class SummonExchangePanel : Panel
         int tokens = CharacterManager.Instance.summons.tokens;
         string text = L.F("exchange.confirm", L.N("count.token", offer.price), offer.DisplayName)
             + "\n" + L.F("exchange.left", L.N("count.token", tokens - offer.price));
-        if (offer.copies > 0) text += "\n\n" + L.F("exchange.duplicate", offer.copies);
+        // what one more copy brings; only its number from an older server
+        string stars = offer.copies == 0 ? null : offer.nextStarIn == 1 ? L.F("exchange.star", Awakening.StarName(offer.stars.Value + 1)) : offer.NextStarText;
+        if (stars != null) text += "\n\n" + stars;
+        else if (offer.copies > 0) text += "\n\n" + L.F("exchange.duplicate", offer.copies);
         Navigation.Ask(L.T("exchange.title"), text, L.T("exchange.button"), () => Buy(offer));
     }
 

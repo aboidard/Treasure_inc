@@ -5960,6 +5960,134 @@ MonoBehaviour:
     m_Localized: desconto do dia
     m_Metadata:
       m_Items: []
+  - m_Id: 8965148624683008
+    m_Localized: '{0} repetido'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237440
+    m_Localized: '{0} repetidos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237441
+    m_Localized: Despertar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237442
+    m_Localized: Despertar final
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237443
+    m_Localized: "1\xAA estrela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237444
+    m_Localized: "2\xAA estrela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237445
+    m_Localized: "3\xAA estrela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237446
+    m_Localized: "4\xAA estrela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237447
+    m_Localized: "1\xAA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237448
+    m_Localized: "2\xAA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237449
+    m_Localized: "3\xAA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237450
+    m_Localized: "4\xAA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237451
+    m_Localized: Falta {0} repetido para a {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237452
+    m_Localized: Faltam {0} repetidos para a {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237453
+    m_Localized: Repetidos a mais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237454
+    m_Localized: Seus repetidos a mais renderam {0}. Use tudo na troca do recrutamento.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237455
+    m_Localized: Este repetido acende a {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237456
+    m_Localized: "1\xAA ESTRELA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237457
+    m_Localized: "2\xAA ESTRELA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237458
+    m_Localized: "3\xAA ESTRELA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237459
+    m_Localized: "4\xAA ESTRELA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237460
+    m_Localized: DESPERTAR FINAL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237461
+    m_Localized: Moldura dourada liberada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237462
+    m_Localized: "No m\xE1ximo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237463
+    m_Localized: Este repetido vira fichas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237464
+    m_Localized: ESTRELA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237465
+    m_Localized: DESPERTAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237466
+    m_Localized: "M\xC1X"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237467
+    m_Localized: '{0} estrela ganha'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237468
+    m_Localized: '{0} estrelas ganhas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8965148658237469
+    m_Localized: 'Repetidos a mais: +{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8970009739132928
+    m_Localized: com {0} repetidos
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

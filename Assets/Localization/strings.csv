@@ -582,6 +582,38 @@ summon.guaranteed,GUARANTEED,GARANTI,GARANTIDO
 summon.tier,TIER REACHED!  (x{0}),PALIER FRANCHI !  (x{0}),NOVO PATAMAR!  (x{0})
 summon.result,Result,Résultat,Resultado
 summon.tier_badge,TIER!,PALIER !,PATAMAR!
+count.duplicate.one,{0} duplicate,{0} doublon,{0} repetido
+count.duplicate.other,{0} duplicates,{0} doublons,{0} repetidos
+awakening.title,Awakening,Éveil,Despertar
+awakening.final,Final awakening,Éveil final,Despertar final
+awakening.star.1,1st star,1re étoile,1ª estrela
+awakening.star.2,2nd star,2e étoile,2ª estrela
+awakening.star.3,3rd star,3e étoile,3ª estrela
+awakening.star.4,4th star,4e étoile,4ª estrela
+awakening.short.1,1st,1re,1ª
+awakening.short.2,2nd,2e,2ª
+awakening.short.3,3rd,3e,3ª
+awakening.short.4,4th,4e,4ª
+awakening.next.one,{0} more duplicate before the {1},Encore {0} doublon avant la {1},Falta {0} repetido para a {1}
+awakening.next.other,{0} more duplicates before the {1},Encore {0} doublons avant la {1},Faltam {0} repetidos para a {1}
+awakening.at,at {0} duplicates,à {0} doublons,com {0} repetidos
+awakening.converted.title,Extra duplicates,Doublons en trop,Repetidos a mais
+awakening.converted,Your extra duplicates earned you {0}. Spend them in the recruitment exchange.,Vos doublons en trop vous ont rapporté {0}. Ils se dépensent à l'échange du recrutement.,Seus repetidos a mais renderam {0}. Use tudo na troca do recrutamento.
+exchange.star,This duplicate lights the {0}!,Ce doublon allume la {0} !,Este repetido acende a {0}!
+summon.star.1,1st STAR!,1re ÉTOILE !,1ª ESTRELA!
+summon.star.2,2nd STAR!,2e ÉTOILE !,2ª ESTRELA!
+summon.star.3,3rd STAR!,3e ÉTOILE !,3ª ESTRELA!
+summon.star.4,4th STAR!,4e ÉTOILE !,4ª ESTRELA!
+summon.awakened,FINAL AWAKENING!,ÉVEIL FINAL !,DESPERTAR FINAL!
+summon.frame,Gold frame unlocked,Cadre doré débloqué,Moldura dourada liberada
+summon.at_max,At maximum,Au maximum,No máximo
+summon.to_tokens,This duplicate becomes tokens,Ce doublon devient des jetons,Este repetido vira fichas
+summon.star_badge,STAR!,ÉTOILE !,ESTRELA!
+summon.awakened_badge,AWAKENED!,ÉVEIL !,DESPERTAR!
+summon.max,MAX,MAX,MÁX
+summon.stars_gained.one,{0} star gained,{0} étoile gagnée,{0} estrela ganha
+summon.stars_gained.other,{0} stars gained,{0} étoiles gagnées,{0} estrelas ganhas
+summon.duplicate_tokens,Extra duplicates: +{0},Doublons en trop : +{0},Repetidos a mais: +{0}
 filter.available,Free,Dispo,Livres
 filter.sort,Sort: {0},Tri : {0},Ordem: {0}
 sort.number,Number,Numéro,Número

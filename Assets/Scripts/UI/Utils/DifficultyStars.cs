@@ -43,7 +43,7 @@ public static class DifficultyStars
         {
             RectTransform star = (RectTransform)row.GetChild(i);
             star.gameObject.SetActive(i < shown);
-            star.GetComponent<Image>().color = i < lit ? CharacterFilterBar.FavoriteColor : off;
+            star.GetComponent<Image>().color = i < lit ? CharacterFilterBar.StarColor : off;
             if (!extended) continue;
             float left = 0.5f + (i - shown / 2f) / Max;
             star.anchorMin = new Vector2(left, star.anchorMin.y);

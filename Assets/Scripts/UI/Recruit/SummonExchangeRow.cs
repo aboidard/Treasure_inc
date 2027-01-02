@@ -10,8 +10,10 @@ public class SummonExchangeRow : MonoBehaviour
     public Image portrait;
     public Text rank;
     public Text characterName;
-    [Tooltip("New, duplicate, or at its maximum")]
+    [Tooltip("New, at its maximum, or the duplicates missing for the next star")]
     public Text state;
+    [Tooltip("The stars of a character the player has")]
+    public StarRow stars;
     public GameObject priceRow;
     public Text price;
     public Button button;
@@ -28,7 +30,9 @@ public class SummonExchangeRow : MonoBehaviour
         rank.text = CharacterRank.Colored(offer.rank);
         characterName.text = offer.DisplayName;
         state.text = offer.IsComplete ? L.T("exchange.max")
-            : offer.copies > 0 ? L.F("exchange.duplicate", offer.copies) : L.T("exchange.new");
+            : offer.copies == 0 ? L.T("exchange.new") : offer.NextStarText ?? L.F("exchange.duplicate", offer.copies);
+        stars.Show(offer.copies > 0 ? offer : null);
+        AwakenedFrame.Set(portraitFrame, offer.copies > 0 && offer.IsAwakened);
         int lacking = offer.price - tokens;
         priceRow.SetActive(!offer.IsComplete);
         price.text = UIBuilder.Number(offer.price);
