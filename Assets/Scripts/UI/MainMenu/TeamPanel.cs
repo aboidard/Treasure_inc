@@ -161,6 +161,7 @@ public class TeamPanel : Panel
 
         RecruitPanel.Create(panel);
         SummonExchangePanel.Create(panel);
+        SummonRatesPanel.Create(panel);
         ForgePanel.Create(panel);
         ShopPanel.Create(panel);
         ArenaPanel.Create(panel);

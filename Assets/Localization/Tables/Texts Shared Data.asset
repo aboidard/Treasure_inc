@@ -719,6 +719,10 @@ MonoBehaviour:
     m_Key: recruit.error.portal
     m_Metadata:
       m_Items: []
+  - m_Id: 8870009776504832
+    m_Key: recruit.error.discount
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646668845122
     m_Key: recruit.error.failed
     m_Metadata:
@@ -2169,6 +2173,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8709497277251588
     m_Key: recruit.tokens.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253568
+    m_Key: recruit.rates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253569
+    m_Key: recruit.discount
     m_Metadata:
       m_Items: []
   - m_Id: 8709497277251589

@@ -3,16 +3,23 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// What the recruitment shows of the guarantee and of the tokens: the gauge "SS ou mieux garanti dans N tirages", the
-/// tokens each draw gives, and the button of the exchange with the tokens of the user. Laid out in the prefab
+/// What the recruitment shows around the portal: the button of its characters and their chances, the gauge of the guarantee
+/// ("SS ou mieux garanti dans N tirages"), the tokens each draw gives, the button of the exchange with the tokens of the
+/// user, and the ribbon of the daily discount on the button of one draw. Laid out in the prefab
 /// Resources/Prefabs/SummonExtras, over the whole panel; the code fills it. Each part hides when it has nothing to say.
 /// </summary>
 public class SummonExtras : MonoBehaviour
 {
     private const string Prefab = "Prefabs/SummonExtras";
 
-    [Tooltip("The box of the chances while the guarantee or the tokens are shown: it is not drawn, only its anchors count")]
-    public RectTransform ratesPlace;
+    [Header("The chances")]
+    public Button ratesButton;
+    public Text ratesLabel;
+
+    [Header("The daily discount")]
+    [Tooltip("On the button of one draw, while the discount is still to use today")]
+    public GameObject discountRibbon;
+    public Text discountLabel;
 
     [Header("The guarantee")]
     public GameObject gauge;
@@ -31,12 +38,12 @@ public class SummonExtras : MonoBehaviour
     private int earnedSize;
 
     /// <summary>The extras over the panel of the recruitment; null when the prefab is missing.</summary>
-    public static SummonExtras Create(Transform panel, Action onExchange)
+    public static SummonExtras Create(Transform panel, Action onExchange, Action onRates)
     {
         SummonExtras model = Resources.Load<SummonExtras>(Prefab);
         if (model == null)
         {
-            Debug.LogError("Resources/" + Prefab + " not found : no guarantee nor exchange");
+            Debug.LogError("Resources/" + Prefab + " not found : no chances, guarantee, exchange nor ribbon");
             return null;
         }
         SummonExtras extras = Instantiate(model, panel, false);
@@ -44,19 +51,22 @@ public class SummonExtras : MonoBehaviour
         extras.gaugeSize = extras.gaugeText.fontSize;
         extras.earnedSize = extras.earnedText.fontSize;
         extras.exchangeButton.onClick.AddListener(() => onExchange());
+        extras.ratesButton.onClick.AddListener(() => onRates());
         extras.Show(null, null);
         return extras;
     }
 
     private static bool GivesTokens(PortalAPI portal) => portal != null && (portal.tokens ?? 0) > 0;
 
-    /// <summary>The portal has a guarantee or gives tokens: the box of the chances leaves them their place.</summary>
-    public static bool IsFor(PortalAPI portal) => portal.pity != null || GivesTokens(portal);
-
     /// <param name="portal">the portal shown; null: none</param>
     /// <param name="summons">null until the server told them, and with an older server</param>
     public void Show(PortalAPI portal, SummonsAPI summons)
     {
+        ratesButton.gameObject.SetActive(portal != null);
+        ratesLabel.text = L.T("recruit.rates");
+        discountRibbon.SetActive(CharacterManager.Instance.HasDiscount(portal));
+        discountLabel.text = L.T("recruit.discount");
+
         bool guarantee = portal?.pity != null && summons != null;
         gauge.SetActive(guarantee);
         if (guarantee)

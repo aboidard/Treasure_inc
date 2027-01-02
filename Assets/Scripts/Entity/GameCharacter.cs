@@ -154,6 +154,8 @@ public class CharacterAPI
     public Dictionary<string, ItemAPI> equipment { get; set; }
     /// <summary>In a portal: it is about this character, announced when it is drawn (FeaturedCutIn); false from an older server.</summary>
     public bool featured { get; set; }
+    /// <summary>In a portal: its chance of being drawn, in percent.</summary>
+    public double rate { get; set; }
 }
 
 /// <summary>
@@ -234,6 +236,8 @@ public class PortalAPI
     public PityAPI pity { get; set; }
     /// <summary>The tokens each draw gives; null from an older server, which has neither tokens nor exchange.</summary>
     public int? tokens { get; set; }
+    /// <summary>The price in gems of the one draw a day at the discount; null when the portal has none (or from an older server).</summary>
+    public int? discountCost { get; set; }
 }
 
 /// <summary>The guarantee of a portal: a character of this rank or better, at this draw at the latest.</summary>
@@ -252,6 +256,8 @@ public class SummonsAPI
     public int tokens { get; set; }
     /// <summary>By portal, the draws made since the last character of the guaranteed rank; absent: none.</summary>
     public Dictionary<string, int> pity { get; set; }
+    /// <summary>The ids of the portals whose daily discount is still to use today; null from an older server.</summary>
+    public List<string> discounts { get; set; }
     /// <summary>The characters that can be bought with tokens now.</summary>
     public List<ExchangeOfferAPI> characters { get; set; }
 }
@@ -306,6 +312,8 @@ public class RecruitRequest
 {
     public string portal { get; set; }
     public int count { get; set; }
+    /// <summary>The draw of the daily discount.</summary>
+    public bool discount { get; set; }
 }
 
 /// <summary>The answer to a recruitment: the characters drawn, in order, and the state of the user afterwards.</summary>
