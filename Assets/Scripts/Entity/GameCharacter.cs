@@ -230,6 +230,68 @@ public class PortalAPI
     public List<RankRateAPI> rates { get; set; }
     /// <summary>Every character the portal can give.</summary>
     public List<CharacterAPI> characters { get; set; }
+    /// <summary>What the portal guarantees after enough draws; null when nothing (or from an older server).</summary>
+    public PityAPI pity { get; set; }
+    /// <summary>The tokens each draw gives; null from an older server, which has neither tokens nor exchange.</summary>
+    public int? tokens { get; set; }
+}
+
+/// <summary>The guarantee of a portal: a character of this rank or better, at this draw at the latest.</summary>
+[System.Serializable]
+public class PityAPI
+{
+    public string rank { get; set; }
+    public int draws { get; set; }
+}
+
+/// <summary>What the summons gave the user beside the characters: its tokens, and where it is from each guarantee.</summary>
+[System.Serializable]
+public class SummonsAPI
+{
+    /// <summary>The tokens of the user, the same for every portal.</summary>
+    public int tokens { get; set; }
+    /// <summary>By portal, the draws made since the last character of the guaranteed rank; absent: none.</summary>
+    public Dictionary<string, int> pity { get; set; }
+    /// <summary>The characters that can be bought with tokens now.</summary>
+    public List<ExchangeOfferAPI> characters { get; set; }
+}
+
+/// <summary>A character to buy with tokens.</summary>
+[System.Serializable]
+public class ExchangeOfferAPI
+{
+    public int num { get; set; }
+    public string name { get; set; }
+    public string nameEn { get; set; }
+    public string namePt { get; set; }
+    public string rank { get; set; }
+    public int price { get; set; }
+    /// <summary>How many times the user has it; 0: not yet.</summary>
+    public int copies { get; set; }
+    /// <summary>The copies that reach the last tier of its duplicates: no more can be bought.</summary>
+    public int maxCopies { get; set; }
+
+    public bool IsComplete => copies >= maxCopies;
+    public string DisplayName => L.CharacterName(num, name, nameEn, namePt);
+}
+
+[System.Serializable]
+public class ExchangeRequest
+{
+    public int num { get; set; }
+    /// <summary>The copies the user sees: the server refuses an order sent twice.</summary>
+    public int copies { get; set; }
+}
+
+/// <summary>The answer to an exchange. Refused, only summons (up to date) and price are there.</summary>
+[System.Serializable]
+public class ExchangeResponse
+{
+    public DrawAPI draw { get; set; }
+    public int price { get; set; }
+    public int tokens { get; set; }
+    public SummonsAPI summons { get; set; }
+    public List<CharacterAPI> characters { get; set; }
 }
 
 [System.Serializable]
@@ -258,6 +320,10 @@ public class RecruitResponse
     /// <summary>The gold of the user after the draws, when they were paid in gold.</summary>
     public int? money { get; set; }
     public List<CharacterAPI> characters { get; set; }
+    /// <summary>The tokens of the user after the draws; null from an older server.</summary>
+    public int? tokens { get; set; }
+    /// <summary>The draws made in this portal since the last character of the guaranteed rank.</summary>
+    public int? pity { get; set; }
 }
 
 /// <summary>A character drawn: new for the user, or a duplicate of one it already had.</summary>
@@ -273,6 +339,8 @@ public class DrawAPI
     public string rank { get; set; }
     public Dictionary<string, object> stats { get; set; }
     public bool isNew { get; set; }
+    /// <summary>It came from the guarantee of the portal.</summary>
+    public bool guaranteed { get; set; }
     public int copies { get; set; }
     /// <summary>The copies beyond the first one; 0 for a new character.</summary>
     public int duplicates { get; set; }
