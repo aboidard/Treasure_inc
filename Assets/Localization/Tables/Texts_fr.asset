@@ -5898,6 +5898,105 @@ MonoBehaviour:
       plus il en faut. Pourquoi je vous en parle ? Oh, pour rien."
     m_Metadata:
       m_Items: []
+  - m_Id: 8709497226919936
+    m_Localized: '{0} jeton'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497260474368
+    m_Localized: '{0} jetons'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251584
+    m_Localized: '{0} ou mieux'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251585
+    m_Localized: '{0} garanti au prochain tirage'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251586
+    m_Localized: '{0} garanti dans {1} tirages'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251587
+    m_Localized: +{0} jeton par tirage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251588
+    m_Localized: +{0} jetons par tirage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251589
+    m_Localized: "\xC9change"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251590
+    m_Localized: "Les invocations rapportent des jetons. Un \xE9change ne change
+      pas la garantie des portails."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251591
+    m_Localized: "\xC9changer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251592
+    m_Localized: Nouveau personnage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251593
+    m_Localized: "Doublon : d\xE9j\xE0 x{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251594
+    m_Localized: Au maximum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251595
+    m_Localized: il en manque {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251596
+    m_Localized: il en manque {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251597
+    m_Localized: "Aucun personnage \xE0 \xE9changer pour le moment."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251598
+    m_Localized: "\xC9changer <b>{0}</b> contre <b>{1}</b> ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251599
+    m_Localized: Il vous restera {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251600
+    m_Localized: Vous n'avez pas assez de jetons.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251601
+    m_Localized: "Ce personnage n'est plus \xE0 l'\xE9change."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251602
+    m_Localized: "Ce personnage a chang\xE9 entre-temps : v\xE9rifiez l'\xE9change,
+      puis r\xE9essayez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251603
+    m_Localized: "Ce personnage est d\xE9j\xE0 au maximum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251604
+    m_Localized: "L'\xE9change ne r\xE9pond pas, veuillez r\xE9essayer ult\xE9rieurement
+      !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251605
+    m_Localized: GARANTI
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

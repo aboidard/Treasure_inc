@@ -5810,6 +5810,104 @@ MonoBehaviour:
       the more of them it takes. Why do I mention it? Oh, no reason.
     m_Metadata:
       m_Items: []
+  - m_Id: 8709497226919936
+    m_Localized: '{0} token'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497260474368
+    m_Localized: '{0} tokens'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251584
+    m_Localized: '{0} or better'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251585
+    m_Localized: '{0} guaranteed on the next draw'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251586
+    m_Localized: '{0} guaranteed within {1} draws'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251587
+    m_Localized: +{0} token per draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251588
+    m_Localized: +{0} tokens per draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251589
+    m_Localized: Exchange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251590
+    m_Localized: Summons earn tokens. An exchange does not change the guarantee of
+      the portals.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251591
+    m_Localized: Exchange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251592
+    m_Localized: New character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251593
+    m_Localized: 'Duplicate: you have x{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251594
+    m_Localized: At maximum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251595
+    m_Localized: '{0} more needed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251596
+    m_Localized: '{0} more needed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251597
+    m_Localized: No character to exchange for now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251598
+    m_Localized: Trade <b>{0}</b> for <b>{1}</b>?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251599
+    m_Localized: You will have {0} left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251600
+    m_Localized: You do not have enough tokens.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251601
+    m_Localized: This character can no longer be exchanged.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251602
+    m_Localized: 'This character has changed meanwhile: check the exchange, then
+      try again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251603
+    m_Localized: This character is already at its maximum.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251604
+    m_Localized: The exchange does not answer, please try again later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251605
+    m_Localized: GUARANTEED
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

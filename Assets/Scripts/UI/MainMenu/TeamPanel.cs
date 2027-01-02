@@ -160,6 +160,7 @@ public class TeamPanel : Panel
         favorite.onClick.AddListener(OnClickFavorite);
 
         RecruitPanel.Create(panel);
+        SummonExchangePanel.Create(panel);
         ForgePanel.Create(panel);
         ShopPanel.Create(panel);
         ArenaPanel.Create(panel);

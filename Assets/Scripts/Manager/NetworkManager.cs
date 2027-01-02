@@ -50,6 +50,10 @@ public class NetworkManager : MonoBehaviour
     public static string unequipItemEndPoint = "/V1/user/{0}/characters/{1}/unequip";
     public static string portalsEndPoint = "/V1/portals";
     public static string recruitEndPoint = "/V1/user/{0}/recruit";
+    /// <summary>The tokens of the user, its guarantees and the characters to buy with tokens.</summary>
+    public static string summonsEndPoint = "/V1/user/{0}/summons/";
+    /// <summary>POST {num, copies}: buys one copy of a character with tokens.</summary>
+    public static string exchangeEndPoint = "/V1/user/{0}/summons/exchange/";
     /// <summary>The articles published from the administration; the same for every player.</summary>
     public static string newsEndPoint = "/V1/news";
     /// <summary>Followed by the id of a picture sent from the administration.</summary>

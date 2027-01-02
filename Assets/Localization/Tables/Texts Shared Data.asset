@@ -483,6 +483,14 @@ MonoBehaviour:
     m_Key: count.gem.other
     m_Metadata:
       m_Items: []
+  - m_Id: 8709497226919936
+    m_Key: count.token.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497260474368
+    m_Key: count.token.other
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646668845065
     m_Key: count.floor.one
     m_Metadata:
@@ -2143,6 +2151,90 @@ MonoBehaviour:
     m_Key: recruit.poor_gold_hint
     m_Metadata:
       m_Items: []
+  - m_Id: 8709497277251584
+    m_Key: recruit.pity.rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251585
+    m_Key: recruit.pity.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251586
+    m_Key: recruit.pity.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251587
+    m_Key: recruit.tokens.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251588
+    m_Key: recruit.tokens.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251589
+    m_Key: exchange.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251590
+    m_Key: exchange.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251591
+    m_Key: exchange.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251592
+    m_Key: exchange.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251593
+    m_Key: exchange.duplicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251594
+    m_Key: exchange.max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251595
+    m_Key: exchange.missing.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251596
+    m_Key: exchange.missing.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251597
+    m_Key: exchange.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251598
+    m_Key: exchange.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251599
+    m_Key: exchange.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251600
+    m_Key: exchange.error.tokens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251601
+    m_Key: exchange.error.gone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251602
+    m_Key: exchange.error.stale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251603
+    m_Key: exchange.error.max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251604
+    m_Key: exchange.error.failed
+    m_Metadata:
+      m_Items: []
   - m_Id: 21646673039524
     m_Key: error.no_gems.title
     m_Metadata:
@@ -2225,6 +2317,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 21646673039536
     m_Key: summon.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8709497277251605
+    m_Key: summon.guaranteed
     m_Metadata:
       m_Items: []
   - m_Id: 21646673039537
