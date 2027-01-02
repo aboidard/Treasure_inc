@@ -40,7 +40,7 @@ public class ArenaTrainingPage : ArenaPage
     public override void Render()
     {
         team.Show(Enumerable.Range(0, ArenaDraft.SIZE).Select(ArenaDraft.At)
-            .Select(choice => choice == null ? null : CharacterArt.Portrait(choice.num)));
+            .Select(choice => choice == null ? null : CharacterManager.Instance.Get(choice.num)));
         foreach (Button button in trainButtons) button.interactable = ArenaDraft.IsComplete;
     }
 }

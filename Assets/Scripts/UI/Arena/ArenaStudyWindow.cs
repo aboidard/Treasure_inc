@@ -11,6 +11,7 @@ public class ArenaStudyWindow : MonoBehaviour
     public Image[] portraits;
     public Text[] names;
     public Text[] skills;
+    public StarRow[] stars;
     public Button backButton;
     public Button attackButton;
     public Text attackText;
@@ -50,6 +51,8 @@ public class ArenaStudyWindow : MonoBehaviour
         {
             ArenaRivalAPI hero = studied.heroes[i];
             portraits[i].sprite = CharacterArt.Portrait(hero.num);
+            stars[i].Show(hero.stars ?? 0, hero.stars.HasValue ? hero.maxStars ?? 0 : 0);
+            AwakenedFrame.Set(portraits[i], hero.IsAwakened);
             names[i].text = hero.DisplayName + "   " + L.F("arena.level_short", hero.level);
             List<string> known = hero.skills.Where(Equipment.IsKnownSkill).Select(Equipment.SkillName).ToList();
             skills[i].text = known.Count > 0 ? string.Join(", ", known) : L.T("arena.skills.nothing");

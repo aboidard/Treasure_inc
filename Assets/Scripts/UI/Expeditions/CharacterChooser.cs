@@ -209,16 +209,18 @@ public class CharacterChooser : MonoBehaviour, ILayer
                 frame.effectDistance = new Vector2(6f, -6f);
             }
 
-            // its star: a click makes the character a favorite, or no longer one, without choosing it
-            RectTransform star = UIBuilder.Child("Favorite", entry, new Vector2(0.7f, 0.8f), new Vector2(1f, 1f));
-            Image starImage = UIBuilder.Image(star, CharacterFilterBar.Star,
+            AwakenedFrame.Set(portrait, character.IsAwakened);
+
+            // its heart: a click makes the character a favorite, or no longer one, without choosing it
+            RectTransform heart = UIBuilder.Child("Favorite", entry, new Vector2(0.7f, 0.8f), new Vector2(1f, 1f));
+            Image heartImage = UIBuilder.Image(heart, CharacterFilterBar.Heart,
                 character.IsFavorite ? CharacterFilterBar.FavoriteColor : new Color(1f, 1f, 1f, 0.45f), true);
-            starImage.preserveAspect = true;
-            Shadow starShadow = star.gameObject.AddComponent<Shadow>();
-            starShadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
-            starShadow.effectDistance = new Vector2(2f, -2f);
-            Button favorite = star.gameObject.AddComponent<Button>();
-            favorite.targetGraphic = starImage;
+            heartImage.preserveAspect = true;
+            Shadow heartShadow = heart.gameObject.AddComponent<Shadow>();
+            heartShadow.effectColor = new Color(0f, 0f, 0f, 0.8f);
+            heartShadow.effectDistance = new Vector2(2f, -2f);
+            Button favorite = heart.gameObject.AddComponent<Button>();
+            favorite.targetGraphic = heartImage;
             favorite.onClick.AddListener(() =>
             {
                 CharacterFavorites.Toggle(character.num);

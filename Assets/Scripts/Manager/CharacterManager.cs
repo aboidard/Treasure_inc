@@ -137,6 +137,26 @@ public class CharacterManager : MonoBehaviour
             response => summons = JsonConvert.DeserializeObject<SummonsAPI>(response)));
     }
 
+    /// <summary>
+    /// Once, when the duplicates in excess of the player became tokens: how many. The server tells it until it knows that
+    /// the message was shown.
+    /// </summary>
+    public void TellConversion()
+    {
+        // an older server has no stars, and nothing to tell
+        if (!characters.Any(character => character.stars.HasValue)) return;
+        LoadSummons(ok =>
+        {
+            int converted = ok && summons != null ? summons.convertedTokens : 0;
+            if (converted <= 0 || MessagePanel.instance == null) return;
+            summons.convertedTokens = 0;
+            MessagePanel.instance.DisplayMessage(L.T("awakening.converted.title"),
+                L.F("awakening.converted", L.N("count.token", converted)), Sfx.ItemsFound);
+            StartCoroutine(Request(NetworkManager.Instance.PostJson(NetworkManager.conversionSeenEndPoint, new object(), Received),
+                null, null, response => { }));
+        });
+    }
+
     /// <summary>The tokens and the guarantee after draws, once the player has seen them: not before.</summary>
     public void ApplyDraws(string portal, RecruitResponse drawn)
     {
@@ -303,6 +323,10 @@ public class CharacterManager : MonoBehaviour
                 namePt = api.namePt,
                 rank = string.IsNullOrEmpty(api.rank) ? "D" : api.rank,
                 copies = Mathf.Max(1, api.copies),
+                stars = api.stars,
+                starsAt = api.starsAt,
+                nextStarIn = api.nextStarIn,
+                tiers = api.tiers,
                 level = Mathf.Max(1, api.level),
                 xp = api.xp,
                 xpNext = api.xpNext,

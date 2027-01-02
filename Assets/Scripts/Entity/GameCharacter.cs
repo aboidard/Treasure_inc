@@ -5,7 +5,7 @@ using UnityEngine;
 /// A character of the user: who it is (the engine defines the characters, see its CharacterCatalog), what it
 /// wears, by slot number, and the expedition it is leading, if any.
 /// </summary>
-public class GameCharacter
+public class GameCharacter : Awakening
 {
     /// <summary>Number of the character in the catalog of the server, from 1.</summary>
     public int num;
@@ -20,6 +20,8 @@ public class GameCharacter
     public string rank;
     /// <summary>How many times the user obtained the character: more than 1 after a duplicate was drawn.</summary>
     public int copies = 1;
+    /// <summary>What its duplicates give, one tier after the other; null from an older server.</summary>
+    public List<TierAPI> tiers;
     /// <summary>From 1 to 100: it grows with the experience earned in expeditions.</summary>
     public int level = 1;
     /// <summary>The experience earned since the level was reached.</summary>
@@ -132,7 +134,7 @@ public static class CharacterRank
 
 /// <summary>A character as sent by the API: its equipment is the item by slot number.</summary>
 [System.Serializable]
-public class CharacterAPI
+public class CharacterAPI : Awakening
 {
     public int num { get; set; }
     public string name { get; set; }
@@ -148,6 +150,8 @@ public class CharacterAPI
     public int xp { get; set; }
     public int xpNext { get; set; }
     public int copies { get; set; }
+    /// <summary>What its duplicates give; null from an older server.</summary>
+    public List<TierAPI> tiers { get; set; }
     public string expeditionId { get; set; }
     /// <summary>When its expedition comes back by itself (ISO-8601, UTC); null from an older server.</summary>
     public string expeditionReadyAt { get; set; }
@@ -258,13 +262,18 @@ public class SummonsAPI
     public Dictionary<string, int> pity { get; set; }
     /// <summary>The ids of the portals whose daily discount is still to use today; null from an older server.</summary>
     public List<string> discounts { get; set; }
+    /// <summary>
+    /// The tokens the duplicates in excess gave when they were converted, until the player has read it
+    /// (see CharacterManager.TellConversion); 0 the rest of the time, and from an older server.
+    /// </summary>
+    public int convertedTokens { get; set; }
     /// <summary>The characters that can be bought with tokens now.</summary>
     public List<ExchangeOfferAPI> characters { get; set; }
 }
 
 /// <summary>A character to buy with tokens.</summary>
 [System.Serializable]
-public class ExchangeOfferAPI
+public class ExchangeOfferAPI : Awakening
 {
     public int num { get; set; }
     public string name { get; set; }
@@ -336,7 +345,7 @@ public class RecruitResponse
 
 /// <summary>A character drawn: new for the user, or a duplicate of one it already had.</summary>
 [System.Serializable]
-public class DrawAPI
+public class DrawAPI : Awakening
 {
     public int num { get; set; }
     public string name { get; set; }
@@ -356,6 +365,17 @@ public class DrawAPI
     public List<TierAPI> tiersReached { get; set; }
     /// <summary>The bonus of all the duplicates of the character on its stats, in percent.</summary>
     public double statsPercent { get; set; }
+
+    /// <summary>The draw lit a star: the last of those of "stars".</summary>
+    public bool starGained { get; set; }
+    /// <summary>The character was at its maximum: the tokens given instead of a copy; 0 otherwise.</summary>
+    public int duplicateTokens { get; set; }
+
+    /// <summary>The duplicates between the last star lit and the next one; at least 1.</summary>
+    public int StarSpan => System.Math.Max(1, HasStars && !IsAwakened ? starsAt[stars.Value] - LastStarAt : 1);
+    /// <summary>The duplicates since the last star lit.</summary>
+    public int StarProgress => System.Math.Max(0, duplicates - LastStarAt);
+    private int LastStarAt => HasStars && stars.Value > 0 ? starsAt[System.Math.Min(stars.Value, MaxStars) - 1] : 0;
 
     public bool BrokeATier => tiersReached != null && tiersReached.Count > 0;
 }
