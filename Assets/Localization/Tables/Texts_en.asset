@@ -5908,6 +5908,18 @@ MonoBehaviour:
     m_Localized: GUARANTEED
     m_Metadata:
       m_Items: []
+  - m_Id: 8870009776504832
+    m_Localized: Today's discount is no longer available on this portal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253568
+    m_Localized: Drop rates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253569
+    m_Localized: daily discount
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -104,9 +104,10 @@ public class CharacterManager : MonoBehaviour
     /// them in the order they were drawn, once the characters and the balance of the user are up to date, or null
     /// when nothing was drawn (the message is already shown).
     /// </summary>
-    public void Recruit(PortalAPI portal, int count, Action<RecruitResponse> onDone)
+    /// <param name="discounted">the draw of the daily discount: one draw, at the discountCost of the portal</param>
+    public void Recruit(PortalAPI portal, int count, bool discounted, Action<RecruitResponse> onDone)
     {
-        RecruitRequest body = new RecruitRequest { portal = portal.id, count = count };
+        RecruitRequest body = new RecruitRequest { portal = portal.id, count = count, discount = discounted };
         RecruitResponse drawn = null;
         StartCoroutine(Request(NetworkManager.Instance.PostJson(NetworkManager.recruitEndPoint, body, Received),
             ok => onDone?.Invoke(ok ? drawn : null), RecruitError,
@@ -116,6 +117,7 @@ public class CharacterManager : MonoBehaviour
                 Apply(drawn.characters);
                 if (drawn.gems.HasValue) Inventory.Instance.CurrentGems = drawn.gems.Value;
                 if (drawn.money.HasValue) Inventory.Instance.CurrentMoney = drawn.money.Value;
+                if (discounted) summons?.discounts?.Remove(portal.id);
                 // the draws count
                 PlayerActions.Counted();
             }));
@@ -124,7 +126,11 @@ public class CharacterManager : MonoBehaviour
     /// <summary>The server knows the tokens and the exchange: it says how many each portal gives.</summary>
     public bool HasSummons => portals.Any(portal => portal.tokens.HasValue);
 
-    /// <summary>Reads the tokens, the guarantees and the characters to exchange, then calls onDone with true when received.</summary>
+    /// <summary>The user still has its draw of the day at the discount in this portal, as far as the server told.</summary>
+    public bool HasDiscount(PortalAPI portal) => portal?.discountCost != null && summons?.discounts != null
+        && summons.discounts.Contains(portal.id);
+
+    /// <summary>Reads the tokens, the guarantees, the discounts left and the characters to exchange, then calls onDone with true when received.</summary>
     public void LoadSummons(Action<bool> onDone = null)
     {
         StartCoroutine(Request(NetworkManager.Instance.GetJson(NetworkManager.summonsEndPoint, Received), onDone, null,
@@ -272,6 +278,7 @@ public class CharacterManager : MonoBehaviour
                     ? L.T("recruit.error.gold")
                     : L.T("recruit.error.gems");
             case 404: return L.T("recruit.error.portal");
+            case 409: return L.T("recruit.error.discount");
             default: return L.T("recruit.error.failed") + "\n" + response;
         }
     }

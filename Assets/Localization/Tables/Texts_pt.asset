@@ -5947,6 +5947,19 @@ MonoBehaviour:
     m_Localized: GARANTIDO
     m_Metadata:
       m_Items: []
+  - m_Id: 8870009776504832
+    m_Localized: "A promo\xE7\xE3o do dia n\xE3o est\xE1 mais dispon\xEDvel neste
+      portal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253568
+    m_Localized: Probabilidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253569
+    m_Localized: desconto do dia
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -180,10 +180,17 @@ Réglés portail par portail dans l'admin (onglet « Portails »), décidés par
   par personnage échangeable (`SummonExchangeRow`), une confirmation, puis sa révélation (`SummonAnimation.Show`). Le
   bouton est caché tant qu'aucun portail ne donne de jetons et que le joueur n'en a pas.
 - Le solde et les compteurs (`CharacterManager.summons`) ne changent à l'écran qu'après le résultat, pour ne rien dévoiler.
-- Avec un serveur qui ne connaît pas les jetons, rien ne s'affiche et les chances gardent leur colonne unique.
+- Avec un serveur qui ne connaît pas les jetons, rien ne s'affiche.
+- **Probabilités** : les chances ne sont plus sur l'écran. Le bouton du même nom ouvre `SummonRatesPanel` : la chance de chaque
+  rang, puis une ligne par personnage du portail (`SummonRateRow`) avec la sienne (`rate` de `GET portals`).
+- **Promo du jour** : un portail en gemmes peut offrir un tirage simple par jour à `discountCost` (calculé par le serveur).
+  Tant qu'elle reste à prendre (`discounts` de `GET summons`), le bouton « Invoquer x1 » montre ce prix et le ruban rouge
+  `DiscountRibbon`, et le tirage est demandé avec `discount: true`. Le serveur la rend à minuit, heure de Paris ; l'écran la
+  relit à chaque ouverture.
 
-Places, tailles et couleurs : prefabs `SummonExtras` (jauge, jetons gagnés, bouton), `SummonExchangePanel` et
-`GuaranteedBadge` de `Resources/Prefabs` ; icône du jeton : `Resources/Sprites/summon_token`.
+Places, tailles et couleurs : prefabs `SummonExtras` (probabilités, jauge, jetons gagnés, échange, ruban),
+`SummonExchangePanel`, `SummonRatesPanel` et `GuaranteedBadge` de `Resources/Prefabs` ; images : `Resources/Sprites/summon_token`
+et `Resources/Sprites/discount_ribbon` (les deux queues du ruban sont ses bords de découpe).
 
 ### Skins des équipements
 

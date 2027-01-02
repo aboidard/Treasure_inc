@@ -5997,6 +5997,18 @@ MonoBehaviour:
     m_Localized: GARANTI
     m_Metadata:
       m_Items: []
+  - m_Id: 8870009776504832
+    m_Localized: La promo du jour n'est plus disponible sur ce portail.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253568
+    m_Localized: "Probabilit\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8870009814253569
+    m_Localized: daily discount
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

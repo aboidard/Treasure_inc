@@ -175,6 +175,7 @@ equip.error.failed,"Could not change the equipment, please try again later!","Im
 recruit.error.gold,You do not have enough gold for this summon.,Vous n'avez pas assez d'or pour cette invocation.,Você não tem ouro suficiente para esta invocação.
 recruit.error.gems,You do not have enough gems for this summon.,Vous n'avez pas assez de gemmes pour cette invocation.,Você não tem gemas suficientes para esta invocação.
 recruit.error.portal,This portal no longer exists.,Ce portail n'existe plus.,Este portal não existe mais.
+recruit.error.discount,Today's discount is no longer available on this portal.,La promo du jour n'est plus disponible sur ce portail.,A promoção do dia não está mais disponível neste portal.
 recruit.error.failed,"The portal does not answer, please try again later!","Le portail ne répond pas, veuillez réessayer ultérieurement !","O portal não responde, tente de novo mais tarde!"
 expedition.of,{0}'s expedition,Expédition de {0},Expedição de {0}
 error.no_money.title,Not enough money!,Pas assez d'argent !,Dinheiro insuficiente!
@@ -538,6 +539,8 @@ recruit.pity.one,{0} guaranteed on the next draw,{0} garanti au prochain tirage,
 recruit.pity.other,{0} guaranteed within {1} draws,{0} garanti dans {1} tirages,{0} garantido em {1} invocações
 recruit.tokens.one,+{0} token per draw,+{0} jeton par tirage,+{0} ficha por invocação
 recruit.tokens.other,+{0} tokens per draw,+{0} jetons par tirage,+{0} fichas por invocação
+recruit.rates,Drop rates,Probabilités,Probabilidades
+recruit.discount,daily discount,daily discount,desconto do dia
 exchange.title,Exchange,Échange,Troca
 exchange.hint,Summons earn tokens. An exchange does not change the guarantee of the portals.,Les invocations rapportent des jetons. Un échange ne change pas la garantie des portails.,As invocações rendem fichas. Uma troca não muda a garantia dos portais.
 exchange.button,Exchange,Échanger,Trocar
